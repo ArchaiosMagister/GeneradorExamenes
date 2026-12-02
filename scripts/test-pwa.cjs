@@ -42,6 +42,7 @@ const server=http.createServer(async(req,res)=>{
  }
  const manifest=JSON.parse(await fs.readFile(path.join(site,'manifest.webmanifest'),'utf8'));
  assert.equal(manifest.scope,'./');assert.equal(manifest.start_url,'./');
+ assert.equal(new URL(manifest.id,'https://example.test').pathname,PREFIX,'Identidad PWA exclusiva');
  assert.equal(manifest.icons.length,3);
  assert(manifest.icons.some(icon=>icon.src==='./icons/icon-512.png'&&icon.purpose==='any'),
    'Falta icono estándar de 512 px');
