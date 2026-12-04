@@ -9,6 +9,9 @@ const [suite,shardArg]=process.argv.slice(2);
 const browserTests=[
  'test-academic-evidence-browser.cjs',
  'test-auditoria-ui.cjs',
+ 'test-approved-sentence-exports.cjs',
+ 'test-approved-sentence-glossary.cjs',
+ 'test-approved-sentence-isolation.cjs',
  'test-bidirectional-editors.cjs',
  'test-compact-exam-sidebar.cjs',
  'test-correcciones-latin.cjs',

@@ -48,7 +48,10 @@ assert(!html.includes('pwa.js')&&!html.includes('manifest.webmanifest'),
  'El HTML autónomo no debe depender de recursos PWA');
 assert(html.includes("if(location.protocol==='file:')return"),'No consultar archivos al abrir file://');
 assert(html.includes('r.length>=4'),'Se admiten filas de cuatro campos UniMorph');
-const network=[...html.matchAll(/\bfetch\(/g)];
+const localSentenceFetch="await fetch(sentenceBankPath)";
+assert(html.includes("examinaEmbeddedAsset(sentenceBankPath)||"));
+assert(html.includes('"data/latin4-sentences.json":['));
+const network=[...html.replace(localSentenceFetch,'').matchAll(/\bfetch\(/g)];
 assert.equal(network.length,6,'El acceso opcional a los lectores comparte una función de descarga');
 assert(html.includes('Instalar Eulexis (un clic)'),
  'El acceso externo de Eulexis debe depender de una acción explícita del docente');

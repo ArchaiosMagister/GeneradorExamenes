@@ -1481,6 +1481,209 @@ function saveSentenceLines(lines,key=sentenceContext()){
  sentenceDrafts.set(key,lines.slice());
  try{localStorage.setItem(sentenceDraftKey,JSON.stringify(Object.fromEntries(sentenceDrafts)))}catch{}
 }
+const sentenceBankPath='data/latin4-sentences.json';
+let approvedSentenceBank=[];
+const sentenceSelectionSettings=new Map();
+const sentenceKey=text=>text.normalize('NFKC').toLowerCase().replace(/\s+/gu,' ').trim();
+const sentenceWords=text=>sentenceKey(text).match(/\p{L}+/gu)||[];
+const sentenceConnectors=new Set(['et','ac','atque','sed','neque','aut','autem','tamen','nam','enim','itaque','igitur','quia']);
+function sentenceFeatures(row){
+ const words=sentenceWords(row.text);
+ const tags=row.tags.map(tag=>tag.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase());
+ const features=tags.map(tag=>tag.replace(/\s+(?:antepuesto|pospositivo|sin preposicion)$/u,''));
+ const connectors=words.filter(word=>sentenceConnectors.has(word));
+ if(tags.some(tag=>/(^|\s)-que\b/u.test(tag))||words.some(word=>word.endsWith('que')&&!sentenceConnectors.has(word)))connectors.push('-que');
+ return {features:new Set(features),words:new Set(words),connectors:new Set(connectors)};
+}
+// Familias curriculares para ponderar fenómenos, sin analizar morfológicamente
+// ni restringir el corpus aprobado por las etiquetas descriptivas.
+const sentenceCurricularTopics={latin4:{
+ 1:[/primera declinacion|nominativo plural|acusativo plural|genitivo|dativo|vocativo/],
+ 2:[/segunda declinacion|neutro|pluralia tantum/,/ablativo de (?:modo|medio)|ablativo instrumental/],
+ 3:[/concordancia|adjetivo en -er/,/con acusativo|con ablativo/],
+ 4:[/imperfecto (?!de sum)/,/imperfecto de sum/],
+ 5:[/tema|tercera declinacion|paradigma de pater|paradigma de iter/],
+ 6:[/\bperfecto (?:activo|de sum)/,/presente pasivo|imperfecto pasivo/],
+ 7:[/adjetiv.*(?:tercera|terminacion)|paradigma de (?:vetus|dives)/,/pluscuamperfecto/],
+ 8:[/cuarta declinacion/,/quinta declinacion/,/pronombres? (?:personal|reflexivo)/]
+}};
+function eligibleSentenceRows(bank,course,units,difficulty){
+ const ceiling=Math.max(0,...units);
+ return bank.filter(row=>row.course===course&&row.approved===true&&row.unit<=ceiling&&
+  (difficulty==='balanced'||row.difficulty===difficulty));
+}
+function selectApprovedSentences({bank,course,units,difficulty,lines,indices,random=Math.random}){
+ const result=lines.slice(),recall=new Map(bank.map(row=>[sentenceKey(row.text),row]));
+ const eligible=eligibleSentenceRows(bank,course,units,difficulty);
+ const original=indices.map(index=>result[index]);
+ const replacing=new Set(indices);
+ const retained=result.filter((_,index)=>!replacing.has(index));
+ const occupied=new Set(retained.filter(Boolean).map(sentenceKey));
+ const unitsCovered=new Set(),focus=new Set(units),coveredTopics=new Set();
+ const topics=units.flatMap(unit=>(sentenceCurricularTopics[course]?.[unit]||[])
+  .map((pattern,index)=>({id:unit+'.'+index,name:'UD'+unit,pattern})));
+ const rowTopics=row=>{
+  const tags=[...sentenceFeatures(row).features].join('; ');
+  return topics.filter(topic=>topic.pattern.test(tags)).map(topic=>topic.id);
+ };
+ const seen={features:new Set(),words:new Set(),connectors:new Set()};
+ const difficulties={B:0,M:0,A:0};
+ function record(text){
+  const row=recall.get(sentenceKey(text));
+  if(!row)return;
+  unitsCovered.add(row.unit);
+  rowTopics(row).forEach(topic=>coveredTopics.add(topic));
+  difficulties[row.difficulty]++;
+  const details=sentenceFeatures(row);
+  for(const key of Object.keys(seen))for(const value of details[key])seen[key].add(value);
+ }
+ for(const text of retained)record(text||'');
+ const candidates=eligible.map(row=>({row,key:sentenceKey(row.text),...sentenceFeatures(row),topics:rowTopics(row)}));
+ const shortage=[];
+ for(const index of indices){
+  const previous=recall.get(sentenceKey(result[index]||''));
+  const preserveUnit=indices.length===1&&previous&&focus.has(previous.unit)&&!unitsCovered.has(previous.unit);
+  const protectedTopics=indices.length===1&&previous?rowTopics(previous).filter(topic=>!coveredTopics.has(topic)):[];
+  const old=sentenceKey(result[index]||'');
+  let chosen,best=-Infinity;
+  for(const candidate of candidates){
+   const {row,key,features,words,connectors}=candidate;
+   if(occupied.has(key)||key===old||(preserveUnit&&row.unit!==previous.unit)||protectedTopics.some(topic=>!candidate.topics.includes(topic)))continue;
+   const novel=(values,known)=>[...values].filter(value=>!known.has(value)).length;
+   const score=(focus.has(row.unit)?(unitsCovered.has(row.unit)?15:60):0)+
+    (difficulty==='balanced'?-18*difficulties[row.difficulty]:0)+
+    26*novel(candidate.topics,coveredTopics)+2*novel(features,seen.features)+novel(words,seen.words)+
+    6*novel(connectors,seen.connectors)+random();
+   if(score>best){best=score;chosen=candidate}
+  }
+  if(chosen){
+   result[index]=chosen.row.text;
+  }else shortage.push(index);
+  const text=result[index]||'';
+  if(text)occupied.add(sentenceKey(text));
+  record(text);
+ }
+ // A failed replacement can keep a phrase already inserted into an earlier row.
+ // In that case revert the affected operation transactionally.
+ const populated=result.filter(Boolean).map(sentenceKey);
+ const originalKeys=lines.filter(Boolean).map(sentenceKey);
+ if(new Set(populated).size<populated.length&&new Set(originalKeys).size===originalKeys.length){
+  indices.forEach((index,i)=>{result[index]=original[i]});
+  return {lines:result,shortage:indices,missing:units.filter(unit=>!lines.some(text=>recall.get(sentenceKey(text||''))?.unit===unit)),unbalanced:false,missingTopics:[]};
+ }
+ return {lines:result,shortage,missing:units.filter(unit=>!unitsCovered.has(unit)),
+  missingTopics:[...new Set(topics.filter(topic=>!coveredTopics.has(topic.id)).map(topic=>topic.name))],
+  unbalanced:difficulty==='balanced'&&result.filter(Boolean).length>=3&&Object.values(difficulties).some(count=>count===0)};
+}
+function sentenceSelection(){
+ const key=sentenceContext();
+ if(!sentenceSelectionSettings.has(key))sentenceSelectionSettings.set(key,{mode:'manual',difficulty:'balanced',locked:new Set()});
+ return sentenceSelectionSettings.get(key);
+}
+function sentenceExamUnits(){
+ return [...new Set(selectedUnits(false).map(unit=>Number(unit.match(/\d+/u)?.[0])).filter(Number.isInteger))];
+}
+function sentenceBankAvailable(){
+ return approvedSentenceBank.some(row=>row.course===currentCourse()&&sentenceExamUnits().includes(row.unit));
+}
+function updateApprovedSentenceControls(){
+ const panel=$('approvedSentenceControls');
+ if(!panel)return;
+ const list=$('paper').querySelector('.exam-sentences');
+ panel.hidden=!list||!sentenceBankAvailable();
+ $('newSentences').hidden=!panel.hidden&&sentenceSelection().mode==='automatic';
+ if(!list||currentCourse()!=='latin4')return;
+ const state=sentenceSelection();
+ panel.querySelector('[data-mode]').value=state.mode;
+ panel.querySelector('[data-difficulty]').value=state.difficulty;
+ panel.querySelector('[data-options]').hidden=state.mode!=='automatic';
+ list.dataset.sentenceMode=state.mode;
+ list.dataset.sentenceDifficulty=state.difficulty;
+ list.querySelectorAll('[data-sentence-slot]').forEach((slot,index)=>
+  slot.toggleAttribute('data-sentence-locked',state.locked.has(index)));
+ if(panel.hidden)return;
+ const rows=panel.querySelector('[data-rows]');
+ rows.replaceChildren();
+ if(state.mode!=='automatic')return;
+ list.querySelectorAll('[data-sentence-slot]').forEach((slot,index)=>{
+  const row=document.createElement('div'),label=document.createElement('label');
+  const lock=document.createElement('input');
+  lock.type='checkbox';lock.checked=state.locked.has(index);
+  label.append(lock,' Bloquear '+String.fromCharCode(97+index));
+  lock.onchange=()=>{
+   if(lock.checked)state.locked.add(index);else state.locked.delete(index);
+   updateApprovedSentenceControls();
+   rows.children[index]?.querySelector('input')?.focus();
+  };
+  const button=document.createElement('button');
+  button.type='button';button.textContent='Otra';button.className='secondary';
+  button.setAttribute('aria-label','Otra oración '+String.fromCharCode(97+index));
+  button.disabled=lock.checked;button.onclick=()=>replaceApprovedSentences([index]);
+  const field=document.createElement('input');
+  field.type='text';field.value=slot.textContent;
+  field.setAttribute('aria-label','Oración '+String.fromCharCode(97+index));
+  field.oninput=()=>{
+   slot.textContent=field.value;
+   slot.dispatchEvent(new Event('input',{bubbles:true}));
+  };
+  row.append(field,label,button);rows.append(row);
+ });
+}
+function replaceApprovedSentences(indices){
+ const slots=[...$('paper').querySelectorAll('[data-sentence-slot]')];
+ const state=sentenceSelection(),status=$('approvedSentenceStatus');
+ if(!sentenceBankAvailable()||state.mode!=='automatic'||!slots.length)return;
+ const targets=(indices||slots.map((_,index)=>index)).filter(index=>slots[index]&&!state.locked.has(index));
+ if(!targets.length){status.textContent='Todas las oraciones están bloqueadas.';return}
+ const lines=slots.map(slot=>slot.textContent);
+ const result=selectApprovedSentences({bank:approvedSentenceBank,course:currentCourse(),
+  units:sentenceExamUnits(),difficulty:state.difficulty,lines,indices:targets});
+ if(targets.some(index=>lines[index]!==result.lines[index]))window.ExaminaSavePreviousExam?.();
+ for(const index of targets){
+  if(slots[index].textContent!==result.lines[index])slots[index].textContent=result.lines[index];
+  const field=$('approvedSentenceControls').querySelector('[data-rows]').children[index]?.querySelector('input[type="text"]');
+  if(field)field.value=result.lines[index];
+ }
+ const saved=sentenceLines().slice();
+ result.lines.forEach((text,index)=>{saved[index]=text});
+ saveSentenceLines(saved);
+ $('newSentences').value=saved.join('\n');
+ refreshSentenceGlossary();
+ status.textContent=[
+  result.shortage.length?'No hay alternativa compatible para '+result.shortage.map(i=>String.fromCharCode(97+i)).join(', ')+'.':'',
+  result.missing.length?'Cobertura pendiente de '+result.missing.map(unit=>'UD'+unit).join(', ')+'.':'',
+  result.missingTopics.length?'Quedan contenidos sin representar en '+result.missingTopics.join(', ')+'.':'',
+  result.unbalanced?'No se han podido combinar los tres niveles de dificultad.':''
+ ].filter(Boolean).join(' ');
+}
+function mountApprovedSentenceControls(){
+ const panel=document.createElement('div');
+ panel.id='approvedSentenceControls';panel.hidden=true;
+ panel.innerHTML='<label>Oraciones <select data-mode><option value="manual">Introducción manual</option><option value="automatic">Selección automática</option></select></label>'+
+  '<div data-options hidden><label>Dificultad <select data-difficulty><option value="balanced">Equilibrada</option><option value="B">Básica</option><option value="M">Media</option><option value="A">Avanzada</option></select></label>'+
+  '<button type="button" class="secondary" data-reroll>Regenerar las no bloqueadas</button><div data-rows></div>'+
+  '<p id="approvedSentenceStatus" role="status"></p></div>';
+ $('newSentences').closest('label')?.before(panel);
+ if(!panel.isConnected)$('newSentences').before(panel);
+ panel.querySelector('[data-mode]').onchange=event=>{
+  const mode=event.target.value;
+  sentenceSelection().mode=mode;
+  updateApprovedSentenceControls();
+  if(mode==='automatic'){
+   const empty=[...$('paper').querySelectorAll('[data-sentence-slot]')]
+    .flatMap((slot,index)=>slot.textContent.trim()?[]:[index]);
+   if(empty.some(index=>!sentenceSelection().locked.has(index)))replaceApprovedSentences(empty);
+  }
+ };
+ panel.querySelector('[data-difficulty]').onchange=event=>{sentenceSelection().difficulty=event.target.value;updateApprovedSentenceControls()};
+ panel.querySelector('[data-reroll]').onclick=()=>replaceApprovedSentences();
+ Promise.resolve().then(async()=>{
+  approvedSentenceBank=examinaEmbeddedAsset(sentenceBankPath)||
+   (location.protocol==='file:'?[]:await fetch(sentenceBankPath).then(response=>response.ok?response.json():[]));
+  updateApprovedSentenceControls();
+ }).catch(()=>{});
+}
+
 function sentenceList(count,lines,greek=false){
  const tag=greek?'span':'i',label=$('lang').value==='va'?'Oració':'Oración';
  return '<ol class="task exam-sentences" type="a" contenteditable="false">'+Array.from({length:count},(_,i)=>
@@ -2083,8 +2286,9 @@ $('paper').addEventListener('click',event=>{
  saveExamGlossDecisions();
  refreshSentenceGlossary();
 });
-function syncSentenceEditor(){
+function syncSentenceEditor(updateControls=true){
  $('newSentences').value=sentenceLines().join('\n');
+ if(updateControls)updateApprovedSentenceControls();
 }
 $('newSentences').addEventListener('input',()=>{
  const lines=$('newSentences').value.split('\n');
@@ -2102,7 +2306,9 @@ $('paper').addEventListener('input',event=>{
  while(lines.length<=index)lines.push('');
  lines[index]=slot.textContent;
  saveSentenceLines(lines);
- syncSentenceEditor();
+ syncSentenceEditor(false);
+ const field=$('approvedSentenceControls')?.querySelector('[data-rows]')?.children[index]?.querySelector('input[type="text"]');
+ if(field&&field.value!==slot.textContent)field.value=slot.textContent;
  scheduleSentenceGlossaryRefresh();
 });
 $('paper').addEventListener('keydown',event=>{
@@ -5176,6 +5382,12 @@ function restoreDraftCore(d){
  if(restoredSlots.length){
   // También para borradores antiguos, la cantidad real de huecos manda.
   if(restoredSlots.length<=15)$('count-sent').value=String(restoredSlots.length);
+  const sentenceListNode=restoredSlots[0].closest('.exam-sentences');
+  const restoredSentenceSettings=sentenceSelection();
+  restoredSentenceSettings.mode=sentenceListNode?.dataset.sentenceMode==='automatic'?'automatic':'manual';
+  const restoredDifficulty=sentenceListNode?.dataset.sentenceDifficulty;
+  restoredSentenceSettings.difficulty=['B','M','A'].includes(restoredDifficulty)?restoredDifficulty:'balanced';
+  restoredSentenceSettings.locked=new Set(restoredSlots.flatMap((node,index)=>node.hasAttribute('data-sentence-locked')?[index]:[]));
   saveSentenceLines(restoredSlots.map(node=>node.textContent));syncSentenceEditor();
   if(d.externalGloss&&typeof d.externalGloss==='object'){
    for(const [identity,choice] of Object.entries(d.externalGloss)){
@@ -6499,6 +6711,7 @@ $('greekSentenceTask').onchange=()=>{
  window.ExaminaScoring?.sync?.();
  window.greekLastPreview=publicExamHtml();
 };
+mountApprovedSentenceControls();
 const sentenceSpaceControl=document.createElement('label');
 sentenceSpaceControl.id='sentenceSpacingControl';
 sentenceSpaceControl.innerHTML='Separación entre oraciones (pt) <input id="sentence-gap-pt" type="number" min="12" max="100" step="2" value="42">';
@@ -6508,6 +6721,7 @@ $('count-sent').onchange=()=>{
  const list=$('paper').querySelector('.exam-sentences');
  if(!list)return;
  list.outerHTML=sentenceList(countFor('sent'),sentenceLines(),currentCourse()==='greek1');
+ updateApprovedSentenceControls();
  refreshSentenceGlossary();
  // La puntuación fija de oraciones cambia con la cantidad de huecos.
  window.ExaminaScoring?.sync?.();
@@ -8371,7 +8585,7 @@ loadTeacherLatinLexBanks();
     if(currentCourse()==='greek1')greekExamState=null;generate()};
    const name=document.createElement('span');name.className='exam-question-name';name.textContent=questionTitle(kind);
    summary.append(check,name,statusLabel);
-   if(kind==='sent'){sentenceFields.hidden=false;body.append(sentenceFields)}
+   if(kind==='sent'){sentenceFields.hidden=false;body.append(sentenceFields);updateApprovedSentenceControls()}
    if(kind==='lex')lexConfig(body,previousFilters);
    if(kind==='forms')quotaConfig(body);
    countControl(body,kind,morph);

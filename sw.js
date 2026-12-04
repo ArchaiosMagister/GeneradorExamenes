@@ -9,7 +9,7 @@ const CORE_FILES=[
  './vendor/html2pdf.bundle.min.js','./pdf-export.js','./export-workspace.js','./manifest.webmanifest',
  './icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png',
  './icons/apple-touch-icon-180.png','./icons/favicon-48.png',
- './data/unimorph/lat-v.json','./data/lemmas/teacher-forms.json',
+ './data/latin4-sentences.json','./data/unimorph/lat-v.json','./data/lemmas/teacher-forms.json',
  './data/latinismos-docente.json','./data/prefijos-docente.json','./data/modificacion-preverbial-docente.json',
  './data/modificacion-preverbial-unidades-lat1.json','./data/lat4-progresion-lexico.json',
  './data/fonetica/banco_examenes.json','./data/fonetica/lat1-programacion.json'
