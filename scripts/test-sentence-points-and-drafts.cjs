@@ -153,12 +153,65 @@ async function run(browser,file){
  assert.deepEqual(errors,[],file+': errores JavaScript');
  await context.close();
 }
+async function checkApprovedBank(browser,file){
+ const context=await browser.newContext();
+ if(file==='offline.html')await context.route('**/*',route=>
+  route.request().url().endsWith('/offline.html')?route.continue():route.abort());
+ const page=await context.newPage();
+ const errors=[];
+ page.on('pageerror',error=>errors.push(error.message));
+ await page.goto('http://127.0.0.1:'+server.address().port+'/'+file);
+ await select(page,'latin4','tablas','UD1');
+ await page.waitForFunction(()=>approvedSentenceBank.length===200);
+ const result=await page.evaluate(()=>{
+  const panel=$('approvedSentenceControls');
+  const mode=panel.querySelector('[data-mode]');
+  const difficulty=panel.querySelector('[data-difficulty]');
+  const slots=[...$('paper').querySelectorAll('[data-sentence-slot]')];
+  const text=()=>slots.map(slot=>slot.textContent);
+  const score=JSON.stringify(window.ExaminaScoring.rows());
+  difficulty.value='B';difficulty.dispatchEvent(new Event('change'));
+  mode.value='automatic';mode.dispatchEvent(new Event('change'));
+  const picked=text();
+  const valid=picked.every(value=>approvedSentenceBank.some(row=>row.text===value&&row.unit===1&&row.difficulty==='B'));
+  panel.querySelector('[data-rows] input[type=checkbox]').click();
+  slots[0].textContent='Puella rosam portat.';
+  slots[0].dispatchEvent(new InputEvent('input',{bubbles:true}));
+  const field=panel.querySelector('[data-rows] input[type=text]');
+  const linked=field.value===slots[0].textContent;
+  field.value='Puella rosam portat.';
+  field.dispatchEvent(new InputEvent('input',{bubbles:true}));
+  const glossary=$('examSentenceGlossary')?.textContent;
+  const before=text();
+  panel.querySelectorAll('[data-rows] button')[1].click();
+  const after=text();
+  panel.querySelector('[data-reroll]').click();
+  const locked=text()[0];
+  $('saveDraft').click();
+  $('restoreDraft').click();
+  return {valid,linked,distinct:new Set(picked).size===slots.length,before,after,locked,glossary,
+   restored:$('paper').querySelector('[data-sentence-slot]').hasAttribute('data-sentence-locked'),
+   editingControlsExported:publicExamHtml().includes('approvedSentenceControls'),
+   unchangedScore:JSON.stringify(window.ExaminaScoring.rows())===score};
+ });
+ assert(result.valid&&result.linked&&result.distinct);
+ assert.equal(result.before[0],result.after[0]);
+ assert.notEqual(result.before[1],result.after[1]);
+ assert.deepEqual(result.before.slice(2),result.after.slice(2));
+ assert.equal(result.locked,'Puella rosam portat.');
+ assert(result.glossary!==undefined);
+ assert(result.restored&&result.unchangedScore&&!result.editingControlsExported);
+ assert.deepEqual(errors,[]);
+ await context.close();
+}
 (async()=>{
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const browser=await chromium.launch({headless:true});
  try{
   await run(browser,'index.html');
   await run(browser,'offline.html');
+  await checkApprovedBank(browser,'index.html');
+  await checkApprovedBank(browser,'offline.html');
   console.log('FASES III/VI: huecos, borradores, DOCX, puntuación latina por oración y bloque griego editable, sin reparto automático (web/offline) OK');
  }finally{
   await browser.close();

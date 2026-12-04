@@ -89,7 +89,8 @@ export async function renderOffline(root=projectRoot){
   throw new Error('Falta la programación acumulativa de las 73 evoluciones de Latín I');
  const erroresFon=[...erroresBancoFonetico(phonetics),...erroresProgramacionFonetica(lat1Phonetics)];
  if(erroresFon.length)throw new Error('Criterios docentes fonéticos: '+erroresFon.slice(0,12).join('; '));
- const assets={'data/unimorph/lat-v.json':latin,'data/lemmas/teacher-forms.json':lemmatizer,...lexicalAssets,[syllabusPath]:syllabus,[latin4ProgressPath]:latin4Progress,[lat1PhoneticsPath]:lat1Phonetics,'data/fonetica/banco_examenes.json':phonetics};
+ const sentenceBank=JSON.parse(await readFile(resolve(root,'data/latin4-sentences.json'),'utf8'));
+ const assets={'data/latin4-sentences.json':sentenceBank,'data/unimorph/lat-v.json':latin,'data/lemmas/teacher-forms.json':lemmatizer,...lexicalAssets,[syllabusPath]:syllabus,[latin4ProgressPath]:latin4Progress,[lat1PhoneticsPath]:lat1Phonetics,'data/fonetica/banco_examenes.json':phonetics};
  // Evita cerrar prematuramente el elemento HTML script inerte.
  const json=JSON.stringify(assets).replace(/</g,'\\u003c');
  const marker='<script>';
