@@ -61,7 +61,12 @@ async function check(browser,file){
   assert.equal(await page.locator('#latinThirdDeclensionAdjectives').isVisible(),false);
   assert.equal((await page.locator(heading+' .exam-question-caption').innerText()).trim(),'Completa la tabla con la forma que se pide.');
   assert.equal(await page.locator(heading+' .exam-q-number').innerText(),'2.');
-  assert.equal(await page.locator(heading+' .exam-question-points').innerText(),'(0p.).');
+  assert.equal(await page.locator(heading+' .exam-question-points').innerText(),'(1p.).');
+  const changePoints=value=>page.evaluate(next=>{
+   const input=document.querySelector('#examScoring input[data-scoring-key="latin1/morf/latin-third-declension"]');
+   input.value=next;input.dispatchEvent(new Event('input',{bubbles:true}));
+  },value);
+  await changePoints('1,5');
   const before=await taskRows(page),beforeKey=await keyRows(page);
   assert.equal(before.length,10);
   assert.equal(beforeKey.length,10);
@@ -82,6 +87,10 @@ async function check(browser,file){
   assert(await page.evaluate(()=>window.preservedNodes.every(node=>node.isConnected)));
   await page.locator(toggle).check();
   assert.deepEqual(await taskRows(page),after);
+  assert.equal(await page.evaluate(()=>window.ExaminaScoring.rows()
+   .find(row=>row.key==='latin1/morf/latin-third-declension').points),150);
+  await changePoints('1');
+
 
   await selectUnit(page,5);
   assert((await taskRows(page)).every(row=>!row.request[2]));
