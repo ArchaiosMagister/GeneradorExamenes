@@ -153,7 +153,7 @@ async function run(browser,file){
  assert.deepEqual(errors,[],file+': errores JavaScript');
  await context.close();
 }
-async function checkApprovedBank(browser,file){
+async function checkApprovedBank(browser,file,courseId){
  const context=await browser.newContext();
  if(file==='offline.html')await context.route('**/*',route=>
   route.request().url().endsWith('/offline.html')?route.continue():route.abort());
@@ -161,9 +161,9 @@ async function checkApprovedBank(browser,file){
  const errors=[];
  page.on('pageerror',error=>errors.push(error.message));
  await page.goto('http://127.0.0.1:'+server.address().port+'/'+file);
- await select(page,'latin4','tablas','UD1');
- await page.waitForFunction(()=>approvedSentenceBank.length===200);
- const result=await page.evaluate(()=>{
+ await select(page,courseId,'tablas','UD1');
+ await page.waitForFunction(()=>approvedSentenceBank.length===450);
+ const result=await page.evaluate(courseId=>{
   const panel=$('approvedSentenceControls');
   const mode=panel.querySelector('[data-mode]');
   const difficulty=panel.querySelector('[data-difficulty]');
@@ -173,7 +173,7 @@ async function checkApprovedBank(browser,file){
   difficulty.value='B';difficulty.dispatchEvent(new Event('change'));
   mode.value='automatic';mode.dispatchEvent(new Event('change'));
   const picked=text();
-  const valid=picked.every(value=>approvedSentenceBank.some(row=>row.text===value&&row.unit===1&&row.difficulty==='B'));
+  const valid=picked.every(value=>approvedSentenceBank.some(row=>row.course===courseId&&row.text===value&&row.unit===1&&row.difficulty==='B'));
   panel.querySelector('[data-rows] input[type=checkbox]').click();
   slots[0].textContent='Puella rosam portat.';
   slots[0].dispatchEvent(new InputEvent('input',{bubbles:true}));
@@ -193,7 +193,7 @@ async function checkApprovedBank(browser,file){
    restored:$('paper').querySelector('[data-sentence-slot]').hasAttribute('data-sentence-locked'),
    editingControlsExported:publicExamHtml().includes('approvedSentenceControls'),
    unchangedScore:JSON.stringify(window.ExaminaScoring.rows())===score};
- });
+ },courseId);
  assert(result.valid&&result.linked&&result.distinct);
  assert.equal(result.before[0],result.after[0]);
  assert.notEqual(result.before[1],result.after[1]);
@@ -210,8 +210,8 @@ async function checkApprovedBank(browser,file){
  try{
   await run(browser,'index.html');
   await run(browser,'offline.html');
-  await checkApprovedBank(browser,'index.html');
-  await checkApprovedBank(browser,'offline.html');
+  for(const file of ['index.html','offline.html'])for(const course of ['latin4','latin1'])
+   await checkApprovedBank(browser,file,course);
   console.log('FASES III/VI: huecos, borradores, DOCX, puntuación latina por oración y bloque griego editable, sin reparto automático (web/offline) OK');
  }finally{
   await browser.close();

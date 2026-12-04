@@ -53,6 +53,14 @@ La consulta reutiliza los análisis durante la sesión. Los lectores se ejecutan
 
 **En Latín 4.º de ESO**, el menú «Preguntas y cantidades» permite incluir «Declinación y género» desde UD1 y «Temas de tercera declinación» y «Tabla de tercera declinación» desde UD5. En la tabla se pueden incluir adjetivos desde UD6, de acuerdo con las fichas de cada unidad. Las tres preguntas se activan por separado y tienen puntuación inicial de 0 puntos, editable en el menú de puntuación.
 
+## Banco docente de oraciones
+
+En el apartado **Oraciones**, elige **Selección automática** para usar las 200 oraciones aprobadas de Latín 4.º ESO o las 250 de Latín I. Puedes seleccionar dificultad básica, media, avanzada o equilibrada; editar cada oración; bloquear las que deseas conservar; sustituir una fila con **Otra** o regenerar todas las no bloqueadas. La selección es local y funciona sin conexión. La introducción manual sigue disponible.
+
+En Latín I, **Unidades del cuaderno para las oraciones** permite escoger UD1–UD10, incluidas UD9 y UD10 por separado. La gramática es acumulativa hasta la última unidad marcada y se da prioridad a las unidades elegidas. El selector general conserva los bloques léxicos existentes; **Usar unidades del examen** vuelve a seguir su selección compatible. El bloque léxico UD11–12 requiere escoger expresamente una unidad del cuaderno para las oraciones. Cambiar estas opciones no sustituye los textos hasta que se solicita una regeneración.
+
+Los borradores conservan textos, bloqueos, dificultad y selección gramatical. La regeneración de oraciones actualiza su vocabulario y conserva las demás preguntas y puntuaciones. Word y PDF incluyen las oraciones vigentes. Véase la [incorporación de Latín I](docs/banco-oraciones-latin1.md) para el reparto y las comprobaciones.
+
 ## Lematización offline latina y griega
 
 La edición autónoma incorpora un **lematizador de consulta** para los lemas del vocabulario docente, alimentado por UniMorph y modelos explícitos de las dos lenguas. En «Laboratorio y consulta morfológica» permite buscar una forma o ver las flexiones registradas de un lema, incluso sin Internet. Conserva todos los análisis registrados para la clave de búsqueda y muestra sus etiquetas originales. En griego muestra primero las coincidencias con los diacríticos escritos.

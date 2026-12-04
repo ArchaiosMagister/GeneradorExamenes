@@ -51,6 +51,7 @@ assert(html.includes('r.length>=4'),'Se admiten filas de cuatro campos UniMorph'
 const localSentenceFetch="await fetch(sentenceBankPath)";
 assert(html.includes("examinaEmbeddedAsset(sentenceBankPath)||"));
 assert(html.includes('"data/latin4-sentences.json":['));
+assert(html.includes('"data/latin1-sentences.json":['));
 const network=[...html.replace(localSentenceFetch,'').matchAll(/\bfetch\(/g)];
 assert.equal(network.length,6,'El acceso opcional a los lectores comparte una función de descarga');
 assert(html.includes('Instalar Eulexis (un clic)'),

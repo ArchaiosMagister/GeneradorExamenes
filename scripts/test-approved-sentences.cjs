@@ -2,30 +2,66 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const vm=require('node:vm');
-const bank=require('../data/latin4-sentences.json');
+const latin4=require('../data/latin4-sentences.json');
+const latin1=require('../data/latin1-sentences.json');
+const bank=[...latin4,...latin1];
 const html=fs.readFileSync(require.resolve('../index.html'),'utf8');
 const code=html.slice(html.indexOf('const sentenceBankPath='),html.indexOf('function sentenceSelection(){'));
-const {eligibleSentenceRows,selectApprovedSentences}=vm.runInNewContext(code+'\n({eligibleSentenceRows,selectApprovedSentences})');
-assert.equal(bank.length,200);
-assert.equal(new Set(bank.map(row=>row.id)).size,200);
-assert.equal(new Set(bank.map(row=>row.text)).size,200);
-for(let unit=1;unit<=8;unit++){
- const rows=bank.filter(row=>row.unit===unit);
- assert.equal(rows.length,25);
- rows.forEach((row,index)=>{
-  assert.equal(row.id,'latin4-'+unit+'.'+String(index+1).padStart(2,'0'));
-  assert.equal(row.course,'latin4');
-  assert.equal(row.approved,true);
-  assert(row.tags.length&&['B','M','A'].includes(row.difficulty));
- });
- assert.equal(eligibleSentenceRows(bank,'latin4',[unit],'balanced').length,25*unit);
- for(const difficulty of ['B','M','A']){
-  const eligible=eligibleSentenceRows(bank,'latin4',[unit],difficulty);
-  assert(eligible.every(row=>row.unit<=unit&&row.difficulty===difficulty));
- }
+const {eligibleSentenceRows,selectApprovedSentences,sentenceCurricularTopics,sentenceFeatures}=vm.runInNewContext(
+ code+'\n({eligibleSentenceRows,selectApprovedSentences,sentenceCurricularTopics,sentenceFeatures})');
+// La cobertura curricular compara conceptos completos: el imperfecto no
+// acredita el perfectum y la yuxtaposición no acredita una aposición.
+const topicCases=[
+ [4,1,['Perfecto activo','Pluscuamperfecto activo','Perfecto y pluscuamperfecto activos'],
+  ['Imperfecto activo','Imperfecto pasivo','Imperfecto de sum']],
+ [4,2,['Aposición','Proximus con dativo','Idoneus con dativo'],
+  ['Yuxtaposición','Coordinación; Yuxtaposición']],
+ [7,2,['Presente deponente','Imperfecto deponente','Futuro deponente'],
+  ['Perfecto semideponente','Pluscuamperfecto semideponente']],
+ [9,1,['Perfecto pasivo','Pluscuamperfecto pasivo','Acusativo con infinitivo: perfecto pasivo'],
+  ['Imperfecto pasivo','Presente pasivo','Perfecto activo']],
+ [9,2,['Perfecto deponente','Pluscuamperfecto deponente','Perfecto semideponente','Acusativo con infinitivo: perfecto deponente'],
+  ['Imperfecto deponente','Presente deponente','Perfecto pasivo']]
+];
+for(const [unit,index,positive,negative] of topicCases){
+ const topic=sentenceCurricularTopics.latin1[unit][index];
+ const matches=tag=>topic.test([...sentenceFeatures({text:'',tags:[tag]}).features].join('; '));
+ for(const tag of positive)assert(matches(tag),'UD'+unit+': no se reconoce '+tag);
+ for(const tag of negative)assert(!matches(tag),'UD'+unit+': falsa cobertura con '+tag);
 }
-assert(!eligibleSentenceRows(bank,'latin1',[8],'balanced').length);
+assert.equal(bank.length,450);
+assert.equal(new Set(bank.map(row=>row.id)).size,450);
+for(const [course,corpus,lastUnit] of [['latin4',latin4,8],['latin1',latin1,10]]){
+ assert.equal(corpus.length,25*lastUnit);
+ assert.equal(new Set(corpus.map(row=>row.text)).size,corpus.length);
+ for(let unit=1;unit<=lastUnit;unit++){
+  const rows=corpus.filter(row=>row.unit===unit);
+  assert.equal(rows.length,25,course+'/UD'+unit+': número de oraciones');
+  rows.forEach((row,index)=>{
+   assert.equal(row.id,course+'-'+unit+'.'+String(index+1).padStart(2,'0'));
+   assert.equal(row.course,course);
+   assert.equal(row.approved,true);
+   assert(row.tags.length&&row.tags.every(tag=>typeof tag==='string'&&tag.trim())&&['B','M','A'].includes(row.difficulty));
+  });
+  assert.equal(eligibleSentenceRows(bank,course,[unit],'balanced').length,25*unit);
+  for(const difficulty of ['B','M','A']){
+   const eligible=eligibleSentenceRows(bank,course,[unit],difficulty);
+   assert(eligible.every(row=>row.course===course&&row.unit<=unit&&row.difficulty===difficulty));
+   if(course==='latin1')assert.equal(rows.filter(row=>row.difficulty===difficulty).length,{B:7,M:12,A:6}[difficulty]);
+  }
+  const picked=selectApprovedSentences({bank,course,units:[unit],difficulty:'balanced',
+   lines:['','','','',''],indices:[0,1,2,3,4],random:()=>0});
+  assert.equal(new Set(picked.lines).size,5,course+'/UD'+unit+': oraciones repetidas');
+  assert(!picked.shortage.length&&!picked.missing.length,course+'/UD'+unit+': generación incompleta');
+  assert(picked.lines.every(text=>corpus.some(row=>row.text===text&&row.unit<=unit)),course+': se anticipó una unidad o se mezclaron cursos');
+ }
+ assert.equal(eligibleSentenceRows(corpus,course==='latin1'?'latin4':'latin1',[lastUnit],'balanced').length,0);
+}
+assert(!eligibleSentenceRows(bank,'greek1',[10],'balanced').length);
+assert(!eligibleSentenceRows(bank,'latin1',[0],'balanced').length);
 assert(eligibleSentenceRows(bank,'latin4',[2],'balanced').some(row=>row.id==='latin4-2.20'));
+// Una aprobación de otro curso no activa una entrada pendiente de revisión.
+assert(!eligibleSentenceRows([{...latin1[0],approved:false}], 'latin1',[1],'balanced').length);
 const run=options=>selectApprovedSentences({bank,course:'latin4',units:[4,6],difficulty:'balanced',
  lines:['','','','',''],indices:[0,1,2,3,4],random:()=>0,...options});
 const picked=run({});
@@ -36,13 +72,30 @@ const pinned=[...picked.lines];pinned[1]='Oración editada por el profesor.';
 const edited=run({lines:pinned,indices:[0]});
 assert.equal(edited.lines.slice(1).join('|'),pinned.slice(1).join('|'));
 assert.equal(edited.lines[0]===pinned[0],edited.shortage.includes(0));
-const replacement=run({lines:[bank[0].text,'Edición conservada.'],units:[1],indices:[0]});
-assert.notEqual(replacement.lines[0],bank[0].text);
+const replacement=run({lines:[latin4[0].text,'Edición conservada.'],units:[1],indices:[0]});
+assert.notEqual(replacement.lines[0],latin4[0].text);
 assert.equal(replacement.lines[1],'Edición conservada.');
-const scarce=run({bank:[bank[0]],lines:[bank[0].text,''],indices:[1],units:[1]});
+const scarce=run({bank:[latin4[0]],lines:[latin4[0].text,''],indices:[1],units:[1]});
 assert.equal(scarce.lines[1],'');
 assert.equal(scarce.shortage[0],1);
+// Una misma frase puede pertenecer a cursos distintos. El registro del otro
+// curso no debe falsear la cobertura de la unidad al conservar una fila.
+const shared='Puella rosam portat.';
+const collisionBank=[
+ {id:'latin1-test-1',course:'latin1',unit:1,difficulty:'B',text:shared,tags:['CD'],approved:true},
+ {id:'latin1-test-2',course:'latin1',unit:1,difficulty:'M',text:'Nauta aquam portat.',tags:['CD'],approved:true},
+ {id:'latin4-test-1',course:'latin4',unit:8,difficulty:'A',text:shared,tags:['CD'],approved:true}
+];
+const collision=selectApprovedSentences({bank:collisionBank,course:'latin1',units:[1],difficulty:'balanced',
+ lines:[shared],indices:[],random:()=>0});
+assert.equal(collision.missing.length,0,'El registro de otro curso ocultó la cobertura conservada');
+const isolated=selectApprovedSentences({bank:collisionBank,course:'latin1',units:[1],difficulty:'balanced',
+ lines:[shared,''],indices:[1],random:()=>0});
+assert.equal(isolated.lines[0],shared);
+assert.equal(isolated.lines[1],'Nauta aquam portat.');
 const offline=fs.readFileSync(require.resolve('../offline.html'),'utf8');
-assert(offline.includes('"data/latin4-sentences.json":['));
-assert(offline.includes(bank.at(-1).text));
-console.log('Banco aprobado: integridad, elegibilidad, variedad, sustitución aislada y distribución autónoma.');
+for(const [course,corpus] of [['latin4',latin4],['latin1',latin1]]){
+ assert(offline.includes('"data/'+course+'-sentences.json":['));
+ assert(offline.includes(corpus.at(-1).text));
+}
+console.log('Bancos aprobados de Latín I y Latín 4.º: integridad, elegibilidad, variedad, sustitución aislada y distribución autónoma.');
