@@ -255,7 +255,7 @@ const server=http.createServer(async(req,res)=>{
    const keys=await caches.keys();
    const storage=await caches.open(keys.find(k=>k.startsWith('examina-pwa-')));
    const paths=['index.html','offline.html','pwa.js','exam-selection-summary.js','exam-scoring.js','unified-backup.js','offline-lemmas.js','verification-review.js',
-    'data/unimorph/lat-v.json','data/lemmas/teacher-forms.json',
+    'data/latin4-sentences.json','data/latin1-sentences.json','data/unimorph/lat-v.json','data/lemmas/teacher-forms.json',
     'data/latinismos-docente.json','data/prefijos-docente.json','data/modificacion-preverbial-docente.json',
     'data/modificacion-preverbial-unidades-lat1.json','data/lat4-progresion-lexico.json',
     'data/fonetica/banco_examenes.json','data/fonetica/lat1-programacion.json',
@@ -337,6 +337,15 @@ const server=http.createServer(async(req,res)=>{
    return {status:response.status,length:(await response.json()).rows.length};
   });
   assert(latin.status===200&&latin.length===16988,'No funciona el banco latino offline');
+  const sentenceBanks=await page.evaluate(async()=>Promise.all(['latin4','latin1'].map(async course=>{
+   const response=await fetch('data/'+course+'-sentences.json'),bank=await response.json();
+   return {course,status:response.status,count:bank.length,
+    approved:bank.every(row=>row.course===course&&row.approved===true)};
+  })));
+  assert.deepEqual(sentenceBanks,[
+   {course:'latin4',status:200,count:200,approved:true},
+   {course:'latin1',status:200,count:250,approved:true}
+  ],'Los dos bancos aprobados deben permanecer completos al desconectar la PWA');
   await page.locator('#offlineLemmaPanel').waitFor({state:'attached'});
   await page.locator('#academicNav').click();
   assert(await page.locator('#academicWorkspace').isVisible(),

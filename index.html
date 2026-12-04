@@ -1482,6 +1482,7 @@ function saveSentenceLines(lines,key=sentenceContext()){
  try{localStorage.setItem(sentenceDraftKey,JSON.stringify(Object.fromEntries(sentenceDrafts)))}catch{}
 }
 const sentenceBankPath='data/latin4-sentences.json';
+const sentenceBankPaths=[sentenceBankPath,'data/latin1-sentences.json'];
 let approvedSentenceBank=[];
 const sentenceSelectionSettings=new Map();
 const sentenceKey=text=>text.normalize('NFKC').toLowerCase().replace(/\s+/gu,' ').trim();
@@ -1506,6 +1507,17 @@ const sentenceCurricularTopics={latin4:{
  6:[/\bperfecto (?:activo|de sum)/,/presente pasivo|imperfecto pasivo/],
  7:[/adjetiv.*(?:tercera|terminacion)|paradigma de (?:vetus|dives)/,/pluscuamperfecto/],
  8:[/cuarta declinacion/,/quinta declinacion/,/pronombres? (?:personal|reflexivo)/]
+},latin1:{
+ 1:[/presente/,/infinitivo/,/genitivo|dativo|atributo/],
+ 2:[/imperfecto/,/locativo/,/preposicion|ablativo/],
+ 3:[/pronombre personal/,/presente pasivo|imperfecto pasivo/,/imperativo|sustantivad/],
+ 4:[/tercera declinacion/,/\b(?:perfecto|pluscuamperfecto)\b/,/\baposicion\b|con dativo/],
+ 5:[/adjetiv.*(?:tercera|terminacion)/,/forico|reflexivo|suus y eius/,/predicativo/],
+ 6:[/demostrativ|hic|iste/,/relativ/],
+ 7:[/cuarta declinacion/,/quinta declinacion/,/\bdeponente\b/,/futuro/,/dativo posesivo/],
+ 8:[/idem|ipse/,/causal/,/acusativo con infinitivo/],
+ 9:[/comparativ|superlativ/,/\b(?:perfecto|pluscuamperfecto) pasivo/,/\b(?:perfecto deponente|pluscuamperfecto deponente|semideponente)/],
+ 10:[/participio/,/ablativo absoluto/,/acusativo de extension|regimen/]
 }};
 function eligibleSentenceRows(bank,course,units,difficulty){
  const ceiling=Math.max(0,...units);
@@ -1513,7 +1525,8 @@ function eligibleSentenceRows(bank,course,units,difficulty){
   (difficulty==='balanced'||row.difficulty===difficulty));
 }
 function selectApprovedSentences({bank,course,units,difficulty,lines,indices,random=Math.random}){
- const result=lines.slice(),recall=new Map(bank.map(row=>[sentenceKey(row.text),row]));
+ const result=lines.slice(),recall=new Map(bank.filter(row=>row.course===course&&row.approved===true)
+  .map(row=>[sentenceKey(row.text),row]));
  const eligible=eligibleSentenceRows(bank,course,units,difficulty);
  const original=indices.map(index=>result[index]);
  const replacing=new Set(indices);
@@ -1577,14 +1590,48 @@ function selectApprovedSentences({bank,course,units,difficulty,lines,indices,ran
 }
 function sentenceSelection(){
  const key=sentenceContext();
- if(!sentenceSelectionSettings.has(key))sentenceSelectionSettings.set(key,{mode:'manual',difficulty:'balanced',locked:new Set()});
+ if(!sentenceSelectionSettings.has(key))sentenceSelectionSettings.set(key,{mode:'manual',difficulty:'balanced',locked:new Set(),units:null});
  return sentenceSelectionSettings.get(key);
 }
 function sentenceExamUnits(){
+ if(currentCourse()==='latin1'){
+  const selected=sentenceSelection().units;
+  // El cuaderno tiene diez unidades gramaticales. Los bloques de vocabulario
+  // mantienen sus nombres y no se reasignan al incorporar este banco.
+  return [...new Set((Array.isArray(selected)?selected:selectedUnits(false).flatMap(unit=>{
+   const numbers=(unit.match(/\d+/gu)||[]).map(Number);
+   const first=Math.max(1,numbers[0]),last=Math.min(10,numbers[1]);
+   return numbers.length===2?Array.from({length:Math.max(0,last-first+1)},(_,i)=>first+i):numbers;
+  })).filter(unit=>Number.isInteger(unit)&&unit>=1&&unit<=10))].sort((a,b)=>a-b);
+ }
  return [...new Set(selectedUnits(false).map(unit=>Number(unit.match(/\d+/u)?.[0])).filter(Number.isInteger))];
 }
 function sentenceBankAvailable(){
- return approvedSentenceBank.some(row=>row.course===currentCourse()&&sentenceExamUnits().includes(row.unit));
+ return approvedSentenceBank.some(row=>row.approved===true&&row.course===currentCourse()&&
+  (currentCourse()==='latin1'||sentenceExamUnits().includes(row.unit)));
+}
+function sentenceControlText(){
+ return $('lang').value==='va'?{
+  mode:'Oracions',manual:'Introducció manual',automatic:'Selecció automàtica',
+  difficulty:'Dificultat',balanced:'Equilibrada',B:'Bàsica',M:'Mitjana',A:'Avançada',
+  units:'Unitats del quadern per a les oracions',
+  unitHelp:'Gramàtica acumulativa fins a l’última unitat marcada. El vocabulari manté els seus blocs del selector general.',
+  follow:'Usar unitats de l’examen',following:'Seguint les unitats de l’examen.',custom:'Selecció pròpia de les oracions.',
+  reroll:'Regenerar les no bloquejades',lock:'Bloquejar',another:'Una altra',sentence:'Oració',
+  allLocked:'Totes les oracions estan bloquejades.',chooseUnits:'Selecciona almenys una unitat del quadern per a les oracions.',
+  shortage:'No hi ha alternativa compatible per a ',missing:'Cobertura pendent de ',
+  missingTopics:'Queden continguts sense representar en ',unbalanced:'No s’han pogut combinar els tres nivells de dificultat.'
+ }:{
+  mode:'Oraciones',manual:'Introducción manual',automatic:'Selección automática',
+  difficulty:'Dificultad',balanced:'Equilibrada',B:'Básica',M:'Media',A:'Avanzada',
+  units:'Unidades del cuaderno para las oraciones',
+  unitHelp:'Gramática acumulativa hasta la última unidad marcada. El vocabulario mantiene sus bloques del selector general.',
+  follow:'Usar unidades del examen',following:'Siguiendo las unidades del examen.',custom:'Selección propia de las oraciones.',
+  reroll:'Regenerar las no bloqueadas',lock:'Bloquear',another:'Otra',sentence:'Oración',
+  allLocked:'Todas las oraciones están bloqueadas.',chooseUnits:'Selecciona al menos una unidad del cuaderno para las oraciones.',
+  shortage:'No hay alternativa compatible para ',missing:'Cobertura pendiente de ',
+  missingTopics:'Quedan contenidos sin representar en ',unbalanced:'No se han podido combinar los tres niveles de dificultad.'
+ };
 }
 function updateApprovedSentenceControls(){
  const panel=$('approvedSentenceControls');
@@ -1592,13 +1639,24 @@ function updateApprovedSentenceControls(){
  const list=$('paper').querySelector('.exam-sentences');
  panel.hidden=!list||!sentenceBankAvailable();
  $('newSentences').hidden=!panel.hidden&&sentenceSelection().mode==='automatic';
- if(!list||currentCourse()!=='latin4')return;
- const state=sentenceSelection();
+ if(!list||!['latin4','latin1'].includes(currentCourse()))return;
+ const state=sentenceSelection(),text=sentenceControlText();
+ panel.querySelectorAll('[data-sentence-label]').forEach(node=>node.textContent=text[node.dataset.sentenceLabel]);
+ panel.querySelectorAll('option').forEach(node=>node.textContent=text[node.value]);
  panel.querySelector('[data-mode]').value=state.mode;
  panel.querySelector('[data-difficulty]').value=state.difficulty;
  panel.querySelector('[data-options]').hidden=state.mode!=='automatic';
+ const unitOptions=panel.querySelector('[data-sentence-unit-options]');
+ unitOptions.hidden=currentCourse()!=='latin1';
+ const sentenceUnits=sentenceExamUnits();
+ unitOptions.querySelectorAll('[data-sentence-unit]').forEach(input=>input.checked=sentenceUnits.includes(Number(input.value)));
+ panel.querySelector('[data-follow-exam-units]').disabled=state.units==null;
+ panel.querySelector('[data-unit-selection-status]').textContent=(state.units==null?text.following:text.custom)+
+  (sentenceUnits.length?' '+sentenceUnits.map(unit=>'UD'+unit).join(', ')+'.':' '+text.chooseUnits);
  list.dataset.sentenceMode=state.mode;
  list.dataset.sentenceDifficulty=state.difficulty;
+ if(currentCourse()==='latin1'&&Array.isArray(state.units))list.dataset.sentenceUnits=JSON.stringify(sentenceUnits);
+ else delete list.dataset.sentenceUnits;
  list.querySelectorAll('[data-sentence-slot]').forEach((slot,index)=>
   slot.toggleAttribute('data-sentence-locked',state.locked.has(index)));
  if(panel.hidden)return;
@@ -1609,19 +1667,19 @@ function updateApprovedSentenceControls(){
   const row=document.createElement('div'),label=document.createElement('label');
   const lock=document.createElement('input');
   lock.type='checkbox';lock.checked=state.locked.has(index);
-  label.append(lock,' Bloquear '+String.fromCharCode(97+index));
+  label.append(lock,' '+text.lock+' '+String.fromCharCode(97+index));
   lock.onchange=()=>{
    if(lock.checked)state.locked.add(index);else state.locked.delete(index);
    updateApprovedSentenceControls();
    rows.children[index]?.querySelector('input')?.focus();
   };
   const button=document.createElement('button');
-  button.type='button';button.textContent='Otra';button.className='secondary';
-  button.setAttribute('aria-label','Otra oración '+String.fromCharCode(97+index));
+  button.type='button';button.textContent=text.another;button.className='secondary';
+  button.setAttribute('aria-label',text.another+' '+text.sentence.toLowerCase()+' '+String.fromCharCode(97+index));
   button.disabled=lock.checked;button.onclick=()=>replaceApprovedSentences([index]);
   const field=document.createElement('input');
   field.type='text';field.value=slot.textContent;
-  field.setAttribute('aria-label','Oración '+String.fromCharCode(97+index));
+  field.setAttribute('aria-label',text.sentence+' '+String.fromCharCode(97+index));
   field.oninput=()=>{
    slot.textContent=field.value;
    slot.dispatchEvent(new Event('input',{bubbles:true}));
@@ -1631,10 +1689,11 @@ function updateApprovedSentenceControls(){
 }
 function replaceApprovedSentences(indices){
  const slots=[...$('paper').querySelectorAll('[data-sentence-slot]')];
- const state=sentenceSelection(),status=$('approvedSentenceStatus');
+ const state=sentenceSelection(),status=$('approvedSentenceStatus'),text=sentenceControlText();
  if(!sentenceBankAvailable()||state.mode!=='automatic'||!slots.length)return;
+ if(!sentenceExamUnits().length){status.textContent=text.chooseUnits;return}
  const targets=(indices||slots.map((_,index)=>index)).filter(index=>slots[index]&&!state.locked.has(index));
- if(!targets.length){status.textContent='Todas las oraciones están bloqueadas.';return}
+ if(!targets.length){status.textContent=text.allLocked;return}
  const lines=slots.map(slot=>slot.textContent);
  const result=selectApprovedSentences({bank:approvedSentenceBank,course:currentCourse(),
   units:sentenceExamUnits(),difficulty:state.difficulty,lines,indices:targets});
@@ -1650,18 +1709,23 @@ function replaceApprovedSentences(indices){
  $('newSentences').value=saved.join('\n');
  refreshSentenceGlossary();
  status.textContent=[
-  result.shortage.length?'No hay alternativa compatible para '+result.shortage.map(i=>String.fromCharCode(97+i)).join(', ')+'.':'',
-  result.missing.length?'Cobertura pendiente de '+result.missing.map(unit=>'UD'+unit).join(', ')+'.':'',
-  result.missingTopics.length?'Quedan contenidos sin representar en '+result.missingTopics.join(', ')+'.':'',
-  result.unbalanced?'No se han podido combinar los tres niveles de dificultad.':''
+  result.shortage.length?text.shortage+result.shortage.map(i=>String.fromCharCode(97+i)).join(', ')+'.':'',
+  result.missing.length?text.missing+result.missing.map(unit=>'UD'+unit).join(', ')+'.':'',
+  result.missingTopics.length?text.missingTopics+result.missingTopics.join(', ')+'.':'',
+  result.unbalanced?text.unbalanced:''
  ].filter(Boolean).join(' ');
 }
 function mountApprovedSentenceControls(){
  const panel=document.createElement('div');
  panel.id='approvedSentenceControls';panel.hidden=true;
- panel.innerHTML='<label>Oraciones <select data-mode><option value="manual">Introducción manual</option><option value="automatic">Selección automática</option></select></label>'+
-  '<div data-options hidden><label>Dificultad <select data-difficulty><option value="balanced">Equilibrada</option><option value="B">Básica</option><option value="M">Media</option><option value="A">Avanzada</option></select></label>'+
-  '<button type="button" class="secondary" data-reroll>Regenerar las no bloqueadas</button><div data-rows></div>'+
+ panel.innerHTML='<label><span data-sentence-label="mode">Oraciones</span> <select data-mode><option value="manual">Introducción manual</option><option value="automatic">Selección automática</option></select></label>'+
+  '<div data-options hidden><div data-sentence-unit-options hidden role="group" aria-labelledby="sentenceUnitsLabel">'+
+  '<p id="sentenceUnitsLabel" data-sentence-label="units"></p><p class="hint" data-sentence-label="unitHelp"></p>'+
+  '<div class="unit-grid">'+Array.from({length:10},(_,i)=>'<label><input type="checkbox" data-sentence-unit="'+(i+1)+'" value="'+(i+1)+'"> UD'+(i+1)+'</label>').join('')+'</div>'+
+  '<button type="button" class="secondary" data-follow-exam-units data-sentence-label="follow"></button>'+
+  '<p class="hint" data-unit-selection-status role="status"></p></div>'+
+  '<label><span data-sentence-label="difficulty">Dificultad</span> <select data-difficulty><option value="balanced">Equilibrada</option><option value="B">Básica</option><option value="M">Media</option><option value="A">Avanzada</option></select></label>'+
+  '<button type="button" class="secondary" data-reroll data-sentence-label="reroll">Regenerar las no bloqueadas</button><div data-rows></div>'+
   '<p id="approvedSentenceStatus" role="status"></p></div>';
  $('newSentences').closest('label')?.before(panel);
  if(!panel.isConnected)$('newSentences').before(panel);
@@ -1676,10 +1740,23 @@ function mountApprovedSentenceControls(){
   }
  };
  panel.querySelector('[data-difficulty]').onchange=event=>{sentenceSelection().difficulty=event.target.value;updateApprovedSentenceControls()};
+ panel.querySelectorAll('[data-sentence-unit]').forEach(input=>input.onchange=()=>{
+  sentenceSelection().units=[...panel.querySelectorAll('[data-sentence-unit]:checked')].map(node=>Number(node.value));
+  $('approvedSentenceStatus').textContent='';
+  updateApprovedSentenceControls();
+ });
+ panel.querySelector('[data-follow-exam-units]').onclick=()=>{
+  sentenceSelection().units=null;$('approvedSentenceStatus').textContent='';updateApprovedSentenceControls();
+ };
  panel.querySelector('[data-reroll]').onclick=()=>replaceApprovedSentences();
  Promise.resolve().then(async()=>{
-  approvedSentenceBank=examinaEmbeddedAsset(sentenceBankPath)||
-   (location.protocol==='file:'?[]:await fetch(sentenceBankPath).then(response=>response.ok?response.json():[]));
+  approvedSentenceBank=(await Promise.all(sentenceBankPaths.map(async sentenceBankPath=>{
+   try{
+    const bank=examinaEmbeddedAsset(sentenceBankPath)||
+     (location.protocol==='file:'?[]:await fetch(sentenceBankPath).then(response=>response.ok?response.json():[]));
+    return Array.isArray(bank)?bank:[];
+   }catch{return []}
+  }))).flat();
   updateApprovedSentenceControls();
  }).catch(()=>{});
 }
@@ -5440,6 +5517,15 @@ function restoreDraftCore(d){
   if(restoredSlots.length<=15)$('count-sent').value=String(restoredSlots.length);
   const sentenceListNode=restoredSlots[0].closest('.exam-sentences');
   const restoredSentenceSettings=sentenceSelection();
+  restoredSentenceSettings.units=null;
+  if(d.course==='latin1'&&sentenceListNode?.dataset.sentenceUnits){
+   try{
+    const savedUnits=JSON.parse(sentenceListNode.dataset.sentenceUnits);
+    if(Array.isArray(savedUnits)&&savedUnits.length<=10&&
+     savedUnits.every(unit=>Number.isInteger(unit)&&unit>=1&&unit<=10))
+     restoredSentenceSettings.units=[...new Set(savedUnits)].sort((a,b)=>a-b);
+   }catch{}
+  }
   restoredSentenceSettings.mode=sentenceListNode?.dataset.sentenceMode==='automatic'?'automatic':'manual';
   const restoredDifficulty=sentenceListNode?.dataset.sentenceDifficulty;
   restoredSentenceSettings.difficulty=['B','M','A'].includes(restoredDifficulty)?restoredDifficulty:'balanced';

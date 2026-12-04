@@ -27,7 +27,8 @@ async function snapshot(page){
 const head=text=>text.normalize('NFD').replace(/\p{M}/gu,'').trim().split(/[,\s]/u)[0].toLowerCase();
 const heads=state=>state.entries.map(head);
 
-async function run(browser,file){
+async function run(browser,file,courseId){
+ const label=file+'/'+courseId;
  const context=await browser.newContext({viewport:{width:1440,height:1000}});
  if(file==='offline.html')await context.route('**/*',route=>
   new URL(route.request().url()).pathname==='/offline.html'?route.continue():route.abort());
@@ -35,9 +36,9 @@ async function run(browser,file){
  page.on('pageerror',error=>errors.push(error.message));
  try{
   await page.goto('http://127.0.0.1:'+server.address().port+'/'+file);
-  await page.waitForFunction(()=>approvedSentenceBank.length===200&&!!window.ExaminaOfflineLemmatizer.currentData());
-  const generated=await page.evaluate(()=>{
-   for(const[id,value]of[['course','latin4'],['model','tablas'],['lang','es']]){
+  await page.waitForFunction(()=>approvedSentenceBank.length===450&&!!window.ExaminaOfflineLemmatizer.currentData());
+  const generated=await page.evaluate(courseId=>{
+   for(const[id,value]of[['course',courseId],['model','tablas'],['lang','es']]){
     const control=$(id);control.value=value;control.dispatchEvent(new Event('change',{bubbles:true}));
    }
    document.querySelectorAll('#unitChoices .unit-choice').forEach(box=>box.checked=units[Number(box.value)]==='UD8');
@@ -45,9 +46,9 @@ async function run(browser,file){
    const mode=$('approvedSentenceControls').querySelector('[data-mode]');
    mode.value='automatic';mode.dispatchEvent(new Event('change',{bubbles:true}));
    return [...$('paper').querySelectorAll('[data-sentence-slot]')].map(slot=>slot.textContent);
-  });
-  assert.equal(generated.length,3,file+': generación automática');
-  assert(generated.every(Boolean),file+': hay oraciones vacías');
+  },courseId);
+  assert.equal(generated.length,3,label+': generación automática');
+  assert(generated.every(Boolean),label+': hay oraciones vacías');
 
   // Tres ediciones del examen (no del corpus): una elección léxica docente,
   // una frase que se cambiará y otra frase que debe conservar su vocabulario.
@@ -67,13 +68,13 @@ async function run(browser,file){
   });
   await galli.waitFor();
   const noun=await galli.locator('option').filter({hasText:/Galli,.*orum/}).getAttribute('value');
-  assert.notEqual(noun,null,file+': falta la lectura nominal docente de Galli');
+  assert.notEqual(noun,null,label+': falta la lectura nominal docente de Galli');
   await galli.locator('select').evaluate((node,value)=>{
    node.value=value;node.dispatchEvent(new Event('change',{bubbles:true}));
   },noun);
   const before=await snapshot(page);
-  for(const lemma of ['galli','rosa','liber','aurum'])assert(heads(before).includes(lemma),file+': falta '+lemma+' antes de editar');
-  assert(before.selected.some(text=>text.includes('Galli')),file+': la elección docente no se refleja');
+  for(const lemma of ['galli','rosa','liber','aurum'])assert(heads(before).includes(lemma),label+': falta '+lemma+' antes de editar');
+  assert(before.selected.some(text=>text.includes('Galli')),label+': la elección docente no se refleja');
 
   // Editar desde la vista previa debe añadir las palabras nuevas y retirar
   // las que ya no están, sin regenerar las otras oraciones ni su lectura.
@@ -83,35 +84,35 @@ async function run(browser,file){
    slot.dispatchEvent(new InputEvent('input',{bubbles:true}));
   });
   const edited=await snapshot(page);
-  for(const lemma of ['stella','nauta','video','galli','liber','aurum'])assert(heads(edited).includes(lemma),file+': falta '+lemma+' después de editar');
-  for(const lemma of ['rosa','puella','porto'])assert(!heads(edited).includes(lemma),file+': quedó vocabulario antiguo: '+lemma);
-  assert.equal(edited.choices,before.choices,file+': editar otra oración cambió una elección docente');
-  assert.deepEqual(edited.selected,before.selected,file+': se pierde la lectura elegida');
+  for(const lemma of ['stella','nauta','video','galli','liber','aurum'])assert(heads(edited).includes(lemma),label+': falta '+lemma+' después de editar');
+  for(const lemma of ['rosa','puella','porto'])assert(!heads(edited).includes(lemma),label+': quedó vocabulario antiguo: '+lemma);
+  assert.equal(edited.choices,before.choices,label+': editar otra oración cambió una elección docente');
+  assert.deepEqual(edited.selected,before.selected,label+': se pierde la lectura elegida');
 
   await page.evaluate(()=>$('approvedSentenceControls').querySelectorAll('[data-rows] button')[1].click());
   const replaced=await snapshot(page);
-  assert.notEqual(replaced.sentences[1],edited.sentences[1],file+': «Otra» no sustituyó la oración');
-  const replacementUnit=await page.evaluate(text=>approvedSentenceBank.find(row=>row.text===text)?.unit,replaced.sentences[1]);
-  assert.equal(replacementUnit,8,file+': la sustitución debe priorizar la unidad examinada');
-  assert(!heads(replaced).includes('stella'),file+': «Otra» mantuvo el vocabulario de la frase anterior');
-  for(const lemma of ['galli','liber','aurum'])assert(heads(replaced).includes(lemma),file+': «Otra» eliminó el vocabulario conservado: '+lemma);
-  assert.equal(replaced.choices,before.choices,file+': «Otra» cambió la elección docente');
-  assert.deepEqual(replaced.selected,before.selected,file+': «Otra» perdió la lectura docente visible');
+  assert.notEqual(replaced.sentences[1],edited.sentences[1],label+': «Otra» no sustituyó la oración');
+  const replacementUnit=await page.evaluate(text=>approvedSentenceBank.find(row=>row.course===currentCourse()&&row.text===text)?.unit,replaced.sentences[1]);
+  assert.equal(replacementUnit,8,label+': la sustitución debe priorizar la unidad examinada');
+  assert(!heads(replaced).includes('stella'),label+': «Otra» mantuvo el vocabulario de la frase anterior');
+  for(const lemma of ['galli','liber','aurum'])assert(heads(replaced).includes(lemma),label+': «Otra» eliminó el vocabulario conservado: '+lemma);
+  assert.equal(replaced.choices,before.choices,label+': «Otra» cambió la elección docente');
+  assert.deepEqual(replaced.selected,before.selected,label+': «Otra» perdió la lectura docente visible');
 
   await page.evaluate(()=>$('saveDraft').click());
   await page.evaluate(()=>$('approvedSentenceControls').querySelector('[data-reroll]').click());
   const regenerated=await snapshot(page);
   assert.equal(regenerated.sentences[0],'Galli pugnant.');
   assert.equal(regenerated.sentences[2],'Puer librum legit.');
-  assert.equal(regenerated.choices,before.choices,file+': regenerar cambió las decisiones léxicas');
+  assert.equal(regenerated.choices,before.choices,label+': regenerar cambió las decisiones léxicas');
   await page.evaluate(()=>$('restoreDraft').click());
   const restored=await snapshot(page);
-  assert.deepEqual(restored.sentences,replaced.sentences,file+': el borrador no recuperó sus oraciones');
-  assert.deepEqual(restored.entries,replaced.entries,file+': el borrador no recuperó su vocabulario');
-  assert.deepEqual(restored.selected,before.selected,file+': el borrador no conservó la lectura docente');
-  assert.equal(restored.choices,before.choices,file+': el borrador alteró las decisiones léxicas');
-  assert.deepEqual(errors,[],file+': errores JavaScript');
-  console.log(file+': vocabulario actualizado al editar y sustituir, elección docente y añadido manual conservados, borrador OK');
+  assert.deepEqual(restored.sentences,replaced.sentences,label+': el borrador no recuperó sus oraciones');
+  assert.deepEqual(restored.entries,replaced.entries,label+': el borrador no recuperó su vocabulario');
+  assert.deepEqual(restored.selected,before.selected,label+': el borrador no conservó la lectura docente');
+  assert.equal(restored.choices,before.choices,label+': el borrador alteró las decisiones léxicas');
+  assert.deepEqual(errors,[],label+': errores JavaScript');
+  console.log(label+': vocabulario actualizado al editar y sustituir, elección docente y añadido manual conservados, borrador OK');
  }finally{await context.close()}
 }
 
@@ -120,8 +121,8 @@ async function run(browser,file){
  let browser;
  try{
   browser=await chromium.launch({headless:true});
-  await run(browser,'index.html');
-  await run(browser,'offline.html');
+  for(const file of ['index.html','offline.html'])for(const course of ['latin4','latin1'])
+   await run(browser,file,course);
  }finally{
   if(browser)await browser.close();
   await new Promise(resolve=>server.close(resolve));

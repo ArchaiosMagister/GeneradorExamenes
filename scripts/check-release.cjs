@@ -52,6 +52,7 @@ const browserTests=[
  'test-latin-verbal-curriculum-20261122.cjs',
  'test-latin-verb-row-regeneration.cjs',
  'test-latin-vir-paradigm-20261122.cjs',
+ 'test-latin1-sentence-units.cjs',
  'test-latin4-conjugation-isolated-forms.cjs',
  'test-latin4-nominal-options.cjs',
  'test-lemma-browser.cjs',

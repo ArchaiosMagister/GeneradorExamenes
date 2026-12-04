@@ -42,8 +42,8 @@ async function sentenceState(page){
   difficulty:document.querySelector('#approvedSentenceControls [data-difficulty]').value
  }));
 }
-async function check(browser,file,selected){
- const label=file+'/'+selected.join('+');
+async function check(browser,file,selected,courseId){
+ const label=file+'/'+courseId+'/'+selected.join('+');
  const context=await browser.newContext({viewport:{width:1450,height:900}});
  if(file==='offline.html')await context.route('**/*',route=>
   route.request().url().endsWith('/offline.html')?route.continue():route.abort());
@@ -52,9 +52,9 @@ async function check(browser,file,selected){
  try{
   await page.goto('http://127.0.0.1:'+server.address().port+'/'+file,{waitUntil:'load'});
   await page.waitForFunction(()=>window.ExaminaTeacherLexBankReady===true&&
-   window.ExaminaScoring?.rows&&approvedSentenceBank.length===200);
-  await page.evaluate(selected=>{
-   const course=$('course');course.value='latin4';course.dispatchEvent(new Event('change',{bubbles:true}));
+   window.ExaminaScoring?.rows&&approvedSentenceBank.length===450);
+  await page.evaluate(({selected,courseId})=>{
+   const course=$('course');course.value=courseId;course.dispatchEvent(new Event('change',{bubbles:true}));
    const model=$('model');model.value='tablas';model.dispatchEvent(new Event('change',{bubbles:true}));
    document.querySelectorAll('#unitChoices .unit-choice').forEach(input=>
     input.checked=selected.includes(units[Number(input.value)]));
@@ -63,15 +63,15 @@ async function check(browser,file,selected){
    const mode=document.querySelector('#approvedSentenceControls [data-mode]');
    mode.value='automatic';mode.dispatchEvent(new Event('change',{bubbles:true}));
    window.ExaminaFlushSentenceGlossary?.();
-  },selected);
+  },{selected,courseId});
   const initial=await sentenceState(page);
   assert.equal(initial.lines.length,5,label+': número de oraciones');
   assert(initial.lines.every(text=>text.trim()),label+': generación automática incompleta');
 
   // Se modifican un término y el enunciado de una pregunta distinta, así como sus puntos.
-  const edited=await page.evaluate(selected=>{
+  const edited=await page.evaluate(({selected,courseId})=>{
    const word=document.querySelector('input[aria-label="Declinación 1"]');
-   const score=document.querySelector('#examScoring input[data-scoring-key="latin4/tablas/decl"]');
+   const score=document.querySelector('#examScoring input[data-scoring-key="'+currentCourse()+'/tablas/decl"]');
    const heading=document.querySelector('#paper .exam-question[data-exam-kind="decl"]');
    if(!word||!score||!heading)throw Error('Faltan controles públicos de declinación');
    word.value='puella, puellae (f.) — edición docente';
@@ -84,7 +84,7 @@ async function check(browser,file,selected){
    // única frase que pudiera reunir por sí sola varios contenidos pendientes.
    if(selected.includes('UD8')){
     ['6.01','6.19','8.13','8.01'].forEach((id,index)=>{
-     const sentence=approvedSentenceBank.find(row=>row.id==='latin4-'+id);
+     const sentence=approvedSentenceBank.find(row=>row.id===courseId+'-'+id);
      const input=rows.children[index+1].querySelector('input[type="text"]');
      input.value=sentence.text;
      input.dispatchEvent(new InputEvent('input',{bubbles:true}));
@@ -97,8 +97,8 @@ async function check(browser,file,selected){
    rows.children[2].querySelector('input[type="checkbox"]').click();
    window.ExaminaFlushSentenceGlossary?.();
    return {word:document.querySelector('#paper .exam-nouns thead th[colspan]')?.textContent,
-    points:window.ExaminaScoring.rows().find(row=>row.key==='latin4/tablas/decl')?.points};
-  },selected);
+    points:window.ExaminaScoring.rows().find(row=>row.key===courseId+'/tablas/decl')?.points};
+  },{selected,courseId});
   assert(edited.word?.includes('edición docente'),label+': el término manual no llegó a la vista previa');
   assert.equal(edited.points,225,label+': puntuación personalizada');
   const baseline=await outsideSentences(page);
@@ -133,7 +133,7 @@ async function check(browser,file,selected){
    const word=document.querySelector('input[aria-label="Declinación 1"]');
    word.value='rosa, rosae (f.) — cambio posterior';
    word.dispatchEvent(new InputEvent('input',{bubbles:true}));
-   const score=document.querySelector('#examScoring input[data-scoring-key="latin4/tablas/decl"]');
+   const score=document.querySelector('#examScoring input[data-scoring-key="'+currentCourse()+'/tablas/decl"]');
    score.value='1.5';score.dispatchEvent(new Event('input',{bubbles:true}));
    const field=document.querySelector('#approvedSentenceControls [data-rows] input[type="text"]');
    field.value='Nauta aquam portat.';
@@ -152,8 +152,8 @@ async function check(browser,file,selected){
  let browser;
  try{
   browser=await chromium.launch({headless:true});
-  for(const file of ['index.html','offline.html'])for(const selected of [['UD1'],['UD6','UD8']])
-   await check(browser,file,selected);
+  for(const file of ['index.html','offline.html'])for(const course of ['latin4','latin1'])
+   for(const selected of [['UD1'],['UD6','UD8']])await check(browser,file,selected,course);
  }finally{
   if(browser)await browser.close();
   await new Promise(resolve=>server.close(resolve));

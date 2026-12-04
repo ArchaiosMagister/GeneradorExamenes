@@ -36,16 +36,17 @@ function storedEntry(bytes,wanted){
  throw Error('Falta el documento Word: '+wanted);
 }
 
-async function run(browser,file){
+async function run(browser,file,courseId){
+ const label=file+'/'+courseId;
  const context=await browser.newContext({viewport:{width:1440,height:1000},acceptDownloads:true});
  if(file==='offline.html')await context.route('**/*',route=>
   new URL(route.request().url()).pathname==='/offline.html'?route.continue():route.abort());
  const page=await context.newPage(),errors=[];
  page.on('pageerror',error=>errors.push(error.message));
  await page.goto('http://127.0.0.1:'+server.address().port+'/'+file,{waitUntil:'load'});
- await page.waitForFunction(()=>approvedSentenceBank.length===200&&!!window.ExaminaPdfExport);
- const initial=await page.evaluate(()=>{
-  for(const [id,value] of [['course','latin4'],['model','tablas'],['lang','es']]){
+ await page.waitForFunction(()=>approvedSentenceBank.length===450&&!!window.ExaminaPdfExport);
+ const initial=await page.evaluate(courseId=>{
+  for(const [id,value] of [['course',courseId],['model','tablas'],['lang','es']]){
    const field=$(id);field.value=value;field.dispatchEvent(new Event('change',{bubbles:true}));
   }
   document.querySelectorAll('#unitChoices .unit-choice').forEach(box=>box.checked=units[Number(box.value)]==='UD6');
@@ -55,10 +56,10 @@ async function run(browser,file){
   const mode=panel.querySelector('[data-mode]');
   mode.value='automatic';mode.dispatchEvent(new Event('change',{bubbles:true}));
   const sentences=[...$('paper').querySelectorAll('[data-sentence-slot]')].map(slot=>slot.textContent);
-  return {sentences,approved:sentences.every(text=>approvedSentenceBank.some(row=>row.text===text&&row.unit<=6))};
- });
- assert.equal(initial.sentences.length,5,file+': cantidad de oraciones');
- assert(initial.approved&&initial.sentences.every(Boolean),file+': generación automática incompleta');
+  return {sentences,approved:sentences.every(text=>approvedSentenceBank.some(row=>row.course===courseId&&row.text===text&&row.unit<=6))};
+ },courseId);
+ assert.equal(initial.sentences.length,5,label+': cantidad de oraciones');
+ assert(initial.approved&&initial.sentences.every(Boolean),label+': generación automática incompleta');
 
  // Se edita la primera oración y se bloquea la segunda. Cambiar una tercera
  // conserva ambas decisiones y deja una muestra que mezcla las tres acciones.
@@ -78,15 +79,15 @@ async function run(browser,file){
    mayExport:window.ExaminaPdfExport.preflight(),
    score:JSON.stringify(window.ExaminaScoring.rows())};
  },edited);
- assert.equal(prepared.sentences[0],edited,file+': se pierde la edición manual');
- assert.equal(prepared.sentences[1],initial.sentences[1],file+': se modifica la oración bloqueada');
- assert.notEqual(prepared.sentences[2],prepared.oldThird,file+': «Otra» no sustituye la tercera oración');
- assert(prepared.locked&&prepared.mayExport,file+': borrador o exportación no disponibles');
+ assert.equal(prepared.sentences[0],edited,label+': se pierde la edición manual');
+ assert.equal(prepared.sentences[1],initial.sentences[1],label+': se modifica la oración bloqueada');
+ assert.notEqual(prepared.sentences[2],prepared.oldThird,label+': «Otra» no sustituye la tercera oración');
+ assert(prepared.locked&&prepared.mayExport,label+': borrador o exportación no disponibles');
 
  const wordWait=page.waitForEvent('download',{timeout:30000});
  await page.locator('#docx').click();
  const wordDownload=await wordWait;
- assert.equal(wordDownload.suggestedFilename(),'ex ud6 lat4.docx');
+ assert.equal(wordDownload.suggestedFilename(),'ex ud6 '+(courseId==='latin1'?'lat1':'lat4')+'.docx');
  const wordBytes=fs.readFileSync(await wordDownload.path());
  const wordXml=storedEntry(wordBytes,'word/document.xml');
  const wordText=await page.evaluate(xml=>{
@@ -96,12 +97,12 @@ async function run(browser,file){
    [...paragraph.getElementsByTagNameNS('*','t')].map(node=>node.textContent).join('')).join('\n');
  },wordXml);
  for(const sentence of prepared.sentences)
-  assert(wordText.includes(sentence),file+': el Word omite o cambia '+sentence);
+  assert(wordText.includes(sentence),label+': el Word omite o cambia '+sentence);
  for(const removed of [initial.sentences[0],prepared.oldThird])
-  if(!prepared.sentences.includes(removed))assert(!wordText.includes(removed),file+': el Word conserva texto sustituido');
- for(const label of ['Selección automática','Regenerar las no bloqueadas','Bloquear a','Bloquear b','Otra oración'])
-  assert(!wordText.includes(label),file+': el Word incluye el control docente '+label);
- fs.writeFileSync(path.join(artifacts,engineName+'-'+file+'.docx'),wordBytes);
+  if(!prepared.sentences.includes(removed))assert(!wordText.includes(removed),label+': el Word conserva texto sustituido');
+ for(const controlLabel of ['Selección automática','Regenerar las no bloqueadas','Bloquear a','Bloquear b','Otra oración'])
+  assert(!wordText.includes(controlLabel),label+': el Word incluye el control docente '+controlLabel);
+ fs.writeFileSync(path.join(artifacts,engineName+'-'+courseId+'-'+file+'.docx'),wordBytes);
 
  // Se observa la entrada del motor real sin sustituir el renderizador:
  // html2pdf rasteriza el documento, por lo que su PDF no ofrece una capa de
@@ -121,14 +122,14 @@ async function run(browser,file){
  const pdfWait=page.waitForEvent('download',{timeout:120000});
  await page.locator('#pdfDownload').click();
  const pdfDownload=await pdfWait;
- assert.equal(pdfDownload.suggestedFilename(),'ex ud6 lat4.pdf');
+ assert.equal(pdfDownload.suggestedFilename(),'ex ud6 '+(courseId==='latin1'?'lat1':'lat4')+'.pdf');
  const pdfBytes=fs.readFileSync(await pdfDownload.path());
- assert.equal(pdfBytes.subarray(0,5).toString('ascii'),'%PDF-',file+': descarga PDF inválida');
- assert(pdfBytes.length>10000,file+': PDF vacío o truncado');
+ assert.equal(pdfBytes.subarray(0,5).toString('ascii'),'%PDF-',label+': descarga PDF inválida');
+ assert(pdfBytes.length>10000,label+': PDF vacío o truncado');
  const pdfSource=pdfBytes.toString('latin1');
  const pageCount=(pdfSource.match(/\/Type\s*\/Page\b/g)||[]).length;
  const imageCount=(pdfSource.match(/\/Subtype\s*\/Image\b/g)||[]).length;
- assert(pageCount>=1&&imageCount>=pageCount,file+': faltan páginas o imágenes del examen');
+ assert(pageCount>=1&&imageCount>=pageCount,label+': faltan páginas o imágenes del examen');
  const after=await page.evaluate(()=>({
   inputs:window.approvedPdfInputs,
   sentences:[...$('paper').querySelectorAll('[data-sentence-slot]')].map(slot=>slot.textContent),
@@ -136,18 +137,18 @@ async function run(browser,file){
   score:JSON.stringify(window.ExaminaScoring.rows()),
   status:$('examinaPdfStatus').dataset.error
  }));
- assert.equal(after.status,'false',file+': el exportador PDF notificó un error');
- assert(after.inputs.length>=1,file+': no se inspeccionó la entrada del PDF real');
+ assert.equal(after.status,'false',label+': el exportador PDF notificó un error');
+ assert(after.inputs.length>=1,label+': no se inspeccionó la entrada del PDF real');
  for(const input of after.inputs){
-  assert.deepEqual(input.sentences,prepared.sentences,file+': el PDF no recibe las oraciones vigentes');
-  assert.equal(input.hasControls,false,file+': el PDF recibe controles docentes');
+  assert.deepEqual(input.sentences,prepared.sentences,label+': el PDF no recibe las oraciones vigentes');
+  assert.equal(input.hasControls,false,label+': el PDF recibe controles docentes');
  }
- assert.deepEqual(after.sentences,prepared.sentences,file+': exportar modifica el texto editable');
- assert.equal(after.score,prepared.score,file+': exportar modifica la puntuación');
- assert(after.locked,file+': exportar elimina el bloqueo');
- assert.deepEqual(errors,[],file+': errores JavaScript');
- fs.writeFileSync(path.join(artifacts,engineName+'-'+file+'.pdf'),pdfBytes);
- console.log(file+': cinco oraciones automáticas, edición, bloqueo, «Otra», borrador y DOCX/PDF reales OK');
+ assert.deepEqual(after.sentences,prepared.sentences,label+': exportar modifica el texto editable');
+ assert.equal(after.score,prepared.score,label+': exportar modifica la puntuación');
+ assert(after.locked,label+': exportar elimina el bloqueo');
+ assert.deepEqual(errors,[],label+': errores JavaScript');
+ fs.writeFileSync(path.join(artifacts,engineName+'-'+courseId+'-'+file+'.pdf'),pdfBytes);
+ console.log(label+': cinco oraciones automáticas, edición, bloqueo, «Otra», borrador y DOCX/PDF reales OK');
  await context.close();
 }
 
@@ -157,8 +158,8 @@ async function run(browser,file){
  let browser;
  try{
   browser=await (engineName==='webkit'?webkit:chromium).launch({headless:true});
-  await run(browser,'index.html');
-  await run(browser,'offline.html');
+  for(const file of ['index.html','offline.html'])for(const course of ['latin4','latin1'])
+   await run(browser,file,course);
  }finally{
   if(browser)await browser.close();
   await new Promise(resolve=>server.close(resolve));
