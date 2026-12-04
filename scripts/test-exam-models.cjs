@@ -8,13 +8,15 @@ function part(start,end){
  assert(a>=0&&b>a,'Fragmento no encontrado: '+start);
  return html.slice(a,b);
 }
-const morphologyHelpers=part('/* Editable syntagm slots;','function generateLatinMorphologyReference(){');
+const morphologyHelpers=part('function examFormEnunciationMarkup(','function syncManualMorphEnunciation(')+
+ part('/* Editable syntagm slots;','function generateLatinMorphologyReference(){');
 const latinCode=part('const latinPronounRows=','let culture=')+morphologyHelpers+
  part('function generateLatinMorphologyReference(){','/* El título refleja las unidades').replace('function generateLatinMorphologyReference(', 'function generateLatinMorphologyReference(')+
  part('function mVerb(','function mTable(');
 const greekCode=morphologyHelpers+part('function greekWrittenFormVariants(form){','function greekCorpus(){')+
  part('function examGreekWordClass(','function examQuotaGreek(')+
  part('const greekModes=','// Vista del temario:')+
+ part('function greekAnalysisEnunciation(','function greekSyntagmEnunciation(')+
  part('function greekVerbAnalysisCandidates(eligible){','function generateGreekMorphologyFixed(){')+
  part('function generateGreekMorphologyFixed(){','let greekExamState=null;')+
  part('function greekMorphologyCorpus(','function regenerateLatinMorphologyVerb(')+
@@ -127,6 +129,7 @@ function latinSuite(){
  assert.equal(morphologyMarkup('verbs','invenio, inveni, inventum',['UD4']),' (<i>invenio, inveni, inventum</i>)');
  assert.equal(morphologyMarkup('nouns','puella, –æ',['UD3']),' (<i>puella, –æ</i>)');
  assert.equal(morphologyMarkup('nouns','rex, regis (m.)',['UD4']),' (<i>rex, regis</i>, m.)');
+ assert.equal(morphologyMarkup('nouns','civis, –is (m. o f.)',['UD5']),' (<i>civis, –is</i>, m. o f.)');
  assert.equal(morphologyMarkup('nouns','tempus, temporis (n.)',['UD4']),' (<i>tempus, temporis</i>, n.)');
  assert.match(output,/\(<i>amo<\/i>, 1ª\)/,'Latín UD3: enunciado verbal en examen de morfología');
  // No basta con verificar la lista de palabras: la PRUEBA 2 de morfología

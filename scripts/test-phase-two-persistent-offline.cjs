@@ -44,7 +44,7 @@ function explicit(source,name,after){
  return JSON.parse(source.slice(start+marker.length,end));
 }
 for(const [name,after] of [
- ['latinExplicitVerbEvidence','function latinExplicitVerbRows(chosen)'],
+ ['latinExplicitVerbEvidence','function latinExplicitVerbRows('],
  ['greekExplicitVerbEvidence','function greekCorpus()']
 ]){
  assert.deepEqual(explicit(offline,name,after),explicit(index,name,after),

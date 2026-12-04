@@ -246,18 +246,17 @@ async function checkFile(browser,filename){
    const editorValues=fields.map(input=>input.value);
    const first=tbl.querySelector('tbody td:first-child > i:first-child');
    const lemma=first?.nextElementSibling;
-   const lemmaBefore=lemma?.textContent;
    if(fields.length&&first){
     fields[0].value='forma revisada';
     fields[0].dispatchEvent(new Event('input',{bubbles:true}));
    }
-   const editWorked=first?.textContent==='forma revisada'&&lemma?.textContent===lemmaBefore&&
+   const editWorked=first?.textContent==='forma revisada'&&lemma?.textContent===''&&
     wordExamTable(tbl).includes('forma revisada');
    if(fields.length&&first){
     first.textContent=rows[0].form;
     first.dispatchEvent(new Event('input',{bubbles:true}));
    }
-   const reverseEditWorked=fields[0]?.value===rows[0]?.form;
+   const reverseEditWorked=fields[0]?.value===rows[0]?.form&&!!lemma?.textContent;
    const pool=latinMorphologyVerbPool(selectedUnits());
    const picked=examSelectionCache.get(examCacheSignature('verb'))||[];
    return {unit,rows,editorValues,editWorked,reverseEditWorked,picked: picked.map(({form,entry,voice,tense})=>({form,entry,voice,tense})),
@@ -278,7 +277,7 @@ async function checkFile(browser,filename){
   assert.deepEqual(sample.editorValues,rows.map(row=>row.form),
    filename+' '+unit+': debe haber un solo campo por forma verbal');
   assert(sample.editWorked&&sample.reverseEditWorked,
-   filename+' '+unit+': la edición debe conservar el enunciado y llegar a Word');
+   filename+' '+unit+': la edición debe actualizar el enunciado y llegar a Word');
   assert(rows.every(x=>x.form&&x.lemma&&x.lemmaItalic&&!x.conjugationItalic),
    filename+' '+unit+': falta lema en cursiva o hay conjugación en cursiva');
   assert(rows.every(x=>x.text.includes('(')&&x.text.includes(')')),
