@@ -1,0 +1,129 @@
+'use strict';
+// El vocabulario debe seguir las ediciones reales y las sustituciones del
+// banco, conservando elecciones docentes y entradas añadidas manualmente.
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path'),http=require('node:http');
+const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
+const root=path.resolve(__dirname,'..');
+const server=http.createServer((request,response)=>{
+ const name=decodeURIComponent(new URL(request.url,'http://localhost').pathname).replace(/^\/+/, '')||'index.html';
+ const file=path.resolve(root,name);
+ if(!file.startsWith(root+path.sep)){response.writeHead(403).end();return}
+ fs.readFile(file,(error,bytes)=>{
+  if(error){response.writeHead(404).end();return}
+  response.setHeader('Content-Type',file.endsWith('.html')?'text/html; charset=utf-8':file.endsWith('.json')?'application/json; charset=utf-8':'text/javascript; charset=utf-8');
+  response.end(bytes);
+ });
+});
+
+async function snapshot(page){
+ return page.evaluate(()=>({
+  entries:[...document.querySelectorAll('#examSentenceGlossary .gloss-item')].map(node=>node.textContent),
+  selected:[...document.querySelectorAll('#examSentenceGlossary .exam-gloss-selected .exam-review-line')].map(node=>node.textContent),
+  choices:JSON.stringify(examGlossDecisions),
+  sentences:[...document.querySelectorAll('[data-sentence-slot]')].map(node=>node.textContent)
+ }));
+}
+const head=text=>text.normalize('NFD').replace(/\p{M}/gu,'').trim().split(/[,\s]/u)[0].toLowerCase();
+const heads=state=>state.entries.map(head);
+
+async function run(browser,file){
+ const context=await browser.newContext({viewport:{width:1440,height:1000}});
+ if(file==='offline.html')await context.route('**/*',route=>
+  new URL(route.request().url()).pathname==='/offline.html'?route.continue():route.abort());
+ const page=await context.newPage(),errors=[];
+ page.on('pageerror',error=>errors.push(error.message));
+ try{
+  await page.goto('http://127.0.0.1:'+server.address().port+'/'+file);
+  await page.waitForFunction(()=>approvedSentenceBank.length===200&&!!window.ExaminaOfflineLemmatizer.currentData());
+  const generated=await page.evaluate(()=>{
+   for(const[id,value]of[['course','latin4'],['model','tablas'],['lang','es']]){
+    const control=$(id);control.value=value;control.dispatchEvent(new Event('change',{bubbles:true}));
+   }
+   document.querySelectorAll('#unitChoices .unit-choice').forEach(box=>box.checked=units[Number(box.value)]==='UD8');
+   $('count-sent').value='3';examSelectionCache.clear();generate();
+   const mode=$('approvedSentenceControls').querySelector('[data-mode]');
+   mode.value='automatic';mode.dispatchEvent(new Event('change',{bubbles:true}));
+   return [...$('paper').querySelectorAll('[data-sentence-slot]')].map(slot=>slot.textContent);
+  });
+  assert.equal(generated.length,3,file+': generación automática');
+  assert(generated.every(Boolean),file+': hay oraciones vacías');
+
+  // Tres ediciones del examen (no del corpus): una elección léxica docente,
+  // una frase que se cambiará y otra frase que debe conservar su vocabulario.
+  await page.evaluate(()=>{
+   const fields=$('approvedSentenceControls').querySelectorAll('[data-rows] input[type=text]');
+   ['Galli pugnant.','Puella rosas portat.','Puer librum legit.'].forEach((text,index)=>{
+    fields[index].value=text;fields[index].dispatchEvent(new InputEvent('input',{bubbles:true}));
+   });
+   $('glossHideRequired').checked=false;
+   $('glossHideRequired').dispatchEvent(new Event('change',{bubbles:true}));
+   $('examExtra').value='aurum';$('examExtra').dispatchEvent(new InputEvent('input',{bubbles:true}));
+   $('approvedSentenceControls').querySelectorAll('[data-rows] input[type=checkbox]')[0].click();
+   $('approvedSentenceControls').querySelectorAll('[data-rows] input[type=checkbox]')[2].click();
+  });
+  const galli=page.locator('#examSentenceGlossary .exam-gloss-review-choice').filter({
+   has:page.locator('.exam-review-form').filter({hasText:/^Galli$/})
+  });
+  await galli.waitFor();
+  const noun=await galli.locator('option').filter({hasText:/Galli,.*orum/}).getAttribute('value');
+  assert.notEqual(noun,null,file+': falta la lectura nominal docente de Galli');
+  await galli.locator('select').evaluate((node,value)=>{
+   node.value=value;node.dispatchEvent(new Event('change',{bubbles:true}));
+  },noun);
+  const before=await snapshot(page);
+  for(const lemma of ['galli','rosa','liber','aurum'])assert(heads(before).includes(lemma),file+': falta '+lemma+' antes de editar');
+  assert(before.selected.some(text=>text.includes('Galli')),file+': la elección docente no se refleja');
+
+  // Editar desde la vista previa debe añadir las palabras nuevas y retirar
+  // las que ya no están, sin regenerar las otras oraciones ni su lectura.
+  await page.evaluate(()=>{
+   const slot=$('paper').querySelectorAll('[data-sentence-slot]')[1];
+   slot.textContent='Nauta stellas videt.';
+   slot.dispatchEvent(new InputEvent('input',{bubbles:true}));
+  });
+  const edited=await snapshot(page);
+  for(const lemma of ['stella','nauta','video','galli','liber','aurum'])assert(heads(edited).includes(lemma),file+': falta '+lemma+' después de editar');
+  for(const lemma of ['rosa','puella','porto'])assert(!heads(edited).includes(lemma),file+': quedó vocabulario antiguo: '+lemma);
+  assert.equal(edited.choices,before.choices,file+': editar otra oración cambió una elección docente');
+  assert.deepEqual(edited.selected,before.selected,file+': se pierde la lectura elegida');
+
+  await page.evaluate(()=>$('approvedSentenceControls').querySelectorAll('[data-rows] button')[1].click());
+  const replaced=await snapshot(page);
+  assert.notEqual(replaced.sentences[1],edited.sentences[1],file+': «Otra» no sustituyó la oración');
+  const replacementUnit=await page.evaluate(text=>approvedSentenceBank.find(row=>row.text===text)?.unit,replaced.sentences[1]);
+  assert.equal(replacementUnit,8,file+': la sustitución debe priorizar la unidad examinada');
+  assert(!heads(replaced).includes('stella'),file+': «Otra» mantuvo el vocabulario de la frase anterior');
+  for(const lemma of ['galli','liber','aurum'])assert(heads(replaced).includes(lemma),file+': «Otra» eliminó el vocabulario conservado: '+lemma);
+  assert.equal(replaced.choices,before.choices,file+': «Otra» cambió la elección docente');
+  assert.deepEqual(replaced.selected,before.selected,file+': «Otra» perdió la lectura docente visible');
+
+  await page.evaluate(()=>$('saveDraft').click());
+  await page.evaluate(()=>$('approvedSentenceControls').querySelector('[data-reroll]').click());
+  const regenerated=await snapshot(page);
+  assert.equal(regenerated.sentences[0],'Galli pugnant.');
+  assert.equal(regenerated.sentences[2],'Puer librum legit.');
+  assert.equal(regenerated.choices,before.choices,file+': regenerar cambió las decisiones léxicas');
+  await page.evaluate(()=>$('restoreDraft').click());
+  const restored=await snapshot(page);
+  assert.deepEqual(restored.sentences,replaced.sentences,file+': el borrador no recuperó sus oraciones');
+  assert.deepEqual(restored.entries,replaced.entries,file+': el borrador no recuperó su vocabulario');
+  assert.deepEqual(restored.selected,before.selected,file+': el borrador no conservó la lectura docente');
+  assert.equal(restored.choices,before.choices,file+': el borrador alteró las decisiones léxicas');
+  assert.deepEqual(errors,[],file+': errores JavaScript');
+  console.log(file+': vocabulario actualizado al editar y sustituir, elección docente y añadido manual conservados, borrador OK');
+ }finally{await context.close()}
+}
+
+(async()=>{
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ let browser;
+ try{
+  browser=await chromium.launch({headless:true});
+  await run(browser,'index.html');
+  await run(browser,'offline.html');
+ }finally{
+  if(browser)await browser.close();
+  await new Promise(resolve=>server.close(resolve));
+ }
+})().catch(error=>{console.error(error);process.exitCode=1});
