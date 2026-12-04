@@ -10,6 +10,9 @@ const table='#paper [data-third-declension-table]';
 const rows=table+' tbody tr';
 const answers='#examinaInternalAnswers [data-third-declension-answer]';
 const button='[data-regenerate-third-declension="0"]';
+const menu='[data-question="latin-third-declension"]';
+const toggle=menu+' .exam-question-toggle';
+const heading='#paper .exam-question[data-morph-kind="latin-third-declension"]';
 
 async function change(page,id,value){
  await page.locator('#'+id).evaluate((control,next)=>{
@@ -41,11 +44,11 @@ async function check(browser,file){
   await page.goto(pathToFileURL(path.resolve(__dirname,'..',file)).href);
   await change(page,'model','morf');
   await selectUnit(page,3);
-  assert.equal(await page.locator('#latinThirdDeclensionEnabled').count(),0);
+  assert.equal(await page.locator(toggle).count(),0);
   await selectUnit(page,4);
   assert.equal(await page.locator(table).count(),0);
   await page.locator('#examPanelShortcuts > [data-target="examQuestionSettings"]').click();
-  await page.locator('[data-question="decl"] summary').click();
+  await page.locator(menu+' summary').click();
   await page.evaluate(()=>{
    window.preservedNodes=[
     $('paper').querySelector('[data-syntagm-slot] > i'),
@@ -54,8 +57,16 @@ async function check(browser,file){
    ];
    window.preservedNodes.forEach((node,i)=>node.textContent='Edición docente '+i);
   });
-  await page.locator('#latinThirdDeclensionEnabled').check();
+  await page.locator(toggle).check();
   assert.equal(await page.locator('#latinThirdDeclensionAdjectives').isVisible(),false);
+  assert.equal((await page.locator(heading+' .exam-question-caption').innerText()).trim(),'Completa la tabla con la forma que se pide.');
+  assert.equal(await page.locator(heading+' .exam-q-number').innerText(),'2.');
+  assert.equal(await page.locator(heading+' .exam-question-points').innerText(),'(1p.).');
+  const changePoints=value=>page.evaluate(next=>{
+   const input=document.querySelector('#examScoring input[data-scoring-key="latin1/morf/latin-third-declension"]');
+   input.value=next;input.dispatchEvent(new Event('input',{bubbles:true}));
+  },value);
+  await changePoints('1,5');
   const before=await taskRows(page),beforeKey=await keyRows(page);
   assert.equal(before.length,10);
   assert.equal(beforeKey.length,10);
@@ -71,11 +82,15 @@ async function check(browser,file){
   assert.deepEqual(afterKey.slice(1),beforeKey.slice(1));
   assert(await page.evaluate(()=>window.preservedNodes.every((node,i)=>node.isConnected&&node.textContent==='Edición docente '+i)));
   assert.equal(await page.locator('#paper .exam-question[data-morph-kind="decl"]').count(),1);
-  await page.locator('#latinThirdDeclensionEnabled').uncheck();
+  await page.locator(toggle).uncheck();
   assert.equal(await page.locator(table).count(),0);
   assert(await page.evaluate(()=>window.preservedNodes.every(node=>node.isConnected)));
-  await page.locator('#latinThirdDeclensionEnabled').check();
+  await page.locator(toggle).check();
   assert.deepEqual(await taskRows(page),after);
+  assert.equal(await page.evaluate(()=>window.ExaminaScoring.rows()
+   .find(row=>row.key==='latin1/morf/latin-third-declension').points),150);
+  await changePoints('1');
+
 
   await selectUnit(page,5);
   assert((await taskRows(page)).every(row=>!row.request[2]));
@@ -92,12 +107,13 @@ async function check(browser,file){
   assert.deepEqual(replacement.request,mixed[adjIndex].request);
   assert.equal(await page.locator('[data-regenerate-third-declension]:disabled').count(),0);
   await change(page,'lang','va');
-  assert.match(await page.locator(table).innerText(),/Completa la taula.*Forma demanada\s+Resposta/s);
+  assert.equal((await page.locator(heading+' .exam-question-caption').innerText()).trim(),'Completa la taula amb la forma que es demana.');
+  assert.match(await page.locator(table).innerText(),/Forma demanada\s+Resposta/s);
   const saved=await page.evaluate(()=>window.ExaminaUnifiedCurrentExam());
   const savedRows=await taskRows(page);
-  await page.locator('#latinThirdDeclensionEnabled').uncheck();
+  await page.locator(toggle).uncheck();
   await page.evaluate(draft=>{examSelectionCache.clear();window.ExaminaUnifiedRestoreDraft(draft)},saved);
-  assert(await page.locator('#latinThirdDeclensionEnabled').isChecked());
+  assert(await page.locator(toggle).isChecked());
   assert(await page.locator('#latinThirdDeclensionAdjectives').isChecked());
   assert.equal(await page.locator('#latinThirdDeclensionCount').inputValue(),'20');
   assert.deepEqual(await taskRows(page),savedRows);
@@ -123,11 +139,34 @@ async function check(browser,file){
    };
   });
   assert(Object.values(exportResult).every(Boolean),file+' '+JSON.stringify(exportResult));
+  const legacy=await page.evaluate(draft=>{
+   const body=document.createElement('div'),answers=document.createElement('div');
+   body.innerHTML=draft.html;answers.innerHTML=draft.answerData;
+   body.querySelector('.exam-question[data-morph-kind="latin-third-declension"]').remove();
+   body.querySelector('[data-third-declension-table]').insertAdjacentHTML('afterbegin','<p><i>Completa la taula amb la forma que es demana.</i></p>');
+   const box=answers.querySelector('[data-morph-kind="latin-third-declension"]');
+   answers.querySelector('[data-morph-kind="decl"]').append(...box.children);
+   box.remove();
+   return {...draft,html:body.innerHTML,answerData:answers.innerHTML};
+  },saved);
+  await page.evaluate(draft=>window.ExaminaUnifiedRestoreDraft(draft),legacy);
+  assert.deepEqual(await taskRows(page),savedRows);
+  assert.equal(await page.locator(heading).count(),1);
+  assert.equal(await page.locator(table+' > p').count(),0);
+  assert.equal(await keyRows(page).then(rows=>rows.length),20);
+  const otherQuestions=await page.locator('#paper .exam-question:not([data-morph-kind="latin-third-declension"])').allTextContents();
+  await page.locator('[data-regenerate-question="latin-third-declension"]').click();
+  assert.notDeepEqual(await taskRows(page),savedRows);
+  assert.deepEqual(await page.locator('#paper .exam-question:not([data-morph-kind="latin-third-declension"])').allTextContents(),otherQuestions);
+  await page.locator('[data-question="decl"] .exam-question-toggle').uncheck();
+  assert.equal(await page.locator('#paper .exam-question[data-morph-kind="decl"]').count(),0);
+  assert.equal(await page.locator(heading+' .exam-q-number').innerText(),'1.');
+  assert.equal(await taskRows(page).then(rows=>rows.length),20);
   await selectUnit(page,4);
   assert((await taskRows(page)).every(row=>!row.request[2]));
   await change(page,'model','tablas');
   assert.equal(await page.locator(table).count(),0);
-  assert.equal(await page.locator('#latinThirdDeclensionEnabled').count(),0);
+  assert.equal(await page.locator(toggle).count(),0);
   assert.deepEqual(errors,[]);
   console.log(file+': UD4, UD5, regen. por filas, borradores, valenciano, Word y PDF');
  }finally{await page.close()}

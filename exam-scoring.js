@@ -61,6 +61,7 @@
  const storageKey=(k)=>{const v=state();return v.course+'/'+v.model+'/'+k};
  // Los tipos explícitos del generador prevalecen sobre las etiquetas traducidas.
  const baseKind=item=>{
+  if(item.el?.dataset?.morphKind==='latin-third-declension')return 'latin-third-declension';
   const greek=item.el?.dataset?.greekKind;
   const aliases={declension:'decl',conjugation:'verb',sentences:'sent'};
   return item.el?.dataset?.examKind||(aliases[greek]||greek)||kind(item.caption);
