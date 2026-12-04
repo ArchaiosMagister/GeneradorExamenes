@@ -945,7 +945,7 @@ function examEditorPreviewValue(target,mode='plain'){
 }
 function linkExamWordEditor(target,input,mode='plain'){
  if(!target||!input)return;
- if(target.matches('.reference-verb-table td > i:first-child,[data-analysis-slot] > i:first-of-type'))
+ if(manualMorphAnalysisKind(target))
   target.setAttribute('contenteditable','plaintext-only');
  const id='exam-word-link-'+(++examEditorLinkSerial);
  target.dataset.examEditorLink=id;input.dataset.examEditorLink=id;
@@ -953,6 +953,18 @@ function linkExamWordEditor(target,input,mode='plain'){
 }
 // Resolver la entrada léxica de las formas manuales sin volver a sortear el examen.
 let manualMorphLookup=new Map();
+const pendingManualMorphLookups=new WeakSet();
+document.addEventListener('examina-lemmas-ready',()=>{
+ manualMorphLookup.clear();
+ for(const target of $('paper').querySelectorAll('[data-exam-editor-link]')){
+  if(pendingManualMorphLookups.delete(target))syncManualMorphEnunciation(target);
+ }
+});
+function manualMorphAnalysisKind(target){
+ if(target.matches('.reference-verb-table tbody td:first-child > i:first-child'))return 'verb';
+ if(target.matches('[data-analysis-slot] > i:first-of-type,[data-greek-form-surface]'))return 'forms';
+ return null;
+}
 function manualMorphFormKey(value,greek){
  const text=String(value||'').trim().replace(/\s+/gu,' ').toLowerCase();
  return greek?text.normalize('NFC'):mNormalize(text).toLowerCase();
@@ -970,13 +982,9 @@ function manualMorphEnunciations(kind){
   index.get(key).add(html);
  };
  if(greek){
-  const pool=$('model').value==='morphology'?greekMorphologyReplacementPool(kind):greekChoicePool('forms');
-  for(const item of pool){
-   const lemma=kind==='verb'?item.lemma:
-    (item.lemmas||[]).filter(x=>typeof x==='string'&&x.trim())
-     .map(x=>greekNominalEnunciation({...item,lemmas:[x]})).join(' / ');
-   add(item.prompt,lemma?' ('+esc(lemma)+')':'');
-  }
+  const pool=kind==='verb'?greekMorphologyReplacementPool(kind):
+   greekChoicePool('forms').concat(greekMorphologyReplacementPool('forms'));
+  for(const item of pool)add(item.prompt,greekAnalysisEnunciation(item));
  }else{
   const pool=kind==='verb'?latinMorphologyVerbPool(chosen).map(x=>({...x,category:'verbs'})):
    latinExamFormCandidates(chosen,true).flat().concat(latinMorphologyVerbPool(chosen).map(x=>({...x,category:'verbs'})));
@@ -985,14 +993,40 @@ function manualMorphEnunciations(kind){
  manualMorphLookup.set(signature,index);
  return index;
 }
-function syncManualMorphEnunciation(...args){return withInternalAnswers(()=>syncManualMorphEnunciationCore(...args))}
-function syncManualMorphEnunciationCore(target){
- const kind=target.matches('.reference-verb-table tbody td:first-child > i:first-child')?'verb':
-  target.matches('[data-analysis-slot] > i:first-of-type,[data-greek-form-surface]')?'forms':null;
+function documentedManualMorphEnunciations(value,kind){
+ const lemmatizer=window.ExaminaOfflineLemmatizer,data=lemmatizer?.currentData();
+ if(!data)return [];
+ const course={latin1:'lat1',latin4:'lat4',greek1:'gr1'}[currentCourse()];
+ const greek=course==='gr1',written=manualMorphFormKey(value,greek);
+ const verbal=tags=>/^(?:V(?:[.;]|$)|DOCENTE;(?!nominal;))/u.test(tags);
+ const items=lemmatizer.query(data,{course,text:value,max:Number.MAX_SAFE_INTEGER}).items
+  .filter(item=>!item.provisional&&!item.citation&&(kind!=='verb'||verbal(item.tags)));
+ const readings=greek&&/\p{M}/u.test(written.normalize('NFD'))?
+  items.filter(item=>manualMorphFormKey(item.surface,true)===written):items;
+ const chosen=selectedUnits();
+ return [...new Set(readings.map(item=>{
+  const entry=item.info[course].entry;
+  if(!entry)return '';
+  if(greek){
+   const lemma=greekNominalEnunciation({lemmas:[entry],kind:/^N;/.test(item.tags)?'declension':'forms'});
+   return ' ('+esc(lemma)+')';
+  }
+  const category=verbal(item.tags)?'verbs':/^PRO;/.test(item.tags)?'pronouns':'nouns';
+  return latinMorphologyEnunciationHtml({entry,category},chosen);
+ }).filter(Boolean))];
+}
+function examFormEnunciationMarkup(html){
+ return '<span class="exam-form-enunciation" contenteditable="false">'+html+'</span>';
+}
+function syncManualMorphEnunciation(target){
+ const kind=manualMorphAnalysisKind(target);
  if(!kind||!target.closest('#paper')||target.closest('#answerkey'))return;
  const greek=currentCourse()==='greek1',value=target.textContent;
  const key=manualMorphFormKey(value,greek);
- const choices=key?[...(manualMorphEnunciations(kind).get(key)||[])].filter(Boolean):[];
+ const indexed=key?manualMorphEnunciations(kind).get(key):null;
+ if(key&&!indexed&&!window.ExaminaOfflineLemmatizer?.currentData())pendingManualMorphLookups.add(target);
+ else pendingManualMorphLookups.delete(target);
+ const choices=indexed?[...indexed].filter(Boolean):key?documentedManualMorphEnunciations(value,kind):[];
  // No conservar el lema anterior si la forma es desconocida. Si hay varios
  // lemas documentados, mostrarlos todos en vez de elegir uno arbitrariamente.
  const html=choices.length===1?choices[0]:choices.length?
@@ -1002,7 +1036,7 @@ function syncManualMorphEnunciationCore(target){
   span=document.createElement('span');
   span.className='exam-form-enunciation';
   span.dataset.manualMorphEnunciation='true';
-  if(target.matches('[data-greek-form-surface]'))span.contentEditable='false';
+  span.contentEditable='false';
   // Compatibilidad con borradores que imprimen el enunciado como texto
   // y cursivas hermanas, antes de los dos puntos o de la línea de respuesta.
   let next=target.nextSibling;
@@ -1045,6 +1079,10 @@ $('paper').addEventListener('input',event=>{
  active.input.value=examEditorPreviewValue(active.target,active.mode);
  syncManualMorphEnunciation(active.target);
  if(active.target.closest('[data-syntagm-slot]'))syncMorphSyntagmTextarea();
+});
+$('paper').addEventListener('focusout',event=>{
+ if(currentCourse()!=='greek1'&&event.target.matches('[data-syntagm-slot] > i'))
+  event.target.innerHTML=latinGenderMarkup(event.target.textContent);
 });
 $('name').addEventListener('input',()=>{
  const title=$('paper').querySelector('.exam-header-line:first-child > span:first-child');
@@ -1108,6 +1146,8 @@ function refreshManualMorphWordsCore(forceGreekDraft=false){
     const marker=el.closest('.greek-choice-option')&&el.querySelector(':scope > .exam-letter');
     if(marker)el.replaceChildren(marker,' '+input.value+':');
     else el.textContent=prefix+input.value+':';
+   }else if(currentCourse()!=='greek1'&&el.closest('[data-syntagm-slot]')){
+    el.innerHTML=latinGenderMarkup(input.value);
    }else el.textContent=input.value+(mode==='colon'?':':'');
    syncManualMorphEnunciation(el);
    if(el.closest('[data-syntagm-slot]'))syncMorphSyntagmTextarea();
@@ -2643,7 +2683,7 @@ function morphSyntagmRows(cfg,greek=false){
  });
  return Array.from({length:cfg.offer},(_,i)=>
   '<p class="exam-item reference-analysis-item morph-syntagm-item" data-syntagm-slot="'+i+'" contenteditable="false">'+
-  '<span class="exam-letter">'+String.fromCharCode(97+i)+'.</span> <i contenteditable="plaintext-only" spellcheck="false">'+esc(lines[i]||proposed[i]?.title||
+  '<span class="exam-letter">'+String.fromCharCode(97+i)+'.</span> <i contenteditable="plaintext-only" spellcheck="false">'+(greek?esc:latinGenderMarkup)(lines[i]||proposed[i]?.title||
   (morphCompoundIntroduced(greek)?(greek?(greekLimit()>=7?'(artículo) + (adjetivo/pronombre) + (sustantivo)':'(artículo) + (adjetivo) + (sustantivo)'):'(sustantivo) + (adjetivo)'):'(sustantivo)'))+'</i></p>').join('');
 }
 function morphCompoundIntroduced(greek=false){
@@ -2688,10 +2728,14 @@ const latinPersonalPresentPassiveLemmas=new Set([...latinPersonalPerfectPassiveL
  * Ningún irregular o deponente se construye mediante una analogía no documentada.
  */
 const latinExplicitVerbEvidence={"sum":[{"tense":"presente","voice":"activa","forms":["sum","es","est","sumus","estis","sunt"],"sourceCode":5},{"tense":"imperfecto","voice":"activa","forms":["eram","eras","erat","eramus","eratis","erant"],"sourceCode":5},{"tense":"futuro","voice":"activa","forms":["ero","eris","erit","erimus","eritis","erunt"],"sourceCode":5},{"tense":"perfecto","voice":"activa","forms":["fui","fuisti","fuit","fuimus","fuistis","fuerunt"],"sourceCode":5},{"tense":"pluscuamperfecto","voice":"activa","forms":["fueram","fueras","fuerat","fueramus","fueratis","fuerant"],"sourceCode":5}],"eo":[{"tense":"presente","voice":"activa","forms":["eo","is","it","imus","itis","eunt"],"sourceCode":5},{"tense":"imperfecto","voice":"activa","forms":["ibam","ibas","ibat","ibamus","ibatis","ibant"],"sourceCode":5},{"tense":"futuro","voice":"activa","forms":["ibo","ibis","ibit","ibimus","ibitis","ibunt"],"sourceCode":5},{"tense":"perfecto","voice":"activa","forms":["ii","isti","iit","iimus","istis","ierunt"],"sourceCode":5},{"tense":"pluscuamperfecto","voice":"activa","forms":["ieram","ieras","ierat","ieramus","ieratis","ierant"],"sourceCode":5}],"conor":[{"tense":"presente","voice":"deponente","forms":["conor","conaris","conatur","conamur","conamini","conantur"],"sourceCode":1}],"possum":[{"tense":"presente","voice":"activa","forms":["possum","potes","potest","possumus","potestis","possunt"],"sourceCode":5},{"tense":"imperfecto","voice":"activa","forms":["poteram","poteras","poterat","poteramus","poteratis","poterant"],"sourceCode":5},{"tense":"futuro","voice":"activa","forms":["potero","poteris","poterit","poterimus","poteritis","poterunt"],"sourceCode":5},{"tense":"perfecto","voice":"activa","forms":["potui","potuisti","potuit","potuimus","potuistis","potuerunt"],"sourceCode":5},{"tense":"pluscuamperfecto","voice":"activa","forms":["potueram","potueras","potuerat","potueramus","potueratis","potuerant"],"sourceCode":5}],"confero":[{"tense":"presente","voice":"activa","forms":["confero","confers","confert","conferimus","confertis","conferunt"],"sourceCode":5},{"tense":"imperfecto","voice":"activa","forms":["conferebam","conferebas","conferebat","conferebamus","conferebatis","conferebant"],"sourceCode":5},{"tense":"futuro","voice":"activa","forms":["conferam","conferes","conferet","conferemus","conferetis","conferent"],"sourceCode":5},{"tense":"perfecto","voice":"activa","forms":["contuli","contulisti","contulit","contulimus","contulistis","contulerunt"],"sourceCode":5},{"tense":"pluscuamperfecto","voice":"activa","forms":["contuleram","contuleras","contulerat","contuleramus","contuleratis","contulerant"],"sourceCode":5}],"loquor":[{"tense":"presente","voice":"deponente","forms":["loquor","loqueris","loquitur","loquimur","loquimini","loquuntur"],"sourceCode":5}],"sequor":[{"tense":"presente","voice":"deponente","forms":["sequor","sequeris","sequitur","sequimur","sequimini","sequuntur"],"sourceCode":5}],"audeo":[{"tense":"perfecto","voice":"semideponente","forms":["ausus sum","ausus es","ausus est","ausi sumus","ausi estis","ausi sunt"],"sourceCode":1,"meaning":"perfecto de indicativo; sujeto masculino, significado activo"}],"redeo":[{"tense":"presente","voice":"activa","forms":["redeo","redis","redit","redimus","reditis","redeunt"],"sourceCode":5},{"tense":"imperfecto","voice":"activa","forms":["redibam","redibas","redibat","redibamus","redibatis","redibant"],"sourceCode":5},{"tense":"futuro","voice":"activa","forms":["redibo","redibis","redibit","redibimus","redibitis","redibunt"],"sourceCode":5},{"tense":"perfecto","voice":"activa","forms":["redii","redisti","rediit","rediimus","redistis","redierunt"],"sourceCode":5},{"tense":"pluscuamperfecto","voice":"activa","forms":["redieram","redieras","redierat","redieramus","redieratis","redierant"],"sourceCode":5}],"transeo":[{"tense":"presente","voice":"activa","forms":["transeo","transis","transit","transimus","transitis","transeunt"],"sourceCode":5},{"tense":"imperfecto","voice":"activa","forms":["transibam","transibas","transibat","transibamus","transibatis","transibant"],"sourceCode":5},{"tense":"futuro","voice":"activa","forms":["transibo","transibis","transibit","transibimus","transibitis","transibunt"],"sourceCode":5},{"tense":"perfecto","voice":"activa","forms":["transii","transisti","transiit","transiimus","transistis","transierunt"],"sourceCode":5},{"tense":"pluscuamperfecto","voice":"activa","forms":["transieram","transieras","transierat","transieramus","transieratis","transierant"],"sourceCode":5}],"proficiscor":[{"tense":"presente","voice":"deponente","forms":["proficiscor","proficisceris","proficiscitur","proficiscimur","proficiscimini","proficiscuntur"],"sourceCode":5},{"tense":"imperfecto","voice":"deponente","forms":["proficiscebar","proficiscebaris","proficiscebatur","proficiscebamur","proficiscebamini","proficiscebantur"],"sourceCode":5},{"tense":"futuro","voice":"deponente","forms":["proficiscar","proficisceris","proficiscetur","proficiscemur","proficiscemini","proficiscentur"],"sourceCode":5}],"nolo":[{"tense":"presente","voice":"activa","forms":["nolo","nonvis","nonvult","nolumus","nonvultis","nolunt"],"sourceCode":5},{"tense":"imperfecto","voice":"activa","forms":["nolebam","nolebas","nolebat","nolebamus","nolebatis","nolebant"],"sourceCode":5},{"tense":"futuro","voice":"activa","forms":["nolam","noles","nolet","nolemus","noletis","nolent"],"sourceCode":5},{"tense":"perfecto","voice":"activa","forms":["nolui","noluisti","noluit","noluimus","noluistis","noluerunt"],"sourceCode":5},{"tense":"pluscuamperfecto","voice":"activa","forms":["nolueram","nolueras","noluerat","nolueramus","nolueratis","noluerant"],"sourceCode":5}],"abeo":[{"tense":"presente","voice":"activa","forms":["abeo","abis","abit","abimus","abitis","abeunt"],"sourceCode":5},{"tense":"imperfecto","voice":"activa","forms":["abibam","abibas","abibat","abibamus","abibatis","abibant"],"sourceCode":5},{"tense":"futuro","voice":"activa","forms":["abibo","abibis","abibit","abibimus","abibitis","abibunt"],"sourceCode":5},{"tense":"perfecto","voice":"activa","forms":["abii","abisti","abiit","abiimus","abistis","abierunt"],"sourceCode":5},{"tense":"pluscuamperfecto","voice":"activa","forms":["abieram","abieras","abierat","abieramus","abieratis","abierant"],"sourceCode":5}],"ineo":[{"tense":"presente","voice":"activa","forms":["ineo","inis","init","inimus","initis","ineunt"],"sourceCode":5},{"tense":"imperfecto","voice":"activa","forms":["inibam","inibas","inibat","inibamus","inibatis","inibant"],"sourceCode":5},{"tense":"futuro","voice":"activa","forms":["inibo","inibis","inibit","inibimus","inibitis","inibunt"],"sourceCode":5},{"tense":"perfecto","voice":"activa","forms":["inii","inisti","iniit","iniimus","inistis","inierunt"],"sourceCode":5},{"tense":"pluscuamperfecto","voice":"activa","forms":["inieram","inieras","inierat","inieramus","inieratis","inierant"],"sourceCode":5}],"pereo":[{"tense":"presente","voice":"activa","forms":["pereo","peris","perit","perimus","peritis","pereunt"],"sourceCode":5},{"tense":"imperfecto","voice":"activa","forms":["peribam","peribas","peribat","peribamus","peribatis","peribant"],"sourceCode":5},{"tense":"futuro","voice":"activa","forms":["peribo","peribis","peribit","peribimus","peribitis","peribunt"],"sourceCode":5},{"tense":"perfecto","voice":"activa","forms":["perii","peristi","periit","periimus","peristis","perierunt"],"sourceCode":5},{"tense":"pluscuamperfecto","voice":"activa","forms":["perieram","perieras","perierat","perieramus","perieratis","perierant"],"sourceCode":5}],"absum":[{"tense":"presente","voice":"activa","forms":["absum","abes","abest","absumus","abestis","absunt"],"sourceCode":5},{"tense":"imperfecto","voice":"activa","forms":["aberam","aberas","aberat","aberamus","aberatis","aberant"],"sourceCode":5},{"tense":"futuro","voice":"activa","forms":["abero","aberis","aberit","aberimus","aberitis","aberunt"],"sourceCode":5},{"tense":"perfecto","voice":"activa","forms":["abfui","abfuisti","abfuit","abfuimus","abfuistis","abfuerunt"],"sourceCode":5},{"tense":"pluscuamperfecto","voice":"activa","forms":["abfueram","abfueras","abfuerat","abfueramus","abfueratis","abfuerant"],"sourceCode":5}],"praesum":[{"tense":"presente","voice":"activa","forms":["praesum","praees","praeest","praesumus","praeestis","praesunt"],"sourceCode":5},{"tense":"imperfecto","voice":"activa","forms":["praeeram","praeeras","praeerat","praeeramus","praeeratis","praeerant"],"sourceCode":5},{"tense":"futuro","voice":"activa","forms":["praeero","praeeris","praeerit","praeerimus","praeeritis","praeerunt"],"sourceCode":5},{"tense":"perfecto","voice":"activa","forms":["praefui","praefuisti","praefuit","praefuimus","praefuistis","praefuerunt"],"sourceCode":5},{"tense":"pluscuamperfecto","voice":"activa","forms":["praefueram","praefueras","praefuerat","praefueramus","praefueratis","praefuerant"],"sourceCode":5}],"amo":[{"tense":"presente","voice":"activa","forms":["amo","amas","amat","amamus","amatis","amant"],"sourceCode":5},{"tense":"imperfecto","voice":"activa","forms":["amabam","amabas","amabat","amabamus","amabatis","amabant"],"sourceCode":5},{"tense":"perfecto","voice":"activa","forms":["amavi","amavisti","amavit","amavimus","amavistis","amaverunt"],"sourceCode":5}],"moneo":[{"tense":"presente","voice":"activa","forms":["moneo","mones","monet","monemus","monetis","monent"],"sourceCode":5},{"tense":"imperfecto","voice":"activa","forms":["monebam","monebas","monebat","monebamus","monebatis","monebant"],"sourceCode":5},{"tense":"perfecto","voice":"activa","forms":["monui","monuisti","monuit","monuimus","monuistis","monuerunt"],"sourceCode":5}],"rego":[{"tense":"presente","voice":"activa","forms":["rego","regis","regit","regimus","regitis","regunt"],"sourceCode":5},{"tense":"imperfecto","voice":"activa","forms":["regebam","regebas","regebat","regebamus","regebatis","regebant"],"sourceCode":5},{"tense":"perfecto","voice":"activa","forms":["rexi","rexisti","rexit","reximus","rexistis","rexerunt"],"sourceCode":5}],"capio":[{"tense":"presente","voice":"activa","forms":["capio","capis","capit","capimus","capitis","capiunt"],"sourceCode":5},{"tense":"imperfecto","voice":"activa","forms":["capiebam","capiebas","capiebat","capiebamus","capiebatis","capiebant"],"sourceCode":5},{"tense":"perfecto","voice":"activa","forms":["cepi","cepisti","cepit","cepimus","cepistis","ceperunt"],"sourceCode":5}],"audio":[{"tense":"presente","voice":"activa","forms":["audio","audis","audit","audimus","auditis","audiunt"],"sourceCode":5},{"tense":"imperfecto","voice":"activa","forms":["audiebam","audiebas","audiebat","audiebamus","audiebatis","audiebant"],"sourceCode":5},{"tense":"perfecto","voice":"activa","forms":["audivi","audivisti","audivit","audivimus","audivistis","audiverunt"],"sourceCode":5}],"accipio":[{"tense":"presente","voice":"activa","forms":["accipio","accipis","accipit","accipimus","accipitis","accipiunt"],"sourceCode":5},{"tense":"imperfecto","voice":"activa","forms":["accipiebam","accipiebas","accipiebat","accipiebamus","accipiebatis","accipiebant"],"sourceCode":5},{"tense":"perfecto","voice":"activa","forms":["accepi","accepisti","accepit","accepimus","accepistis","acceperunt"],"sourceCode":5}],"facio":[{"tense":"presente","voice":"activa","forms":["facio","facis","facit","facimus","facitis","faciunt"],"sourceCode":5},{"tense":"imperfecto","voice":"activa","forms":["faciebam","faciebas","faciebat","faciebamus","faciebatis","faciebant"],"sourceCode":5},{"tense":"perfecto","voice":"activa","forms":["feci","fecisti","fecit","fecimus","fecistis","fecerunt"],"sourceCode":5}],"duco":[{"tense":"presente","voice":"activa","forms":["duco","ducis","ducit","ducimus","ducitis","ducunt"],"sourceCode":5},{"tense":"imperfecto","voice":"activa","forms":["ducebam","ducebas","ducebat","ducebamus","ducebatis","ducebant"],"sourceCode":5},{"tense":"perfecto","voice":"activa","forms":["duxi","duxisti","duxit","duximus","duxistis","duxerunt"],"sourceCode":5}],"careo":[{"tense":"presente","voice":"activa","forms":["careo","cares","caret","caremus","caretis","carent"],"sourceCode":5},{"tense":"imperfecto","voice":"activa","forms":["carebam","carebas","carebat","carebamus","carebatis","carebant"],"sourceCode":5}],"disco":[{"tense":"presente","voice":"activa","forms":["disco","discis","discit","discimus","discitis","discunt"],"sourceCode":5},{"tense":"imperfecto","voice":"activa","forms":["discebam","discebas","discebat","discebamus","discebatis","discebant"],"sourceCode":5}],"complector":[{"tense":"presente","voice":"deponente","forms":["complector","complecteris","complectitur","complectimur","complectimini","complectuntur"],"sourceCode":5}],"intueor":[{"tense":"presente","voice":"deponente","forms":["intueor","intueris","intuetur","intuemur","intuemini","intuentur"],"sourceCode":5}],"laetor":[{"tense":"presente","voice":"deponente","forms":["laetor","laetaris","laetatur","laetamur","laetamini","laetantur"],"sourceCode":5}],"vereor":[{"tense":"presente","voice":"deponente","forms":["vereor","vereris","veretur","veremur","veremini","verentur"],"sourceCode":5}],"gratulor":[{"tense":"presente","voice":"deponente","forms":["gratulor","gratularis","gratulatur","gratulamur","gratulamini","gratulantur"],"sourceCode":5}],"miror":[{"tense":"presente","voice":"deponente","forms":["miror","miraris","miratur","miramur","miramini","mirantur"],"sourceCode":5}],"polliceor":[{"tense":"presente","voice":"deponente","forms":["polliceor","polliceris","pollicetur","pollicemur","pollicemini","pollicentur"],"sourceCode":5}],"patior":[{"tense":"presente","voice":"deponente","forms":["patior","pateris","patitur","patimur","patimini","patiuntur"],"sourceCode":5}]};
-function latinExplicitVerbRows(chosen){
+function latinExplicitVerbRows(chosen,includeSum=false){
  if(currentCourse()!=='latin1')return [];
  const max=Math.max(0,...chosen.map(examUnitNumber).filter(Number.isInteger));
  const entries=new Map(latinSharedBank.vocabulary('latin1',chosen).map(x=>[examKey(x.entry),x.entry]));
+ if(includeSum&&!entries.has('sum')){
+  const sum=latinSharedBank.vocabulary('latin1',['UD1']).find(x=>examKey(x.entry)==='sum');
+  if(sum)entries.set('sum',sum.entry);
+ }
  const labels=['1.ª persona singular','2.ª persona singular','3.ª persona singular',
   '1.ª persona plural','2.ª persona plural','3.ª persona plural'];
  return Object.entries(latinExplicitVerbEvidence).flatMap(([lemma,series])=>{
@@ -2820,7 +2864,7 @@ function latinMorphologyVerbPool(chosen){
    }
   }
  }
- for(const item of latinExplicitVerbRows(chosen)){
+ for(const item of latinExplicitVerbRows(chosen,true)){
   if(!result.some(x=>x.form===item.form&&x.entry===item.entry&&x.tense===item.tense&&x.voice===item.voice))result.push(item);
  }
  // Un lema puede repetirse en varias unidades del vocabulario. No duplicar
@@ -2887,6 +2931,20 @@ function latinPronounPriorities(chosen){
  return latinPronounRows.some(row=>row.unit===unit)?[row=>row.unit===unit]:[];
 }
 function latinMorphologyVerbSelection(pool,count){
+ const selected=latinMorphologyVerbSelectionByTense(pool,count);
+ if(currentCourse()!=='latin1'||!selected.length||selected.some(isLatinSumForm))return selected;
+ const used=new Set(selected.map(item=>normLex(item.form)));
+ const sum=pool.filter(item=>isLatinSumForm(item)&&!used.has(normLex(item.form)));
+ if(!sum.length)return selected;
+ const active=selected.filter(item=>item.voice==='activa');
+ const replaced=active.find(item=>sum.some(candidate=>candidate.tense===item.tense))||
+  active[0]||selected.at(-1);
+ const sameTense=sum.filter(item=>item.tense===replaced.tense);
+ selected[selected.indexOf(replaced)]=sample(sameTense.length?sameTense:sum,1)[0];
+ return selected;
+}
+function isLatinSumForm(item){return examKey(item?.entry)==='sum'}
+function latinMorphologyVerbSelectionByTense(pool,count){
  const max=Math.max(0,...selectedUnits().map(examUnitNumber).filter(Number.isInteger));
  const tense=label=>item=>item.tense===label+' de indicativo';
  const activeTense=label=>item=>item.voice==='activa'&&tense(label)(item);
@@ -2928,7 +2986,7 @@ function latinMorphologyVerbSelection(pool,count){
 }
 function latinMorphologyVerbRow(item,chosen){
  return '<tr><td><i'+examAcademicAttrs(item)+'>'+esc(latinExamSurface(item.form,item.entry))+'</i>'+
-  latinMorphologyEnunciationHtml({...item,category:'verbs'},chosen)+'</td><td></td><td></td><td></td></tr>';
+  examFormEnunciationMarkup(latinMorphologyEnunciationHtml({...item,category:'verbs'},chosen))+'</td><td></td><td></td><td></td></tr>';
 }
 function latinMorphologyVerbSolution(item){
  return item.form+' — '+item.person+', '+item.tense+', voz '+item.voice+'; '+item.entry;
@@ -2965,7 +3023,7 @@ function generateLatinMorphologyReference(){
  const last=examQuestionEnabled('forms')?question('forms',++n,t('Analiza morfológicamente las siguientes palabras (1 p.).','Analitza morfològicament les paraules següents (1 p.).'))+
   words.map((x,i)=>'<p class="exam-item reference-analysis-item" data-analysis-slot="'+i+'"><span class="exam-letter">'+String.fromCharCode(97+i)+'.</span> <i'+examAcademicAttrs(x)+'>'+
   esc(latinExamSurface(x.form,x.entry))+'</i>'+
-  latinMorphologyEnunciationHtml(x,chosen)+
+  examFormEnunciationMarkup(latinMorphologyEnunciationHtml(x,chosen))+
   ': <span class="reference-answer-line"></span></p>').join(''):'';
  const problems=[];
  if(second&&verbItems.length<cfg.verbs)problems.push('Formas verbales: '+verbItems.length+' de '+cfg.verbs);
@@ -3048,15 +3106,25 @@ function latinExamNominals(chosen){
 // Los lemas y sintagmas de los paradigmas van en cursiva; las marcas
 // metalingüísticas de conjugación o género permanecen en redonda.
 // Las etiquetas explícitas preservan el formato en Word y al imprimir.
+const latinGenderNote=/\(\s*([mfn]\.?(?:\s+(?:(?:o|y)\s+[mfn]\.?|en\s+pl\.?))?)\s*\)/giu;
+function latinGenderMarkup(value,italic=false){
+ const render=text=>!text?'':italic?'<i>'+esc(text)+'</i>':esc(text);
+ let html='',offset=0;
+ for(const match of value.matchAll(latinGenderNote)){
+  const segment=value.slice(offset,match.index),lexical=segment.trimEnd();
+  html+=render(lexical)+esc(segment.slice(lexical.length))+'<span class="exam-paradigm-indicator">'+esc(match[0])+'</span>';
+  offset=match.index+match[0].length;
+ }
+ return html+render(value.slice(offset));
+}
 function examParadigmHeading(value,kind){
  const raw=String(value||'').trim();
- const indicator=kind==='conjugation'
-  ?/(?:\s*\(\s*(?:[1-4]\s*\.?\s*[ªº](?:\s*conj(?:ugación|ugació|\.)?)?|mx\.?|irr\.?)\s*\)|,\s*(?:[1-4]\s*\.?\s*[ªº]|mx\.?|irr\.?))$/i
-  :/\s*(\(\s*[mfn]\.?\s*\))$/i;
+ if(kind!=='conjugation')return latinGenderMarkup(raw,true);
+ const indicator=/(?:\s*\(\s*(?:[1-4]\s*\.?\s*[ªº](?:\s*conj(?:ugación|ugació|\.)?)?|mx\.?|irr\.?)\s*\)|,\s*(?:[1-4]\s*\.?\s*[ªº]|mx\.?|irr\.?))$/i;
  const match=raw.match(indicator),lemma=match?raw.slice(0,match.index).trim():raw;
  // La conjugación o el género son metadatos gramaticales: nunca cursiva.
- const indicatorText=match?(kind==='conjugation'?match[0].trim():match[1]):'';
- const separator=kind==='conjugation'&&indicatorText.startsWith(',')?'':' ';
+ const indicatorText=match?match[0].trim():'';
+ const separator=indicatorText.startsWith(',')?'':' ';
  return '<i>'+esc(lemma)+'</i>'+(match?separator+'<span class="exam-paradigm-indicator">'+esc(indicatorText)+'</span>':'');
 }
 function latinDisplayEnunciation(entry){
@@ -3088,9 +3156,10 @@ function latinMorphologyEnunciationHtml(item,chosen){
  if(item.category!=='verbs'){
   // El género es una etiqueta metalingüística, no parte flexionable del lema:
   // igual que la conjugación, se imprime en redonda y dentro de un solo paréntesis.
-  const gender=enunciation.match(/^(.*?)\s*\(\s*([mfn]\.?)\s*\)$/i);
-  return gender?' (<i>'+esc(gender[1].trim())+'</i>, '+esc(gender[2])+')':
-   ' (<i>'+esc(enunciation)+'</i>)';
+  const gender=[...enunciation.matchAll(latinGenderNote)].at(-1);
+  return gender&&gender.index+gender[0].length===enunciation.length?
+   ' (<i>'+esc(enunciation.slice(0,gender.index).trim())+'</i>, '+esc(gender[1])+')':
+   ' ('+latinGenderMarkup(enunciation,true)+')';
  }
  const match=enunciation.match(/^(.*?)\s*(?:\(\s*([1-4]ª|mx\.|irr\.)\s*\)|,\s*([1-4]ª|mx\.|irr\.))$/i);
  const forms=match?match[1].trim():enunciation;
@@ -4129,7 +4198,7 @@ function generateCore(){
  const forms=stickyExamRows('forms',()=>examQuotaPick(latinExamFormCandidates(chosen),formsCount,()=>latinExamForms(chosen,formsCount)));
  if(examQuestionEnabled('forms'))add('forms',t('Analiza morfológicamente las siguientes formas.','Analitza morfològicament les formes següents.'),
   forms.length?'<ol class="task" type="a">'+forms.map((x,i)=>'<li data-analysis-slot="'+i+'"><i'+examAcademicAttrs(x)+'>'+esc(x.form)+'</i>'+
-   latinMorphologyEnunciationHtml(x,chosen)+
+   examFormEnunciationMarkup(latinMorphologyEnunciationHtml(x,chosen))+
    ': <span class="reference-answer-line"></span></li>').join('')+'</ol>':missing('No hay formas variables verificadas para estas unidades.'),
   '<ol>'+forms.map(x=>'<li>'+esc(x.form)+' — '+esc(x.answer)+'</li>').join('')+'</ol>');
  if(course==='latin1'&&examQuestionEnabled('pronouns')){
@@ -4334,7 +4403,8 @@ function wordInline(node,b=false,i=false,u=false){
  if(node.nodeType!==1)return '';
  const tag=node.tagName.toLowerCase();
  if(tag==='br')return '<w:r><w:br/></w:r>';
- const bold=b||['b','strong','th'].includes(tag),italic=i||['em','i'].includes(tag);
+ const bold=b||['b','strong','th'].includes(tag);
+ const italic=!node.classList.contains('exam-paradigm-indicator')&&(i||['em','i'].includes(tag));
  return [...node.childNodes].map(n=>wordInline(n,bold,italic,u||tag==='u')).join('');
 }
 function wordPara(node,style='',number=''){
@@ -5958,6 +6028,11 @@ function greekNominalEnunciation(item){
  if(!noun)return lemma;
  return lemma.replace(/(,\s*[–−—-]?\s*(?:ου|ης|ας|ᾶς))\s*\((?:ὁ|ἡ|τό|τὸ)\)\s*$/u,'$1');
 }
+function greekAnalysisEnunciation(item){
+ const lemma=item.lemma||(item.lemmas||[]).filter(x=>typeof x==='string'&&x.trim())
+  .map(x=>greekNominalEnunciation({...item,lemmas:[x]})).join(' / ');
+ return lemma?' ('+esc(lemma)+')':'';
+}
 function greekSyntagmEnunciation(item,modifier=null){
  const noun=greekNominalEnunciation(item)||greekLemma(item.table?.rows?.[0]?.[1]||'').entry;
  if(greekLimit()<3)return noun;
@@ -6075,7 +6150,7 @@ function generateGreekMorphologyFixed(){
  const first=examQuestionEnabled('decl')?question('decl',++n,morphSyntagmHeading(cfg,va)+' (1 p.).')+morphSyntagmRows(cfg,true):'';
  const second=examQuestionEnabled('verb')?question('verb',++n,t('Analiza las siguientes formas verbales (1 p.).','Analitza les formes verbals següents (1 p.).'))+
   '<table class="exam-paradigm reference-morph-table reference-verb-table"><thead><tr><th>Forma verbal</th><th>Persona y número</th><th>Tiempo</th><th>Voz</th></tr></thead><tbody>'+
-  verbs.map(x=>'<tr><td><i>'+esc(x.prompt)+'</i> ('+esc(x.lemma)+')</td><td></td><td></td><td></td></tr>').join('')+'</tbody></table>':'';
+  verbs.map(x=>'<tr><td><i>'+esc(x.prompt)+'</i>'+examFormEnunciationMarkup(' ('+esc(x.lemma)+')')+'</td><td></td><td></td><td></td></tr>').join('')+'</tbody></table>':'';
  let pronounSection='';
  if(pronPool.length){
   pronounSection=question('pronouns',++n,t('Analiza los pronombres: tipo, caso, género y número (1 p.).','Analitza els pronoms: tipus, cas, gènere i nombre (1 p.).'))+
@@ -6083,7 +6158,7 @@ function generateGreekMorphologyFixed(){
    pronouns.map(x=>'<tr data-corpus-id="'+x.id+'"><td><i>'+esc(x.prompt)+'</i></td><td></td><td></td><td></td><td></td></tr>').join('')+'</tbody></table>';
  }
  const last=examQuestionEnabled('forms')?question('forms',++n,t('Analiza morfológicamente las siguientes palabras (1 p.).','Analitza morfològicament les paraules següents (1 p.).'))+
-  words.map((x,i)=>'<p class="exam-item reference-analysis-item" data-analysis-slot="'+i+'" data-corpus-id="'+x.id+'"><span class="exam-letter">'+String.fromCharCode(97+i)+'.</span> <i'+examAcademicAttrs(x)+'>'+esc(x.prompt)+'</i>'+(Array.isArray(x.lemmas)&&x.lemmas.length?' ('+esc(x.lemmas.filter(Boolean).map(lemma=>greekNominalEnunciation({...x,lemmas:[lemma]})).join(' / '))+')':'')+': <span class="reference-answer-line"></span></p>').join(''):'';
+  words.map((x,i)=>'<p class="exam-item reference-analysis-item" data-analysis-slot="'+i+'" data-corpus-id="'+x.id+'"><span class="exam-letter">'+String.fromCharCode(97+i)+'.</span> <i'+examAcademicAttrs(x)+'>'+esc(x.prompt)+'</i>'+examFormEnunciationMarkup(greekAnalysisEnunciation(x))+': <span class="reference-answer-line"></span></p>').join(''):'';
  const problems=[];
  if(second&&verbs.length<cfg.verbs)problems.push('Verbos: '+verbs.length+' de '+cfg.verbs);
  if(last&&words.length<cfg.words)problems.push('Palabras variables: '+words.length+' de '+cfg.words);
@@ -6377,12 +6452,10 @@ function generateGreekExamCore(){
   else if(kind==='pronouns')sections.push('<table class="exam-pronouns" data-col-widths="1500,3500,3500"><thead><tr><th>Forma</th><th>'+($('lang').value==='va'?'Cas, gènere, nombre':'Caso, género, número')+'</th><th>'+($('lang').value==='va'?'Tipus de pronom':'Tipo de pronombre')+'</th></tr></thead><tbody>'+items.map(x=>'<tr data-corpus-id="'+x.id+'"><td>'+esc(x.prompt)+'</td><td></td><td></td></tr>').join('')+'</tbody></table>');
   else if(kind==='etymology')sections.push('<p class="exam-etymology">'+items.map((x,j)=>'<span data-corpus-id="'+x.id+'"><span class="exam-letter">'+String.fromCharCode(97+j)+'.</span> '+esc(x.prompt)+':</span>').join('')+'</p>');
   else sections.push(items.map((x,j)=>{
-   const enunciation=(x.lemmas||[]).filter(lemma=>typeof lemma==='string'&&lemma.trim())
-    .map(lemma=>greekNominalEnunciation({...x,lemmas:[lemma]})).join(' / ');
    // El enunciado no se incluye en la zona editable de la forma.
    return '<p class="exam-item exam-form" data-corpus-id="'+x.id+'"><span class="exam-letter">'+String.fromCharCode(97+j)+'.</span> '+
     '<span data-greek-form-surface="1"'+examAcademicAttrs(x)+'>'+esc(x.prompt)+'</span>'+
-    (enunciation?'<span class="exam-form-enunciation" contenteditable="false"> ('+esc(enunciation)+')</span>':'')+':</p>';
+    examFormEnunciationMarkup(greekAnalysisEnunciation(x))+':</p>';
   }).join(''));
   if(items.length)answers.push('<h3 data-greek-kind="'+kind+'">'+esc(title)+'</h3>'+items.map(x=>'<p><b>'+esc(x.prompt)+'</b> — '+esc(x.answer)+'</p>').join(''));
  }
@@ -6568,7 +6641,7 @@ function resizeOnlyExamAnalysisCore(){
    latinExamFormCandidates(chosen),count,()=>latinExamForms(chosen,count)));
   const lines=forms.length?'<ol class="task" type="a">'+forms.map((item,i)=>
    '<li data-analysis-slot="'+i+'"><i'+examAcademicAttrs(item)+'>'+esc(item.form)+'</i>'+
-   latinMorphologyEnunciationHtml(item,chosen)+
+   examFormEnunciationMarkup(latinMorphologyEnunciationHtml(item,chosen))+
    ': <span class="reference-answer-line"></span></li>').join('')+'</ol>':
    '<p class="small no-print">No hay formas variables verificadas para estas unidades.</p>';
   const stage=document.createElement('template');
@@ -7262,9 +7335,10 @@ function regenerateLatinMorphologyVerbCore(index){
   const previous=cached?.[i];
   return previous&&formKey(previous)===form?previous:null;
  });
+ const requireSum=currentCourse()==='latin1'&&!current.some((item,i)=>i!==index&&isLatinSumForm(item));
  const groups=new Map();
  for(const item of pool){
-  if(used.has(formKey(item)))continue;
+  if(used.has(formKey(item))||requireSum&&!isLatinSumForm(item))continue;
   if(!groups.has(item.tense))groups.set(item.tense,[]);
   groups.get(item.tense).push(item);
  }
@@ -8705,7 +8779,8 @@ window.ExaminaMorphology={lookup,stats,importText};
   const lines=event.target.value.split(/\r?\n/u);
   slots.forEach((node,i)=>{
    if(lines[i]===undefined)return;
-   node.textContent=lines[i].trim();
+   if(currentCourse()==='greek1')node.textContent=lines[i].trim();
+   else node.innerHTML=latinGenderMarkup(lines[i].trim());
    const link=examEditorLinks.get(node);
    if(link)link.input.value=node.textContent;
   });

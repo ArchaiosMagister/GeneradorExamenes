@@ -36,17 +36,27 @@ async function check(browser,file){
     select(unit);
     const pool=latinMorphologyVerbPool(selectedUnits());
     const initial=examSelectionCache.get(key());
-    const index=unit==='UD4'?initial.findIndex(item=>item.tense==='pluscuamperfecto de indicativo'):0;
+    if(!initial.some(isLatinSumForm))failures.push(unit+': el sorteo omitió sum');
+    for(const count of [1,2,3,10]){
+     const selected=latinMorphologyVerbSelection(pool,count);
+     if(selected.length!==count||!selected.some(isLatinSumForm))
+      failures.push(unit+': falta sum en tabla de '+count+' filas');
+    }
+    const index=unit==='UD4'?initial.findIndex(item=>item.tense==='pluscuamperfecto de indicativo'):
+     initial.findIndex(isLatinSumForm);
     if(index<0||!atButton(index))return {failures:[unit+': falta fila inicial'],clicks,stages};
     for(let turn=0;turn<5;turn++){
      const before=examSelectionCache.get(key()),rows=tableRows(),solutions=answers();
      const previous=surface(rows[index]);
      const used=new Set(rows.map(row=>normLex(surface(row))));
-     const alternatives=pool.filter(item=>!used.has(normLex(latinExamSurface(item.form,item.entry))));
+     const requireSum=!before.some((item,i)=>i!==index&&isLatinSumForm(item));
+     const alternatives=pool.filter(item=>(!requireSum||isLatinSumForm(item))&&
+      !used.has(normLex(latinExamSurface(item.form,item.entry))));
      const freshTenses=alternatives.filter(item=>item.tense!==before[index].tense);
      atButton(index).click();
      clicks++;
      const after=examSelectionCache.get(key());
+     if(!after.some(isLatinSumForm))failures.push(unit+': la regeneración quitó la última forma de sum');
      const newRows=tableRows(),newAnswers=answers(),next=after[index];
      if(previous===surface(newRows[index])||!alternatives.includes(pool.find(item=>
       item.form===next.form&&item.entry===next.entry&&item.tense===next.tense&&item.voice===next.voice)))

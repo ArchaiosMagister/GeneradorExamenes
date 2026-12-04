@@ -128,9 +128,9 @@ async function checkLex(page,course='latin1'){
  }
  return checked;
 }
-async function checkLatinManualEnunciations(page,course){
- await configure(page,course,course==='latin4'?'tablas':'morf','UD7');
- for(const kind of course==='latin4'?['forms']:['verb','forms']){
+async function checkLatinManualEnunciations(page,course,model){
+ await configure(page,course,model,'UD7');
+ for(const kind of model==='morf'?['verb','forms']:['forms']){
   const panel=page.locator('#examQuestionMenus [data-question="'+kind+'"]');
   await panel.evaluate(el=>el.open=true);
   const input=panel.locator('.question-editor input[data-exam-editor-link]').first();
@@ -160,15 +160,67 @@ async function checkLatinManualEnunciations(page,course){
   assert.equal(await lemma.textContent(),candidate.expected,course+'/'+kind+': enunciado manual');
   await input.fill('forma_desconocida_123');
   assert.equal(await lemma.textContent(),'',course+'/'+kind+': lema obsoleto');
-  await target.evaluate((node,value)=>{
-   node.textContent=value;
-   node.dispatchEvent(new InputEvent('input',{bubbles:true}));
-  },candidate.form);
+  await target.focus();
+  await target.evaluate(node=>{
+   const selection=window.getSelection(),range=document.createRange();
+   range.selectNodeContents(node);selection.removeAllRanges();selection.addRange(range);
+  });
+  await page.keyboard.insertText(candidate.form);
   assert.equal(await input.inputValue(),candidate.form);
   assert.equal(await lemma.textContent(),candidate.expected,course+'/'+kind+': enunciado desde vista previa');
   if(kind==='forms')assert((await target.evaluate(node=>node.parentElement.textContent)).includes(':'),
    course+': edición eliminó los dos puntos');
  }
+}
+async function checkManualLookupOutsideSelection(page){
+ await configure(page,'latin1','tablas','UD1');
+ await page.waitForFunction(()=>window.ExaminaOfflineLemmatizer.currentData());
+ const form=page.locator('#paper [data-analysis-slot] > i').first();
+ const link=await form.getAttribute('data-exam-editor-link');
+ const input=page.locator('input[data-exam-editor-link="'+link+'"]');
+ await input.evaluate(node=>node.closest('details').open=true);
+ assert.equal(await page.evaluate(()=>manualMorphEnunciations('forms').has('regem')),false);
+ await input.fill('regem');
+ assert.equal(await form.locator('xpath=following-sibling::*[1]').textContent(),' (rex, regis, m.)');
+ const styles=await page.evaluate(()=>{
+  const heading=document.createElement('th');
+  heading.innerHTML=examParadigmHeading('civis, –is (m. o f.)','declension');
+  const indicator=heading.querySelector('.exam-paradigm-indicator');
+  const slot=document.querySelector('#paper [data-analysis-slot]');
+  return {gender:indicator?.textContent,nested:!!indicator?.closest('i'),
+   word:wordInline(heading),analysis:wordInline(slot)};
+ });
+ assert.equal(styles.gender,'(m. o f.)');
+ assert.equal(styles.nested,false);
+ assert.match(styles.word,/<w:rPr><w:b\/><\/w:rPr><w:t xml:space="preserve">\(m\. o f\.\)<\/w:t>/);
+ assert.match(styles.analysis,/<w:r><w:t xml:space="preserve">, m\.\)<\/w:t>/);
+}
+async function checkGreekManualEnunciations(page,model){
+ await configure(page,'greek1',model,'UD7');
+ const target=page.locator('#paper [data-greek-form-surface],#paper [data-analysis-slot] > i').first();
+ const link=await target.getAttribute('data-exam-editor-link');
+ const input=page.locator('input[data-exam-editor-link="'+link+'"]');
+ await input.evaluate(node=>node.closest('details').open=true);
+ const candidates=await target.evaluate(node=>{
+  const index=manualMorphEnunciations('forms');
+  return [...index].filter(([key,values])=>key!==manualMorphFormKey(node.textContent,true)&&
+   values.size===1&&[...values][0]).slice(0,2).map(([key,values])=>{
+    const span=document.createElement('span');span.innerHTML=[...values][0];
+    return {key,expected:span.textContent};
+   });
+ });
+ assert.equal(candidates.length,2);
+ const lemma=target.locator('xpath=following-sibling::*[1]');
+ await input.fill(candidates[0].key);
+ assert.equal(await lemma.textContent(),candidates[0].expected);
+ await target.focus();
+ await target.evaluate(node=>{
+  const selection=window.getSelection(),range=document.createRange();
+  range.selectNodeContents(node);selection.removeAllRanges();selection.addRange(range);
+ });
+ await page.keyboard.insertText(candidates[1].key);
+ assert.equal(await input.inputValue(),candidates[1].key);
+ assert.equal(await lemma.textContent(),candidates[1].expected);
 }
 async function checkFile(browser,filename){
  const context=await browser.newContext({viewport:{width:1400,height:960},acceptDownloads:true});
@@ -194,8 +246,10 @@ async function checkFile(browser,filename){
   }
  }
  assert(checked>=18,filename+': cobertura insuficiente de editores: '+checked);
- await checkLatinManualEnunciations(page,'latin1');
- await checkLatinManualEnunciations(page,'latin4');
+ for(const model of ['tablas','morf','mixto'])await checkLatinManualEnunciations(page,'latin1',model);
+ await checkLatinManualEnunciations(page,'latin4','tablas');
+ await checkManualLookupOutsideSelection(page);
+ for(const model of ['complete','morphology'])await checkGreekManualEnunciations(page,model);
  // Las tablas de pronombres usan diez filas cuando hay repertorio suficiente.
  await configure(page,'latin1','morf','UD7');
  const latinPronouns=await page.locator('#paper .exam-pronouns tbody tr').count();
