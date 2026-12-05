@@ -66,6 +66,7 @@ const browserTimings=[
  ['test-phase-one.cjs',1],
  ['test-phase-six.cjs',7],
  ['test-phase-three-integration.cjs',11],
+ ['test-phase-two-fields.cjs',25],
  ['test-phonetic-filter-isolation.cjs',4],
  ['test-preview.cjs',34],
  ['test-question-part-regeneration.cjs',5],
