@@ -745,6 +745,8 @@ UD2;amicus, -i"></textarea><div class="buttons"><button type="button" class="sec
 puella"></textarea><p class="hint">Esta lista complementa la detección automática. Revisa siempre el vocabulario antes de imprimir.</p></div></div></details><div class="field" id="examReselect" hidden><button id="generate" type="button" class="secondary" aria-describedby="examReselectHint">Sortear otras preguntas</button><p class="hint" id="examReselectHint">Sustituye las preguntas del banco. Puedes recuperar el examen anterior desde Borradores.</p></div><details id="group-export" class="settings-group" open><summary>Descargar e imprimir</summary><div class="settings-group-body"><div class="buttons"><button class="secondary" id="docx" type="button">Descargar Word (.docx)</button><button class="secondary" id="print" data-i18n="print">Imprimir / PDF</button></div></div></details><details id="group-drafts" class="settings-group"><summary>Borradores del examen</summary><div class="settings-group-body"><div class="buttons"><button class="secondary" id="saveDraft" type="button">Guardar borrador</button><button class="secondary" id="restoreDraft" type="button">Recuperar borrador</button><button class="secondary" id="downloadDraft" type="button">Exportar borrador (.json)</button><button class="secondary" id="loadDraft" type="button">Importar borrador (.json)</button><input type="file" id="draftFile" accept=".json,application/json" hidden></div><p class="hint" id="draftStatus" role="status" aria-live="polite">Los borradores guardan las modificaciones manuales del examen. Recuperarlos no modifica los bancos de vocabulario.</p></div></details><h3 class="settings-section-caption">Bancos y herramientas</h3><details id="group-culture" class="settings-group"><summary>Cultura clásica</summary><div class="settings-group-body"><div class="field"><h2 data-i18n="culture">Cultura clásica</h2><p class="hint" id="cultureHint">Solo Latín de 4.º ESO. Banco de preguntas por las ocho unidades de Cultura de Latín 4.º; puedes añadir más preguntas.</p><label for="cultureType">Tipo de pregunta</label><select id="cultureType"><option value="all">Todos / Tots</option><option value="short">Respuesta breve / Resposta breu</option><option value="essay">Desarrollo / Desenvolupament</option><option value="tf">Verdadero/falso / Vertader/fals</option><option value="mc">Elección múltiple / Elecció múltiple</option></select><label for="newCulture">Añadir cultura (unidad;tipo;pregunta;respuesta;opciones separadas por |)</label><textarea id="newCulture" rows="4" placeholder="UD1;short;¿Quién era Júpiter?;El dios principal del panteón romano.
 UD1;mc;¿Qué lengua se hablaba en Roma?;B;Griego|Latín|Etrusco"></textarea><button type="button" class="secondary" id="importCulture">Importar preguntas de cultura</button><p class="hint" id="cultureStatus"></p></div></div></details><details id="group-import" class="settings-group"><summary>Importación y copias de datos</summary><div class="settings-group-body"><div class="field"><label for="newvocab">Añadir vocabulario al curso seleccionado (CSV: unidad;enunciado;significado)</label><textarea id="newvocab" rows="4" placeholder="UD13;puella, -ae;muchacha"></textarea><div class="buttons"><button class="secondary" id="importVocab" type="button">Importar léxico</button><button class="secondary" id="exportData" type="button">Copia de datos (.json)</button><button class="secondary" id="importData" type="button">Restaurar copia</button><input type="file" id="restoreFile" accept=".json" hidden></div><p class="hint" id="dataStatus"></p></div></div></details><details id="group-morph" class="settings-group"><summary>Herramientas morfológicas</summary><div class="settings-group-body"><div class="field" id="morphWorkbench"><div class="buttons"><button type="button" id="auditMorph" class="secondary">Auditar vocabulario de las unidades elegidas</button><button type="button" id="runMorphTests" class="secondary">Ejecutar pruebas morfológicas</button></div><div id="morphAudit" aria-live="polite"></div><h2>Laboratorio morfológico · offline</h2><label for="morphEntry">Lema del banco (o escribe un enunciado)</label><input id="morphEntry" list="morphEntries" placeholder="rex, regis (m.)"><datalist id="morphEntries"></datalist><div class="buttons"><button type="button" id="morphAnalyze" class="secondary">Generar paradigma</button><button type="button" id="morphCsv" class="secondary">Exportar tabla CSV</button></div><p class="hint">Paradigmas latinos generados por reglas internas conservadoras, con pruebas de regresión puntuales. Los lemas no reconocidos se bloquean; no se inventan formas. Griego ático: flexión limitada a paradigmas explícitos. Corpus externos pendientes.</p><div id="morphResult" aria-live="polite"></div></div></div></details></aside></main><footer class="footer">Prototipo local: no requiere conexión ni envía datos a ningún servidor. Revisa los lemas, las formas y las traducciones antes de utilizar cualquier examen en una evaluación real. <a href="https://github.com/ArchaiosMagister/GeneradorExamenes/blob/main/docs/lematizacion-lectores.md" target="_blank" rel="noopener noreferrer">Fuentes y licencias de lematización</a> (Collatinus, Eulexis, UniMorph y Wikcionario).</footer><script src="culture-lat4.js"></script><script src="lexicon-valenciano.js"></script><script src="required-latin-units.js"></script><script>const examQuestionChoiceState=Object.create(null);
 const examSelectionCache=new Map();
+const examActivationCountIds=['count-decl','count-verb','count-forms','count-greek-forms','count-lex','count-sent',
+ 'morphOffer','morphDecline','morphVerbs','morphWords'];
 const examOmittedSections=new Map();
 let examOmittedScope='',examActivationDepth=0;
 const examQuotaKinds=['nouns','adjectives','verbs','pronouns'];
@@ -8586,8 +8588,6 @@ loadTeacherLatinLexBanks();
 /* Integridad editorial: la inclusión de una pregunta no equivale a sortear
  * otra vez el examen. El generador determina estructura y elegibilidad;
  * las secciones conservadas se identifican por tipo, no por número visible. */
-const examActivationCountIds=['count-decl','count-verb','count-forms','count-greek-forms','count-lex','count-sent',
- 'morphOffer','morphDecline','morphVerbs','morphWords'];
 function examActivationScope(){
  const fields=[...examActivationCountIds,'lex-prefix','lex-parity','lex-from','lex-to',
   'lex-phenomenon','cultureType','greekSentenceTask'];
@@ -8693,7 +8693,8 @@ function restoreExamOmittedSections(saved,clean){
  }
 }
 function examActivationReplace(fresh,prior){
- const saved=examActivationCopy(prior);
+ if(fresh.nodes[0]===prior.nodes[0])return;
+ const saved=prior;
  const marker=node=>node.matches('.greek-choice-option,.lex-subquestion')?
   node.querySelector('.greek-choice-subquestion .exam-letter,:scope > .exam-letter'):
   node.querySelector('.exam-q-number');
@@ -8707,6 +8708,12 @@ function examActivationReplace(fresh,prior){
 function syncExamActivationEditors(){
  if(currentCourse()==='greek1'&&$('model').value==='complete'){
   restoreGreekCompleteSelection();
+  if(window.greekLastExam&&greekExamState){
+   const items=Object.entries(greekExamState.ids).flatMap(([kind,ids])=>greekChoicePool(kind).filter(item=>ids.includes(item.id)));
+   window.greekLastExam.ids=items.map(item=>item.id);
+   window.greekLastExam.covered=[...new Set(items.flatMap(item=>item.contentUnits||[]))];
+   window.greekLastExam.missing=greekMarkedUnits().map(examUnitNumber).filter(unit=>!window.greekLastExam.covered.includes(unit));
+  }
   greekExamControls();
   window.ExaminaGreekChoiceGroups?.ensureMenu?.();
  }else refreshManualMorphWords();
@@ -8736,6 +8743,7 @@ function updateExamActivation(render=generate,{preserveHeader=true,changedKind=n
   const scope=examActivationScope();
   if(examOmittedScope!==scope){examOmittedScope=scope;examOmittedSections.clear()}
   const previous=examActivationParts(original);
+  const rollback=original.cloneNode(true);
   const oldHeader=original.querySelector(':scope > .exam-header');
   // Pronombres se cacheaban como [] cuando la pregunta estaba omitida.
   if(examQuestionEnabled('pronouns')){
@@ -8752,8 +8760,9 @@ function updateExamActivation(render=generate,{preserveHeader=true,changedKind=n
    const next=examActivationParts(fresh);
    for(const [key,part] of previous)
     if(!changed(key)&&!next.has(key)&&key!=='exam:lex')examOmittedSections.set(key,examActivationCopy(part));
+   const lexKeys=parts=>[...parts.keys()].filter(key=>key.startsWith('lex:')).join('|');
    for(const [key,part] of next){
-    if(key==='exam:lex'||key.startsWith('lex:')||changed(key))continue;
+    if(key.startsWith('lex:')||changed(key)||(key==='exam:lex'&&lexKeys(previous)!==lexKeys(next)))continue;
     const prior=previous.get(key)||examOmittedSections.get(key);
     if(prior)examActivationReplace(part,prior);
     examOmittedSections.delete(key);
@@ -8764,11 +8773,15 @@ function updateExamActivation(render=generate,{preserveHeader=true,changedKind=n
     if(prior)examActivationReplace(part,prior);
     examOmittedSections.delete(key);
    }
-   if(oldHeader&&preserveHeader){const header=fresh.querySelector(':scope > .exam-header');if(header)header.replaceWith(oldHeader.cloneNode(true))}
+   if(oldHeader&&preserveHeader){const header=fresh.querySelector(':scope > .exam-header');if(header)header.replaceWith(oldHeader)}
+   // Reusar la hoja y los nodos de las preguntas no afectadas, también sus
+   // referencias internas, para no invalidar otros editores ni sus datos.
+   original.replaceChildren(...fresh.childNodes);
+   paper.replaceChildren(original);
    syncExamActivationEditors();
    return true;
   }catch(error){
-   paper.replaceChildren(original);syncExamActivationEditors();throw error;
+   paper.replaceChildren(rollback);syncExamActivationEditors();throw error;
   }finally{examActivationDepth--}
  });
 }
@@ -8833,7 +8846,7 @@ function updateExamActivation(render=generate,{preserveHeader=true,changedKind=n
   number.addEventListener('change',()=>{
    if(!original)return;
    const wanted=Number(number.value),min=Number(original.min||1),max=Number(original.max||30);
-   if(!Number.isInteger(wanted)||wanted<min||wanted>max){number.value=original.value;return}
+   if(!Number.isInteger(wanted)||wanted<min||wanted>max||(original.options&&![...original.options].some(option=>option.value===number.value&&!option.disabled))){number.value=original.value;return}
    window.ExaminaSavePreviousExam?.();
    original.value=number.value;
    const change=()=>original.dispatchEvent(new Event('change',{bubbles:true}));

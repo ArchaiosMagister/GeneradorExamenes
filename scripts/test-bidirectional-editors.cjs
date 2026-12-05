@@ -350,10 +350,12 @@ async function checkFile(browser,filename){
   const field=page.locator('#examQuestionMenus input[data-exam-editor-key="'+key+'"]');
   await page.locator('#examQuestionMenus [data-question="forms"]').evaluate(node=>node.open=true);
   await field.fill(marker);
+  await word.evaluate(node=>window.examinaPhase1PreservedNode=node);
   const toggle=page.locator('#examQuestionMenus [data-question="verb"] > summary input');
   const was=await toggle.isChecked();
   await toggle.setChecked(!was);
   assert.equal(await word.textContent(),marker,course+'/'+model+': activar/desactivar verbo alteró análisis');
+  assert(await word.evaluate(node=>node===window.examinaPhase1PreservedNode),course+'/'+model+': sustituyó un nodo ajeno a la activación');
   await toggle.setChecked(was);
   assert.equal(await word.textContent(),marker,course+'/'+model+': reactivar verbo alteró análisis');
   await formToggle.uncheck();
