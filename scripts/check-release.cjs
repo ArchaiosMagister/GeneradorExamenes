@@ -23,6 +23,7 @@ const browserTests=[
  'test-export-workspace.cjs',
  'test-final-export-preflight.cjs',
  'test-greek-academic-expansion.cjs',
+ 'test-greek1-sentence-integration.cjs',
  'test-greek-all-unit-form-quotas.cjs',
  'test-greek-choice-audit.cjs',
  'test-greek-choice-bullets-spacing.cjs',

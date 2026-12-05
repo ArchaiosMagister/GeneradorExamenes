@@ -255,7 +255,7 @@ const server=http.createServer(async(req,res)=>{
    const keys=await caches.keys();
    const storage=await caches.open(keys.find(k=>k.startsWith('examina-pwa-')));
    const paths=['index.html','offline.html','pwa.js','exam-selection-summary.js','exam-scoring.js','unified-backup.js','offline-lemmas.js','verification-review.js',
-    'data/latin4-sentences.json','data/latin1-sentences.json','data/unimorph/lat-v.json','data/lemmas/teacher-forms.json',
+    'data/latin4-sentences.json','data/latin1-sentences.json','data/greek1-sentences.json','data/unimorph/lat-v.json','data/lemmas/teacher-forms.json',
     'data/latinismos-docente.json','data/prefijos-docente.json','data/modificacion-preverbial-docente.json',
     'data/modificacion-preverbial-unidades-lat1.json','data/lat4-progresion-lexico.json',
     'data/fonetica/banco_examenes.json','data/fonetica/lat1-programacion.json',

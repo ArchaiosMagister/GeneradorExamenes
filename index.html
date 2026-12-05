@@ -1482,17 +1482,19 @@ function saveSentenceLines(lines,key=sentenceContext()){
  try{localStorage.setItem(sentenceDraftKey,JSON.stringify(Object.fromEntries(sentenceDrafts)))}catch{}
 }
 const sentenceBankPath='data/latin4-sentences.json';
-const sentenceBankPaths=[sentenceBankPath,'data/latin1-sentences.json'];
+const sentenceBankPaths=[sentenceBankPath,'data/latin1-sentences.json','data/greek1-sentences.json'];
 let approvedSentenceBank=[];
 const sentenceSelectionSettings=new Map();
 const sentenceKey=text=>text.normalize('NFKC').toLowerCase().replace(/\s+/gu,' ').trim();
 const sentenceWords=text=>sentenceKey(text).match(/\p{L}+/gu)||[];
 const sentenceConnectors=new Set(['et','ac','atque','sed','neque','aut','autem','tamen','nam','enim','itaque','igitur','quia']);
+const greekSentenceConnectors=new Set(['και','δε','μεν','αλλα','ουτε','γαρ','ουν']);
 function sentenceFeatures(row){
  const words=sentenceWords(row.text);
  const tags=row.tags.map(tag=>tag.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase());
  const features=tags.map(tag=>tag.replace(/\s+(?:antepuesto|pospositivo|sin preposicion)$/u,''));
- const connectors=words.filter(word=>sentenceConnectors.has(word));
+ const connectors=words.filter(word=>sentenceConnectors.has(word)||
+  row.course==='greek1'&&greekSentenceConnectors.has(word.normalize('NFD').replace(/\p{M}/gu,'').replace(/ς/g,'σ')));
  if(tags.some(tag=>/(^|\s)-que\b/u.test(tag))||words.some(word=>word.endsWith('que')&&!sentenceConnectors.has(word)))connectors.push('-que');
  return {features:new Set(features),words:new Set(words),connectors:new Set(connectors)};
 }
@@ -1518,6 +1520,21 @@ const sentenceCurricularTopics={latin4:{
  8:[/idem|ipse/,/causal/,/acusativo con infinitivo/],
  9:[/comparativ|superlativ/,/\b(?:perfecto|pluscuamperfecto) pasivo/,/\b(?:perfecto deponente|pluscuamperfecto deponente|semideponente)/],
  10:[/participio/,/ablativo absoluto/,/acusativo de extension|regimen/]
+},greek1:{
+ 1:[/copulativa/,/genitivo|plural/],
+ 2:[/presente activo/,/neutro|dativo/],
+ 3:[/primera declinacion/,/dativo|genitivo/],
+ 4:[/preposiciones/,/regimen verbal/],
+ 5:[/adjetivo/,/coordinacion|elipsis/],
+ 6:[/voz (?:media|pasiva)/,/infinitivo/,/complemento agente/],
+ 7:[/pronombre (?:personal|anaf[oó]rico|demostrativo)/,/valor intensivo|regimen verbal/],
+ 8:[/interrogativa|indefinido/,/tercera declinacion/],
+ 9:[/relativo/,/genitivo del relativo|dativo del relativo|acusativo del relativo/],
+ 10:[/participio/,/genitivo absoluto/],
+ 11:[/futuro/,/imperfecto/],
+ 12:[/aoristo sigmatico/,/aoristo tematico/],
+ 13:[/perfecto/,/pluscuamperfecto/],
+ 14:[/verbos contractos/,/temas en silbante/]
 }};
 function eligibleSentenceRows(bank,course,units,difficulty){
  const ceiling=Math.max(0,...units);
@@ -1594,21 +1611,23 @@ function sentenceSelection(){
  return sentenceSelectionSettings.get(key);
 }
 function sentenceExamUnits(){
- if(currentCourse()==='latin1'){
+ const course=currentCourse();
+ if(course==='latin1'||course==='greek1'){
+  const lastUnit=course==='greek1'?14:10;
   const selected=sentenceSelection().units;
-  // El cuaderno tiene diez unidades gramaticales. Los bloques de vocabulario
-  // mantienen sus nombres y no se reasignan al incorporar este banco.
+  // Las unidades de las oraciones son gramaticales y no modifican el
+  // vocabulario exigible ni las unidades generales del examen.
   return [...new Set((Array.isArray(selected)?selected:selectedUnits(false).flatMap(unit=>{
    const numbers=(unit.match(/\d+/gu)||[]).map(Number);
-   const first=Math.max(1,numbers[0]),last=Math.min(10,numbers[1]);
+   const first=Math.max(1,numbers[0]),last=Math.min(lastUnit,numbers[1]);
    return numbers.length===2?Array.from({length:Math.max(0,last-first+1)},(_,i)=>first+i):numbers;
-  })).filter(unit=>Number.isInteger(unit)&&unit>=1&&unit<=10))].sort((a,b)=>a-b);
+  })).filter(unit=>Number.isInteger(unit)&&unit>=1&&unit<=lastUnit))].sort((a,b)=>a-b);
  }
  return [...new Set(selectedUnits(false).map(unit=>Number(unit.match(/\d+/u)?.[0])).filter(Number.isInteger))];
 }
 function sentenceBankAvailable(){
  return approvedSentenceBank.some(row=>row.approved===true&&row.course===currentCourse()&&
-  (currentCourse()==='latin1'||sentenceExamUnits().includes(row.unit)));
+  (currentCourse()==='latin1'||currentCourse()==='greek1'||sentenceExamUnits().includes(row.unit)));
 }
 function sentenceControlText(){
  return $('lang').value==='va'?{
@@ -1639,7 +1658,7 @@ function updateApprovedSentenceControls(){
  const list=$('paper').querySelector('.exam-sentences');
  panel.hidden=!list||!sentenceBankAvailable();
  $('newSentences').hidden=!panel.hidden&&sentenceSelection().mode==='automatic';
- if(!list||!['latin4','latin1'].includes(currentCourse()))return;
+ if(!list||!['latin4','latin1','greek1'].includes(currentCourse()))return;
  const state=sentenceSelection(),text=sentenceControlText();
  panel.querySelectorAll('[data-sentence-label]').forEach(node=>node.textContent=text[node.dataset.sentenceLabel]);
  panel.querySelectorAll('option').forEach(node=>node.textContent=text[node.value]);
@@ -1647,7 +1666,9 @@ function updateApprovedSentenceControls(){
  panel.querySelector('[data-difficulty]').value=state.difficulty;
  panel.querySelector('[data-options]').hidden=state.mode!=='automatic';
  const unitOptions=panel.querySelector('[data-sentence-unit-options]');
- unitOptions.hidden=currentCourse()!=='latin1';
+ unitOptions.hidden=!['latin1','greek1'].includes(currentCourse());
+ unitOptions.querySelectorAll('label').forEach(label=>
+  label.hidden=currentCourse()==='latin1'&&Number(label.querySelector('input').value)>10);
  const sentenceUnits=sentenceExamUnits();
  unitOptions.querySelectorAll('[data-sentence-unit]').forEach(input=>input.checked=sentenceUnits.includes(Number(input.value)));
  panel.querySelector('[data-follow-exam-units]').disabled=state.units==null;
@@ -1655,7 +1676,7 @@ function updateApprovedSentenceControls(){
   (sentenceUnits.length?' '+sentenceUnits.map(unit=>'UD'+unit).join(', ')+'.':' '+text.chooseUnits);
  list.dataset.sentenceMode=state.mode;
  list.dataset.sentenceDifficulty=state.difficulty;
- if(currentCourse()==='latin1'&&Array.isArray(state.units))list.dataset.sentenceUnits=JSON.stringify(sentenceUnits);
+ if(['latin1','greek1'].includes(currentCourse())&&Array.isArray(state.units))list.dataset.sentenceUnits=JSON.stringify(sentenceUnits);
  else delete list.dataset.sentenceUnits;
  list.querySelectorAll('[data-sentence-slot]').forEach((slot,index)=>
   slot.toggleAttribute('data-sentence-locked',state.locked.has(index)));
@@ -1721,7 +1742,7 @@ function mountApprovedSentenceControls(){
  panel.innerHTML='<label><span data-sentence-label="mode">Oraciones</span> <select data-mode><option value="manual">Introducción manual</option><option value="automatic">Selección automática</option></select></label>'+
   '<div data-options hidden><div data-sentence-unit-options hidden role="group" aria-labelledby="sentenceUnitsLabel">'+
   '<p id="sentenceUnitsLabel" data-sentence-label="units"></p><p class="hint" data-sentence-label="unitHelp"></p>'+
-  '<div class="unit-grid">'+Array.from({length:10},(_,i)=>'<label><input type="checkbox" data-sentence-unit="'+(i+1)+'" value="'+(i+1)+'"> UD'+(i+1)+'</label>').join('')+'</div>'+
+  '<div class="unit-grid">'+Array.from({length:14},(_,i)=>'<label><input type="checkbox" data-sentence-unit="'+(i+1)+'" value="'+(i+1)+'"> UD'+(i+1)+'</label>').join('')+'</div>'+
   '<button type="button" class="secondary" data-follow-exam-units data-sentence-label="follow"></button>'+
   '<p class="hint" data-unit-selection-status role="status"></p></div>'+
   '<label><span data-sentence-label="difficulty">Dificultad</span> <select data-difficulty><option value="balanced">Equilibrada</option><option value="B">Básica</option><option value="M">Media</option><option value="A">Avanzada</option></select></label>'+
@@ -1786,6 +1807,7 @@ function refreshSentenceGlossary(){
   // separación debe activarse incluso sin regenerar el resto del examen.
   applyExamVisualFormat();
  }
+ queueAutomaticSentenceGloss();
 }
 function scheduleSentenceGlossaryRefresh(){
  // Las frases breves conservan la actualización inmediata original.
@@ -2211,6 +2233,96 @@ function currentExamGlossTargets(automatic){
   '.exam-gloss-lemma,.exam-gloss-unknown .exam-reader-lookup':'.exam-gloss-lemma')]
   .map(node=>node.dataset.identity));
 }
+async function loadExamGlossReadings(reader,greek,pending,automatic,active){
+  const hasRanking=result=>!!result?.winner||
+   result?.readings?.filter(item=>!greek||item.exact).length===1;
+  const jobs=new Map();
+  for(const {job} of pending)if(job){
+   const key=reader+JSON.stringify(job);
+   if(!examContextReadings.has(key)||(automatic&&!hasRanking(examContextReadings.get(key))))jobs.set(key,job);
+  }
+   const entries=[...jobs];
+  const data=window.ExaminaOfflineLemmatizer.currentData();
+  const installed=greek&&entries.length&&data?
+   await window.ExaminaEulexisLocal?.load(data).catch(()=>null):null;
+  if(installed){
+   const exact=v=>v.toLowerCase().normalize('NFC');
+   const forms=new Map(entries.map(([,job])=>[exact(job.words[job.index]),[]]));
+   for(const row of installed.rows){
+    const readings=forms.get(exact(row.form));
+    if(readings&&!readings.some(item=>item.lemme===row.lemma))
+     readings.push({lemme:row.lemma,exact:true});
+   }
+   for(const [key,job] of entries)examContextReadings.set(key,{
+    readings:forms.get(exact(job.words[job.index]))
+   });
+  }
+  let incomplete=false;
+  const remote=installed?(automatic?entries.filter(([key])=>!hasRanking(examContextReadings.get(key))):[]):entries;
+  for(let start=0;start<remote.length&&active();start+=80){
+   const batch=remote.slice(start,start+80);
+   try{
+    const results=await queryExamReader(reader,batch.map(([,job])=>job));
+    if(results.length!==batch.length)throw Error('Respuesta incompleta');
+    batch.forEach(([key],i)=>examContextReadings.set(key,results[i]));
+   }catch(error){
+    if(!automatic)throw error;
+    incomplete=true;break;
+   }
+  }
+  return incomplete;
+}
+let automaticSentenceGlossTimer=null,automaticSentenceGlossRunning=false;
+let lastAutomaticSentenceGloss='';
+function queueAutomaticSentenceGloss(){
+ const panel=$('examSentenceGlossary');
+ if(!panel||!$('autoGloss').checked||sentenceSelection().mode!=='automatic')return;
+ if(automaticSentenceGlossTimer!==null)clearTimeout(automaticSentenceGlossTimer);
+ automaticSentenceGlossTimer=setTimeout(()=>{
+  automaticSentenceGlossTimer=null;
+  completeSentenceGlossInBackground();
+ },450);
+}
+async function completeSentenceGlossInBackground(){
+ if(automaticSentenceGlossRunning||$('examContextGlossDialog')||!$('autoGloss').checked||
+    sentenceSelection().mode!=='automatic'||!$('examSentenceGlossary'))return;
+ const course=currentCourse(),context=sentenceContext(),greek=course==='greek1',reader=examReader(course);
+ const pending=[...currentExamGlossTargets(true)].flatMap(identity=>{
+  const row=examGlossCandidates.get(identity);
+  const job=row&&examReaderJob(row,greek);
+  return job&&!examGlossDecisions[identity]?[{identity,job}]:[];
+ });
+ if(!pending.length)return;
+ const signature=JSON.stringify([context,pending.map(x=>x.identity)]);
+ if(signature===lastAutomaticSentenceGloss)return;
+ lastAutomaticSentenceGloss=signature;
+ automaticSentenceGlossRunning=true;
+ const active=()=>sentenceContext()===context&&sentenceSelection().mode==='automatic'&&$('autoGloss').checked;
+ try{
+  await loadExamGlossReadings(reader,greek,pending,true,active);
+  if(!active()||!$('examSentenceGlossary'))return;
+  const current=currentExamGlossTargets(true);
+  const bank=greek?vocab.filter(row=>courseOf(row)===course):latinSentenceGlossaryBank(course);
+  let changed=false;
+  for(const {identity,job} of pending){
+   if(!current.has(identity)||examGlossDecisions[identity])continue;
+   const row=examGlossCandidates.get(identity);
+   const result=examContextReadings.get(reader+JSON.stringify(job));
+   const choice=row&&automaticExamGlossChoice(row,result,course,bank);
+   if(choice){examGlossDecisions[identity]=choice;changed=true}
+  }
+  // Las lecturas que queden pendientes ya se han analizado para este contexto.
+  const unresolved=pending.filter(x=>!examGlossDecisions[x.identity]);
+  lastAutomaticSentenceGloss=JSON.stringify([context,unresolved.map(x=>x.identity)]);
+  if(changed){saveExamGlossDecisions();refreshSentenceGlossary()}
+ }catch{
+  // Si el lector no está disponible, los selectores y la consulta manual siguen operativos.
+ }finally{
+  while(examContextReadings.size>400)examContextReadings.delete(examContextReadings.keys().next().value);
+  automaticSentenceGlossRunning=false;
+  queueAutomaticSentenceGloss();
+ }
+}
 async function openContextGlossLookup(automatic=false){
  if($('examContextGlossDialog'))return;
  if(automatic)refreshSentenceGlossary();
@@ -2236,43 +2348,8 @@ async function openContextGlossLookup(automatic=false){
  dialog.addEventListener('close',()=>dialog.remove(),{once:true});
  document.body.append(dialog);dialog.showModal();
  if(automatic)form.querySelector('[type=submit]').hidden=true;
- const hasRanking=result=>!!result?.winner||
-  result?.readings?.filter(item=>!greek||item.exact).length===1;
- const jobs=new Map();
- for(const {job} of pending)if(job){
-  const key=reader+JSON.stringify(job);
-  if(!examContextReadings.has(key)||(automatic&&!hasRanking(examContextReadings.get(key))))jobs.set(key,job);
- }
  try{
-  const entries=[...jobs];
-  const data=window.ExaminaOfflineLemmatizer.currentData();
-  const installed=greek&&entries.length&&data?
-   await window.ExaminaEulexisLocal?.load(data).catch(()=>null):null;
-  if(installed){
-   const exact=v=>v.toLowerCase().normalize('NFC');
-   const forms=new Map(entries.map(([,job])=>[exact(job.words[job.index]),[]]));
-   for(const row of installed.rows){
-    const readings=forms.get(exact(row.form));
-    if(readings&&!readings.some(item=>item.lemme===row.lemma))
-     readings.push({lemme:row.lemma,exact:true});
-   }
-   for(const [key,job] of entries)examContextReadings.set(key,{
-    readings:forms.get(exact(job.words[job.index]))
-   });
-  }
-  let incomplete=false;
-  const remote=installed?(automatic?entries.filter(([key])=>!hasRanking(examContextReadings.get(key))):[]):entries;
-  for(let start=0;start<remote.length&&dialog.open;start+=80){
-   const batch=remote.slice(start,start+80);
-   try{
-    const results=await queryExamReader(reader,batch.map(([,job])=>job));
-    if(results.length!==batch.length)throw Error('Respuesta incompleta');
-    batch.forEach(([key],i)=>examContextReadings.set(key,results[i]));
-   }catch(error){
-    if(!automatic)throw error;
-    incomplete=true;break;
-   }
-  }
+  const incomplete=await loadExamGlossReadings(reader,greek,pending,automatic,()=>dialog.open);
   if(!dialog.open)return;
   if(automatic){
    if(course!==currentCourse()||lang!==$('lang').value)return dialog.close();
@@ -2434,7 +2511,7 @@ $('paper').addEventListener('change',event=>{
 });
 
 function latinGlossCitation(entry){
- const raw=String(entry),notes=[...raw.matchAll(/\([^)]*\)/g)];
+ const raw=latinDisplayEnunciation(latinExamSurface(entry,entry)),notes=[...raw.matchAll(/\([^)]*\)/g)];
  let html='',offset=0;
  for(const note of notes){
   if(note.index>offset)html+='<i>'+esc(raw.slice(offset,note.index))+'</i>';
@@ -5518,11 +5595,11 @@ function restoreDraftCore(d){
   const sentenceListNode=restoredSlots[0].closest('.exam-sentences');
   const restoredSentenceSettings=sentenceSelection();
   restoredSentenceSettings.units=null;
-  if(d.course==='latin1'&&sentenceListNode?.dataset.sentenceUnits){
+  if(['latin1','greek1'].includes(d.course)&&sentenceListNode?.dataset.sentenceUnits){
    try{
     const savedUnits=JSON.parse(sentenceListNode.dataset.sentenceUnits);
-    if(Array.isArray(savedUnits)&&savedUnits.length<=10&&
-     savedUnits.every(unit=>Number.isInteger(unit)&&unit>=1&&unit<=10))
+    if(Array.isArray(savedUnits)&&savedUnits.length<=(d.course==='greek1'?14:10)&&
+     savedUnits.every(unit=>Number.isInteger(unit)&&unit>=1&&unit<=(d.course==='greek1'?14:10)))
      restoredSentenceSettings.units=[...new Set(savedUnits)].sort((a,b)=>a-b);
    }catch{}
   }
@@ -5565,6 +5642,7 @@ window.ExaminaSavePreviousExam=()=>{if($('paper').innerHTML.trim())saveDraftTo(P
 const originalGenerate=generate;
 function localizeExamPreview(){
  syncSentenceEditor();
+ queueAutomaticSentenceGloss();
  const paper=$('paper');
  window.ExaminaValencianGloss?.translateDom?.(paper,$('lang').value);
  if(currentCourse()==='greek1')window.greekLastPreview=publicExamHtml();

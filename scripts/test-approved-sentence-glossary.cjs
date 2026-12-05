@@ -36,7 +36,7 @@ async function run(browser,file,courseId){
  page.on('pageerror',error=>errors.push(error.message));
  try{
   await page.goto('http://127.0.0.1:'+server.address().port+'/'+file);
-  await page.waitForFunction(()=>approvedSentenceBank.length===450&&!!window.ExaminaOfflineLemmatizer.currentData());
+  await page.waitForFunction(()=>approvedSentenceBank.length===800&&!!window.ExaminaOfflineLemmatizer.currentData());
   const generated=await page.evaluate(courseId=>{
    for(const[id,value]of[['course',courseId],['model','tablas'],['lang','es']]){
     const control=$(id);control.value=value;control.dispatchEvent(new Event('change',{bubbles:true}));
@@ -111,6 +111,24 @@ async function run(browser,file,courseId){
   assert.deepEqual(restored.entries,replaced.entries,label+': el borrador no recuperó su vocabulario');
   assert.deepEqual(restored.selected,before.selected,label+': el borrador no conservó la lectura docente');
   assert.equal(restored.choices,before.choices,label+': el borrador alteró las decisiones léxicas');
+  // Simula una lectura inequívoca del lector y otra con dos candidatos.
+  await page.evaluate(()=>{
+   queryExamReader=async (_reader,jobs)=>jobs.map(({words,index})=>{
+    if(words[index].toLowerCase()==='testivam')return {readings:[{lemme:'silva'}],
+     winner:{lemme:'silva',citation:'silva, –ae',lang:'es',trad:'bosque'}};
+    return {readings:[{lemme:'sum'},{lemme:'edo'}]};
+   });
+   const field=$('approvedSentenceControls').querySelectorAll('[data-rows] input[type=text]')[1];
+   field.value='Testivam testovam videt.';
+   field.dispatchEvent(new InputEvent('input',{bubbles:true}));
+  });
+  await page.waitForFunction(()=>[...document.querySelectorAll('#examSentenceGlossary .gloss-item')]
+   .some(node=>/s[iīĭ]lva, –æ/iu.test(node.textContent)));
+  assert.equal(await page.locator('#examContextGlossDialog').count(),0);
+  assert(await page.evaluate(()=>!Object.entries(examGlossDecisions)
+   .some(([identity,choice])=>identity.toLowerCase().includes(',"testovam",')&&choice.automatic)));
+  assert((await snapshot(page)).selected.some(line=>line.includes('Galli')),
+   label+': la consulta de fondo sustituyó la decisión docente');
   assert.deepEqual(errors,[],label+': errores JavaScript');
   console.log(label+': vocabulario actualizado al editar y sustituir, elección docente y añadido manual conservados, borrador OK');
  }finally{await context.close()}

@@ -162,7 +162,7 @@ async function checkApprovedBank(browser,file,courseId){
  page.on('pageerror',error=>errors.push(error.message));
  await page.goto('http://127.0.0.1:'+server.address().port+'/'+file);
  await select(page,courseId,'tablas','UD1');
- await page.waitForFunction(()=>approvedSentenceBank.length===450);
+ await page.waitForFunction(()=>approvedSentenceBank.length===800);
  const result=await page.evaluate(courseId=>{
   const panel=$('approvedSentenceControls');
   const mode=panel.querySelector('[data-mode]');

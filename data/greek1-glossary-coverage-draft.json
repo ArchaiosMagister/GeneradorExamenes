@@ -1,0 +1,4118 @@
+{
+  "schema": "greek1-glossary-coverage/v1",
+  "date": "2026-12-05",
+  "scope": "Lemas no funcionales de 350 oraciones; correspondencia por lema y por variante, NO certifica todas las flexiones",
+  "sources": [
+    "index.html: embedded vocab.push Greek Banco general (399 entries)",
+    "index.html: greekExtraLemmas",
+    "data/greek1-materials.json: 172 required entries",
+    "data/greek1-lexical-audit-draft.json: token-to-lemma editorial",
+    "cuaderno gr1 acabado(1).docx: vocabulario final pp. 107-115 y ejercicios pp. 98-102"
+  ],
+  "policy": "Las entradas no exigibles se glosan; el vocabulario general, las formas indexadas y la lista exigible NO son sinónimos. No alterar la exigibilidad local del profesor.",
+  "summary": {
+    "sentences": 350,
+    "totalGeneralEntries": 399,
+    "nonFunctionalOccurrences": 1269,
+    "uniqueLemmas": 130,
+    "coverage": [
+      {
+        "source": "general_bank",
+        "lemmas": 126,
+        "occurrences": 1249
+      },
+      {
+        "source": "supplement_or_variant",
+        "lemmas": 4,
+        "occurrences": 20
+      }
+    ],
+    "gaps": []
+  },
+  "recommendedNonRequiredAddition": {
+    "lemma": "κωλύω",
+    "meaning_es": "impedir",
+    "source": "Cuaderno, UD13, pp. 99-100",
+    "requiredUnit": null,
+    "status": "complementary_glossary_proposal"
+  },
+  "entries": [
+    {
+      "lemma": "πολίτης",
+      "occurrences": 56,
+      "forms": [
+        "πολίτας",
+        "πολῖται",
+        "πολίταις",
+        "πολιτῶν",
+        "πολίτης"
+      ],
+      "sentenceIds": [
+        "greek1-3.04",
+        "greek1-3.19",
+        "greek1-3.20",
+        "greek1-3.23",
+        "greek1-3.24",
+        "greek1-3.25",
+        "greek1-4.06",
+        "greek1-4.10",
+        "greek1-4.17",
+        "greek1-4.25",
+        "greek1-5.01",
+        "greek1-5.06",
+        "greek1-5.16",
+        "greek1-5.17",
+        "greek1-5.23",
+        "greek1-5.25",
+        "greek1-6.04",
+        "greek1-6.12",
+        "greek1-6.21",
+        "greek1-6.22",
+        "greek1-7.03",
+        "greek1-7.08",
+        "greek1-7.09",
+        "greek1-7.14",
+        "greek1-7.25",
+        "greek1-8.05",
+        "greek1-8.21",
+        "greek1-9.03",
+        "greek1-9.05",
+        "greek1-9.25",
+        "greek1-10.03",
+        "greek1-10.12",
+        "greek1-10.17",
+        "greek1-10.20",
+        "greek1-10.22",
+        "greek1-11.03",
+        "greek1-11.17",
+        "greek1-11.21",
+        "greek1-11.25",
+        "greek1-12.03",
+        "greek1-12.08",
+        "greek1-12.13",
+        "greek1-12.17",
+        "greek1-12.22",
+        "greek1-12.24",
+        "greek1-13.04",
+        "greek1-13.20",
+        "greek1-13.25",
+        "greek1-14.01",
+        "greek1-14.08",
+        "greek1-14.13",
+        "greek1-14.15",
+        "greek1-14.17",
+        "greek1-14.21",
+        "greek1-14.25"
+      ],
+      "generalBank": [
+        {
+          "entry": "πολίτης, –ου",
+          "meaning": "ciudadano"
+        }
+      ],
+      "requiredBlocks": [
+        "UDs 1–4"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "δοῦλος",
+      "occurrences": 46,
+      "forms": [
+        "δούλων",
+        "δοῦλός",
+        "δοῦλος",
+        "δούλου",
+        "δοῦλοί",
+        "δοῦλοι",
+        "δούλῳ",
+        "δούλους",
+        "δούλοις"
+      ],
+      "sentenceIds": [
+        "greek1-1.01",
+        "greek1-1.03",
+        "greek1-1.05",
+        "greek1-1.07",
+        "greek1-1.11",
+        "greek1-1.14",
+        "greek1-1.15",
+        "greek1-1.18",
+        "greek1-1.20",
+        "greek1-1.21",
+        "greek1-1.22",
+        "greek1-1.23",
+        "greek1-1.25",
+        "greek1-2.01",
+        "greek1-2.03",
+        "greek1-2.05",
+        "greek1-2.08",
+        "greek1-2.09",
+        "greek1-2.13",
+        "greek1-2.17",
+        "greek1-2.18",
+        "greek1-2.21",
+        "greek1-2.22",
+        "greek1-2.24",
+        "greek1-2.25",
+        "greek1-3.10",
+        "greek1-3.22",
+        "greek1-4.07",
+        "greek1-4.16",
+        "greek1-4.24",
+        "greek1-5.12",
+        "greek1-5.23",
+        "greek1-6.02",
+        "greek1-6.03",
+        "greek1-6.16",
+        "greek1-6.19",
+        "greek1-7.09",
+        "greek1-11.01",
+        "greek1-11.13",
+        "greek1-12.01",
+        "greek1-12.15",
+        "greek1-13.02",
+        "greek1-13.06",
+        "greek1-13.11",
+        "greek1-13.19",
+        "greek1-13.25"
+      ],
+      "generalBank": [
+        {
+          "entry": "δοῦλος, –ου",
+          "meaning": "esclavo"
+        }
+      ],
+      "requiredBlocks": [
+        "UDs 1–4"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "δωρον",
+      "occurrences": 41,
+      "forms": [
+        "δῶρον",
+        "δῶρα"
+      ],
+      "sentenceIds": [
+        "greek1-2.02",
+        "greek1-2.05",
+        "greek1-2.09",
+        "greek1-2.11",
+        "greek1-2.16",
+        "greek1-2.17",
+        "greek1-2.20",
+        "greek1-2.21",
+        "greek1-2.22",
+        "greek1-3.06",
+        "greek1-3.08",
+        "greek1-3.09",
+        "greek1-3.15",
+        "greek1-3.20",
+        "greek1-3.22",
+        "greek1-4.16",
+        "greek1-4.20",
+        "greek1-4.24",
+        "greek1-5.03",
+        "greek1-5.12",
+        "greek1-6.03",
+        "greek1-7.09",
+        "greek1-7.13",
+        "greek1-7.15",
+        "greek1-7.19",
+        "greek1-7.25",
+        "greek1-9.07",
+        "greek1-9.10",
+        "greek1-9.16",
+        "greek1-10.07",
+        "greek1-10.19",
+        "greek1-10.24",
+        "greek1-11.05",
+        "greek1-11.11",
+        "greek1-11.20",
+        "greek1-11.22",
+        "greek1-12.09",
+        "greek1-12.10",
+        "greek1-12.21",
+        "greek1-12.25",
+        "greek1-13.11"
+      ],
+      "generalBank": [
+        {
+          "entry": "δῶρον, –ου",
+          "meaning": "regalo"
+        }
+      ],
+      "requiredBlocks": [
+        "UDs 6–7"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "τύραννος",
+      "occurrences": 40,
+      "forms": [
+        "τύραννος",
+        "τυράννου",
+        "τύραννός",
+        "τυράννων",
+        "τύραννοί",
+        "τύραννοι",
+        "τύραννον",
+        "τυράννῳ"
+      ],
+      "sentenceIds": [
+        "greek1-1.02",
+        "greek1-1.05",
+        "greek1-1.07",
+        "greek1-1.13",
+        "greek1-1.14",
+        "greek1-1.15",
+        "greek1-1.18",
+        "greek1-1.19",
+        "greek1-1.20",
+        "greek1-1.22",
+        "greek1-1.23",
+        "greek1-1.24",
+        "greek1-1.25",
+        "greek1-2.12",
+        "greek1-2.16",
+        "greek1-2.22",
+        "greek1-4.02",
+        "greek1-5.05",
+        "greek1-5.16",
+        "greek1-5.23",
+        "greek1-6.13",
+        "greek1-6.22",
+        "greek1-6.25",
+        "greek1-7.07",
+        "greek1-7.15",
+        "greek1-7.17",
+        "greek1-9.03",
+        "greek1-9.18",
+        "greek1-10.22",
+        "greek1-10.23",
+        "greek1-11.19",
+        "greek1-11.21",
+        "greek1-11.25",
+        "greek1-12.08",
+        "greek1-12.17",
+        "greek1-12.18",
+        "greek1-13.04",
+        "greek1-14.08",
+        "greek1-14.17",
+        "greek1-14.20"
+      ],
+      "generalBank": [
+        {
+          "entry": "τύραννος, –ου",
+          "meaning": "tirano"
+        }
+      ],
+      "requiredBlocks": [
+        "UDs 6–7"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "στρατηγός",
+      "occurrences": 36,
+      "forms": [
+        "στρατηγὸς",
+        "στρατηγῷ",
+        "στρατηγοῦ",
+        "στρατηγοὶ",
+        "στρατηγὸν"
+      ],
+      "sentenceIds": [
+        "greek1-4.05",
+        "greek1-4.11",
+        "greek1-4.23",
+        "greek1-5.05",
+        "greek1-5.13",
+        "greek1-6.05",
+        "greek1-6.23",
+        "greek1-7.13",
+        "greek1-7.17",
+        "greek1-8.10",
+        "greek1-9.04",
+        "greek1-10.04",
+        "greek1-10.08",
+        "greek1-10.17",
+        "greek1-10.25",
+        "greek1-11.04",
+        "greek1-11.12",
+        "greek1-11.17",
+        "greek1-11.24",
+        "greek1-12.01",
+        "greek1-12.13",
+        "greek1-12.18",
+        "greek1-12.23",
+        "greek1-12.24",
+        "greek1-13.08",
+        "greek1-13.11",
+        "greek1-13.12",
+        "greek1-13.14",
+        "greek1-13.15",
+        "greek1-13.19",
+        "greek1-13.20",
+        "greek1-13.22",
+        "greek1-14.01",
+        "greek1-14.05",
+        "greek1-14.16",
+        "greek1-14.24"
+      ],
+      "generalBank": [
+        {
+          "entry": "στρατηγός, –ου",
+          "meaning": "estratego"
+        }
+      ],
+      "requiredBlocks": [
+        "UD5"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "φίλος",
+      "occurrences": 36,
+      "forms": [
+        "φίλος",
+        "φίλοι",
+        "φίλων",
+        "φίλῳ",
+        "φίλοις",
+        "φίλους",
+        "φίλον"
+      ],
+      "sentenceIds": [
+        "greek1-1.01",
+        "greek1-1.04",
+        "greek1-1.05",
+        "greek1-1.07",
+        "greek1-1.12",
+        "greek1-1.13",
+        "greek1-1.14",
+        "greek1-1.17",
+        "greek1-1.19",
+        "greek1-1.22",
+        "greek1-1.25",
+        "greek1-2.16",
+        "greek1-2.19",
+        "greek1-2.23",
+        "greek1-3.11",
+        "greek1-4.05",
+        "greek1-4.07",
+        "greek1-4.13",
+        "greek1-4.25",
+        "greek1-5.04",
+        "greek1-6.20",
+        "greek1-7.02",
+        "greek1-7.05",
+        "greek1-7.12",
+        "greek1-7.19",
+        "greek1-7.23",
+        "greek1-9.07",
+        "greek1-9.11",
+        "greek1-9.16",
+        "greek1-9.22",
+        "greek1-10.13",
+        "greek1-11.19",
+        "greek1-13.16",
+        "greek1-14.10",
+        "greek1-14.14",
+        "greek1-14.21"
+      ],
+      "generalBank": [
+        {
+          "entry": "φίλος, –ου",
+          "meaning": "amigo"
+        }
+      ],
+      "requiredBlocks": [
+        "UDs 1–4"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "φεύγω",
+      "occurrences": 35,
+      "forms": [
+        "φεύγουσιν",
+        "φεύγει",
+        "φεύγειν",
+        "φεύγων",
+        "φεύγοντας",
+        "φευγόντων",
+        "ἔφευγον",
+        "ἔφυγον",
+        "ἔφυγεν"
+      ],
+      "sentenceIds": [
+        "greek1-3.03",
+        "greek1-3.16",
+        "greek1-3.19",
+        "greek1-4.03",
+        "greek1-4.08",
+        "greek1-4.19",
+        "greek1-4.25",
+        "greek1-5.06",
+        "greek1-5.07",
+        "greek1-5.10",
+        "greek1-5.15",
+        "greek1-5.23",
+        "greek1-6.02",
+        "greek1-9.03",
+        "greek1-9.20",
+        "greek1-10.01",
+        "greek1-10.04",
+        "greek1-10.06",
+        "greek1-10.08",
+        "greek1-10.09",
+        "greek1-10.16",
+        "greek1-10.22",
+        "greek1-10.23",
+        "greek1-11.02",
+        "greek1-11.07",
+        "greek1-12.03",
+        "greek1-12.07",
+        "greek1-12.08",
+        "greek1-12.11",
+        "greek1-12.14",
+        "greek1-12.19",
+        "greek1-12.23",
+        "greek1-12.25",
+        "greek1-13.04",
+        "greek1-13.22"
+      ],
+      "generalBank": [
+        {
+          "entry": "φεύγω",
+          "meaning": "rechazar’, ‘huir"
+        }
+      ],
+      "requiredBlocks": [
+        "UD5"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "παισ",
+      "occurrences": 31,
+      "forms": [
+        "παῖδα",
+        "παίδων",
+        "παῖδες",
+        "παιδὶ",
+        "παῖδας",
+        "παῖς",
+        "παισὶ"
+      ],
+      "sentenceIds": [
+        "greek1-8.03",
+        "greek1-8.07",
+        "greek1-8.11",
+        "greek1-8.13",
+        "greek1-8.17",
+        "greek1-9.01",
+        "greek1-9.12",
+        "greek1-9.17",
+        "greek1-9.19",
+        "greek1-9.23",
+        "greek1-10.02",
+        "greek1-10.05",
+        "greek1-10.09",
+        "greek1-10.11",
+        "greek1-10.14",
+        "greek1-10.15",
+        "greek1-10.19",
+        "greek1-10.24",
+        "greek1-11.05",
+        "greek1-11.08",
+        "greek1-11.11",
+        "greek1-11.14",
+        "greek1-11.15",
+        "greek1-11.22",
+        "greek1-12.16",
+        "greek1-12.19",
+        "greek1-13.01",
+        "greek1-14.10",
+        "greek1-14.12",
+        "greek1-14.18"
+      ],
+      "generalBank": [
+        {
+          "entry": "παῖς, παιδός (ὁ o ἡ)",
+          "meaning": "niño/a"
+        }
+      ],
+      "requiredBlocks": [
+        "UD8"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "στρατιώτης",
+      "occurrences": 31,
+      "forms": [
+        "στρατιώτας",
+        "στρατιῶται",
+        "στρατιωτῶν",
+        "στρατιώτης",
+        "στρατιώταις"
+      ],
+      "sentenceIds": [
+        "greek1-3.03",
+        "greek1-3.08",
+        "greek1-3.23",
+        "greek1-4.08",
+        "greek1-4.19",
+        "greek1-4.23",
+        "greek1-4.24",
+        "greek1-6.06",
+        "greek1-6.11",
+        "greek1-6.15",
+        "greek1-6.23",
+        "greek1-7.04",
+        "greek1-7.20",
+        "greek1-8.24",
+        "greek1-9.04",
+        "greek1-9.13",
+        "greek1-10.01",
+        "greek1-10.06",
+        "greek1-10.16",
+        "greek1-10.18",
+        "greek1-11.02",
+        "greek1-11.16",
+        "greek1-11.24",
+        "greek1-12.05",
+        "greek1-12.12",
+        "greek1-12.22",
+        "greek1-13.07",
+        "greek1-13.22",
+        "greek1-13.23",
+        "greek1-14.22"
+      ],
+      "generalBank": [
+        {
+          "entry": "στρατιώτης, –ου",
+          "meaning": "soldado"
+        }
+      ],
+      "requiredBlocks": [
+        "UD5"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "φέρω",
+      "occurrences": 31,
+      "forms": [
+        "φέρει",
+        "φέρουσιν",
+        "φέρεται",
+        "φέροντες",
+        "ἔφερον",
+        "φέρειν"
+      ],
+      "sentenceIds": [
+        "greek1-2.01",
+        "greek1-2.03",
+        "greek1-2.07",
+        "greek1-2.11",
+        "greek1-2.12",
+        "greek1-2.17",
+        "greek1-2.19",
+        "greek1-2.24",
+        "greek1-3.02",
+        "greek1-3.08",
+        "greek1-3.09",
+        "greek1-3.20",
+        "greek1-4.10",
+        "greek1-4.16",
+        "greek1-4.20",
+        "greek1-5.09",
+        "greek1-6.03",
+        "greek1-6.19",
+        "greek1-7.13",
+        "greek1-8.12",
+        "greek1-9.10",
+        "greek1-9.13",
+        "greek1-10.07",
+        "greek1-10.10",
+        "greek1-10.19",
+        "greek1-10.25",
+        "greek1-11.10",
+        "greek1-11.20",
+        "greek1-12.21",
+        "greek1-12.24",
+        "greek1-13.11"
+      ],
+      "generalBank": [
+        {
+          "entry": "φέρω",
+          "meaning": "llevar"
+        }
+      ],
+      "requiredBlocks": [
+        "UD5"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "παρέχω",
+      "occurrences": 27,
+      "forms": [
+        "παρέχει",
+        "παρέχουσιν",
+        "παρέχω",
+        "παρέχομεν",
+        "παρέχεις",
+        "παρέχουσα",
+        "παρέξει",
+        "παρεῖχεν"
+      ],
+      "sentenceIds": [
+        "greek1-2.05",
+        "greek1-2.08",
+        "greek1-2.16",
+        "greek1-2.20",
+        "greek1-2.21",
+        "greek1-2.23",
+        "greek1-2.25",
+        "greek1-3.05",
+        "greek1-3.06",
+        "greek1-3.11",
+        "greek1-3.15",
+        "greek1-3.18",
+        "greek1-3.22",
+        "greek1-3.25",
+        "greek1-4.24",
+        "greek1-5.12",
+        "greek1-7.09",
+        "greek1-7.19",
+        "greek1-7.25",
+        "greek1-8.13",
+        "greek1-8.24",
+        "greek1-9.06",
+        "greek1-9.17",
+        "greek1-9.21",
+        "greek1-10.24",
+        "greek1-11.05",
+        "greek1-11.22"
+      ],
+      "generalBank": [
+        {
+          "entry": "παρέχω",
+          "meaning": "proporcionar’, ‘dar"
+        }
+      ],
+      "requiredBlocks": [],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "βιβλιον",
+      "occurrences": 26,
+      "forms": [
+        "βιβλίον",
+        "βιβλία"
+      ],
+      "sentenceIds": [
+        "greek1-2.01",
+        "greek1-2.04",
+        "greek1-2.06",
+        "greek1-2.08",
+        "greek1-2.12",
+        "greek1-2.15",
+        "greek1-2.19",
+        "greek1-2.23",
+        "greek1-2.25",
+        "greek1-3.02",
+        "greek1-3.07",
+        "greek1-3.11",
+        "greek1-3.23",
+        "greek1-4.10",
+        "greek1-6.09",
+        "greek1-7.22",
+        "greek1-8.01",
+        "greek1-8.13",
+        "greek1-9.01",
+        "greek1-9.06",
+        "greek1-9.09",
+        "greek1-9.12",
+        "greek1-9.17",
+        "greek1-10.15",
+        "greek1-11.09",
+        "greek1-11.23"
+      ],
+      "generalBank": [
+        {
+          "entry": "βιβλίον, –ου",
+          "meaning": "libro"
+        }
+      ],
+      "requiredBlocks": [
+        "UDs 1–4"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "χωρα",
+      "occurrences": 26,
+      "forms": [
+        "χώραν",
+        "χώρας",
+        "χώρᾳ",
+        "χώρα"
+      ],
+      "sentenceIds": [
+        "greek1-3.16",
+        "greek1-3.24",
+        "greek1-3.25",
+        "greek1-4.02",
+        "greek1-4.05",
+        "greek1-4.08",
+        "greek1-4.10",
+        "greek1-5.21",
+        "greek1-6.11",
+        "greek1-6.13",
+        "greek1-6.15",
+        "greek1-8.08",
+        "greek1-9.05",
+        "greek1-9.20",
+        "greek1-9.24",
+        "greek1-10.06",
+        "greek1-10.22",
+        "greek1-11.02",
+        "greek1-11.12",
+        "greek1-11.25",
+        "greek1-12.03",
+        "greek1-12.07",
+        "greek1-12.09",
+        "greek1-12.22",
+        "greek1-13.04",
+        "greek1-13.10"
+      ],
+      "generalBank": [
+        {
+          "entry": "χώρα, –ας",
+          "meaning": "región"
+        }
+      ],
+      "requiredBlocks": [],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "ανθρωποσ",
+      "occurrences": 25,
+      "forms": [
+        "ἄνθρωποι",
+        "ἀνθρώπων",
+        "ἄνθρωπός",
+        "ἄνθρωποί",
+        "ἄνθρωπος",
+        "ἀνθρώποις",
+        "ἀνθρώπους"
+      ],
+      "sentenceIds": [
+        "greek1-1.04",
+        "greek1-1.06",
+        "greek1-1.08",
+        "greek1-1.10",
+        "greek1-1.16",
+        "greek1-1.21",
+        "greek1-1.23",
+        "greek1-2.04",
+        "greek1-2.06",
+        "greek1-2.14",
+        "greek1-2.20",
+        "greek1-2.23",
+        "greek1-3.05",
+        "greek1-4.18",
+        "greek1-4.21",
+        "greek1-5.18",
+        "greek1-5.24",
+        "greek1-6.08",
+        "greek1-6.09",
+        "greek1-6.25",
+        "greek1-8.20",
+        "greek1-14.07",
+        "greek1-14.14",
+        "greek1-14.19",
+        "greek1-14.23"
+      ],
+      "generalBank": [
+        {
+          "entry": "ἄνθρωπος, –ου",
+          "meaning": "hombre"
+        }
+      ],
+      "requiredBlocks": [
+        "UDs 1–4"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "γράφω",
+      "occurrences": 24,
+      "forms": [
+        "γράφει",
+        "γράφουσιν",
+        "γράφω",
+        "γράφετε",
+        "γράψει",
+        "ἔγραφεν",
+        "ἔγραψεν",
+        "γεγράφασιν",
+        "ἐγεγράφει",
+        "γέγραφεν"
+      ],
+      "sentenceIds": [
+        "greek1-2.04",
+        "greek1-2.06",
+        "greek1-3.07",
+        "greek1-4.09",
+        "greek1-7.01",
+        "greek1-7.07",
+        "greek1-7.16",
+        "greek1-7.21",
+        "greek1-8.07",
+        "greek1-8.15",
+        "greek1-9.02",
+        "greek1-9.09",
+        "greek1-10.15",
+        "greek1-11.01",
+        "greek1-11.09",
+        "greek1-11.18",
+        "greek1-11.23",
+        "greek1-12.02",
+        "greek1-12.18",
+        "greek1-13.03",
+        "greek1-13.05",
+        "greek1-13.09",
+        "greek1-13.13",
+        "greek1-13.16"
+      ],
+      "generalBank": [
+        {
+          "entry": "γράφω",
+          "meaning": "escribir"
+        }
+      ],
+      "requiredBlocks": [
+        "UD5"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "λέγω",
+      "occurrences": 24,
+      "forms": [
+        "λέγει",
+        "λέγουσιν",
+        "λέγουσι",
+        "λέγειν",
+        "λέγεις",
+        "λέγω",
+        "λέγοντες",
+        "λέγοντος",
+        "λέγων",
+        "λεγόντων",
+        "λέγοντα",
+        "ἔλεγον",
+        "εἶπεν"
+      ],
+      "sentenceIds": [
+        "greek1-3.12",
+        "greek1-3.24",
+        "greek1-4.01",
+        "greek1-4.12",
+        "greek1-4.18",
+        "greek1-4.22",
+        "greek1-5.07",
+        "greek1-6.07",
+        "greek1-6.22",
+        "greek1-6.24",
+        "greek1-7.11",
+        "greek1-7.18",
+        "greek1-7.23",
+        "greek1-9.06",
+        "greek1-9.25",
+        "greek1-10.02",
+        "greek1-10.05",
+        "greek1-10.11",
+        "greek1-10.12",
+        "greek1-10.14",
+        "greek1-10.20",
+        "greek1-10.23",
+        "greek1-11.06",
+        "greek1-12.06"
+      ],
+      "generalBank": [
+        {
+          "entry": "λέγω",
+          "meaning": "decir’, ‘hablar"
+        }
+      ],
+      "requiredBlocks": [
+        "UD5"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "ἔχω",
+      "occurrences": 23,
+      "forms": [
+        "ἔχει",
+        "ἔχουσιν",
+        "ἔχειν",
+        "ἔχομεν",
+        "ἕξουσιν"
+      ],
+      "sentenceIds": [
+        "greek1-2.02",
+        "greek1-2.09",
+        "greek1-2.10",
+        "greek1-2.13",
+        "greek1-2.14",
+        "greek1-2.15",
+        "greek1-2.22",
+        "greek1-3.23",
+        "greek1-5.21",
+        "greek1-6.09",
+        "greek1-6.12",
+        "greek1-7.05",
+        "greek1-7.14",
+        "greek1-8.01",
+        "greek1-8.04",
+        "greek1-8.11",
+        "greek1-8.19",
+        "greek1-9.01",
+        "greek1-9.12",
+        "greek1-9.14",
+        "greek1-9.15",
+        "greek1-9.22",
+        "greek1-11.16"
+      ],
+      "generalBank": [
+        {
+          "entry": "ἔχω",
+          "meaning": "tener"
+        }
+      ],
+      "requiredBlocks": [
+        "UDs 6–7"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "αληθεια",
+      "occurrences": 22,
+      "forms": [
+        "ἀλήθεια",
+        "ἀλήθειαν",
+        "ἀληθείας"
+      ],
+      "sentenceIds": [
+        "greek1-3.04",
+        "greek1-3.12",
+        "greek1-3.13",
+        "greek1-3.14",
+        "greek1-3.21",
+        "greek1-3.24",
+        "greek1-5.07",
+        "greek1-6.04",
+        "greek1-6.07",
+        "greek1-6.22",
+        "greek1-7.11",
+        "greek1-7.18",
+        "greek1-9.17",
+        "greek1-9.25",
+        "greek1-10.02",
+        "greek1-10.11",
+        "greek1-10.23",
+        "greek1-11.03",
+        "greek1-12.06",
+        "greek1-13.24",
+        "greek1-14.02",
+        "greek1-14.25"
+      ],
+      "generalBank": [
+        {
+          "entry": "ἀλήθεια, –ας",
+          "meaning": "verdad"
+        }
+      ],
+      "requiredBlocks": [
+        "UDs 1–4"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "ἀνήρ",
+      "occurrences": 22,
+      "forms": [
+        "ἄνδρες",
+        "ἄνδρας",
+        "ἀνήρ",
+        "ἄνδρα",
+        "ἀνὴρ",
+        "ἀνδρῶν"
+      ],
+      "sentenceIds": [
+        "greek1-8.04",
+        "greek1-8.08",
+        "greek1-8.09",
+        "greek1-8.15",
+        "greek1-8.23",
+        "greek1-8.25",
+        "greek1-9.04",
+        "greek1-9.08",
+        "greek1-9.11",
+        "greek1-9.21",
+        "greek1-10.07",
+        "greek1-10.10",
+        "greek1-10.14",
+        "greek1-10.18",
+        "greek1-11.18",
+        "greek1-12.07",
+        "greek1-12.14",
+        "greek1-12.21",
+        "greek1-12.25",
+        "greek1-13.19",
+        "greek1-13.21",
+        "greek1-14.11"
+      ],
+      "generalBank": [
+        {
+          "entry": "ἀνήρ, ἀνδρός (ὁ)",
+          "meaning": "hombre"
+        }
+      ],
+      "requiredBlocks": [
+        "UD8"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "αγαθοσ",
+      "occurrences": 21,
+      "forms": [
+        "ἀγαθὸς",
+        "ἀγαθός",
+        "ἀγαθοὶ",
+        "ἀγαθὴ",
+        "ἀγαθή",
+        "ἀγαθὸν",
+        "ἀγαθόν",
+        "ἀγαθοί",
+        "ἀγαθὰ"
+      ],
+      "sentenceIds": [
+        "greek1-5.01",
+        "greek1-5.04",
+        "greek1-5.07",
+        "greek1-5.10",
+        "greek1-5.13",
+        "greek1-5.19",
+        "greek1-5.20",
+        "greek1-5.25",
+        "greek1-6.07",
+        "greek1-6.17",
+        "greek1-7.03",
+        "greek1-9.07",
+        "greek1-9.10",
+        "greek1-9.19",
+        "greek1-9.21",
+        "greek1-9.22",
+        "greek1-9.25",
+        "greek1-10.02",
+        "greek1-10.11",
+        "greek1-10.13",
+        "greek1-10.24"
+      ],
+      "generalBank": [
+        {
+          "entry": "ἀγαθός, –η, –ον",
+          "meaning": "bueno/a"
+        }
+      ],
+      "requiredBlocks": [
+        "UD5"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "ιπποσ",
+      "occurrences": 21,
+      "forms": [
+        "ἵππος",
+        "ἵπποι",
+        "ἵππῳ",
+        "ἵππους",
+        "ἵππων",
+        "ἵππον"
+      ],
+      "sentenceIds": [
+        "greek1-1.09",
+        "greek1-1.12",
+        "greek1-2.07",
+        "greek1-2.24",
+        "greek1-4.07",
+        "greek1-4.11",
+        "greek1-4.23",
+        "greek1-5.09",
+        "greek1-7.13",
+        "greek1-9.14",
+        "greek1-10.16",
+        "greek1-11.04",
+        "greek1-11.10",
+        "greek1-11.24",
+        "greek1-12.12",
+        "greek1-12.15",
+        "greek1-12.20",
+        "greek1-13.02",
+        "greek1-13.06",
+        "greek1-13.12",
+        "greek1-13.25"
+      ],
+      "generalBank": [
+        {
+          "entry": "ἵππος, –ου",
+          "meaning": "caballo"
+        }
+      ],
+      "requiredBlocks": [
+        "UDs 1–4"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "νομοσ",
+      "occurrences": 21,
+      "forms": [
+        "νόμος",
+        "νόμου",
+        "νόμους",
+        "νόμον",
+        "νόμοι"
+      ],
+      "sentenceIds": [
+        "greek1-1.08",
+        "greek1-1.11",
+        "greek1-1.17",
+        "greek1-1.18",
+        "greek1-4.21",
+        "greek1-5.06",
+        "greek1-5.11",
+        "greek1-5.17",
+        "greek1-6.17",
+        "greek1-7.24",
+        "greek1-9.23",
+        "greek1-10.03",
+        "greek1-11.13",
+        "greek1-11.21",
+        "greek1-11.25",
+        "greek1-13.05",
+        "greek1-13.09",
+        "greek1-14.08",
+        "greek1-14.13"
+      ],
+      "generalBank": [
+        {
+          "entry": "νόμος, –ου",
+          "meaning": "ley"
+        }
+      ],
+      "requiredBlocks": [
+        "UDs 6–7"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "ποιητής",
+      "occurrences": 20,
+      "forms": [
+        "ποιητῇ",
+        "ποιηταὶ",
+        "ποιητὴς",
+        "ποιητοῦ"
+      ],
+      "sentenceIds": [
+        "greek1-3.02",
+        "greek1-3.07",
+        "greek1-3.11",
+        "greek1-3.13",
+        "greek1-3.15",
+        "greek1-3.18",
+        "greek1-3.21",
+        "greek1-3.24",
+        "greek1-4.09",
+        "greek1-4.13",
+        "greek1-4.14",
+        "greek1-6.14",
+        "greek1-7.06",
+        "greek1-7.21",
+        "greek1-9.09",
+        "greek1-11.08",
+        "greek1-11.09",
+        "greek1-11.23",
+        "greek1-12.02",
+        "greek1-13.01"
+      ],
+      "generalBank": [
+        {
+          "entry": "ποιητής, –ου",
+          "meaning": "poeta"
+        }
+      ],
+      "requiredBlocks": [
+        "UD10"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "ἰατρός",
+      "occurrences": 19,
+      "forms": [
+        "ἰατρὸς",
+        "ἰατροὶ",
+        "ἰατροῦ",
+        "ἰατρός",
+        "ἰατρῷ",
+        "ἰατροῖς"
+      ],
+      "sentenceIds": [
+        "greek1-1.01",
+        "greek1-1.11",
+        "greek1-1.12",
+        "greek1-1.13",
+        "greek1-1.19",
+        "greek1-2.02",
+        "greek1-2.05",
+        "greek1-2.08",
+        "greek1-2.11",
+        "greek1-2.15",
+        "greek1-2.17",
+        "greek1-2.18",
+        "greek1-2.19",
+        "greek1-2.21",
+        "greek1-2.25",
+        "greek1-6.08",
+        "greek1-11.15",
+        "greek1-12.16",
+        "greek1-13.03"
+      ],
+      "generalBank": [
+        {
+          "entry": "ἰατρός, –ου",
+          "meaning": "médico"
+        }
+      ],
+      "requiredBlocks": [
+        "UDs 6–7"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "σοφός",
+      "occurrences": 19,
+      "forms": [
+        "σοφός",
+        "σοφοὶ",
+        "σοφοῦ",
+        "σοφὸς",
+        "σοφὸν"
+      ],
+      "sentenceIds": [
+        "greek1-5.05",
+        "greek1-5.08",
+        "greek1-5.11",
+        "greek1-5.24",
+        "greek1-6.10",
+        "greek1-7.23",
+        "greek1-9.01",
+        "greek1-9.06",
+        "greek1-10.23",
+        "greek1-11.06",
+        "greek1-11.14",
+        "greek1-12.06",
+        "greek1-12.11",
+        "greek1-13.05",
+        "greek1-14.09",
+        "greek1-14.17",
+        "greek1-14.19",
+        "greek1-14.25"
+      ],
+      "generalBank": [
+        {
+          "entry": "σοφός, –οῦ (ὁ)",
+          "meaning": "sabio"
+        }
+      ],
+      "requiredBlocks": [
+        "UDs 1–4"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "ἐπιστολή",
+      "occurrences": 18,
+      "forms": [
+        "ἐπιστολὴν",
+        "ἐπιστολὴ",
+        "ἐπιστολὰς"
+      ],
+      "sentenceIds": [
+        "greek1-4.13",
+        "greek1-6.14",
+        "greek1-7.01",
+        "greek1-7.06",
+        "greek1-7.07",
+        "greek1-7.16",
+        "greek1-7.17",
+        "greek1-7.21",
+        "greek1-9.02",
+        "greek1-9.22",
+        "greek1-10.17",
+        "greek1-11.01",
+        "greek1-11.18",
+        "greek1-12.02",
+        "greek1-12.04",
+        "greek1-12.18",
+        "greek1-13.03",
+        "greek1-13.16"
+      ],
+      "generalBank": [
+        {
+          "entry": "ἐπιστολή, –ης",
+          "meaning": "carta"
+        }
+      ],
+      "requiredBlocks": [
+        "UDs 6–7"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "ἀκούω",
+      "occurrences": 17,
+      "forms": [
+        "ἀκούει",
+        "ἀκούουσιν",
+        "ἀκούειν",
+        "ἀκούομεν",
+        "ἤκουον",
+        "ἀκούσονται",
+        "ἤκουεν"
+      ],
+      "sentenceIds": [
+        "greek1-4.04",
+        "greek1-4.06",
+        "greek1-4.15",
+        "greek1-4.17",
+        "greek1-4.21",
+        "greek1-6.18",
+        "greek1-7.10",
+        "greek1-9.08",
+        "greek1-9.19",
+        "greek1-10.05",
+        "greek1-10.14",
+        "greek1-11.03",
+        "greek1-11.08",
+        "greek1-11.15",
+        "greek1-11.21",
+        "greek1-11.23",
+        "greek1-14.17"
+      ],
+      "generalBank": [
+        {
+          "entry": "ἀκούω",
+          "meaning": "escuchar’ (+ gen. CRV)"
+        }
+      ],
+      "requiredBlocks": [
+        "UDs 1–4"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "οικια",
+      "occurrences": 17,
+      "forms": [
+        "οἰκίας",
+        "οἰκίαν",
+        "οἰκίᾳ",
+        "οἰκία"
+      ],
+      "sentenceIds": [
+        "greek1-3.22",
+        "greek1-4.07",
+        "greek1-4.09",
+        "greek1-4.16",
+        "greek1-5.02",
+        "greek1-5.14",
+        "greek1-5.22",
+        "greek1-7.05",
+        "greek1-7.14",
+        "greek1-8.18",
+        "greek1-8.22",
+        "greek1-9.09",
+        "greek1-9.15",
+        "greek1-10.15",
+        "greek1-11.20",
+        "greek1-12.21"
+      ],
+      "generalBank": [
+        {
+          "entry": "οἰκία, –ας",
+          "meaning": "casa"
+        }
+      ],
+      "requiredBlocks": [
+        "UDs 1–4"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "μαθητής",
+      "occurrences": 15,
+      "forms": [
+        "μαθητὴς",
+        "μαθηταὶ",
+        "μαθητῇ",
+        "μαθηταῖς",
+        "μαθητῶν"
+      ],
+      "sentenceIds": [
+        "greek1-3.17",
+        "greek1-4.04",
+        "greek1-4.15",
+        "greek1-4.22",
+        "greek1-6.01",
+        "greek1-6.10",
+        "greek1-6.18",
+        "greek1-7.10",
+        "greek1-7.22",
+        "greek1-11.23",
+        "greek1-12.06",
+        "greek1-13.13",
+        "greek1-13.17",
+        "greek1-13.24",
+        "greek1-14.04"
+      ],
+      "generalBank": [
+        {
+          "entry": "μαθητής, –ου",
+          "meaning": "alumno"
+        }
+      ],
+      "requiredBlocks": [
+        "UDs 1–4"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "φυλάττω",
+      "occurrences": 15,
+      "forms": [
+        "φυλάττειν",
+        "φυλάττεται",
+        "φυλάττουσιν",
+        "φυλάττετε",
+        "φυλάττοντες",
+        "ἐφύλαττον",
+        "ἐφύλαττεν",
+        "ἐφύλαξαν",
+        "πεφύλαχεν",
+        "πεφυλάχασιν"
+      ],
+      "sentenceIds": [
+        "greek1-6.17",
+        "greek1-6.21",
+        "greek1-7.20",
+        "greek1-7.24",
+        "greek1-9.23",
+        "greek1-10.03",
+        "greek1-11.13",
+        "greek1-11.21",
+        "greek1-11.25",
+        "greek1-12.22",
+        "greek1-13.15",
+        "greek1-13.19",
+        "greek1-13.21",
+        "greek1-13.23",
+        "greek1-13.24"
+      ],
+      "generalBank": [],
+      "requiredBlocks": [],
+      "lookup": "supplement_or_variant",
+      "supplement": {
+        "entry": "φυλάσσω o φυλάττω",
+        "source": "Cuaderno de Griego I, p. 114; variante del enunciado en banco general",
+        "gloss": "proteger, vigilar"
+      }
+    },
+    {
+      "lemma": "ἀρετή",
+      "occurrences": 14,
+      "forms": [
+        "ἀρετή",
+        "ἀρετὴν",
+        "ἀρετῆς",
+        "ἀρετὴ",
+        "ἀρετήν"
+      ],
+      "sentenceIds": [
+        "greek1-3.01",
+        "greek1-3.17",
+        "greek1-3.21",
+        "greek1-3.25",
+        "greek1-4.01",
+        "greek1-5.08",
+        "greek1-5.19",
+        "greek1-5.24",
+        "greek1-6.24",
+        "greek1-7.23",
+        "greek1-9.06",
+        "greek1-10.20",
+        "greek1-11.06",
+        "greek1-14.25"
+      ],
+      "generalBank": [
+        {
+          "entry": "ἀρετή, –ης",
+          "meaning": "virtud"
+        }
+      ],
+      "requiredBlocks": [
+        "UDs 1–4"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "διώκω",
+      "occurrences": 14,
+      "forms": [
+        "διώκει",
+        "διώκουσιν",
+        "διώκειν",
+        "διώκονται",
+        "ἐδίωξαν",
+        "ἐδίωξεν"
+      ],
+      "sentenceIds": [
+        "greek1-3.17",
+        "greek1-5.08",
+        "greek1-5.13",
+        "greek1-5.24",
+        "greek1-6.05",
+        "greek1-6.06",
+        "greek1-6.20",
+        "greek1-8.10",
+        "greek1-9.03",
+        "greek1-9.11",
+        "greek1-10.04",
+        "greek1-12.05",
+        "greek1-12.20",
+        "greek1-12.23"
+      ],
+      "generalBank": [
+        {
+          "entry": "διώκω",
+          "meaning": "perseguir"
+        }
+      ],
+      "requiredBlocks": [
+        "UD5"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "παιδεύω",
+      "occurrences": 14,
+      "forms": [
+        "παιδεύονται",
+        "παιδεύειν",
+        "παιδεύετε",
+        "παιδεύομεν",
+        "παιδεύει",
+        "παιδεύουσιν",
+        "παιδεύσει",
+        "ἐπαίδευεν",
+        "ἐπαίδευσαν",
+        "πεπαίδευκεν",
+        "πεπαιδεύκασιν"
+      ],
+      "sentenceIds": [
+        "greek1-6.01",
+        "greek1-6.23",
+        "greek1-7.04",
+        "greek1-7.12",
+        "greek1-8.03",
+        "greek1-8.17",
+        "greek1-8.25",
+        "greek1-9.23",
+        "greek1-11.08",
+        "greek1-11.14",
+        "greek1-11.22",
+        "greek1-12.22",
+        "greek1-13.01",
+        "greek1-13.07"
+      ],
+      "generalBank": [
+        {
+          "entry": "παιδεύω",
+          "meaning": "educar"
+        }
+      ],
+      "requiredBlocks": [
+        "UD5"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "πολισ",
+      "occurrences": 13,
+      "forms": [
+        "πόλις",
+        "πόλιν",
+        "πόλεως",
+        "πόλει"
+      ],
+      "sentenceIds": [
+        "greek1-9.18",
+        "greek1-10.07",
+        "greek1-12.07",
+        "greek1-12.14",
+        "greek1-12.25",
+        "greek1-13.07",
+        "greek1-13.08",
+        "greek1-13.23",
+        "greek1-14.03",
+        "greek1-14.08",
+        "greek1-14.16",
+        "greek1-14.22",
+        "greek1-14.24"
+      ],
+      "generalBank": [
+        {
+          "entry": "πόλις, –εως (ἡ)",
+          "meaning": "ciudad"
+        }
+      ],
+      "requiredBlocks": [],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "βουλομαι",
+      "occurrences": 12,
+      "forms": [
+        "βούλεται",
+        "βούλονται"
+      ],
+      "sentenceIds": [
+        "greek1-6.02",
+        "greek1-6.04",
+        "greek1-6.05",
+        "greek1-6.08",
+        "greek1-6.09",
+        "greek1-6.12",
+        "greek1-6.13",
+        "greek1-6.18",
+        "greek1-6.20",
+        "greek1-6.22",
+        "greek1-6.23",
+        "greek1-6.25"
+      ],
+      "generalBank": [
+        {
+          "entry": "βούλομαι",
+          "meaning": "querer"
+        }
+      ],
+      "requiredBlocks": [
+        "UDs 6–7"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "πέμπω",
+      "occurrences": 12,
+      "forms": [
+        "πέμπει",
+        "πέμπεται",
+        "πέμπομεν",
+        "πέμπουσιν",
+        "πέμψει",
+        "ἔπεμψαν",
+        "ἔπεμψεν"
+      ],
+      "sentenceIds": [
+        "greek1-4.13",
+        "greek1-6.14",
+        "greek1-7.06",
+        "greek1-7.15",
+        "greek1-7.17",
+        "greek1-7.22",
+        "greek1-9.07",
+        "greek1-9.16",
+        "greek1-11.11",
+        "greek1-12.09",
+        "greek1-12.10",
+        "greek1-12.18"
+      ],
+      "generalBank": [
+        {
+          "entry": "πέμπω",
+          "meaning": "enviar"
+        }
+      ],
+      "requiredBlocks": [],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "φιλόσοφος",
+      "occurrences": 12,
+      "forms": [
+        "φιλόσοφος",
+        "φιλόσοφοι",
+        "φιλοσόφῳ",
+        "φιλοσόφου"
+      ],
+      "sentenceIds": [
+        "greek1-1.17",
+        "greek1-4.01",
+        "greek1-4.12",
+        "greek1-4.17",
+        "greek1-4.22",
+        "greek1-6.01",
+        "greek1-6.18",
+        "greek1-7.22",
+        "greek1-9.19",
+        "greek1-9.23",
+        "greek1-10.12",
+        "greek1-13.24"
+      ],
+      "generalBank": [
+        {
+          "entry": "φιλόσοφος, –ου",
+          "meaning": "filósofo"
+        }
+      ],
+      "requiredBlocks": [],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "καλοσ",
+      "occurrences": 11,
+      "forms": [
+        "καλή",
+        "καλόν",
+        "καλὸς",
+        "καλαί",
+        "καλὴ",
+        "καλὸν",
+        "καλός"
+      ],
+      "sentenceIds": [
+        "greek1-5.02",
+        "greek1-5.03",
+        "greek1-5.09",
+        "greek1-5.14",
+        "greek1-5.19",
+        "greek1-5.20",
+        "greek1-5.25",
+        "greek1-6.24",
+        "greek1-9.12",
+        "greek1-9.14",
+        "greek1-9.16"
+      ],
+      "generalBank": [
+        {
+          "entry": "καλός, –η, –ον",
+          "meaning": "bonito/a"
+        }
+      ],
+      "requiredBlocks": [
+        "UD5"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "πολέμιος",
+      "occurrences": 11,
+      "forms": [
+        "πολεμίους",
+        "πολεμίων",
+        "πολέμιοι"
+      ],
+      "sentenceIds": [
+        "greek1-5.13",
+        "greek1-6.05",
+        "greek1-6.06",
+        "greek1-9.20",
+        "greek1-10.08",
+        "greek1-11.07",
+        "greek1-12.05",
+        "greek1-12.23",
+        "greek1-13.08",
+        "greek1-13.22"
+      ],
+      "generalBank": [
+        {
+          "entry": "πολεμίος, –ου",
+          "meaning": "enemigo"
+        }
+      ],
+      "requiredBlocks": [],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "ἄγω",
+      "occurrences": 10,
+      "forms": [
+        "ἄγει",
+        "ἄγουσιν",
+        "ἄγεις",
+        "ἄξει"
+      ],
+      "sentenceIds": [
+        "greek1-4.05",
+        "greek1-4.07",
+        "greek1-4.11",
+        "greek1-4.23",
+        "greek1-7.08",
+        "greek1-8.08",
+        "greek1-8.14",
+        "greek1-8.22",
+        "greek1-11.04",
+        "greek1-11.24"
+      ],
+      "generalBank": [
+        {
+          "entry": "ἄγω",
+          "meaning": "conducir"
+        }
+      ],
+      "requiredBlocks": [
+        "UD5"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "θεός",
+      "occurrences": 10,
+      "forms": [
+        "θεὸς",
+        "θεοὶ",
+        "θεός",
+        "θεοί",
+        "θεῶν"
+      ],
+      "sentenceIds": [
+        "greek1-1.03",
+        "greek1-1.06",
+        "greek1-1.09",
+        "greek1-1.16",
+        "greek1-1.20",
+        "greek1-2.10",
+        "greek1-2.20",
+        "greek1-5.18",
+        "greek1-5.21",
+        "greek1-10.13"
+      ],
+      "generalBank": [
+        {
+          "entry": "θεός, –οῦ (ὁ)",
+          "meaning": "dios"
+        }
+      ],
+      "requiredBlocks": [
+        "UDs 1–4"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "μέγας",
+      "occurrences": 10,
+      "forms": [
+        "μέγα",
+        "μεγάλα",
+        "μεγάλη",
+        "μεγάλην"
+      ],
+      "sentenceIds": [
+        "greek1-5.03",
+        "greek1-5.12",
+        "greek1-5.14",
+        "greek1-5.21",
+        "greek1-5.22",
+        "greek1-9.05",
+        "greek1-9.15",
+        "greek1-9.18",
+        "greek1-9.20",
+        "greek1-14.03"
+      ],
+      "generalBank": [
+        {
+          "entry": "μέγας, μεγάλη, μέγα",
+          "meaning": "grande"
+        }
+      ],
+      "requiredBlocks": [
+        "UD5"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "μένω",
+      "occurrences": 10,
+      "forms": [
+        "μένουσιν",
+        "μένουσι",
+        "μένει",
+        "μένειν",
+        "ἔμενεν"
+      ],
+      "sentenceIds": [
+        "greek1-8.06",
+        "greek1-8.20",
+        "greek1-8.23",
+        "greek1-9.05",
+        "greek1-9.09",
+        "greek1-10.16",
+        "greek1-10.17",
+        "greek1-11.12",
+        "greek1-13.07",
+        "greek1-13.22"
+      ],
+      "generalBank": [
+        {
+          "entry": "μένω",
+          "meaning": "esperar"
+        }
+      ],
+      "requiredBlocks": [],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "ναύτης",
+      "occurrences": 10,
+      "forms": [
+        "ναῦται",
+        "ναυτῶν",
+        "ναύτης"
+      ],
+      "sentenceIds": [
+        "greek1-3.03",
+        "greek1-3.08",
+        "greek1-3.09",
+        "greek1-3.16",
+        "greek1-4.03",
+        "greek1-4.20",
+        "greek1-10.21",
+        "greek1-10.25",
+        "greek1-14.06",
+        "greek1-14.24"
+      ],
+      "generalBank": [
+        {
+          "entry": "ναύτης, –ου",
+          "meaning": "marinero"
+        }
+      ],
+      "requiredBlocks": [
+        "UDs 6–7"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "δικαιοσ",
+      "occurrences": 9,
+      "forms": [
+        "δίκαιός",
+        "δίκαιοι",
+        "δίκαιος",
+        "δίκαιον",
+        "δίκαιοί"
+      ],
+      "sentenceIds": [
+        "greek1-5.01",
+        "greek1-5.16",
+        "greek1-5.20",
+        "greek1-5.25",
+        "greek1-6.20",
+        "greek1-9.08",
+        "greek1-9.24",
+        "greek1-10.03",
+        "greek1-10.13"
+      ],
+      "generalBank": [
+        {
+          "entry": "δίκαιος, –α, –ον",
+          "meaning": "justo/a"
+        }
+      ],
+      "requiredBlocks": [
+        "UD5"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "κελεύω",
+      "occurrences": 9,
+      "forms": [
+        "κελεύει",
+        "κελεύοντος",
+        "κελεύσει",
+        "ἐκέλευσε",
+        "ἐκέλευσεν",
+        "κεκέλευκεν",
+        "κεκελεύκασιν",
+        "ἐκεκελεύκει"
+      ],
+      "sentenceIds": [
+        "greek1-10.17",
+        "greek1-10.25",
+        "greek1-11.24",
+        "greek1-12.08",
+        "greek1-12.13",
+        "greek1-12.24",
+        "greek1-13.11",
+        "greek1-13.22",
+        "greek1-13.23"
+      ],
+      "generalBank": [
+        {
+          "entry": "κελεύω",
+          "meaning": "ordenar"
+        }
+      ],
+      "requiredBlocks": [],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "οπλον",
+      "occurrences": 9,
+      "forms": [
+        "ὅπλα",
+        "ὅπλων",
+        "ὅπλον"
+      ],
+      "sentenceIds": [
+        "greek1-2.07",
+        "greek1-4.08",
+        "greek1-8.24",
+        "greek1-9.13",
+        "greek1-10.01",
+        "greek1-10.09",
+        "greek1-10.10",
+        "greek1-10.25",
+        "greek1-12.24"
+      ],
+      "generalBank": [
+        {
+          "entry": "ὅπλον, –ου",
+          "meaning": "arma"
+        }
+      ],
+      "requiredBlocks": [
+        "UD10"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "πατήρ",
+      "occurrences": 9,
+      "forms": [
+        "πατὴρ",
+        "πατέρες",
+        "πατρὸς"
+      ],
+      "sentenceIds": [
+        "greek1-8.03",
+        "greek1-8.17",
+        "greek1-8.22",
+        "greek1-9.14",
+        "greek1-10.05",
+        "greek1-11.05",
+        "greek1-11.22",
+        "greek1-12.10",
+        "greek1-13.18"
+      ],
+      "generalBank": [
+        {
+          "entry": "πατήρ, πατρός (ὁ)",
+          "meaning": "padre"
+        }
+      ],
+      "requiredBlocks": [
+        "UD8"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "αγορα",
+      "occurrences": 8,
+      "forms": [
+        "ἀγορᾷ",
+        "ἀγορᾶς",
+        "ἀγορὰν"
+      ],
+      "sentenceIds": [
+        "greek1-4.06",
+        "greek1-4.11",
+        "greek1-4.24",
+        "greek1-4.25",
+        "greek1-6.16",
+        "greek1-7.08",
+        "greek1-11.06",
+        "greek1-13.05"
+      ],
+      "generalBank": [
+        {
+          "entry": "ἀγορά, –ας",
+          "meaning": "plaza"
+        }
+      ],
+      "requiredBlocks": [
+        "UDs 1–4"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "γυνη",
+      "occurrences": 8,
+      "forms": [
+        "γυναῖκες",
+        "γυνὴ",
+        "γυναικῶν"
+      ],
+      "sentenceIds": [
+        "greek1-8.07",
+        "greek1-8.13",
+        "greek1-8.19",
+        "greek1-8.25",
+        "greek1-9.02",
+        "greek1-9.10",
+        "greek1-10.24",
+        "greek1-11.20"
+      ],
+      "generalBank": [
+        {
+          "entry": "γυνή, γυναικός (ἡ)",
+          "meaning": "mujer"
+        }
+      ],
+      "requiredBlocks": [
+        "UD8"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "λύω",
+      "occurrences": 8,
+      "forms": [
+        "ἔλυσεν",
+        "λέλυκεν",
+        "ἐλελύκεσαν",
+        "ἐλελύκει"
+      ],
+      "sentenceIds": [
+        "greek1-12.01",
+        "greek1-12.15",
+        "greek1-13.02",
+        "greek1-13.06",
+        "greek1-13.12",
+        "greek1-13.19",
+        "greek1-13.20",
+        "greek1-13.25"
+      ],
+      "generalBank": [
+        {
+          "entry": "λύω",
+          "meaning": "liberar"
+        }
+      ],
+      "requiredBlocks": [
+        "UD9"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "σοφία",
+      "occurrences": 8,
+      "forms": [
+        "σοφία",
+        "σοφίαν",
+        "σοφίας"
+      ],
+      "sentenceIds": [
+        "greek1-3.01",
+        "greek1-3.05",
+        "greek1-3.14",
+        "greek1-3.18",
+        "greek1-4.22",
+        "greek1-14.04",
+        "greek1-14.09",
+        "greek1-14.18"
+      ],
+      "generalBank": [
+        {
+          "entry": "σοφία, –ας",
+          "meaning": "sabiduría"
+        }
+      ],
+      "requiredBlocks": [
+        "UDs 1–4"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "γιγνώσκω",
+      "occurrences": 7,
+      "forms": [
+        "γιγνώσκουσιν",
+        "γιγνώσκει",
+        "γιγνώσκειν"
+      ],
+      "sentenceIds": [
+        "greek1-5.11",
+        "greek1-5.20",
+        "greek1-6.04",
+        "greek1-9.04",
+        "greek1-9.17",
+        "greek1-10.18",
+        "greek1-14.15"
+      ],
+      "generalBank": [
+        {
+          "entry": "γιγνώσκω",
+          "meaning": "conocer"
+        }
+      ],
+      "requiredBlocks": [
+        "UD5"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "λαμβάνω",
+      "occurrences": 7,
+      "forms": [
+        "λαμβάνων",
+        "ἔλαβεν",
+        "ἔλαβον",
+        "λαμβάνειν"
+      ],
+      "sentenceIds": [
+        "greek1-10.17",
+        "greek1-12.04",
+        "greek1-12.12",
+        "greek1-12.17",
+        "greek1-12.21",
+        "greek1-12.25",
+        "greek1-13.08"
+      ],
+      "generalBank": [
+        {
+          "entry": "λαμβάνω",
+          "meaning": "coger, tomar"
+        }
+      ],
+      "requiredBlocks": [
+        "UD9"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "μήτηρ",
+      "occurrences": 7,
+      "forms": [
+        "μήτηρ",
+        "μητέρα",
+        "μητρὸς"
+      ],
+      "sentenceIds": [
+        "greek1-8.02",
+        "greek1-8.22",
+        "greek1-9.06",
+        "greek1-10.15",
+        "greek1-11.11",
+        "greek1-11.22",
+        "greek1-14.12"
+      ],
+      "generalBank": [
+        {
+          "entry": "μήτηρ, μητρός (ἡ)",
+          "meaning": "madre"
+        }
+      ],
+      "requiredBlocks": [
+        "UD8"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "αδικια",
+      "occurrences": 6,
+      "forms": [
+        "ἀδικίαν"
+      ],
+      "sentenceIds": [
+        "greek1-3.19",
+        "greek1-5.07",
+        "greek1-5.10",
+        "greek1-5.23",
+        "greek1-5.25",
+        "greek1-12.11"
+      ],
+      "generalBank": [
+        {
+          "entry": "ἀδικία, –ας",
+          "meaning": "injusticia"
+        }
+      ],
+      "requiredBlocks": [
+        "UDs 1–4"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "δεσποτησ",
+      "occurrences": 6,
+      "forms": [
+        "δεσπότης"
+      ],
+      "sentenceIds": [
+        "greek1-3.06",
+        "greek1-3.10",
+        "greek1-3.22",
+        "greek1-4.24",
+        "greek1-9.15",
+        "greek1-13.16"
+      ],
+      "generalBank": [
+        {
+          "entry": "δεσπότης, –ου",
+          "meaning": "amo, señor"
+        }
+      ],
+      "requiredBlocks": [
+        "UD5"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "ἔρχομαι",
+      "occurrences": 6,
+      "forms": [
+        "ἔρχεται",
+        "ἔρχονται",
+        "ἐρχομένους",
+        "ἐρχόμενος"
+      ],
+      "sentenceIds": [
+        "greek1-6.11",
+        "greek1-6.16",
+        "greek1-10.10",
+        "greek1-10.18",
+        "greek1-10.19",
+        "greek1-10.21"
+      ],
+      "generalBank": [
+        {
+          "entry": "ἔρχομαι",
+          "meaning": "ir"
+        }
+      ],
+      "requiredBlocks": [
+        "UD9"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "λογοσ",
+      "occurrences": 6,
+      "forms": [
+        "λόγων",
+        "λόγοι",
+        "λόγους"
+      ],
+      "sentenceIds": [
+        "greek1-4.06",
+        "greek1-4.15",
+        "greek1-8.05",
+        "greek1-9.08",
+        "greek1-11.08",
+        "greek1-11.23"
+      ],
+      "generalBank": [
+        {
+          "entry": "λόγος, –ου",
+          "meaning": "palabra"
+        }
+      ],
+      "requiredBlocks": [
+        "UDs 6–7"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "τιμάω",
+      "occurrences": 6,
+      "forms": [
+        "τιμῶσιν",
+        "τιμᾷ"
+      ],
+      "sentenceIds": [
+        "greek1-14.01",
+        "greek1-14.08",
+        "greek1-14.09",
+        "greek1-14.13",
+        "greek1-14.18"
+      ],
+      "generalBank": [
+        {
+          "entry": "τιμάω",
+          "meaning": "honrar"
+        }
+      ],
+      "requiredBlocks": [],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "Ἀθηνᾶ",
+      "occurrences": 5,
+      "forms": [
+        "Ἀθηνᾶ",
+        "Ἀθηνᾷ"
+      ],
+      "sentenceIds": [
+        "greek1-3.05",
+        "greek1-3.18",
+        "greek1-3.25",
+        "greek1-13.18",
+        "greek1-13.25"
+      ],
+      "generalBank": [
+        {
+          "entry": "Ἀθηνᾶ, –ᾶς",
+          "meaning": "Atenea"
+        }
+      ],
+      "requiredBlocks": [
+        "UDs 1–4"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "Ἀθηναῖος",
+      "occurrences": 5,
+      "forms": [
+        "Ἀθηναία",
+        "Ἀθηναῖοί",
+        "Ἀθηναῖοι"
+      ],
+      "sentenceIds": [
+        "greek1-9.02",
+        "greek1-9.13",
+        "greek1-11.07",
+        "greek1-12.09",
+        "greek1-13.07"
+      ],
+      "generalBank": [
+        {
+          "entry": "Ἀθηναῖος, –α, –ον",
+          "meaning": "ateniense"
+        }
+      ],
+      "requiredBlocks": [],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "κακοσ",
+      "occurrences": 5,
+      "forms": [
+        "κακός",
+        "κακοὺς",
+        "κακοὶ",
+        "κακὸς"
+      ],
+      "sentenceIds": [
+        "greek1-5.04",
+        "greek1-5.06",
+        "greek1-5.08",
+        "greek1-5.17",
+        "greek1-5.25"
+      ],
+      "generalBank": [
+        {
+          "entry": "κακός, –η, –ον",
+          "meaning": "malo/a"
+        }
+      ],
+      "requiredBlocks": [
+        "UD5"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "μαχη",
+      "occurrences": 5,
+      "forms": [
+        "μάχης",
+        "μάχην"
+      ],
+      "sentenceIds": [
+        "greek1-4.19",
+        "greek1-8.14",
+        "greek1-10.10",
+        "greek1-12.19",
+        "greek1-13.12"
+      ],
+      "generalBank": [
+        {
+          "entry": "μάχη, –ης",
+          "meaning": "batalla"
+        }
+      ],
+      "requiredBlocks": [
+        "UDs 6–7"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "ξυλον",
+      "occurrences": 5,
+      "forms": [
+        "ξύλα",
+        "ξύλον"
+      ],
+      "sentenceIds": [
+        "greek1-2.03",
+        "greek1-2.24",
+        "greek1-5.09",
+        "greek1-6.19",
+        "greek1-11.10"
+      ],
+      "generalBank": [
+        {
+          "entry": "ξύλον, –ου",
+          "meaning": "madera"
+        }
+      ],
+      "requiredBlocks": [
+        "UDs 6–7"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "ὁράω",
+      "occurrences": 5,
+      "forms": [
+        "ὁρᾷ",
+        "ὁρῶσιν"
+      ],
+      "sentenceIds": [
+        "greek1-14.05",
+        "greek1-14.11",
+        "greek1-14.16",
+        "greek1-14.22",
+        "greek1-14.24"
+      ],
+      "generalBank": [
+        {
+          "entry": "ὁράω",
+          "meaning": "ver"
+        }
+      ],
+      "requiredBlocks": [],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "τεῖχος",
+      "occurrences": 5,
+      "forms": [
+        "τείχη"
+      ],
+      "sentenceIds": [
+        "greek1-14.03",
+        "greek1-14.11",
+        "greek1-14.16",
+        "greek1-14.22",
+        "greek1-14.24"
+      ],
+      "generalBank": [
+        {
+          "entry": "τείχος, –εος (τό)",
+          "meaning": "muralla"
+        }
+      ],
+      "requiredBlocks": [],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "ἄρχω",
+      "occurrences": 4,
+      "forms": [
+        "ἄρχειν",
+        "ἄρχεσθαι",
+        "ἄρχει"
+      ],
+      "sentenceIds": [
+        "greek1-6.13",
+        "greek1-6.25",
+        "greek1-9.18",
+        "greek1-10.22"
+      ],
+      "generalBank": [
+        {
+          "entry": "ἄρχω",
+          "meaning": "gobernar’ (+ gen. CRV)"
+        }
+      ],
+      "requiredBlocks": [
+        "UDs 1–4"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "ασπισ",
+      "occurrences": 4,
+      "forms": [
+        "ἀσπίδας"
+      ],
+      "sentenceIds": [
+        "greek1-8.04",
+        "greek1-8.12",
+        "greek1-8.19",
+        "greek1-11.16"
+      ],
+      "generalBank": [
+        {
+          "entry": "ἀσπίς, –ίδος (ἡ)",
+          "meaning": "escudo"
+        }
+      ],
+      "requiredBlocks": [
+        "UD8"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "γένος",
+      "occurrences": 4,
+      "forms": [
+        "γένη"
+      ],
+      "sentenceIds": [
+        "greek1-14.07",
+        "greek1-14.15",
+        "greek1-14.23"
+      ],
+      "generalBank": [
+        {
+          "entry": "γένος, –εος (τὸ)",
+          "meaning": "linaje’, ‘tipo"
+        }
+      ],
+      "requiredBlocks": [],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "διδάσκω",
+      "occurrences": 4,
+      "forms": [
+        "διδάσκουσιν",
+        "διδάσκει",
+        "διδάσκονται"
+      ],
+      "sentenceIds": [
+        "greek1-2.18",
+        "greek1-3.04",
+        "greek1-3.10",
+        "greek1-6.10"
+      ],
+      "generalBank": [
+        {
+          "entry": "διδάσκω",
+          "meaning": "enseñar"
+        }
+      ],
+      "requiredBlocks": [
+        "UD9"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "δικη",
+      "occurrences": 4,
+      "forms": [
+        "δίκης",
+        "δίκην"
+      ],
+      "sentenceIds": [
+        "greek1-4.12",
+        "greek1-5.11",
+        "greek1-5.15",
+        "greek1-10.12"
+      ],
+      "generalBank": [
+        {
+          "entry": "δίκη, –ης",
+          "meaning": "justicia"
+        }
+      ],
+      "requiredBlocks": [
+        "UDs 1–4"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "ειρηνη",
+      "occurrences": 4,
+      "forms": [
+        "εἰρήνην",
+        "εἰρήνη"
+      ],
+      "sentenceIds": [
+        "greek1-6.12",
+        "greek1-6.21",
+        "greek1-13.15",
+        "greek1-13.19"
+      ],
+      "generalBank": [
+        {
+          "entry": "εἰρήνη, –ης",
+          "meaning": "paz"
+        }
+      ],
+      "requiredBlocks": [
+        "UDs 6–7"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "ζητέω",
+      "occurrences": 4,
+      "forms": [
+        "ζητεῖ",
+        "ζητοῦσιν"
+      ],
+      "sentenceIds": [
+        "greek1-14.02",
+        "greek1-14.14",
+        "greek1-14.20",
+        "greek1-14.25"
+      ],
+      "generalBank": [
+        {
+          "entry": "ζητέω",
+          "meaning": "buscar"
+        }
+      ],
+      "requiredBlocks": [],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "ζωιον",
+      "occurrences": 4,
+      "forms": [
+        "ζῷα",
+        "ζῷον",
+        "ζῴων"
+      ],
+      "sentenceIds": [
+        "greek1-2.10",
+        "greek1-2.13",
+        "greek1-2.14",
+        "greek1-14.23"
+      ],
+      "generalBank": [
+        {
+          "entry": "ζῷον, –ου",
+          "meaning": "animal"
+        }
+      ],
+      "requiredBlocks": [
+        "UDs 1–4"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "θαυμάζω",
+      "occurrences": 4,
+      "forms": [
+        "θαυμάζει",
+        "θαυμάζουσιν",
+        "θαυμάζουσι"
+      ],
+      "sentenceIds": [
+        "greek1-7.02",
+        "greek1-8.21",
+        "greek1-9.04",
+        "greek1-10.20"
+      ],
+      "generalBank": [
+        {
+          "entry": "θαυμάζω",
+          "meaning": "admirar"
+        }
+      ],
+      "requiredBlocks": [
+        "UD9"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "κυριοσ",
+      "occurrences": 4,
+      "forms": [
+        "κύριός",
+        "κύριοί"
+      ],
+      "sentenceIds": [
+        "greek1-1.02",
+        "greek1-1.06",
+        "greek1-1.08",
+        "greek1-1.24"
+      ],
+      "generalBank": [
+        {
+          "entry": "κύριος, –ου",
+          "meaning": "señor’, ‘soberano"
+        }
+      ],
+      "requiredBlocks": [],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "μάχομαι",
+      "occurrences": 4,
+      "forms": [
+        "μάχονται",
+        "ἐμάχοντο",
+        "μάχεσθαι"
+      ],
+      "sentenceIds": [
+        "greek1-6.15",
+        "greek1-11.07",
+        "greek1-11.24",
+        "greek1-11.25"
+      ],
+      "generalBank": [
+        {
+          "entry": "μάχομαι",
+          "meaning": "luchar"
+        }
+      ],
+      "requiredBlocks": [
+        "UDs 6–7"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "μικροσ",
+      "occurrences": 4,
+      "forms": [
+        "μικρὰ",
+        "μικρὸν",
+        "μικρά"
+      ],
+      "sentenceIds": [
+        "greek1-5.02",
+        "greek1-5.09",
+        "greek1-5.14",
+        "greek1-5.22"
+      ],
+      "generalBank": [
+        {
+          "entry": "μικρός, –ά, –όν",
+          "meaning": "pequeño/a"
+        }
+      ],
+      "requiredBlocks": [
+        "UD5"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "νεανίας",
+      "occurrences": 4,
+      "forms": [
+        "νεανίας",
+        "νεανίᾳ",
+        "νεανίαι"
+      ],
+      "sentenceIds": [
+        "greek1-3.02",
+        "greek1-3.06",
+        "greek1-3.12",
+        "greek1-3.20"
+      ],
+      "generalBank": [
+        {
+          "entry": "νεανίας, –ου",
+          "meaning": "joven"
+        }
+      ],
+      "requiredBlocks": [
+        "UDs 6–7"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "πείθω",
+      "occurrences": 4,
+      "forms": [
+        "πείθουσιν",
+        "πείθει",
+        "πείσει"
+      ],
+      "sentenceIds": [
+        "greek1-5.17",
+        "greek1-8.05",
+        "greek1-10.12",
+        "greek1-11.19"
+      ],
+      "generalBank": [
+        {
+          "entry": "πείθω",
+          "meaning": "convencer"
+        }
+      ],
+      "requiredBlocks": [],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "φιλέω",
+      "occurrences": 4,
+      "forms": [
+        "φιλεῖ",
+        "φιλοῦσιν"
+      ],
+      "sentenceIds": [
+        "greek1-14.04",
+        "greek1-14.10",
+        "greek1-14.18",
+        "greek1-14.21"
+      ],
+      "generalBank": [
+        {
+          "entry": "φιλέω",
+          "meaning": "amar"
+        }
+      ],
+      "requiredBlocks": [
+        "UD5"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "φυλαξ",
+      "occurrences": 4,
+      "forms": [
+        "φύλαξ"
+      ],
+      "sentenceIds": [
+        "greek1-8.24",
+        "greek1-9.11",
+        "greek1-12.04",
+        "greek1-12.20"
+      ],
+      "generalBank": [
+        {
+          "entry": "φύλαξ, –ακος (ὁ o ἡ)",
+          "meaning": "guardián/a"
+        }
+      ],
+      "requiredBlocks": [
+        "UD8"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "ἄδικος",
+      "occurrences": 3,
+      "forms": [
+        "ἄδικός",
+        "ἄδικος",
+        "ἄδικοί"
+      ],
+      "sentenceIds": [
+        "greek1-5.05",
+        "greek1-5.15",
+        "greek1-5.16"
+      ],
+      "generalBank": [
+        {
+          "entry": "ἄδικος, –ον",
+          "meaning": "injusto/a"
+        }
+      ],
+      "requiredBlocks": [
+        "UDs 6–7"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "βασιλεύω",
+      "occurrences": 3,
+      "forms": [
+        "βασιλεύει",
+        "βεβασίλευκεν"
+      ],
+      "sentenceIds": [
+        "greek1-4.02",
+        "greek1-9.24",
+        "greek1-13.10"
+      ],
+      "generalBank": [
+        {
+          "entry": "βασιλεύω",
+          "meaning": "reinar’ (+ gen. CRV)"
+        }
+      ],
+      "requiredBlocks": [
+        "UDs 1–4"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "γερων",
+      "occurrences": 3,
+      "forms": [
+        "γέροντές",
+        "γέροντες",
+        "γέροντας"
+      ],
+      "sentenceIds": [
+        "greek1-8.06",
+        "greek1-8.12",
+        "greek1-8.21"
+      ],
+      "generalBank": [
+        {
+          "entry": "γέρων, –οντος (ὁ)",
+          "meaning": "anciano"
+        }
+      ],
+      "requiredBlocks": [
+        "UD8"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "διδάσκαλος",
+      "occurrences": 3,
+      "forms": [
+        "διδασκάλου",
+        "διδάσκαλος"
+      ],
+      "sentenceIds": [
+        "greek1-4.04",
+        "greek1-13.13",
+        "greek1-13.17"
+      ],
+      "generalBank": [
+        {
+          "entry": "διδάσκαλος, –ου",
+          "meaning": "profesor"
+        }
+      ],
+      "requiredBlocks": [
+        "UD5"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "θάλαττα",
+      "occurrences": 3,
+      "forms": [
+        "θαλάττης",
+        "θάλατταν"
+      ],
+      "sentenceIds": [
+        "greek1-4.03",
+        "greek1-4.20",
+        "greek1-14.06"
+      ],
+      "generalBank": [
+        {
+          "entry": "θάλαττα, –ης",
+          "meaning": "mar"
+        }
+      ],
+      "requiredBlocks": [
+        "UDs 1–4"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "καλέω",
+      "occurrences": 3,
+      "forms": [
+        "καλεῖ",
+        "καλοῦσιν"
+      ],
+      "sentenceIds": [
+        "greek1-14.12",
+        "greek1-14.17",
+        "greek1-14.19"
+      ],
+      "generalBank": [
+        {
+          "entry": "καλέω",
+          "meaning": "llamar"
+        }
+      ],
+      "requiredBlocks": [],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "ὄνομα",
+      "occurrences": 3,
+      "forms": [
+        "ὀνόματα"
+      ],
+      "sentenceIds": [
+        "greek1-8.07",
+        "greek1-8.15",
+        "greek1-13.13"
+      ],
+      "generalBank": [
+        {
+          "entry": "ὄνομα, –ματος (τό)",
+          "meaning": "nombre"
+        }
+      ],
+      "requiredBlocks": [
+        "UD8"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "πολύς",
+      "occurrences": 3,
+      "forms": [
+        "πολλοὶ",
+        "πολλά"
+      ],
+      "sentenceIds": [
+        "greek1-5.24",
+        "greek1-14.07",
+        "greek1-14.23"
+      ],
+      "generalBank": [
+        {
+          "entry": "πολύς, πολλή, πολύ",
+          "meaning": "mucho/a"
+        }
+      ],
+      "requiredBlocks": [
+        "UD5"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "τριήρης",
+      "occurrences": 3,
+      "forms": [
+        "τριήρεις"
+      ],
+      "sentenceIds": [
+        "greek1-14.05",
+        "greek1-14.20",
+        "greek1-14.24"
+      ],
+      "generalBank": [
+        {
+          "entry": "τριήρης, –ους (ἡ)",
+          "meaning": "trirreme"
+        }
+      ],
+      "requiredBlocks": [],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "χρῆμα",
+      "occurrences": 3,
+      "forms": [
+        "χρήματά",
+        "χρήματα"
+      ],
+      "sentenceIds": [
+        "greek1-8.16",
+        "greek1-9.21",
+        "greek1-12.17"
+      ],
+      "generalBank": [
+        {
+          "entry": "χρῆμα, –ατος (τὸ)",
+          "meaning": "cosa’ (sing.), ‘riqueza’ (pl.)"
+        }
+      ],
+      "requiredBlocks": [
+        "UD8"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "αθανατοσ",
+      "occurrences": 2,
+      "forms": [
+        "ἀθάνατοί",
+        "ἀθάνατοι"
+      ],
+      "sentenceIds": [
+        "greek1-5.18",
+        "greek1-5.21"
+      ],
+      "generalBank": [
+        {
+          "entry": "ἀθάνατος, –ον",
+          "meaning": "inmortal"
+        }
+      ],
+      "requiredBlocks": [
+        "UD8"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "αρχη",
+      "occurrences": 2,
+      "forms": [
+        "ἀρχή",
+        "ἀρχῆς"
+      ],
+      "sentenceIds": [
+        "greek1-3.14",
+        "greek1-4.14"
+      ],
+      "generalBank": [
+        {
+          "entry": "ἀρχή, –ῆς",
+          "meaning": "gobierno’, ‘origen"
+        }
+      ],
+      "requiredBlocks": [
+        "UD5"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "ἄρχων",
+      "occurrences": 2,
+      "forms": [
+        "ἄρχων"
+      ],
+      "sentenceIds": [
+        "greek1-9.24",
+        "greek1-13.09"
+      ],
+      "generalBank": [
+        {
+          "entry": "ἄρχων, –οντος (ὁ)",
+          "meaning": "líder"
+        }
+      ],
+      "requiredBlocks": [
+        "UD8"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "βασιλεύς",
+      "occurrences": 2,
+      "forms": [
+        "βασιλεὺς"
+      ],
+      "sentenceIds": [
+        "greek1-13.10",
+        "greek1-13.23"
+      ],
+      "generalBank": [
+        {
+          "entry": "βασιλεύς, –έως (ὁ)",
+          "meaning": "rey"
+        }
+      ],
+      "requiredBlocks": [],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "θύω",
+      "occurrences": 2,
+      "forms": [
+        "τέθυκεν",
+        "τεθύκασιν"
+      ],
+      "sentenceIds": [
+        "greek1-13.18",
+        "greek1-13.25"
+      ],
+      "generalBank": [
+        {
+          "entry": "θύω",
+          "meaning": "hacer sacrificios’ (+ dat. CI)"
+        }
+      ],
+      "requiredBlocks": [],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "κωλύω",
+      "occurrences": 2,
+      "forms": [
+        "κεκώλυκεν",
+        "ἐκεκωλύκει"
+      ],
+      "sentenceIds": [
+        "greek1-13.04",
+        "greek1-13.08"
+      ],
+      "generalBank": [],
+      "requiredBlocks": [],
+      "lookup": "supplement_or_variant",
+      "supplement": {
+        "entry": "κωλύω",
+        "source": "Cuaderno de Griego I, pp. 99 y 100 (κεκωλύκαμεν); ausente del banco general",
+        "gloss": "impedir"
+      }
+    },
+    {
+      "lemma": "λείπω",
+      "occurrences": 2,
+      "forms": [
+        "λείπει"
+      ],
+      "sentenceIds": [
+        "greek1-10.01",
+        "greek1-10.09"
+      ],
+      "generalBank": [
+        {
+          "entry": "λείπω",
+          "meaning": "dejar"
+        }
+      ],
+      "requiredBlocks": [
+        "UD9"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "νησοσ",
+      "occurrences": 2,
+      "forms": [
+        "νήσῳ",
+        "νῆσον"
+      ],
+      "sentenceIds": [
+        "greek1-8.06",
+        "greek1-10.21"
+      ],
+      "generalBank": [
+        {
+          "entry": "νήσος, –ου (ἡ)",
+          "meaning": "isla"
+        }
+      ],
+      "requiredBlocks": [],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "πεδίον",
+      "occurrences": 2,
+      "forms": [
+        "πεδίῳ"
+      ],
+      "sentenceIds": [
+        "greek1-8.20",
+        "greek1-8.23"
+      ],
+      "generalBank": [
+        {
+          "entry": "πεδίον, –ου",
+          "meaning": "llanura"
+        }
+      ],
+      "requiredBlocks": [],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "πιστεύω",
+      "occurrences": 2,
+      "forms": [
+        "ἐπίστευον",
+        "πεπίστευκεν"
+      ],
+      "sentenceIds": [
+        "greek1-11.17",
+        "greek1-13.17"
+      ],
+      "generalBank": [
+        {
+          "entry": "πιστεύω",
+          "meaning": "confiar en’ (+ dat. CRV)"
+        }
+      ],
+      "requiredBlocks": [],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "πλοῦτος",
+      "occurrences": 2,
+      "forms": [
+        "πλοῦτον"
+      ],
+      "sentenceIds": [
+        "greek1-5.08",
+        "greek1-5.24"
+      ],
+      "generalBank": [
+        {
+          "entry": "πλοῦτος, –ου",
+          "meaning": "riqueza"
+        }
+      ],
+      "requiredBlocks": [
+        "UDs 6–7"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "ποταμοσ",
+      "occurrences": 2,
+      "forms": [
+        "ποταμὸς",
+        "ποταμοῦ"
+      ],
+      "sentenceIds": [
+        "greek1-1.10",
+        "greek1-4.05"
+      ],
+      "generalBank": [
+        {
+          "entry": "ποταμός, –ου",
+          "meaning": "río"
+        }
+      ],
+      "requiredBlocks": [],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "πράττω",
+      "occurrences": 2,
+      "forms": [
+        "πράττει",
+        "πράττων"
+      ],
+      "sentenceIds": [
+        "greek1-5.25",
+        "greek1-10.13"
+      ],
+      "generalBank": [],
+      "requiredBlocks": [],
+      "lookup": "supplement_or_variant",
+      "supplement": {
+        "entry": "πράττω o πράσσω",
+        "source": "Cuaderno de Griego I, p. 113; variante del enunciado en banco general",
+        "gloss": "hacer, actuar"
+      }
+    },
+    {
+      "lemma": "σῴζω",
+      "occurrences": 2,
+      "forms": [
+        "ἔσωσαν"
+      ],
+      "sentenceIds": [
+        "greek1-12.07",
+        "greek1-12.16"
+      ],
+      "generalBank": [
+        {
+          "entry": "σῴζω",
+          "meaning": "salvar"
+        }
+      ],
+      "requiredBlocks": [
+        "UD9"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "Σωκράτης",
+      "occurrences": 2,
+      "forms": [
+        "Σωκράτης"
+      ],
+      "sentenceIds": [
+        "greek1-14.02",
+        "greek1-14.18"
+      ],
+      "generalBank": [
+        {
+          "entry": "Σωκράτης, Σωκράτους (ὁ)",
+          "meaning": "Sócrates"
+        }
+      ],
+      "requiredBlocks": [],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "φόβος",
+      "occurrences": 2,
+      "forms": [
+        "φόβου"
+      ],
+      "sentenceIds": [
+        "greek1-1.21",
+        "greek1-4.18"
+      ],
+      "generalBank": [
+        {
+          "entry": "φόβος, –ου",
+          "meaning": "miedo"
+        }
+      ],
+      "requiredBlocks": [
+        "UD10"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "ἀγγέλλω",
+      "occurrences": 1,
+      "forms": [
+        "ἀγγέλλει"
+      ],
+      "sentenceIds": [
+        "greek1-10.08"
+      ],
+      "generalBank": [
+        {
+          "entry": "ἀγγέλλω",
+          "meaning": "anunciar"
+        }
+      ],
+      "requiredBlocks": [],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "γίγνομαι",
+      "occurrences": 1,
+      "forms": [
+        "γιγνομένης"
+      ],
+      "sentenceIds": [
+        "greek1-10.06"
+      ],
+      "generalBank": [
+        {
+          "entry": "γίγνομαι",
+          "meaning": "llegar a ser’ (copulativo)"
+        }
+      ],
+      "requiredBlocks": [
+        "UDs 6–7"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "δουλεία",
+      "occurrences": 1,
+      "forms": [
+        "δουλείας"
+      ],
+      "sentenceIds": [
+        "greek1-13.20"
+      ],
+      "generalBank": [
+        {
+          "entry": "δουλεία, –ας",
+          "meaning": "esclavitud"
+        }
+      ],
+      "requiredBlocks": [],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "ἐλευθερία",
+      "occurrences": 1,
+      "forms": [
+        "ἐλευθερίαν"
+      ],
+      "sentenceIds": [
+        "greek1-13.21"
+      ],
+      "generalBank": [
+        {
+          "entry": "ἐλευθερία, –ας",
+          "meaning": "libertad"
+        }
+      ],
+      "requiredBlocks": [
+        "UDs 1–4"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "ἐρωτάω",
+      "occurrences": 1,
+      "forms": [
+        "ἐρωτᾷ"
+      ],
+      "sentenceIds": [
+        "greek1-14.25"
+      ],
+      "generalBank": [
+        {
+          "entry": "ἐρωτάω",
+          "meaning": "preguntar"
+        }
+      ],
+      "requiredBlocks": [],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "ἥκω",
+      "occurrences": 1,
+      "forms": [
+        "ἥκουσιν"
+      ],
+      "sentenceIds": [
+        "greek1-10.07"
+      ],
+      "generalBank": [
+        {
+          "entry": "ἥκω",
+          "meaning": "llegar"
+        }
+      ],
+      "requiredBlocks": [
+        "UD5"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "ηλιοσ",
+      "occurrences": 1,
+      "forms": [
+        "ἡλίου"
+      ],
+      "sentenceIds": [
+        "greek1-10.21"
+      ],
+      "generalBank": [
+        {
+          "entry": "ἥλιος, –ου",
+          "meaning": "sol"
+        }
+      ],
+      "requiredBlocks": [
+        "UDs 6–7"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "θεα",
+      "occurrences": 1,
+      "forms": [
+        "θεᾷ"
+      ],
+      "sentenceIds": [
+        "greek1-3.15"
+      ],
+      "generalBank": [
+        {
+          "entry": "θεά, –ᾶς (ἡ)",
+          "meaning": "diosa"
+        }
+      ],
+      "requiredBlocks": [
+        "UDs 1–4"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "θεραπεύω",
+      "occurrences": 1,
+      "forms": [
+        "θεραπεύειν"
+      ],
+      "sentenceIds": [
+        "greek1-6.08"
+      ],
+      "generalBank": [
+        {
+          "entry": "θεραπεύω",
+          "meaning": "curar’, ‘venerar"
+        }
+      ],
+      "requiredBlocks": [
+        "UD9"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "μανθάνω",
+      "occurrences": 1,
+      "forms": [
+        "μανθάνουσιν"
+      ],
+      "sentenceIds": [
+        "greek1-13.24"
+      ],
+      "generalBank": [
+        {
+          "entry": "μανθάνω",
+          "meaning": "estudiar"
+        }
+      ],
+      "requiredBlocks": [
+        "UD9"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "μετέχω",
+      "occurrences": 1,
+      "forms": [
+        "μετέχει"
+      ],
+      "sentenceIds": [
+        "greek1-4.14"
+      ],
+      "generalBank": [
+        {
+          "entry": "μετέχω",
+          "meaning": "participar en’ (+ gen. CRV)"
+        }
+      ],
+      "requiredBlocks": [
+        "UDs 1–4"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "νικη",
+      "occurrences": 1,
+      "forms": [
+        "νίκην"
+      ],
+      "sentenceIds": [
+        "greek1-10.08"
+      ],
+      "generalBank": [
+        {
+          "entry": "νίκη, –ης",
+          "meaning": "victoria"
+        }
+      ],
+      "requiredBlocks": [
+        "UDs 6–7"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "νύξ",
+      "occurrences": 1,
+      "forms": [
+        "νυκτὸς"
+      ],
+      "sentenceIds": [
+        "greek1-10.06"
+      ],
+      "generalBank": [
+        {
+          "entry": "νύξ, νυκτός (ἡ)",
+          "meaning": "noche"
+        }
+      ],
+      "requiredBlocks": [
+        "UD8"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "παύω",
+      "occurrences": 1,
+      "forms": [
+        "πέπαυκεν"
+      ],
+      "sentenceIds": [
+        "greek1-13.14"
+      ],
+      "generalBank": [],
+      "requiredBlocks": [],
+      "lookup": "supplement_or_variant",
+      "supplement": {
+        "entry": "παύω",
+        "source": "greekExtraLemmas, index.html",
+        "gloss": "detener, hacer cesar"
+      }
+    },
+    {
+      "lemma": "πολεμοσ",
+      "occurrences": 1,
+      "forms": [
+        "πόλεμον"
+      ],
+      "sentenceIds": [
+        "greek1-13.14"
+      ],
+      "generalBank": [
+        {
+          "entry": "πόλεμος, –ου",
+          "meaning": "guerra"
+        }
+      ],
+      "requiredBlocks": [
+        "UDs 6–7"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "σκοπέω",
+      "occurrences": 1,
+      "forms": [
+        "σκοποῦσιν"
+      ],
+      "sentenceIds": [
+        "greek1-14.23"
+      ],
+      "generalBank": [
+        {
+          "entry": "σκοπέω",
+          "meaning": "observar"
+        }
+      ],
+      "requiredBlocks": [],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "σωμα",
+      "occurrences": 1,
+      "forms": [
+        "σῶμα"
+      ],
+      "sentenceIds": [
+        "greek1-8.18"
+      ],
+      "generalBank": [
+        {
+          "entry": "σῶμα, –ματος (τό)",
+          "meaning": "cuerpo"
+        }
+      ],
+      "requiredBlocks": [
+        "UD8"
+      ],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "φαίνω",
+      "occurrences": 1,
+      "forms": [
+        "φαίνοντος"
+      ],
+      "sentenceIds": [
+        "greek1-10.21"
+      ],
+      "generalBank": [
+        {
+          "entry": "φαίνω",
+          "meaning": "aparecer’, ‘iluminar"
+        }
+      ],
+      "requiredBlocks": [],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "φοβέω",
+      "occurrences": 1,
+      "forms": [
+        "φοβοῦνται"
+      ],
+      "sentenceIds": [
+        "greek1-14.06"
+      ],
+      "generalBank": [
+        {
+          "entry": "φοβέω",
+          "meaning": "asustar"
+        }
+      ],
+      "requiredBlocks": [],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "χρονοσ",
+      "occurrences": 1,
+      "forms": [
+        "χρόνος"
+      ],
+      "sentenceIds": [
+        "greek1-1.24"
+      ],
+      "generalBank": [
+        {
+          "entry": "χρόνος, –ου",
+          "meaning": "tiempo"
+        }
+      ],
+      "requiredBlocks": [],
+      "lookup": "general_bank",
+      "supplement": null
+    },
+    {
+      "lemma": "ψυχη",
+      "occurrences": 1,
+      "forms": [
+        "ψυχὴ"
+      ],
+      "sentenceIds": [
+        "greek1-5.10"
+      ],
+      "generalBank": [
+        {
+          "entry": "ψυχή, –ης",
+          "meaning": "alma"
+        }
+      ],
+      "requiredBlocks": [],
+      "lookup": "general_bank",
+      "supplement": null
+    }
+  ]
+}
