@@ -66,7 +66,7 @@ async function run(browser,file,courseId){
  const edited=courseId==='greek1'?'ὁ μαθητὴς τὸ βιβλίον ἐν τῇ οἰκίᾳ γράφει.':'Magister puellis rosas atque tabulas dat.';
  const prepared=await page.evaluate(edited=>{
   const panel=$('approvedSentenceControls');
-  const fields=panel.querySelectorAll('[data-rows] input[type=text]');
+  const fields=panel.querySelectorAll('[data-rows] [data-sentence-editor]');
   fields[0].value=edited;fields[0].dispatchEvent(new InputEvent('input',{bubbles:true}));
   panel.querySelectorAll('[data-rows] input[type=checkbox]')[1].click();
   const oldThird=$('paper').querySelectorAll('[data-sentence-slot]')[2].textContent;
