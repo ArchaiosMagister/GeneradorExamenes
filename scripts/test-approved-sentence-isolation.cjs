@@ -85,12 +85,12 @@ async function check(browser,file,selected,courseId){
    if(selected.includes('UD8')){
     ['6.01','6.19','8.13','8.01'].forEach((id,index)=>{
      const sentence=approvedSentenceBank.find(row=>row.id===courseId+'-'+id);
-     const input=rows.children[index+1].querySelector('input[type="text"]');
+     const input=rows.children[index+1].querySelector('[data-sentence-editor]');
      input.value=sentence.text;
      input.dispatchEvent(new InputEvent('input',{bubbles:true}));
     });
    }
-   const field=rows.children[0].querySelector('input[type="text"]');
+   const field=rows.children[0].querySelector('[data-sentence-editor]');
    field.value='Puella rosam portat.';
    field.dispatchEvent(new InputEvent('input',{bubbles:true}));
    rows.children[0].querySelector('input[type="checkbox"]').click();
@@ -135,7 +135,7 @@ async function check(browser,file,selected,courseId){
    word.dispatchEvent(new InputEvent('input',{bubbles:true}));
    const score=document.querySelector('#examScoring input[data-scoring-key="'+currentCourse()+'/tablas/decl"]');
    score.value='1.5';score.dispatchEvent(new Event('input',{bubbles:true}));
-   const field=document.querySelector('#approvedSentenceControls [data-rows] input[type="text"]');
+   const field=document.querySelector('#approvedSentenceControls [data-rows] [data-sentence-editor]');
    field.value='Nauta aquam portat.';
    field.dispatchEvent(new InputEvent('input',{bubbles:true}));
   });
