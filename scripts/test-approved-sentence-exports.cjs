@@ -46,7 +46,7 @@ async function run(browser,file,courseId){
  await page.goto('http://127.0.0.1:'+server.address().port+'/'+file,{waitUntil:'load'});
  await page.waitForFunction(()=>approvedSentenceBank.length===800&&!!window.ExaminaPdfExport);
  const initial=await page.evaluate(courseId=>{
-  for(const [id,value] of [['course',courseId],['model','tablas'],['lang','es']]){
+  for(const [id,value] of [['course',courseId],['model',courseId==='greek1'?'complete':'tablas'],['lang','es']]){
    const field=$(id);field.value=value;field.dispatchEvent(new Event('change',{bubbles:true}));
   }
   document.querySelectorAll('#unitChoices .unit-choice').forEach(box=>box.checked=units[Number(box.value)]==='UD6');
@@ -63,7 +63,7 @@ async function run(browser,file,courseId){
 
  // Se edita la primera oración y se bloquea la segunda. Cambiar una tercera
  // conserva ambas decisiones y deja una muestra que mezcla las tres acciones.
- const edited='Magister puellis rosas atque tabulas dat.';
+ const edited=courseId==='greek1'?'ὁ μαθητὴς τὸ βιβλίον ἐν τῇ οἰκίᾳ γράφει.':'Magister puellis rosas atque tabulas dat.';
  const prepared=await page.evaluate(edited=>{
   const panel=$('approvedSentenceControls');
   const fields=panel.querySelectorAll('[data-rows] input[type=text]');
@@ -87,7 +87,7 @@ async function run(browser,file,courseId){
  const wordWait=page.waitForEvent('download',{timeout:30000});
  await page.locator('#docx').click();
  const wordDownload=await wordWait;
- assert.equal(wordDownload.suggestedFilename(),'ex ud6 '+(courseId==='latin1'?'lat1':'lat4')+'.docx');
+ assert.equal(wordDownload.suggestedFilename(),'ex ud6 '+({latin1:'lat1',latin4:'lat4',greek1:'gr1'}[courseId])+'.docx');
  const wordBytes=fs.readFileSync(await wordDownload.path());
  const wordXml=storedEntry(wordBytes,'word/document.xml');
  const wordText=await page.evaluate(xml=>{
@@ -122,7 +122,7 @@ async function run(browser,file,courseId){
  const pdfWait=page.waitForEvent('download',{timeout:120000});
  await page.locator('#pdfDownload').click();
  const pdfDownload=await pdfWait;
- assert.equal(pdfDownload.suggestedFilename(),'ex ud6 '+(courseId==='latin1'?'lat1':'lat4')+'.pdf');
+ assert.equal(pdfDownload.suggestedFilename(),'ex ud6 '+({latin1:'lat1',latin4:'lat4',greek1:'gr1'}[courseId])+'.pdf');
  const pdfBytes=fs.readFileSync(await pdfDownload.path());
  assert.equal(pdfBytes.subarray(0,5).toString('ascii'),'%PDF-',label+': descarga PDF inválida');
  assert(pdfBytes.length>10000,label+': PDF vacío o truncado');
@@ -158,7 +158,7 @@ async function run(browser,file,courseId){
  let browser;
  try{
   browser=await (engineName==='webkit'?webkit:chromium).launch({headless:true});
-  for(const file of ['index.html','offline.html'])for(const course of ['latin4','latin1'])
+  for(const file of ['index.html','offline.html'])for(const course of ['latin4','latin1','greek1'])
    await run(browser,file,course);
  }finally{
   if(browser)await browser.close();
