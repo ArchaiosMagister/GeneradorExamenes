@@ -498,6 +498,7 @@
      edits.set(slot,input.value);
      const target=$('paper').querySelector('[data-greek-choice-slot="'+slot+'"]');
      if(target){
+      target.dataset.examUserEdited='1';
       if(config.kind==='roots')target.innerHTML=editedRoots(APIs.roots().current(),input.value);
       else{const letter=target.querySelector('.exam-letter');target.replaceChildren(letter,' '+input.value)}
       window.greekLastPreview=publicExamHtml();
@@ -570,6 +571,7 @@
   if(!onlyGreek())return;
   const row=event.target?.closest?.('[data-greek-choice-slot]');if(!row)return;
   const slot=row.dataset.greekChoiceSlot;
+  row.dataset.examUserEdited='1';
   edits.set(slot,itemText(row));
   const input=document.querySelector('[data-greek-custom-edit="'+slot+'"]');
   if(input)input.value=edits.get(slot);
