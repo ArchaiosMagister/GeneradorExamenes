@@ -1052,12 +1052,12 @@ const examNumberCommitted=new WeakMap(),examNumberFeedback=new WeakMap();
 function clearExamNumberFeedback(field){
  examNumberFeedback.get(field)?.remove();examNumberFeedback.delete(field);
 }
-function rejectExamNumber(field,previous){
+function rejectExamNumber(field,previous,messageOverride=''){
  field.value=String(previous??'');
  clearExamNumberFeedback(field);
  const message=document.createElement('span'),va=$('lang').value==='va';
  message.className='exam-number-feedback';message.setAttribute('role','status');
- message.textContent=va?'Valor no vàlid. Es conserva l’anterior.':'Valor no válido. Se conserva el anterior.';
+ message.textContent=messageOverride||(va?'Valor no vàlid. Es conserva l’anterior.':'Valor no válido. Se conserva el anterior.');
  field.after(message);examNumberFeedback.set(field,message);
  return false;
 }
@@ -7956,6 +7956,8 @@ function examLockSlot(kind,index){
  return slot&&!slot.closest('#answerkey')?slot:null;
 }
 function examItemLocked(kind,index){return !!examLockSlot(kind,index)?.hasAttribute('data-exam-item-locked')}
+function examQuestionHasLocks(kind){return examItemPositions(kind).some(index=>examItemLocked(kind,index))}
+function rejectExamLockedChange(field,previous){return rejectExamNumber(field,previous,examUiText('Desbloquea los elementos antes de cambiar esta selección.','Desbloqueja els elements abans de canviar esta selecció.'))}
 function examItemPositions(kind){
  const indices=[];
  for(let index=0;index<100;index++){
@@ -9403,6 +9405,7 @@ function updateExamActivation(render=generate,{preserveHeader=true,changedKind=n
   number.addEventListener('change',()=>{
    if(!original)return;
    if(!acceptExamNumber(number,original.value))return;
+   if(number.value!==original.value&&examQuestionHasLocks(kind)){rejectExamLockedChange(number,original.value);return;}
    if(original.options&&![...original.options].some(option=>option.value===number.value&&!option.disabled)){rejectExamNumber(number,original.value);return}
    window.ExaminaSavePreviousExam?.();
    original.value=number.value;
@@ -9458,7 +9461,9 @@ function updateExamActivation(render=generate,{preserveHeader=true,changedKind=n
    const input=document.createElement('select');input.id=id;
    values.forEach(([v,title])=>{const opt=document.createElement('option');opt.value=v;opt.textContent=title;input.append(opt)});
    if(values.some(([value])=>value===previousFilters[id]))input.value=previousFilters[id];
-   input.onchange=()=>updateExamActivation(generate,{changedKind:kind});filterHost(kind).append(makeLabel(label,input));
+   let previous=input.value;
+   input.addEventListener('focus',()=>{previous=input.value});
+   input.onchange=()=>{if(input.value!==previous&&examQuestionHasLocks('lex-'+kind)){rejectExamLockedChange(input,previous);return}previous=input.value;updateExamActivation(generate,{changedKind:kind})};filterHost(kind).append(makeLabel(label,input));
   };
   const prefixes=[...new Set((data.prefixes||[]).map(x=>x.prefix).filter(Boolean))].sort();
   select('lex-prefix',examUiText('Prefijo','Prefix'),[['all',examUiText('Todos','Tots')],...prefixes.map(x=>[x,x])],'prefixes');
@@ -9516,7 +9521,12 @@ function updateExamActivation(render=generate,{preserveHeader=true,changedKind=n
    const to=document.createElement('input');to.id='lex-to';to.type='number';to.min='1';to.placeholder=examUiText('Hasta','Fins a');
    from.value=previousFilters['lex-from']||'';
    to.value=previousFilters['lex-to']||'';
-   from.onchange=to.onchange=()=>updateExamActivation(generate,{changedKind:'latinisms'});filterHost('latinisms').append(makeLabel(examUiText('Intervalo desde','Interval des de'),from),makeLabel(examUiText('Hasta','Fins a'),to));
+   for(const field of [from,to]){
+    let previous=field.value;
+    field.addEventListener('focus',()=>{previous=field.value});
+    field.onchange=()=>{if(field.value!==previous&&examQuestionHasLocks('lex-latinisms')){rejectExamLockedChange(field,previous);return}previous=field.value;updateExamActivation(generate,{changedKind:'latinisms'})};
+   }
+   filterHost('latinisms').append(makeLabel(examUiText('Intervalo desde','Interval des de'),from),makeLabel(examUiText('Hasta','Fins a'),to));
   }
  }
 
@@ -9527,7 +9537,7 @@ function updateExamActivation(render=generate,{preserveHeader=true,changedKind=n
   for(const [kind,es,va] of [['nouns','Sustantivos','Substantius'],['adjectives','Adjetivos','Adjectius'],['verbs','Verbos','Verbs'],['pronouns','Pronombres','Pronoms']]){
    const title=examUiText(es,va);
    const num=document.createElement('input');num.type='number';num.min='0';num.max='30';num.id='quota-'+kind;num.value=examQuotaMemory[kind]||0;
-   num.onchange=()=>{if(!acceptExamNumber(num,examQuotaMemory[kind]||0))return;examQuotaMemory[kind]=num.valueAsNumber;invalidateOnlyExamAnalysis();resizeOnlyExamAnalysis()};
+   num.onchange=()=>{const previous=examQuotaMemory[kind]||0;if(!acceptExamNumber(num,previous))return;if(num.valueAsNumber!==previous&&examQuestionHasLocks('forms')){rejectExamLockedChange(num,previous);return}examQuotaMemory[kind]=num.valueAsNumber;invalidateOnlyExamAnalysis();resizeOnlyExamAnalysis()};
    box.append(makeLabel(title,num));
   }
  }
@@ -9547,9 +9557,13 @@ function updateExamActivation(render=generate,{preserveHeader=true,changedKind=n
   field.addEventListener('change',event=>{
    const control=event.target;
    const settings=activeLatinThirdSettings();
-   if(control.id==='latinThirdDeclensionAdjectives')settings.adjectives=control.checked;
+   if(control.id==='latinThirdDeclensionAdjectives'){
+    if(examQuestionHasLocks('third')){control.checked=settings.adjectives;return;}
+    settings.adjectives=control.checked;
+   }
    if(control.id==='latinThirdDeclensionCount'){
     if(!acceptExamNumber(control,settings.count))return;
+    if(control.valueAsNumber!==settings.count&&examQuestionHasLocks('third')){rejectExamLockedChange(control,settings.count);return;}
     settings.count=control.valueAsNumber;
    }
    if(fourth)refreshLatin4NominalQuestion('latin4-nominal-table');
@@ -10336,6 +10350,12 @@ html[data-appearance="oled"] body.exam-redesign #exam-ui-shell :is(#exam-ui-core
    c.value=source.value;
   }else{c.type='checkbox';c.checked=source.checked}
   c.addEventListener('change',()=>{
+   const kind=source.id==='morphOffer'?'decl':source.id.startsWith('morphCategory-')?'forms':null;
+   if(kind&&examQuestionHasLocks(kind)){
+    if(tag==='select')rejectExamLockedChange(c,source.value);
+    else c.checked=source.checked;
+    return;
+   }
    if(tag==='select')source.value=c.value;else source.checked=c.checked;
    source.dispatchEvent(new Event('change',{bubbles:true}));
   });
