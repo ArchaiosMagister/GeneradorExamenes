@@ -47,7 +47,7 @@ switch(suite){
   break;
  case 'compatibility':
   checks=[['test-pwa.cjs'],['test-device-compat.cjs'],['test-export-workspace.cjs'],
-   ['test-exam-external-gloss.cjs'],['test-latin-third-declension-table.cjs'],
+   ['test-exam-external-gloss.cjs'],['test-phase-two-fields.cjs'],['test-latin-third-declension-table.cjs'],
    ['test-latin-verb-row-regeneration.cjs'],['test-latin4-nominal-options.cjs']];
   break;
  default:
