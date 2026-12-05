@@ -4960,6 +4960,8 @@ window.ExaminaRequiredLatinUnits={
 };
 </script><script>const examQuestionChoiceState=Object.create(null);
 const examSelectionCache=new Map();
+const examActivationCountIds=['count-decl','count-verb','count-forms','count-greek-forms','count-lex','count-sent',
+ 'morphOffer','morphDecline','morphVerbs','morphWords'];
 const examOmittedSections=new Map();
 let examOmittedScope='',examActivationDepth=0;
 const examQuotaKinds=['nouns','adjectives','verbs','pronouns'];
@@ -12801,8 +12803,6 @@ loadTeacherLatinLexBanks();
 /* Integridad editorial: la inclusión de una pregunta no equivale a sortear
  * otra vez el examen. El generador determina estructura y elegibilidad;
  * las secciones conservadas se identifican por tipo, no por número visible. */
-const examActivationCountIds=['count-decl','count-verb','count-forms','count-greek-forms','count-lex','count-sent',
- 'morphOffer','morphDecline','morphVerbs','morphWords'];
 function examActivationScope(){
  const fields=[...examActivationCountIds,'lex-prefix','lex-parity','lex-from','lex-to',
   'lex-phenomenon','cultureType','greekSentenceTask'];
@@ -12908,7 +12908,8 @@ function restoreExamOmittedSections(saved,clean){
  }
 }
 function examActivationReplace(fresh,prior){
- const saved=examActivationCopy(prior);
+ if(fresh.nodes[0]===prior.nodes[0])return;
+ const saved=prior;
  const marker=node=>node.matches('.greek-choice-option,.lex-subquestion')?
   node.querySelector('.greek-choice-subquestion .exam-letter,:scope > .exam-letter'):
   node.querySelector('.exam-q-number');
@@ -12922,6 +12923,12 @@ function examActivationReplace(fresh,prior){
 function syncExamActivationEditors(){
  if(currentCourse()==='greek1'&&$('model').value==='complete'){
   restoreGreekCompleteSelection();
+  if(window.greekLastExam&&greekExamState){
+   const items=Object.entries(greekExamState.ids).flatMap(([kind,ids])=>greekChoicePool(kind).filter(item=>ids.includes(item.id)));
+   window.greekLastExam.ids=items.map(item=>item.id);
+   window.greekLastExam.covered=[...new Set(items.flatMap(item=>item.contentUnits||[]))];
+   window.greekLastExam.missing=greekMarkedUnits().map(examUnitNumber).filter(unit=>!window.greekLastExam.covered.includes(unit));
+  }
   greekExamControls();
   window.ExaminaGreekChoiceGroups?.ensureMenu?.();
  }else refreshManualMorphWords();
@@ -12951,6 +12958,7 @@ function updateExamActivation(render=generate,{preserveHeader=true,changedKind=n
   const scope=examActivationScope();
   if(examOmittedScope!==scope){examOmittedScope=scope;examOmittedSections.clear()}
   const previous=examActivationParts(original);
+  const rollback=original.cloneNode(true);
   const oldHeader=original.querySelector(':scope > .exam-header');
   // Pronombres se cacheaban como [] cuando la pregunta estaba omitida.
   if(examQuestionEnabled('pronouns')){
@@ -12967,8 +12975,9 @@ function updateExamActivation(render=generate,{preserveHeader=true,changedKind=n
    const next=examActivationParts(fresh);
    for(const [key,part] of previous)
     if(!changed(key)&&!next.has(key)&&key!=='exam:lex')examOmittedSections.set(key,examActivationCopy(part));
+   const lexKeys=parts=>[...parts.keys()].filter(key=>key.startsWith('lex:')).join('|');
    for(const [key,part] of next){
-    if(key==='exam:lex'||key.startsWith('lex:')||changed(key))continue;
+    if(key.startsWith('lex:')||changed(key)||(key==='exam:lex'&&lexKeys(previous)!==lexKeys(next)))continue;
     const prior=previous.get(key)||examOmittedSections.get(key);
     if(prior)examActivationReplace(part,prior);
     examOmittedSections.delete(key);
@@ -12979,11 +12988,15 @@ function updateExamActivation(render=generate,{preserveHeader=true,changedKind=n
     if(prior)examActivationReplace(part,prior);
     examOmittedSections.delete(key);
    }
-   if(oldHeader&&preserveHeader){const header=fresh.querySelector(':scope > .exam-header');if(header)header.replaceWith(oldHeader.cloneNode(true))}
+   if(oldHeader&&preserveHeader){const header=fresh.querySelector(':scope > .exam-header');if(header)header.replaceWith(oldHeader)}
+   // Reusar la hoja y los nodos de las preguntas no afectadas, también sus
+   // referencias internas, para no invalidar otros editores ni sus datos.
+   original.replaceChildren(...fresh.childNodes);
+   paper.replaceChildren(original);
    syncExamActivationEditors();
    return true;
   }catch(error){
-   paper.replaceChildren(original);syncExamActivationEditors();throw error;
+   paper.replaceChildren(rollback);syncExamActivationEditors();throw error;
   }finally{examActivationDepth--}
  });
 }
@@ -13048,7 +13061,7 @@ function updateExamActivation(render=generate,{preserveHeader=true,changedKind=n
   number.addEventListener('change',()=>{
    if(!original)return;
    const wanted=Number(number.value),min=Number(original.min||1),max=Number(original.max||30);
-   if(!Number.isInteger(wanted)||wanted<min||wanted>max){number.value=original.value;return}
+   if(!Number.isInteger(wanted)||wanted<min||wanted>max||(original.options&&![...original.options].some(option=>option.value===number.value&&!option.disabled))){number.value=original.value;return}
    window.ExaminaSavePreviousExam?.();
    original.value=number.value;
    const change=()=>original.dispatchEvent(new Event('change',{bubbles:true}));
