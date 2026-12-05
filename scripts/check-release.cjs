@@ -6,90 +6,7 @@ const {spawnSync,execFileSync}=require('node:child_process');
 
 const root=path.resolve(__dirname,'..');
 const [suite,shardArg]=process.argv.slice(2);
-const browserTests=[
- 'test-academic-evidence-browser.cjs',
- 'test-auditoria-ui.cjs',
- 'test-approved-sentence-exports.cjs',
- 'test-approved-sentence-glossary.cjs',
- 'test-approved-sentence-isolation.cjs',
- 'test-bidirectional-editors.cjs',
- 'test-compact-exam-sidebar.cjs',
- 'test-correcciones-latin.cjs',
- 'test-eulexis-browser.cjs',
- 'test-exam-external-gloss.cjs',
- 'test-exam-glossary.cjs',
- 'test-exam-indent-consistency.cjs',
- 'test-exam-ui-redesign.cjs',
- 'test-export-workspace.cjs',
- 'test-final-export-preflight.cjs',
- 'test-greek-academic-expansion.cjs',
- 'test-greek1-sentence-integration.cjs',
- 'test-greek-all-unit-form-quotas.cjs',
- 'test-greek-choice-audit.cjs',
- 'test-greek-choice-bullets-spacing.cjs',
- 'test-greek-choice-groups.cjs',
- 'test-greek-choice-number-glossary.cjs',
- 'test-greek-choice-semantics-and-isolation.cjs',
- 'test-greek-complete-ud5-regressions.cjs',
- 'test-greek-etymology-distinct-roots.cjs',
- 'test-greek-morph-regeneration.cjs',
- 'test-greek-movable-nu-browser.cjs',
- 'test-greek-question-regeneration.cjs',
- 'test-greek-review-browser.cjs',
- 'test-greek-two-ending-adjectives.cjs',
- 'test-greek-two-modes-legacy-drafts.cjs',
- 'test-greek-ud5-quota-indent.cjs',
- 'test-greek-ui.cjs',
- 'test-latin-deponents-ud7-ud9-20261122.cjs',
- 'test-latin-deponents-ud9-ud10-present-20261122.cjs',
- 'test-latin-hostis-ignis-20261122.cjs',
- 'test-latin-mf-i-stems-20261122.cjs',
- 'test-latin-neuter-i-stems-20261122.cjs',
- 'test-latin-nominal-integrity.cjs',
- 'test-latin-passive-phrases.cjs',
- 'test-latin-semantic-syntagms.cjs',
- 'test-latin-third-declension-forms.cjs',
- 'test-latin-third-declension-table.cjs',
- 'test-latin-verbal-curriculum-20261122.cjs',
- 'test-latin-verb-row-regeneration.cjs',
- 'test-latin-vir-paradigm-20261122.cjs',
- 'test-latin1-sentence-units.cjs',
- 'test-latin4-conjugation-isolated-forms.cjs',
- 'test-latin4-nominal-options.cjs',
- 'test-lemma-browser.cjs',
- 'test-lemma-review-theme.cjs',
- 'test-lex-menu-sync.cjs',
- 'test-lex-part-regeneration.cjs',
- 'test-morph-question-isolation.cjs',
- 'test-morph-quotas-curriculum-regeneration.cjs',
- 'test-nominal-agreement.cjs',
- 'test-per-question-visual-format.cjs',
- 'test-phase-five.cjs',
- 'test-phase-four-review-browser.cjs',
- 'test-phase-one.cjs',
- 'test-phase-six.cjs',
- 'test-phase-three-integration.cjs',
- 'test-phonetic-filter-isolation.cjs',
- 'test-preview.cjs',
- 'test-question-part-regeneration.cjs',
- 'test-question-visual-layout.cjs',
- 'test-regeneration-audit.cjs',
- 'test-real-exam-audit.cjs',
- 'test-sentence-points-and-drafts.cjs',
- 'test-single-word-regeneration.cjs',
- 'test-sintagmas-aprobados-169.cjs',
- 'test-subquestion-scoring.cjs',
- 'test-syntagm-variation.cjs',
- 'test-toolbar-button-sizes.cjs',
- 'test-ui-refinement.cjs',
- 'test-valencian-imperative.cjs',
- 'test-valenciano-browser.cjs',
- 'test-verb-curriculum-browser.cjs',
- 'test-vg-unit-controls.cjs',
- 'test-vocabulary.cjs',
- 'test-word-gloss-columns.cjs',
- 'test-word-palatino.cjs',
-];
+const {browserTests,groups,buildChromiumPlan}=require('./chromium-plan.cjs');
 const offlineFlags=new Set([
  'test-filologia-cantidad-latina-20261121.cjs',
  'test-filologia-latin-griego-20261121.cjs',
@@ -110,7 +27,6 @@ const audits=[
  ['audit-latin1-rest-183.cjs'],
  ['audit-greek-frequent-100.cjs']
 ];
-const groups=4;
 const shard=Number(shardArg);
 let checks;
 switch(suite){
@@ -123,7 +39,11 @@ switch(suite){
  }
  case 'chromium':
   if(!Number.isInteger(shard)||shard<1||shard>groups)throw Error('Shard Chromium inválido');
-  checks=browserTests.filter((_,index)=>index%groups===shard-1).map(name=>[name]);
+  {
+   const plan=buildChromiumPlan()[shard-1];
+   checks=plan.checks;
+   console.log('Chromium '+shard+'/'+groups+': '+checks.length+' ejecuciones; carga de referencia '+plan.estimatedSeconds+' s');
+  }
   break;
  case 'compatibility':
   checks=[['test-pwa.cjs'],['test-device-compat.cjs'],['test-export-workspace.cjs'],
@@ -146,6 +66,7 @@ const results=[];
 for(const [name,...args] of checks){
  const file=fs.openSync(path.join(directory,name+'.log'),'w');
  let run;
+ const started=performance.now();
  try{
   const env=suite==='compatibility'?
    {...process.env,PDF_TEST_BROWSER:'webkit',EXAM_TEST_BROWSER:'webkit'}:process.env;
@@ -153,9 +74,10 @@ for(const [name,...args] of checks){
    cwd:root,env,stdio:['ignore',file,file],timeout:660_000
   });
  }finally{fs.closeSync(file)}
+ const durationMs=Math.round(performance.now()-started);
  const ok=run.status===0;
- results.push({name,args,ok,exit:run.status,signal:run.signal,error:run.error?.message});
- console.log((ok?'OK   ':'FALLO')+' '+[name,...args].join(' '));
+ results.push({name,args,ok,exit:run.status,signal:run.signal,error:run.error?.message,durationMs});
+ console.log((ok?'OK   ':'FALLO')+' '+[name,...args].join(' ')+' ('+(durationMs/1000).toFixed(1)+' s)');
  if(!ok)console.error(fs.readFileSync(path.join(directory,name+'.log'),'utf8').slice(-5000));
 }
 fs.writeFileSync(path.join(directory,'summary.json'),JSON.stringify({commit,suite,shard:shardArg,results},null,2)+'\n');
