@@ -929,6 +929,7 @@ function localizeExamEditorChrome(){
   sheetType:['Tipo de documento','Tipus de document'],
   'count-sent':['Número de oraciones','Nombre d’oracions'],
   'sentence-gap-pt':['Separación entre oraciones (pt)','Separació entre oracions (pt)'],
+  greekSentenceTask:['Enunciado de las oraciones','Enunciat de les oracions'],
   autoGloss:['Generar vocabulario con enunciados completos','Generar vocabulari amb enunciats complets'],
   glossScope:['Qué vocabulario lematizar','Quin vocabulari lematitzar'],
   glossHideRequired:['Omitir la traducción de las palabras exigibles para el examen (mostrar solo su enunciado)','Ometre la traducció de les paraules exigibles per a l’examen (mostrar-ne només l’enunciat)'],
@@ -976,12 +977,14 @@ function localizeExamEditorChrome(){
  const options={
   course:{latin1:['Latín I','Llatí I'],latin4:['Latín 4.º ESO','Llatí 4t d’ESO'],greek1:['Griego I (ático)','Grec I (àtic)']},
   sheetType:{exam:['Examen','Examen'],review:['Ficha de repaso','Fitxa de repàs']},
+  greekSentenceTask:{analyze:['Analiza y traduce','Analitza i traduïx'],translate:['Traduce','Traduïx']},
   glossScope:{all:['Todo el vocabulario','Tot el vocabulari'],outside:['Solo palabras que no entran en el examen','Només paraules que no entren en l’examen'],required:['Solo vocabulario exigible','Només vocabulari exigible']},
   cultureType:{all:['Todos','Tots'],short:['Respuesta breve','Resposta breu'],essay:['Desarrollo','Desenvolupament'],tf:['Verdadero/falso','Vertader/fals'],mc:['Elección múltiple','Elecció múltiple']}
  };
  for(const [id,values] of Object.entries(options))for(const option of $(id)?.options||[]){
   const pair=values[option.value];if(pair&&option.textContent!==t(...pair))option.textContent=t(...pair);
  }
+ $('greekSentenceTask')?.setAttribute('aria-label',t('Enunciado de las oraciones','Enunciat de les oracions'));
  $('paper')?.setAttribute('aria-label',t('Vista previa editable del examen','Vista prèvia editable de l’examen'));
  $('examEditorPanel')?.setAttribute('aria-label',t('Configuración y exportación','Configuració i exportació'));
 }
@@ -1539,7 +1542,7 @@ const normLex=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').r
 const headLex=x=>String(x||'').split(',')[0].replace(/\s*\([^)]*\).*/,'').trim();
 function examKey(x){return normLex(headLex(x))}
 function saveRequired(){try{localStorage.setItem('examina_required_v9',JSON.stringify(examRequired))}catch(e){}updateRequiredStatus()}
-function updateRequiredStatus(){let c=currentCourse();$('examVocabStatus').textContent=examRequired.filter(x=>x.course===c).length+' entradas exigibles registradas en este curso.'}
+function updateRequiredStatus(){let c=currentCourse();$('examVocabStatus').textContent=examRequired.filter(x=>x.course===c).length+examUiText(' entradas exigibles registradas en este curso.',' entrades exigibles registrades en este curs.')}
 /* Importación inicial de los dos documentos latinos ya entregados por el
  * profesor. Se ejecuta una sola vez y no vuelve a poblar una lista que el
  * usuario haya vaciado o editado después. El banco general no es su fuente. */
@@ -5574,7 +5577,7 @@ $('auditMorph').onclick=()=>{const chosen=selectedUnits(),entries=latinSharedBan
 };
 $('examExtra').addEventListener('input',refreshSentenceGlossary);$('autoGloss').addEventListener('change',refreshSentenceGlossary);
  // El alcance y las clases del glosario actualizan la vista previa y el Word.
- for(const id of ['glossScope','glossNouns','glossVerbs','glossAdjectives','glossPronouns','glossArticles','glossParticles','glossOther','glossPrepositions','glossHideRequired'])$(id).addEventListener('change',refreshSentenceGlossary);$('course').addEventListener('change',updateRequiredStatus);updateRequiredStatus();refreshCourse();
+ for(const id of ['glossScope','glossNouns','glossVerbs','glossAdjectives','glossPronouns','glossArticles','glossParticles','glossOther','glossPrepositions','glossHideRequired'])$(id).addEventListener('change',refreshSentenceGlossary);$('course').addEventListener('change',updateRequiredStatus);$('lang').addEventListener('change',updateRequiredStatus);updateRequiredStatus();refreshCourse();
 
 // Gestor editable del vocabulario exigible, con almacenamiento local y exportación.
 (function(){
@@ -7048,7 +7051,7 @@ function greekExamControls(){
   const heading=document.createElement('strong');heading.textContent=label;row.append(heading);
   if(kind==='etymology'){
    const status=document.createElement('p');status.className='hint';
-   status.textContent='Programa: '+greekEtymologyUnits.reduce((n,rows)=>n+rows.length,0)+' entradas en 12 unidades; '+greekEtymologyBank.entries.filter(x=>x.verified).length+' étimos con dos derivados. Los demás no se incluyen en exámenes.';
+   status.textContent='Programa: '+greekEtymologyUnits.reduce((n,rows)=>n+rows.length,0)+examUiText(' entradas en 12 unidades; ',' entrades en 12 unitats; ')+greekEtymologyBank.entries.filter(x=>x.verified).length+examUiText(' étimos con dos derivados. Los demás no se incluyen en exámenes.',' ètims amb dos derivats. La resta no s’inclou en els exàmens.');
    row.append(status);
    const details=document.createElement('details');
    const summary=document.createElement('summary');summary.textContent=examUiText('Ver los étimos de las 12 unidades','Veure els ètims de les 12 unitats');details.append(summary);
@@ -8624,7 +8627,16 @@ function latinLexStatus(kind,rows,message=''){
  const status=$('lex-status-'+kind);
  if(status){
   const review=rows.some(x=>x.reviewRequired);
-  status.textContent=message||(!rows.length?'No hay formas compatibles.':review?'Revisar formas no documentadas.':'');
+  const localized={
+   'No hay suficientes formas compatibles para regenerar.':'No hi ha prou formes compatibles per a regenerar.',
+   'No hay otras formas compatibles.':'No hi ha altres formes compatibles.',
+   'No hay otra forma compatible.':'No hi ha cap altra forma compatible.',
+   'Disponible desde UD2.':'Disponible des de la UD2.',
+   'Filtro no aplicado: no quedan cuatro étimos compatibles con las normas exigibles.':'Filtre no aplicat: no queden quatre ètims compatibles amb les normes exigibles.'
+  };
+  status.textContent=message?examUiText(message,localized[message]||message):
+   !rows.length?examUiText('No hay formas compatibles.','No hi ha formes compatibles.'):
+    review?examUiText('Revisar formas no documentadas.','Revisar formes no documentades.'):'';
   status.hidden=!status.textContent;
   status.dataset.resultState=message||!rows.length?'missing':review?'review':'available';
  }
@@ -9399,7 +9411,9 @@ function updateExamActivation(render=generate,{preserveHeader=true,changedKind=n
      }
      persistPhoneticRules();
     };
-    field.append(makeLabel(rule.id+' · '+rule.name,input));
+    const namesVa=['Obertura','Afèresi','Apòcope','Assimilació','Aspiració','Consonantització','Diftongació','Dissimilació','Epèntesi','Evolució de grafies gregues','Metàtesi','Monoftongació','Palatalització','Pròtesi','Simplificació','Síncope','Sonorització','Vocalització'];
+    const ruleName=examUiText(rule.name,namesVa[Number(rule.id.slice(1))-1]||rule.name);
+    field.append(makeLabel(rule.id+' · '+ruleName,input));
    }
    const phoneticGroup=box.querySelector('[data-lex-part="phonetics"]');
    accordion.append(field);
