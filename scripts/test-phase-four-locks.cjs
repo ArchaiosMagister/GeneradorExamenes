@@ -107,6 +107,15 @@ async function checkLock(page,kind,options={}){
     await page.waitForFunction(()=>!!$('examPanelShortcuts')&&!!window.ExaminaOfflineLemmatizer.currentData()&&!!latinLexBanks.latin1?.phonetics?.length);
     await configure(page,'latin1','morf');
     await checkLock(page,'forms',{expectAlternative:true});
+    const unchangedAnalysis=await page.evaluate(()=>{
+     const before=examItemPositions('forms').map(index=>examLockSlot('forms',index));
+     const host=document.querySelector('#examQuestionMenus [data-question="forms"]');
+     const fields=[...host.querySelectorAll('input[type="number"]')];
+     if(fields.length<2)return false;
+     fields.forEach(field=>field.dispatchEvent(new Event('change',{bubbles:true})));
+     return before.length>0&&before.every((node,index)=>examLockSlot('forms',index)===node&&examItemLocked('forms',index));
+    });
+    assert(unchangedAnalysis,'Confirmar la misma cantidad/cuota no debe regenerar formas ni perder bloqueos');
     await checkLock(page,'third',{question:'latin-third-declension'});
     await configure(page,'latin4','tablas');
     await checkLock(page,'lex-prefixes',{question:'lex'});
@@ -118,8 +127,14 @@ async function checkLock(page,kind,options={}){
     const rejected=await page.evaluate(()=>{
      const count=$('latinThirdDeclensionCount'),before=count.value;
      const row=examLockSlot('third',0);
+     count.dispatchEvent(new Event('change',{bubbles:true}));
+     if(examLockSlot('third',0)!==row||!examItemLocked('third',0))return false;
+     $('latinThirdDeclensionAdjectives').dispatchEvent(new Event('change',{bubbles:true}));
+     if(examLockSlot('third',0)!==row||!examItemLocked('third',0))return false;
      count.value=String(Number(before)+1);count.dispatchEvent(new Event('change',{bubbles:true}));
-     return count.value===before&&examLockSlot('third',0)===row&&examItemLocked('third',0);
+     if(count.value!==before||examNumberCommitted.get(count)!==before)return false;
+     count.value='';count.dispatchEvent(new Event('change',{bubbles:true}));
+     return count.value===before&&examNumberCommitted.get(count)===before&&examLockSlot('third',0)===row&&examItemLocked('third',0);
     });
     assert(rejected,'Cantidad de filas protegidas no debe cambiar');
     // Ocultar/mostrar una pregunta y cambiar ES/VA no deben alterar su estímulo.
