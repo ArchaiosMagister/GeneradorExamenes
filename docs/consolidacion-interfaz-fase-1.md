@@ -17,3 +17,10 @@ Las activaciones conservan también los nodos originales de las preguntas no afe
 - El título, el identificador de versión y el trimestre se actualizan sin regenerar las preguntas. Los nuevos borradores conservan trimestre, versión, filtro de cultura y puntos de apartados omitidos.
 - Los filtros de léxico y los parámetros de morfología conservan los demás apartados. Las operaciones de añadir/quitar formas en Griego completo conservan también los elementos supervivientes por identificador del corpus.
 - La carga de los bancos no sustituye un documento marcado como editado por el profesor. Se añaden pruebas de regresión para estos recorridos en web y HTML autónomo.
+
+## Tercera revisión de integridad (pendiente de CI)
+
+- Se separa el ámbito curricular de la firma de cada apartado omitido. Un cambio ajeno no debe descartar ediciones ni puntuaciones; las firmas propias invalidan únicamente apartados incompatibles.
+- Se asocia el campo de sintagmas a su contexto curricular y se preservan las posiciones vacías. Regresión explícita de transición Latín I a Griego I UD4; contraste de los enunciados con el sustantivo elegible del corpus, sin falsos positivos por subcadenas.
+- El idioma conserva los nodos académicos y localiza las etiquetas estructurales y las traducciones de banco no modificadas; mantiene la identidad del sorteo de retroversión.
+- Se amplían las pruebas de activación, cambios de cantidad, idioma, puntos y recuperación de apartados omitidos. No se modifican los bancos ni se publica la rama.

@@ -114,7 +114,7 @@ Object.assign(adjectives,additionalAdjectives);
   }
   return taken;
  };
- const signatureOf=()=>JSON.stringify([greekMarkedUnits(),$('model').value,count(),lang()]);
+ const signatureOf=()=>JSON.stringify([greekMarkedUnits(),$('model').value,count()]);
  function current(){
   const sign=signatureOf(),pool=candidates();
   if(sign!==signature){selected=distinctive(pool,count()).map(x=>x.id);signature=sign}

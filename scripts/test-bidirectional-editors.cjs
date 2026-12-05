@@ -350,6 +350,15 @@ async function checkFile(browser,filename){
   const field=page.locator('#examQuestionMenus input[data-exam-editor-key="'+key+'"]');
   await page.locator('#examQuestionMenus [data-question="forms"]').evaluate(node=>node.open=true);
   await field.fill(marker);
+  const scoreKey=await page.evaluate(()=>{
+   window.ExaminaScoring.sync();
+   const row=window.ExaminaScoring.rows().find(x=>x.key.endsWith('/forms'));
+   if(!row)return null;
+   const control=[...document.querySelectorAll('input[data-scoring-key]')].find(x=>x.dataset.scoringKey===row.key&&!x.disabled);
+   if(!control)return null;
+   control.value='1,75';control.dispatchEvent(new Event('input',{bubbles:true}));
+   return row.key;
+  });
   await word.evaluate(node=>window.examinaPhase1PreservedNode=node);
   const toggle=page.locator('#examQuestionMenus [data-question="verb"] > summary input');
   const was=await toggle.isChecked();
@@ -364,13 +373,38 @@ async function checkFile(browser,filename){
   assert.equal(await word.textContent(),marker,course+'/'+model+': no recuperó edición del apartado omitido');
   assert.equal(await field.inputValue(),marker,course+'/'+model+': campo no rehidratado');
   await formToggle.uncheck();
+  // Cambiar la cantidad mediante el control real de otra pregunta.
+  await page.locator('#examQuestionMenus [data-question="verb"] input[type="number"]').first().evaluate(input=>{
+   const value=Number(input.value);
+   input.value=String(value===1?2:1);input.dispatchEvent(new Event('change',{bubbles:true}));
+  });
+  assert.equal(await word.count(),0,course+'/'+model+': la pregunta omitida apareció al cambiar otra cantidad');
+  await page.evaluate(()=>{$('lang').value=$('lang').value==='va'?'es':'va';$('lang').dispatchEvent(new Event('change',{bubbles:true}))});
+  assert.equal(await word.count(),0,course+'/'+model+': el idioma reactivó una pregunta omitida');
   const saved=await page.evaluate(()=>window.ExaminaUnifiedCurrentExam());
+  if(scoreKey)assert.equal(saved.scores[scoreKey],175,course+'/'+model+': puntos de apartado omitido');
   assert(saved.questionActivation.omitted.some(([name])=>name.endsWith(':forms')));
   await formToggle.check();
   await page.evaluate(d=>window.ExaminaUnifiedRestoreDraft(d),saved);
   assert.equal(await formToggle.isChecked(),false,course+'/'+model+': borrador no recuperó inclusión');
   await formToggle.check();
   assert.equal(await word.textContent(),marker,course+'/'+model+': borrador no recuperó apartado omitido');
+  const live=await word.evaluate(node=>{window.examinaPhase1LocaleNode=node;return node.textContent});
+  const languageBefore=await page.locator('#lang').inputValue();
+  await page.evaluate(()=>{$('lang').value=$('lang').value==='va'?'es':'va';$('lang').dispatchEvent(new Event('change',{bubbles:true}))});
+  assert.equal(await word.textContent(),live,course+'/'+model+': cambio de idioma alteró la forma editada');
+  assert(await word.evaluate(node=>node===window.examinaPhase1LocaleNode),course+'/'+model+': idioma sustituyó un nodo académico');
+  assert.equal(await field.inputValue(),live,course+'/'+model+': idioma desincronizó el campo');
+  if(scoreKey)assert.equal(await page.evaluate(key=>window.ExaminaScoring.snapshot()[key],scoreKey),175,course+'/'+model+': idioma alteró puntuación');
+  const lang=languageBefore==='va'?'es':'va';
+  const heading=await page.evaluate(()=>{
+   const word=$('paper').querySelector('[data-exam-editor-key*="/forms:"]');
+   const option=word?.closest('.greek-choice-option');
+   if(option)return option.querySelector('.greek-choice-subquestion')?.textContent||'';
+   return $('paper').querySelector('.exam-question[data-exam-kind="forms"],.exam-question[data-morph-kind="forms"],.exam-question[data-greek-kind="forms"]')?.textContent||'';
+  });
+  assert.match(heading,lang==='va'?/anàlisi|analitza|analitzar/i:/análisis|analiza|analizar/i,course+'/'+model+': enunciado no localizado');
+  await page.evaluate(()=>{$('lang').value='es';$('lang').dispatchEvent(new Event('change',{bubbles:true}))});
  }
  // Fase 1: los cambios de metadatos nunca regeneran el contenido.
  await configure(page,'latin1','morf','UD7');

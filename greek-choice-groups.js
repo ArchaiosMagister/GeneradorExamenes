@@ -233,7 +233,7 @@
    if(x)x.textContent=String.fromCharCode(97+i)+'.';
   });
  }
- function scopeKey(){return JSON.stringify([$('model').value,greekMarkedUnits(),$('lang').value])}
+ function scopeKey(){return JSON.stringify([$('model').value,greekMarkedUnits()])}
  function regroup(){
   const sheet=$('paper').querySelector('.exam-sheet');
   if(!sheet||!greekMarkedUnits().length)return;

@@ -95,14 +95,24 @@ const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
   assert(greekBefore.tableCount>0,'Griego I UD4: faltan sustantivos');
   assert(greekBefore.headings.every(x=>!/(ἀγαθ|καλ|κακ)/u.test(x)),
    'Griego I UD4 no debe introducir todavía el adjetivo');
+  // Reproducir el salto entre cursos después de una edición real del campo.
+  await choose('latin1','morf','UD4');
+  await page.evaluate(()=>{
+   const field=$('morphSyntagms');field.value='servus, –i + bonus, –a, –um';
+   field.dispatchEvent(new Event('input',{bubbles:true}));
+  });
   await choose('greek1','morphology','UD4');
   const greekEarlyMorph=await page.evaluate(()=>({
    heading:[...document.querySelectorAll('#paper .exam-question')][0]?.textContent.trim(),
-   titles:[...document.querySelectorAll('#paper .morph-syntagm-item > i')].map(x=>x.textContent.trim())
+   titles:[...document.querySelectorAll('#paper .morph-syntagm-item > i')].map(x=>x.textContent.trim()),
+   // La identidad del sustantivo, no una subcadena que también pueda
+   // pertenecer a un lema nominal, certifica el umbral curricular.
+   allowed:greekVerifiedCorpus.filter(x=>x.verified&&x.kind==='declension'&&x.id.startsWith('n-')&&
+    greekMorphologyEligible(x,4)&&!(x.lemmas||[]).some(isProperNounLemma)).map(x=>greekSyntagmEnunciation(x))
   }));
   assert.match(greekEarlyMorph.heading,/sustantivos propuestos/);
-  assert(greekEarlyMorph.titles.length>0&&greekEarlyMorph.titles.every(x=>/^ὁ, ἡ, τό \+ [^+]+$/u.test(x)&&!/(ἀγαθ|καλ|κακ|ἀθάνατ|αὐτόνομ|φρόνιμ|θνητ|αὐτός)/u.test(x)),
-   'Griego I UD4: enunciado completo de artículo + sustantivo, sin adjetivos de UD5 ni pronombres de UD7');
+  assert(greekEarlyMorph.titles.length>0&&greekEarlyMorph.titles.every(x=>/^ὁ, ἡ, τό \+ [^+]+$/u.test(x)&&greekEarlyMorph.allowed.includes(x)),
+   'Griego I UD4: artículo + sustantivo verificado, sin modificadores posteriores: '+greekEarlyMorph.titles.join(' / '));
   const greek=await choose('greek1','complete','UD5');
   assert(greek.tableCount>0,'Griego I UD5: faltan tablas nominales');
   assert(greek.headings.every(x=>/^ὁ, ἡ, τό \+ [^+]+ \+ [^+]+$/u.test(x)),
