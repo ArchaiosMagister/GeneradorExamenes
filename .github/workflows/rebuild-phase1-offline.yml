@@ -1,0 +1,27 @@
+name: Reconstrucción temporal de HTML autónomo (fase 1)
+on:
+  push:
+    branches: [feature/consolidacion-interfaz-fase-1]
+permissions:
+  contents: write
+jobs:
+  rebuild:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/consolidacion-interfaz-fase-1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          set -euo pipefail
+          node scripts/build-offline.mjs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet -- offline.html; then
+            git add -- offline.html
+            git commit -m "Reconstruir HTML autónomo de la fase 1"
+            git push origin HEAD:feature/consolidacion-interfaz-fase-1
+          fi

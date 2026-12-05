@@ -372,6 +372,65 @@ async function checkFile(browser,filename){
   await formToggle.check();
   assert.equal(await word.textContent(),marker,course+'/'+model+': borrador no recuperó apartado omitido');
  }
+ // Fase 1: los cambios de metadatos nunca regeneran el contenido.
+ await configure(page,'latin1','morf','UD7');
+ const headerCheck=await page.evaluate(()=>{
+  const word=$('paper').querySelector('[data-analysis-slot] > i');
+  word.textContent='ædificāre_fase1';word.dispatchEvent(new Event('input',{bubbles:true}));
+  $('name').value='Examen personalizado';$('name').dispatchEvent(new Event('input',{bubbles:true}));
+  $('seed').value='B';$('seed').dispatchEvent(new Event('input',{bubbles:true}));
+  const header=$('paper').querySelector('.exam-header-line:first-child');
+  const seed=header.firstElementChild.textContent.endsWith(' · B');
+  $('term').value='3';$('term').dispatchEvent(new Event('change',{bubbles:true}));
+  const term=header.lastElementChild.textContent===trimesterHeading();
+  const stable=word.isConnected&&word.textContent==='ædificāre_fase1';
+  const offered=$('morphOffer');offered.value=String(Number(offered.value)===3?4:3);
+  offered.dispatchEvent(new Event('change',{bubbles:true}));
+  const afterOffer=word.isConnected&&word.textContent==='ædificāre_fase1';
+  $('sheetType').value='review';$('sheetType').dispatchEvent(new Event('change',{bubbles:true}));
+  const afterReview=word.isConnected&&word.textContent==='ædificāre_fase1'&&
+   header.firstElementChild.textContent.startsWith('Examen personalizado');
+  const draft=window.ExaminaUnifiedCurrentExam();
+  $('seed').value='A';$('term').value='1';
+  window.ExaminaUnifiedRestoreDraft(draft);
+  const restored=$('seed').value==='B'&&$('term').value==='3';
+  $('sheetType').value='exam';$('sheetType').dispatchEvent(new Event('change',{bubbles:true}));
+  return {seed,term,stable,afterOffer,afterReview,restored};
+ });
+ assert(Object.values(headerCheck).every(Boolean),filename+': metadatos/configuración '+JSON.stringify(headerCheck));
+
+ // El filtro de un subapartado de léxico no debe reconstruir los demás.
+ await configure(page,'latin1','tablas','UD9–10');
+ const lexFilter=await page.evaluate(()=>{
+  const word=$('paper').querySelector('[data-analysis-slot] > i');
+  const other=$('paper').querySelector('[data-lex-slot="preverbs:0"] i');
+  if(!word||!other||!$('lex-parity'))return false;
+  word.textContent='servōrum_fase1';word.dispatchEvent(new Event('input',{bubbles:true}));
+  other.textContent='amō_fase1';other.dispatchEvent(new Event('input',{bubbles:true}));
+  const selector=$('lex-parity');selector.value=selector.value==='odd'?'even':'odd';
+  selector.dispatchEvent(new Event('change',{bubbles:true}));
+  return word.isConnected&&other.isConnected&&word.textContent==='servōrum_fase1'&&other.textContent==='amō_fase1'&&
+   !!$('paper').querySelector('[data-lex-kind="latinisms"]');
+ });
+ assert(lexFilter,filename+': un filtro de latinismos alteró otro ejercicio');
+
+ // Añadir y quitar una forma conserva los términos ya editados, incluso
+ // dentro de la propia alternativa griega.
+ await configure(page,'greek1','complete','UD7');
+ const greekChange=await page.evaluate(()=>{
+  const word=$('paper').querySelector('[data-greek-form-surface]');
+  const other=$('paper').querySelector('.greek-choice-option[data-greek-option="declension"] table');
+  if(!word||!other)return false;
+  word.textContent='ἄλλο_δοκιμή';word.dispatchEvent(new Event('input',{bubbles:true}));
+  const candidate=greekChoicePool('forms').find(item=>!greekExamState.ids.forms.includes(item.id));
+  if(!candidate)return false;
+  greekAddChoice('forms',candidate.id);
+  const added=word.isConnected&&other.isConnected&&word.textContent==='ἄλλο_δοκιμή'&&greekExamState.ids.forms.includes(candidate.id);
+  greekRemoveChoice('forms',candidate.id);
+  return added&&word.isConnected&&other.isConnected&&word.textContent==='ἄλλο_δοκιμή'&&!greekExamState.ids.forms.includes(candidate.id);
+ });
+ assert(greekChange,filename+': añadir/quitar forma griega alteró otra edición');
+
  await configure(page,'latin1','mixto','UD6');
  await page.locator('#group-sentences').evaluate(el=>el.open=true);
  await page.locator('#newSentences').fill('Puer amat.');

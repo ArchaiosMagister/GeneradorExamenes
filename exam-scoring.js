@@ -744,8 +744,10 @@
  window.ExaminaScoring={sync,parse:number,format:value,total:()=>sum(),
   preflight:finalPreflight,canExport,finalMode:()=>finalCheckbox.checked,
   rows:()=>previousQuestions.map(x=>({key:x.key,points:scores[x.key],caption:x.caption})),
-  snapshot:()=>{
-    const all=previousQuestions.map(x=>[x.key,scores[x.key]]);
+  snapshot:({includeOmitted=false}={})=>{
+    const prefix=state().course+'/'+state().model+'/';
+    const all=includeOmitted?Object.entries(scores).filter(([key])=>key.startsWith(prefix)):[];
+    all.push(...previousQuestions.map(x=>[x.key,scores[x.key]]));
     for(const q of detailGroups){
      if(!q.groups.length)continue;
      all.push([initKey(q),scores[initKey(q)]||1]);
