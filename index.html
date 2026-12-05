@@ -740,7 +740,7 @@ body:has(.vocab-manager.active) .exam-coursebar{display:none}
 <button type="button" role="tab" id="examSettingsTab" data-exam-tab="settings" aria-controls="examEditorPanel" aria-selected="true">Configuración</button>
 <button type="button" role="tab" id="examQuestionsTab" data-exam-tab="questions" aria-controls="examEditorPanel" aria-selected="false" tabindex="-1">Preguntas</button>
 <button type="button" role="tab" id="examPreviewTab" data-exam-tab="preview" aria-controls="paper" aria-selected="false" tabindex="-1">Vista previa</button>
-</div><section class="paper" id="paper" aria-label="Vista previa editable del examen" role="region"></section><aside class="panel" id="examEditorPanel" aria-label="Configuración y exportación"><h2 data-i18n="config">Configurar examen</h2><h3 class="settings-section-caption">Preparar el examen</h3><details id="group-course" class="settings-group" open><summary>Curso y unidades</summary><div class="settings-group-body"><div class="field"><label for="course">Curso / Curs</label><select id="course"><option value="latin1">Latín I / Llatí I</option><option value="latin4">Latín 4.º ESO / Llatí 4t ESO</option><option value="greek1">Griego I / Grec I (ático)</option></select></div><div class="field"><label for="model" data-i18n="model">Modelo</label><select id="model"><option value="tablas" selected>1 · Examen completo</option><option value="morf">2 · Examen de morfología</option><option value="mixto">3 · Examen de traducción</option></select></div><div class="field"><label for="lang" data-i18n="language">Idioma del examen</label><select id="lang"><option value="es">Castellano</option><option value="va">Valencià</option></select></div><div class="field"><label for="term" data-i18n="term">Trimestre</label><select id="term"><option value="1">1.º trimestre</option><option value="2">2.º trimestre</option><option value="3">3.º trimestre</option></select></div><div class="field"><label data-i18n="units">Unidad o unidades del examen</label><div id="unitChoices" class="unit-grid"></div><details id="curriculumPreview" class="curriculum-preview"><summary>Consultar contenidos de las unidades</summary><p class="hint" id="curriculumIntro">Programación facilitada por el docente. Consulta el temario de cada unidad y el acumulado de las unidades seleccionadas.</p><div id="curriculumUnits"></div><div id="curriculumSelected" aria-live="polite"></div></details><div class="check"><input type="checkbox" id="cumulative" checked><label for="cumulative" data-i18n="cumulative">Incluir vocabulario acumulado hasta la última unidad marcada</label></div><div class="buttons"><button type="button" class="secondary" id="allUnits" data-i18n="all">Todas</button><button type="button" class="secondary" id="clearUnits" data-i18n="clear">Limpiar</button></div></div></div></details><details id="group-content" class="settings-group"><summary>Modelo y contenido</summary><div class="settings-group-body"><div class="field"><label for="sheetType">Tipo de documento</label><select id="sheetType"><option value="exam">Examen</option><option value="review">Ficha de repaso</option></select></div><div class="field"><label for="name" data-i18n="title">Título</label><input id="name" type="text" value="Examen de Latín I"></div><div class="field"><label data-i18n="blocks">Bloques (puedes combinar cualquiera)</label><div class="check"><input id="decl" type="checkbox" checked><label for="decl" data-i18n="decl">Declinación y concordancia</label></div><div class="check"><input id="verb" type="checkbox" checked><label for="verb" data-i18n="verb">Formas verbales</label></div><div class="check" id="lexOption"><input id="lex" type="checkbox"><label for="lex" data-i18n="lex">Léxico</label></div><div class="check"><input id="sent" type="checkbox"><label for="sent" data-i18n="sent">Oraciones (banco inicial)</label></div><div class="check" id="cultureOption"><input id="culture" type="checkbox"><label for="culture" data-i18n="culture">Cultura clásica</label></div></div></div></details><div id="sentenceQuestionFields"><div class="field"><label>Número de oraciones <input type="number" id="count-sent" min="1" max="15" value="5"></label></div><div class="field"><label for="newSentences">Oraciones del examen (una por línea)</label><p class="hint" id="sentenceInputHint">También puedes escribirlas en la vista previa. Cada línea corresponde a una letra, incluidas las líneas vacías.</p><textarea id="newSentences" rows="5" aria-describedby="sentenceInputHint"></textarea></div></div><details id="group-questions" class="settings-group"><summary>Preguntas y cantidades</summary><div class="settings-group-body"><div class="field" id="manualMorphField"><label>Palabras de los ejercicios (editables)</label><p class="hint">El banco propone las formas inicialmente. Puedes sustituirlas escribiendo aquí. Si cambias una forma, comprueba su enunciado: no se inventan análisis ni paradigmas.</p><div id="manualMorphWords"></div></div><div class="field"><label for="amount" data-i18n="amount">Elementos por bloque</label><input id="amount" type="number" min="1" max="12" value="5"></div><div class="field"><label>Elementos por pregunta / Elements per pregunta</label><div class="count-grid"><label>Declinación <input type="number" id="count-decl" min="1" max="30" value="5"></label><label>Verbos <input type="number" id="count-verb" min="1" max="30" value="10"></label><label>Léxico <input type="number" id="count-lex" min="1" max="30" value="5"></label><label data-i18n="culture">Cultura clásica</label><input type="number" id="count-culture" min="1" max="20" value="3"></div></div><div class="field"><label for="seed">Identificador de versión / Identificador de versió</label><input id="seed" type="text" placeholder="A, B, repaso..."></div></div></details><details id="group-vocab" class="settings-group"><summary>Glosario del examen</summary><div class="settings-group-body"><div class="field" id="lexiconSettings"><label class="check"><input type="checkbox" id="autoGloss" checked> Generar vocabulario con enunciados completos</label><p class="hint">Incluye por defecto los lemas identificados en las oraciones, más los añadidos manualmente. Los lemas exigibles figuran solo con su enunciado; los demás, con enunciado y traducción. Los términos no identificados se señalan para revisión, nunca se adivinan.</p><label for="glossScope">Qué vocabulario lematizar</label><select id="glossScope"><option value="all" selected>Todo el vocabulario</option><option value="outside">Solo palabras que no entran en el examen</option><option value="required">Solo vocabulario exigible</option></select><p class="hint">Combina el alcance con los tipos de palabras seleccionados. Las palabras exigibles pueden aparecer sin traducción.</p><label class="check"><input type="checkbox" id="glossHideRequired" checked> Omitir la traducción de las palabras exigibles para el examen (mostrar solo su enunciado)</label><div id="glossTypes"><label class="check"><input type="checkbox" id="glossNouns" checked> Sustantivos</label><label class="check"><input type="checkbox" id="glossVerbs" checked> Verbos</label><label class="check"><input type="checkbox" id="glossAdjectives" checked> Adjetivos</label><label class="check"><input type="checkbox" id="glossPronouns" checked> Pronombres</label><label class="check"><input type="checkbox" id="glossArticles" checked> Artículos (griego)</label><label class="check"><input type="checkbox" id="glossParticles" checked> Partículas (griego)</label><label class="check"><input type="checkbox" id="glossOther" checked> Adverbios, conjunciones y otros</label><label class="check"><input type="checkbox" id="glossPrepositions" checked> Preposiciones</label></div><label for="examVocabInput">Vocabulario exigible (unidad;lema o enunciado), una línea por palabra</label><textarea id="examVocabInput" rows="4" placeholder="UD1;puella, -ae
+</div><section class="paper" id="paper" spellcheck="false" autocorrect="off" autocapitalize="none" aria-label="Vista previa editable del examen" role="region"></section><aside class="panel" id="examEditorPanel" aria-label="Configuración y exportación"><h2 data-i18n="config">Configurar examen</h2><h3 class="settings-section-caption">Preparar el examen</h3><details id="group-course" class="settings-group" open><summary>Curso y unidades</summary><div class="settings-group-body"><div class="field"><label for="course">Curso / Curs</label><select id="course"><option value="latin1">Latín I / Llatí I</option><option value="latin4">Latín 4.º ESO / Llatí 4t ESO</option><option value="greek1">Griego I / Grec I (ático)</option></select></div><div class="field"><label for="model" data-i18n="model">Modelo</label><select id="model"><option value="tablas" selected>1 · Examen completo</option><option value="morf">2 · Examen de morfología</option><option value="mixto">3 · Examen de traducción</option></select></div><div class="field"><label for="lang" data-i18n="language">Idioma del examen</label><select id="lang"><option value="es">Castellano</option><option value="va">Valencià</option></select></div><div class="field"><label for="term" data-i18n="term">Trimestre</label><select id="term"><option value="1">1.º trimestre</option><option value="2">2.º trimestre</option><option value="3">3.º trimestre</option></select></div><div class="field"><label data-i18n="units">Unidad o unidades del examen</label><div id="unitChoices" class="unit-grid"></div><details id="curriculumPreview" class="curriculum-preview"><summary>Consultar contenidos de las unidades</summary><p class="hint" id="curriculumIntro">Programación facilitada por el docente. Consulta el temario de cada unidad y el acumulado de las unidades seleccionadas.</p><div id="curriculumUnits"></div><div id="curriculumSelected" aria-live="polite"></div></details><div class="check"><input type="checkbox" id="cumulative" checked><label for="cumulative" data-i18n="cumulative">Incluir vocabulario acumulado hasta la última unidad marcada</label></div><div class="buttons"><button type="button" class="secondary" id="allUnits" data-i18n="all">Todas</button><button type="button" class="secondary" id="clearUnits" data-i18n="clear">Limpiar</button></div></div></div></details><details id="group-content" class="settings-group"><summary>Modelo y contenido</summary><div class="settings-group-body"><div class="field"><label for="sheetType">Tipo de documento</label><select id="sheetType"><option value="exam">Examen</option><option value="review">Ficha de repaso</option></select></div><div class="field"><label for="name" data-i18n="title">Título</label><input id="name" type="text" value="Examen de Latín I"></div><div class="field"><label data-i18n="blocks">Bloques (puedes combinar cualquiera)</label><div class="check"><input id="decl" type="checkbox" checked><label for="decl" data-i18n="decl">Declinación y concordancia</label></div><div class="check"><input id="verb" type="checkbox" checked><label for="verb" data-i18n="verb">Formas verbales</label></div><div class="check" id="lexOption"><input id="lex" type="checkbox"><label for="lex" data-i18n="lex">Léxico</label></div><div class="check"><input id="sent" type="checkbox"><label for="sent" data-i18n="sent">Oraciones (banco inicial)</label></div><div class="check" id="cultureOption"><input id="culture" type="checkbox"><label for="culture" data-i18n="culture">Cultura clásica</label></div></div></div></details><div id="sentenceQuestionFields"><div class="field"><label>Número de oraciones <input type="number" id="count-sent" min="1" max="15" value="5"></label></div><div class="field"><label for="newSentences">Oraciones del examen (una por línea)</label><p class="hint" id="sentenceInputHint">También puedes escribirlas en la vista previa. Cada línea corresponde a una letra, incluidas las líneas vacías.</p><textarea id="newSentences" rows="5" aria-describedby="sentenceInputHint"></textarea></div></div><details id="group-questions" class="settings-group"><summary>Preguntas y cantidades</summary><div class="settings-group-body"><div class="field" id="manualMorphField"><label>Palabras de los ejercicios (editables)</label><p class="hint">El banco propone las formas inicialmente. Puedes sustituirlas escribiendo aquí. Si cambias una forma, comprueba su enunciado: no se inventan análisis ni paradigmas.</p><div id="manualMorphWords"></div></div><div class="field"><label for="amount" data-i18n="amount">Elementos por bloque</label><input id="amount" type="number" min="1" max="12" value="5"></div><div class="field"><label>Elementos por pregunta / Elements per pregunta</label><div class="count-grid"><label>Declinación <input type="number" id="count-decl" min="1" max="30" value="5"></label><label>Verbos <input type="number" id="count-verb" min="1" max="30" value="10"></label><label>Léxico <input type="number" id="count-lex" min="1" max="30" value="5"></label><label data-i18n="culture">Cultura clásica</label><input type="number" id="count-culture" min="1" max="20" value="3"></div></div><div class="field"><label for="seed">Identificador de versión / Identificador de versió</label><input id="seed" type="text" placeholder="A, B, repaso..."></div></div></details><details id="group-vocab" class="settings-group"><summary>Glosario del examen</summary><div class="settings-group-body"><div class="field" id="lexiconSettings"><label class="check"><input type="checkbox" id="autoGloss" checked> Generar vocabulario con enunciados completos</label><p class="hint">Incluye por defecto los lemas identificados en las oraciones, más los añadidos manualmente. Los lemas exigibles figuran solo con su enunciado; los demás, con enunciado y traducción. Los términos no identificados se señalan para revisión, nunca se adivinan.</p><label for="glossScope">Qué vocabulario lematizar</label><select id="glossScope"><option value="all" selected>Todo el vocabulario</option><option value="outside">Solo palabras que no entran en el examen</option><option value="required">Solo vocabulario exigible</option></select><p class="hint">Combina el alcance con los tipos de palabras seleccionados. Las palabras exigibles pueden aparecer sin traducción.</p><label class="check"><input type="checkbox" id="glossHideRequired" checked> Omitir la traducción de las palabras exigibles para el examen (mostrar solo su enunciado)</label><div id="glossTypes"><label class="check"><input type="checkbox" id="glossNouns" checked> Sustantivos</label><label class="check"><input type="checkbox" id="glossVerbs" checked> Verbos</label><label class="check"><input type="checkbox" id="glossAdjectives" checked> Adjetivos</label><label class="check"><input type="checkbox" id="glossPronouns" checked> Pronombres</label><label class="check"><input type="checkbox" id="glossArticles" checked> Artículos (griego)</label><label class="check"><input type="checkbox" id="glossParticles" checked> Partículas (griego)</label><label class="check"><input type="checkbox" id="glossOther" checked> Adverbios, conjunciones y otros</label><label class="check"><input type="checkbox" id="glossPrepositions" checked> Preposiciones</label></div><label for="examVocabInput">Vocabulario exigible (unidad;lema o enunciado), una línea por palabra</label><textarea id="examVocabInput" rows="4" placeholder="UD1;puella, -ae
 UD2;amicus, -i"></textarea><div class="buttons"><button type="button" class="secondary" id="importExamVocab">Importar vocabulario exigible</button><button type="button" class="secondary" id="clearExamVocab">Vaciar lista exigible del curso</button></div><p class="hint" id="examVocabStatus"></p><label for="examExtra">Lemas adicionales usados en el examen (uno por línea; se pueden añadir los de las oraciones)</label><textarea id="examExtra" rows="3" placeholder="silva
 puella"></textarea><p class="hint">Esta lista complementa la detección automática. Revisa siempre el vocabulario antes de imprimir.</p></div></div></details><div class="field" id="examReselect" hidden><button id="generate" type="button" class="secondary" aria-describedby="examReselectHint">Sortear otras preguntas</button><p class="hint" id="examReselectHint">Sustituye las preguntas del banco. Puedes recuperar el examen anterior desde Borradores.</p></div><details id="group-export" class="settings-group" open><summary>Descargar e imprimir</summary><div class="settings-group-body"><div class="buttons"><button class="secondary" id="docx" type="button">Descargar Word (.docx)</button><button class="secondary" id="print" data-i18n="print">Imprimir / PDF</button></div></div></details><details id="group-drafts" class="settings-group"><summary>Borradores del examen</summary><div class="settings-group-body"><div class="buttons"><button class="secondary" id="saveDraft" type="button">Guardar borrador</button><button class="secondary" id="restoreDraft" type="button">Recuperar borrador</button><button class="secondary" id="downloadDraft" type="button">Exportar borrador (.json)</button><button class="secondary" id="loadDraft" type="button">Importar borrador (.json)</button><input type="file" id="draftFile" accept=".json,application/json" hidden></div><p class="hint" id="draftStatus" role="status" aria-live="polite">Los borradores guardan las modificaciones manuales del examen. Recuperarlos no modifica los bancos de vocabulario.</p></div></details><h3 class="settings-section-caption">Bancos y herramientas</h3><details id="group-culture" class="settings-group"><summary>Cultura clásica</summary><div class="settings-group-body"><div class="field"><h2 data-i18n="culture">Cultura clásica</h2><p class="hint" id="cultureHint">Solo Latín de 4.º ESO. Banco de preguntas por las ocho unidades de Cultura de Latín 4.º; puedes añadir más preguntas.</p><label for="cultureType">Tipo de pregunta</label><select id="cultureType"><option value="all">Todos / Tots</option><option value="short">Respuesta breve / Resposta breu</option><option value="essay">Desarrollo / Desenvolupament</option><option value="tf">Verdadero/falso / Vertader/fals</option><option value="mc">Elección múltiple / Elecció múltiple</option></select><label for="newCulture">Añadir cultura (unidad;tipo;pregunta;respuesta;opciones separadas por |)</label><textarea id="newCulture" rows="4" placeholder="UD1;short;¿Quién era Júpiter?;El dios principal del panteón romano.
 UD1;mc;¿Qué lengua se hablaba en Roma?;B;Griego|Latín|Etrusco"></textarea><button type="button" class="secondary" id="importCulture">Importar preguntas de cultura</button><p class="hint" id="cultureStatus"></p></div></div></details><details id="group-import" class="settings-group"><summary>Importación y copias de datos</summary><div class="settings-group-body"><div class="field"><label for="newvocab">Añadir vocabulario al curso seleccionado (CSV: unidad;enunciado;significado)</label><textarea id="newvocab" rows="4" placeholder="UD13;puella, -ae;muchacha"></textarea><div class="buttons"><button class="secondary" id="importVocab" type="button">Importar léxico</button><button class="secondary" id="exportData" type="button">Copia de datos (.json)</button><button class="secondary" id="importData" type="button">Restaurar copia</button><input type="file" id="restoreFile" accept=".json" hidden></div><p class="hint" id="dataStatus"></p></div></div></details><details id="group-morph" class="settings-group"><summary>Herramientas morfológicas</summary><div class="settings-group-body"><div class="field" id="morphWorkbench"><div class="buttons"><button type="button" id="auditMorph" class="secondary">Auditar vocabulario de las unidades elegidas</button><button type="button" id="runMorphTests" class="secondary">Ejecutar pruebas morfológicas</button></div><div id="morphAudit" aria-live="polite"></div><h2>Laboratorio morfológico · offline</h2><label for="morphEntry">Lema del banco (o escribe un enunciado)</label><input id="morphEntry" list="morphEntries" placeholder="rex, regis (m.)"><datalist id="morphEntries"></datalist><div class="buttons"><button type="button" id="morphAnalyze" class="secondary">Generar paradigma</button><button type="button" id="morphCsv" class="secondary">Exportar tabla CSV</button></div><p class="hint">Paradigmas latinos generados por reglas internas conservadoras, con pruebas de regresión puntuales. Los lemas no reconocidos se bloquean; no se inventan formas. Griego ático: flexión limitada a paradigmas explícitos. Corpus externos pendientes.</p><div id="morphResult" aria-live="polite"></div></div></div></details></aside></main><footer class="footer">Prototipo local: no requiere conexión ni envía datos a ningún servidor. Revisa los lemas, las formas y las traducciones antes de utilizar cualquier examen en una evaluación real. <a href="https://github.com/ArchaiosMagister/GeneradorExamenes/blob/main/docs/lematizacion-lectores.md" target="_blank" rel="noopener noreferrer">Fuentes y licencias de lematización</a> (Collatinus, Eulexis, UniMorph y Wikcionario).</footer><script src="culture-lat4.js"></script><script src="lexicon-valenciano.js"></script><script src="required-latin-units.js"></script><script>const examQuestionChoiceState=Object.create(null);
@@ -941,6 +941,64 @@ $('sheetType').addEventListener('change',()=>{localizeExamAutoTitle();if(!refres
 // Un solo vínculo por palabra editable: conserva la vista previa como fuente
 // de verdad y evita generar de nuevo otras preguntas al escribir.
 let examEditorLinks=new WeakMap(),examEditorLinkSerial=0;
+// Política compartida de los editores de textos clásicos. No normaliza el
+// valor escrito: NFC/NFD y ligaduras pertenecen al texto del profesor.
+function configureExamClassicalField(field){
+ if(!field)return field;
+ field.setAttribute('lang',currentCourse()==='greek1'?'grc':'la');
+ field.setAttribute('spellcheck','false');
+ field.setAttribute('autocorrect','off');
+ field.setAttribute('autocapitalize','none');
+ if(field.matches('input,textarea'))field.setAttribute('autocomplete','off');
+ return field;
+}
+// Validación al confirmar: una cantidad inválida no regenera el examen.
+// Los intervalos admiten vacío, que significa sin límite.
+function validExamNumber(field,optional=false){
+ if(!field||field.validity.badInput)return false;
+ if(field.value.trim()==='')return optional;
+ return Number.isFinite(field.valueAsNumber)&&field.validity.valid;
+}
+const examNumberCommitted=new WeakMap(),examNumberFeedback=new WeakMap();
+function clearExamNumberFeedback(field){
+ examNumberFeedback.get(field)?.remove();examNumberFeedback.delete(field);
+}
+function rejectExamNumber(field,previous){
+ field.value=String(previous??'');
+ clearExamNumberFeedback(field);
+ const message=document.createElement('span'),va=$('lang').value==='va';
+ message.className='exam-number-feedback';message.setAttribute('role','status');
+ message.textContent=va?'Valor no vàlid. Es conserva l’anterior.':'Valor no válido. Se conserva el anterior.';
+ field.after(message);examNumberFeedback.set(field,message);
+ return false;
+}
+function acceptExamNumber(field,previous,optional=false){
+ if(!validExamNumber(field,optional))return rejectExamNumber(field,previous);
+ clearExamNumberFeedback(field);examNumberCommitted.set(field,field.value);
+ return true;
+}
+const examNumericField=field=>field?.matches?.(
+ 'input[type="number"][id^="count-"],input[type="number"][id^="greek-points-"],#morphVerbs[type="number"],#morphWords[type="number"],#sentence-gap-pt,#lex-from,#lex-to');
+const optionalExamNumber=field=>field.id==='lex-from'||field.id==='lex-to';
+document.addEventListener('focusin',event=>{
+ const field=event.target;
+ if(examNumericField(field)&&validExamNumber(field,optionalExamNumber(field)))
+  examNumberCommitted.set(field,field.value);
+},true);
+document.addEventListener('change',event=>{
+ const field=event.target;
+ if(!examNumericField(field))return;
+ const optional=optionalExamNumber(field);
+ const previous=examNumberCommitted.get(field)??(field.defaultValue|| (optional?'':field.min||'0'));
+ if(!acceptExamNumber(field,previous,optional)){
+  event.stopImmediatePropagation();
+ }
+},true);
+document.addEventListener('DOMContentLoaded',()=>{
+ for(const field of document.querySelectorAll('input[type="number"]'))
+  if(examNumericField(field)&&validExamNumber(field,optionalExamNumber(field)))
+   examNumberCommitted.set(field,field.value);
+},{once:true});
 function examEditorPreviewValue(target,mode='plain'){
  let value=target.textContent.trim();
  if(mode==='etymology'){
@@ -954,6 +1012,7 @@ function examEditorPreviewValue(target,mode='plain'){
 }
 function linkExamWordEditor(target,input,mode='plain',slotKey='title'){
  if(!target||!input)return;
+ if(input.id!=='name'){configureExamClassicalField(input);configureExamClassicalField(target)}
  if(manualMorphAnalysisKind(target))
   target.setAttribute('contenteditable','plaintext-only');
  const id='exam-word-link-'+(++examEditorLinkSerial);
@@ -1384,7 +1443,7 @@ function applySentenceGap(){
  if(paper?.style)paper.style.setProperty('--exam-sentence-gap',sentenceGapPoints()+'pt');
  applyExamVisualFormat(); // El espacio del glosario también depende de las oraciones.
 }
-function countFor(id){const input=$('count-'+id);const fallback=id==='forms'?4:5;return Math.max(1,Math.min(id==='sent'?15:30,Number(input?.value)||fallback))}
+function countFor(id){const input=$('count-'+id);const fallback=id==='forms'?4:5;const n=Number(input?.value);return Number.isInteger(n)&&n>=1&&n<=(id==='sent'?15:30)?n:fallback}
 let sentences=[{text:'Puella rosam amat.',sol:'La niña ama la rosa.',units:['UD1']},{text:'Servi in villa laborant.',sol:'Los esclavos trabajan en la finca.',units:['UD1','UD2']},{text:'Nauta terram videt.',sol:'El marinero ve la tierra.',units:['UD1','UD2']},{text:'Romani oppidum oppugnant.',sol:'Los romanos asedian la ciudad.',units:['UD2']},{text:'Magister discipulos laudat.',sol:'El maestro elogia a los alumnos.',units:['UD2']}];
 // Vocabulario exigible, separado del banco general y de la unidad de aparición del lema.
 let examRequired=[];
@@ -1701,7 +1760,11 @@ function updateApprovedSentenceControls(){
  if(!panel)return;
  const list=$('paper').querySelector('.exam-sentences');
  panel.hidden=!list||!sentenceBankAvailable();
- $('newSentences').hidden=!panel.hidden&&sentenceSelection().mode==='automatic';
+ const bulk=configureExamClassicalField($('newSentences'));
+ bulk.hidden=!panel.hidden&&sentenceSelection().mode==='automatic';
+ const bulkLabel=document.querySelector('label[for="newSentences"]'),bulkHint=$('sentenceInputHint');
+ if(bulkLabel){bulkLabel.hidden=bulk.hidden;bulkLabel.textContent=$('lang').value==='va'?'Oracions de l’examen (una per línia)':'Oraciones del examen (una por línea)'}
+ if(bulkHint){bulkHint.hidden=bulk.hidden;bulkHint.textContent=$('lang').value==='va'?'També pots escriure-les en la vista prèvia. Cada línia correspon a una lletra, incloses les línies buides.':'También puedes escribirlas en la vista previa. Cada línea corresponde a una letra, incluidas las líneas vacías.'}
  if(!list||!['latin4','latin1','greek1'].includes(currentCourse()))return;
  const state=sentenceSelection(),text=sentenceControlText();
  panel.querySelectorAll('[data-sentence-label]').forEach(node=>node.textContent=text[node.dataset.sentenceLabel]);
@@ -1742,11 +1805,14 @@ function updateApprovedSentenceControls(){
   button.type='button';button.textContent=text.another;button.className='secondary';
   button.setAttribute('aria-label',text.another+' '+text.sentence.toLowerCase()+' '+String.fromCharCode(97+index));
   button.disabled=lock.checked;button.onclick=()=>replaceApprovedSentences([index]);
-  const field=document.createElement('input');
-  field.type='text';field.value=slot.textContent;
+  const field=configureExamClassicalField(document.createElement('textarea'));
+  field.rows=2;field.dataset.sentenceEditor=String(index);field.value=slot.textContent;
   field.setAttribute('aria-label',text.sentence+' '+String.fromCharCode(97+index));
   field.oninput=()=>{
-   slot.textContent=field.value;
+   // Una oración ocupa una posición, también cuando se pega desde varias líneas.
+   const value=field.value.replace(/[\r\n]+/g,' ');
+   if(value!==field.value)field.value=value;
+   slot.textContent=value;
    slot.dispatchEvent(new Event('input',{bubbles:true}));
   };
   row.append(field,label,button);rows.append(row);
@@ -1765,7 +1831,7 @@ function replaceApprovedSentences(indices){
  if(targets.some(index=>lines[index]!==result.lines[index]))window.ExaminaSavePreviousExam?.();
  for(const index of targets){
   if(slots[index].textContent!==result.lines[index])slots[index].textContent=result.lines[index];
-  const field=$('approvedSentenceControls').querySelector('[data-rows]').children[index]?.querySelector('input[type="text"]');
+  const field=$('approvedSentenceControls').querySelector('[data-rows]').children[index]?.querySelector('[data-sentence-editor]');
   if(field)field.value=result.lines[index];
  }
  const saved=sentenceLines().slice();
@@ -1829,7 +1895,7 @@ function mountApprovedSentenceControls(){
 function sentenceList(count,lines,greek=false){
  const tag=greek?'span':'i',label=$('lang').value==='va'?'Oració':'Oración';
  return '<ol class="task exam-sentences" type="a" contenteditable="false">'+Array.from({length:count},(_,i)=>
-  '<li class="exam-sentence"><'+tag+' data-sentence-slot="'+i+'" contenteditable="plaintext-only" role="textbox" aria-label="'+
+  '<li class="exam-sentence"><'+tag+' data-sentence-slot="'+i+'" lang="'+(greek?'grc':'la')+'" spellcheck="false" autocorrect="off" autocapitalize="none" contenteditable="plaintext-only" role="textbox" aria-label="'+
   label+' '+String.fromCharCode(97+i)+'">'+esc(lines[i]||'')+'</'+tag+'></li>').join('')+'</ol>';
 }
 function sentenceGlossary(chosen){
@@ -2552,7 +2618,7 @@ $('paper').addEventListener('input',event=>{
  lines[index]=slot.textContent;
  saveSentenceLines(lines);
  syncSentenceEditor(false);
- const field=$('approvedSentenceControls')?.querySelector('[data-rows]')?.children[index]?.querySelector('input[type="text"]');
+ const field=$('approvedSentenceControls')?.querySelector('[data-rows]')?.children[index]?.querySelector('[data-sentence-editor]');
  if(field&&field.value!==slot.textContent)field.value=slot.textContent;
  scheduleSentenceGlossaryRefresh();
 });
@@ -7055,7 +7121,7 @@ $('greekSentenceTask').onchange=()=>{
 mountApprovedSentenceControls();
 const sentenceSpaceControl=document.createElement('label');
 sentenceSpaceControl.id='sentenceSpacingControl';
-sentenceSpaceControl.innerHTML='Separación entre oraciones (pt) <input id="sentence-gap-pt" type="number" min="12" max="100" step="2" value="42">';
+sentenceSpaceControl.innerHTML='Separación entre oraciones (pt) <input id="sentence-gap-pt" type="number" min="12" max="100" step="1" value="42">';
 $('count-sent').parentElement.parentElement.after(sentenceSpaceControl);
 $('sentence-gap-pt').onchange=applySentenceGap;
 $('count-sent').onchange=()=>{
@@ -7553,7 +7619,7 @@ function examQuestionEnabled(kind){
  return kind!=='pronouns'||['morf','morphology'].includes(model);
 }
 function examMorphQuotaValues(){
- return examQuotaKinds.map(kind=>Math.max(0,Math.min(30,Number($('quota-'+kind)?.value)||0)));
+ return examQuotaKinds.map(kind=>{const n=Number($('quota-'+kind)?.value);return Number.isInteger(n)&&n>=0&&n<=30?n:0});
 }
 function examMorphQuotaCount(){return examMorphQuotaValues().reduce((a,b)=>a+b,0)}
 function examMorphQuotasActive(){return examMorphQuotaCount()>0}
@@ -9139,12 +9205,13 @@ function updateExamActivation(render=generate,{preserveHeader=true,changedKind=n
    kind==='etymology'?'count-lex':null;
   if(!id)return;
   const original=$(id),number=document.createElement('input');
-  number.type='number';number.min='1';number.max='30';
+  number.type='number';number.min=original?.min||'1';number.max=original?.max||'30';number.step='1';
+  if(original?.options){const allowed=[...original.options].filter(o=>!o.disabled).map(o=>Number(o.value));if(allowed.length){number.min=String(Math.min(...allowed));number.max=String(Math.max(...allowed))}}
   number.value=original?.value||(kind==='forms'?'4':'2');
   number.addEventListener('change',()=>{
    if(!original)return;
-   const wanted=Number(number.value),min=Number(original.min||1),max=Number(original.max||30);
-   if(!Number.isInteger(wanted)||wanted<min||wanted>max||(original.options&&![...original.options].some(option=>option.value===number.value&&!option.disabled))){number.value=original.value;return}
+   if(!acceptExamNumber(number,original.value))return;
+   if(original.options&&![...original.options].some(option=>option.value===number.value&&!option.disabled)){rejectExamNumber(number,original.value);return}
    window.ExaminaSavePreviousExam?.();
    original.value=number.value;
    const change=()=>original.dispatchEvent(new Event('change',{bubbles:true}));
@@ -9165,7 +9232,7 @@ function updateExamActivation(render=generate,{preserveHeader=true,changedKind=n
     const row=document.createElement('div');row.className='lex-word-control';
     // Una sola aparición editable de cada forma: sin duplicar su texto.
     // Se conserva la regeneración aislada de cada posición.
-    const input=document.createElement('input');input.type='text';input.autocomplete='off';
+    const input=configureExamClassicalField(document.createElement('input'));input.type='text';
     if(kind==='preverbs'&&course==='latin1'){
      input.id='lex-verb-'+i;
      input.placeholder='Verbo '+(i+1)+' · '+(i===0?3:2)+' derivados';
@@ -9257,7 +9324,7 @@ function updateExamActivation(render=generate,{preserveHeader=true,changedKind=n
   box.append(info);
   for(const [kind,title] of [['nouns','Sustantivos'],['adjectives','Adjetivos'],['verbs','Verbos'],['pronouns','Pronombres']]){
    const num=document.createElement('input');num.type='number';num.min='0';num.max='30';num.id='quota-'+kind;num.value=examQuotaMemory[kind]||0;
-   num.onchange=()=>{examQuotaMemory[kind]=Math.max(0,Number(num.value)||0);invalidateOnlyExamAnalysis();resizeOnlyExamAnalysis()};
+   num.onchange=()=>{if(!acceptExamNumber(num,examQuotaMemory[kind]||0))return;examQuotaMemory[kind]=num.valueAsNumber;invalidateOnlyExamAnalysis();resizeOnlyExamAnalysis()};
    box.append(makeLabel(title,num));
   }
  }
@@ -9278,8 +9345,10 @@ function updateExamActivation(render=generate,{preserveHeader=true,changedKind=n
    const control=event.target;
    const settings=activeLatinThirdSettings();
    if(control.id==='latinThirdDeclensionAdjectives')settings.adjectives=control.checked;
-   if(control.id==='latinThirdDeclensionCount'&&control.checkValidity()&&Number.isInteger(control.valueAsNumber))
+   if(control.id==='latinThirdDeclensionCount'){
+    if(!acceptExamNumber(control,settings.count))return;
     settings.count=control.valueAsNumber;
+   }
    if(fourth)refreshLatin4NominalQuestion('latin4-nominal-table');
    else refreshLatinThirdDeclensionTable();
   });
@@ -9713,7 +9782,7 @@ window.ExaminaMorphology={lookup,stats,importText};
   if(lex)lex.hidden=isMorph;
   const glossaryGroup=[...panel.querySelectorAll('.menu-section')].find(x=>x.querySelector('#lexiconSettings'));
   if(glossaryGroup)glossaryGroup.hidden=isMorph;
-  if(isMorph){const offered=$('morphOffer'),declined=$('morphDecline');for(const option of declined.options)option.disabled=+option.value>+offered.value;if(+declined.value>+offered.value)declined.value=offered.value}
+  if(isMorph){configureExamClassicalField($('morphSyntagms'));const offered=$('morphOffer'),declined=$('morphDecline');for(const option of declined.options)option.disabled=+option.value>+offered.value;if(+declined.value>+offered.value)declined.value=offered.value}
  };
  block.addEventListener('change',event=>{
   if(event.target.id==='morphSyntagms')return;
@@ -9723,6 +9792,7 @@ window.ExaminaMorphology={lookup,stats,importText};
    updateExamActivation(generate,{changedKind:event.target.id==='morphVerbs'?'verb':event.target.id.startsWith('morphCategory-')?'forms':'decl'});
   else generate();
  });
+ configureExamClassicalField(block.querySelector('#morphSyntagms'));
  block.querySelector('#morphSyntagms').addEventListener('input',event=>{
   event.target.dataset.examSyntagmScope=morphSyntagmScope();
   if(event.target.value==='')event.target.dataset.examSyntagmEmpty='1';
@@ -11074,6 +11144,17 @@ html[data-appearance="oled"] body.exam-redesign #exam-ui-shell :is(#exam-ui-core
 }
 .paper[data-format-course="greek1"] .exam-sheet.greek-choice-complete-exam .greek-choice-option .exam-letter {
  width:.65cm!important;min-width:.65cm!important;margin-right:0!important;
+}
+</style>
+<style id="examina-phase-two-fields">
+@media screen {
+ #examEditorPanel .exam-number-feedback {display:block;flex-basis:100%;font-size:.78rem;color:var(--muted);line-height:1.35;}
+ #examEditorPanel :is(#newSentences,#morphSyntagms,[data-sentence-editor]) {width:100%;min-width:0;box-sizing:border-box;font-family:Palatino,"Palatino Linotype",Georgia,serif;font-size:16px;line-height:1.45;resize:vertical;field-sizing:content;}
+ #examEditorPanel :is(#newSentences,#morphSyntagms) {min-height:6rem;max-height:24rem;}
+ #approvedSentenceControls [data-rows]>div {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;align-items:center;margin-bottom:8px;}
+ #approvedSentenceControls [data-sentence-editor] {grid-column:1/-1;min-height:3.5rem;max-height:14rem;}
+ #approvedSentenceControls [data-rows]>div>label {margin:0;}
+ #approvedSentenceControls [data-rows]>div>button {justify-self:end;margin:0;}
 }
 </style>
 <style id="examina-workspace-layout">
