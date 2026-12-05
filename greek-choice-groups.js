@@ -391,6 +391,14 @@
   if(!onlyGreek())return false;
   const api=kind==='change-number'?APIs.number():kind==='retroversion'?APIs.retro():APIs.roots();
   const oldSheet=$('paper').querySelector('.exam-sheet');if(!api||!oldSheet)return false;
+  if(regenerate){
+   if(kind==='roots'&&examItemLocked(kind,0))return false;
+   if(index!==null&&examItemLocked(kind,index))return false;
+   if(index===null&&kind!=='roots'){
+    const partial=rerollUnlockedExamItems(kind,position=>replaceGenerated(kind,position));
+    if(partial!==null)return partial;
+   }
+  }
   const result=!regenerate?api.current():kind==='roots'?api.regenerate():index===null?api.regenerateAll():api.regenerateOne(index);
   if(!result)return false;
   if(index!==null)edits.delete(kind+':'+index);
@@ -459,6 +467,7 @@
    count.onchange=()=>{
     const api=APIs[config.key](),previous=api.state().quantity;
     if(!acceptExamNumber(count,previous))return;
+    if(examItemPositions(config.kind).some(index=>examItemLocked(config.kind,index))&&Number(count.value)!==previous){rejectExamNumber(count,previous);return;}
     api.setCount(count.value);
     // Evitar reconstrucción duplicada al perder el foco: un clic posterior
     // no puede cancelarse porque el botón se haya sustituido en pleno mousedown.
@@ -519,7 +528,8 @@
      // los cambios de puntuación sin invalidar el manejador del botón.
      single.dataset.greekChoiceSingle=config.kind+':'+i;
      row.append(single);
-    }
+     attachExamItemLock(row,config.kind,i,single);
+    }else attachExamItemLock(row,config.kind,i);
    }
   }
  }
