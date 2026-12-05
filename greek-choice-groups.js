@@ -207,6 +207,9 @@
   return copy.textContent.replace(/^\s*\d+\.\s*/,'').trim();
  }
  function decorateItems(sheet){
+  if(!onlyGreek()||!sheet?.matches('.exam-sheet'))return;
+  // La clase describe únicamente la hoja de Griego completo, nunca el contenedor persistente.
+  $('paper').classList.remove('greek-choice-complete-exam');
   sheet.classList.add('greek-choice-complete-exam');
   for(const option of sheet.querySelectorAll('.greek-choice-option')){
    option.dataset.greekChoiceGroup=['etymology','roots'].includes(option.dataset.greekOption)
@@ -617,8 +620,9 @@
    save();
   }
   lastScope=scopeKey();edits.clear();
-  decorateItems($('paper'));
-  refreshNumberGlossary($('paper').querySelector('.exam-sheet'));
+  const sheet=$('paper').querySelector('.exam-sheet');
+  decorateItems(sheet);
+  refreshNumberGlossary(sheet);
   for(const row of $('paper').querySelectorAll('[data-greek-choice-slot]'))
    edits.set(row.dataset.greekChoiceSlot,itemText(row));
   ensureMenu();
