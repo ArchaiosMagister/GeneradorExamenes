@@ -1,6 +1,6 @@
 # Banco de oraciones de Griego I — corpus de 350 en revisión
 
-**Estado: BORRADOR. No aprobado ni integrado en el generador de exámenes.**
+**Estado actualizado (5-12-2026): la copia curricular está integrada técnicamente en la rama de la PR #240, pero la publicación sigue bloqueada hasta superar CI y cerrar la revisión docente.** Esta ficha documenta también la cronología del borrador; el fichero `data/greek1-sentences-draft.json` mantiene `approved:false`, mientras que `data/greek1-sentences.json` es la copia operativa candidata de 350 entradas con `approved:true`. Esta marca únicamente habilita la selección técnica: no equivale por sí misma a una certificación filológica individual o una decisión editorial del profesor.
 
 ## Referencias curriculares
 
@@ -47,4 +47,14 @@ Se han corregido algunos ejemplos dudosos de aoristo, tiempos de perfecto, prono
 4. Confirmar que no hay copia literal o excesivamente cercana a los ejercicios del cuaderno, que podrían ser conocidos por el alumnado.
 5. Solo tras la auditoría y aprobación docente, integrar el banco en el motor local con selección acumulativa UD1–UD14, edición, bloqueos, glosario, regeneración y pruebas de exportación, persistencia, ES/VA, HTML autónomo y PWA.
 
-**Este PR solo agrega un corpus de trabajo; no se han modificado los bancos latinos, la selección automática, la web pública ni la aplicación autónoma.**
+## Integración técnica posterior a la fase de borrador
+
+- Se ha creado `data/greek1-sentences.json` con los mismos 350 ID, textos, etiquetas y niveles del borrador, exclusivamente habilitados como candidatos del selector. No se han alterado `data/latin4-sentences.json` ni `data/latin1-sentences.json`.
+- El motor `index.html` incorpora selección acumulativa UD1–14, 14 casillas gramaticales, ponderación curricular, dificultad B/M/A, edición bidireccional, bloqueos, «Otra», regeneración y restauración de borradores. La configuración de las oraciones no cambia las unidades léxicas exigibles.
+- La PWA precarga el nuevo banco y el constructor `scripts/build-offline.mjs` lo incluye en `offline.html`, que ha sido regenerado automáticamente mediante GitHub Actions y sometido al cotejo binario de reproducibilidad.
+- `scripts/test-approved-sentences.cjs` verifica los **800 registros conjuntos** (200 de Latín de 4.º, 250 de Latín I y 350 de Griego I), elegibilidad por curso, reparto y selección aislada. `scripts/test-greek1-sentence-integration.cjs` comprueba Griego I en ES/VA, web y HTML autónomo.
+- Los inventarios léxicos han corregido 36 atribuciones semánticas y 29 variantes ortográficas y se han sincronizado, sin extrapolar sus 840 lematizaciones editoriales a una certificación individual. Véase `docs/banco-griego1-tres-comprobaciones-20261205.md`.
+
+**Control editorial pendiente:** la aprobación de la copia operativa no debe interpretarse como garantía de 350/350 formas atestiguadas. Es preciso revisar las glosas de vocabulario aún no exigible, los 26 perfectos/pluscuamperfectos registrados y las construcciones complejas antes del cierre filológico. Para publicar se exige además que todos los jobs obligatorios de CI queden en verde en el commit que vaya a fusionarse.
+
+**La integración de esta rama todavía no está publicada en la PWA de producción.**

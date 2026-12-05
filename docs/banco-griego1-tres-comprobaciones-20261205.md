@@ -25,4 +25,6 @@
 
 ## Condiciones para integrar
 
-Este PR **no ha integrado todavía el corpus en el motor**. Quedan pendientes: revisión docente de exigibilidad y glosas, cotejo independiente de las formas verbales complejas y otras atribuciones editoriales, y pruebas funcionales de selección acumulativa por unidad, vocabulario, exportación, regeneración, persistencia, español/valenciano y PWA una vez integrado. No aprobar automáticamente ni fusionar/publicar.
+Desde el 5-12-2026 **el corpus dispone ya de integración técnica** en `data/greek1-sentences.json`, `index.html`, `offline.html` y la PWA, sin modificar los bancos latinos. Esta integración **no constituye aprobación filológica automática**: la copia histórica de auditoría conserva 350 × `approved:false`, mientras que la copia de selección de la rama contiene 350 × `approved:true` para permitir las pruebas de la interfaz.
+
+Las pruebas específicas de selección, regeneración, edición, bloqueo, restauración y ES/VA están registradas en `scripts/test-greek1-sentence-integration.cjs`; la verificación de Word/PDF y PWA sigue su propia matriz. Antes de fusionar se exige éxito de **todos los jobs de CI del último SHA**, comprobación de vocabulario efectivo del examen y decisión editorial sobre 254 oraciones con glosas/criterios léxicos por el índice de lemas (248 según la lista exigible inicial), así como comprobación independiente de las formas verbales complejas UD13 donde no hay atestiguación exacta. No confundir distribución estructural con certificación morfosintáctica individual.
