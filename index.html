@@ -918,6 +918,76 @@ function withInternalAnswers(operation){
  }
 }
 function trimesterHeading(){const n=Math.max(1,Math.min(3,Number($('term').value)||1));return ($('lang').value==='va'?['1r trimestre','2n trimestre','3r trimestre']:['1.er trimestre','2.º trimestre','3.er trimestre'])[n-1]}
+// Rótulos de interfaz (no enunciados ni valores introducidos por el docente).
+function examUiText(es,va){return $('lang').value==='va'?va:es}
+function localizeExamEditorChrome(){
+ const t=examUiText;
+ // Se cambian únicamente etiquetas identificadas; nunca el valor de un campo.
+ const labels={
+  course:['Materia','Assignatura'],model:['Tipo de examen','Tipus d’examen'],
+  seed:['Identificador de versión','Identificador de versió'],
+  sheetType:['Tipo de documento','Tipus de document'],
+  'count-sent':['Número de oraciones','Nombre d’oracions'],
+  'sentence-gap-pt':['Separación entre oraciones (pt)','Separació entre oracions (pt)'],
+  greekSentenceTask:['Enunciado de las oraciones','Enunciat de les oracions'],
+  autoGloss:['Generar vocabulario con enunciados completos','Generar vocabulari amb enunciats complets'],
+  glossScope:['Qué vocabulario lematizar','Quin vocabulari lematitzar'],
+  glossHideRequired:['Omitir la traducción de las palabras exigibles para el examen (mostrar solo su enunciado)','Ometre la traducció de les paraules exigibles per a l’examen (mostrar-ne només l’enunciat)'],
+  glossNouns:['Sustantivos','Substantius'],glossVerbs:['Verbos','Verbs'],
+  glossAdjectives:['Adjetivos','Adjectius'],glossPronouns:['Pronombres','Pronoms'],
+  glossArticles:['Artículos (griego)','Articles (grec)'],glossParticles:['Partículas (griego)','Partícules (grec)'],
+  glossOther:['Adverbios, conjunciones y otros','Adverbis, conjuncions i altres'],
+  glossPrepositions:['Preposiciones','Preposicions'],
+  examVocabInput:['Vocabulario exigible (unidad;lema o enunciado), una línea por palabra','Vocabulari exigible (unitat;lema o enunciat), una línia per paraula'],
+  examExtra:['Lemas adicionales usados en el examen (uno por línea; se pueden añadir los de las oraciones)','Lemes addicionals usats en l’examen (un per línia; es poden afegir els de les oracions)'],
+  morphSyntagms:['Sintagmas editables (uno por línea)','Sintagmes editables (un per línia)'],
+  cultureType:['Tipo de pregunta','Tipus de pregunta'],
+  newCulture:['Añadir cultura (unidad;tipo;pregunta;respuesta;opciones separadas por |)','Afegir cultura (unitat;tipus;pregunta;resposta;opcions separades per |)'],
+  newvocab:['Añadir vocabulario al curso seleccionado (CSV: unidad;enunciado;significado)','Afegir vocabulari al curs seleccionat (CSV: unitat;enunciat;significat)'],
+  morphEntry:['Lema del banco (o escribe un enunciado)','Lema del banc (o escriu un enunciat)']
+ };
+ for(const [id,pair] of Object.entries(labels)){
+  const field=$(id);if(!field)continue;
+  const label=document.querySelector('label[for="'+id+'"]')||field.closest('label');
+  if(!label)continue;
+  const value=t(...pair);
+  // Las etiquetas de los checkbox y contadores contienen el control real.
+  if(label.contains(field)){
+   const node=[...label.childNodes].find(n=>n.nodeType===3&&n.nodeValue.trim());
+   if(node){const text=(field.type==='checkbox'?' ':'')+value+(field.type==='checkbox'?'':' ');if(node.nodeValue!==text)node.nodeValue=text}
+  }else if(label.textContent!==value)label.textContent=value;
+ }
+ const staticLabels=[
+  ['#primaryExamHeading','Unidades del examen','Unitats de l’examen'],
+  ['#primaryUnitsPicker>label','Unidades','Unitats'],
+  ['#examQuestionSettings>h3','Preguntas','Preguntes'],
+  ['#exam-ui-shell-note','Una configuración por pregunta. Los cambios se reflejan en el examen y en Word.','Una configuració per pregunta. Els canvis es reflectixen en l’examen i en Word.'],
+  ['#exam-ui-bulk>summary','Editar varios sintagmas a la vez (avanzado)','Editar diversos sintagmes alhora (avançat)'],
+  ['#curriculumPreview>summary','Consultar contenidos de las unidades','Consultar continguts de les unitats'],
+  ['#curriculumIntro','Programación facilitada por el docente. Consulta el temario de cada unidad y el acumulado de las unidades seleccionadas.','Programació facilitada pel docent. Consulta el temari de cada unitat i l’acumulat de les unitats seleccionades.'],
+  ['#group-vocab>summary','Glosario del examen','Glossari de l’examen'],
+  ['#importExamVocab','Importar vocabulario exigible','Importar vocabulari exigible'],
+  ['#clearExamVocab','Vaciar lista exigible del curso','Buidar la llista exigible del curs'],
+  ['#cultureHint','Solo Latín de 4.º ESO. Banco de preguntas por las ocho unidades de Cultura de Latín 4.º; puedes añadir más preguntas.','Només Llatí de 4t d’ESO. Banc de preguntes de les huit unitats de Cultura de Llatí 4t; pots afegir-ne més.']
+ ];
+ for(const [selector,es,va] of staticLabels){
+  const node=document.querySelector(selector);const value=t(es,va);
+  if(node&&node.textContent!==value)node.textContent=value;
+ }
+ const options={
+  course:{latin1:['Latín I','Llatí I'],latin4:['Latín 4.º ESO','Llatí 4t d’ESO'],greek1:['Griego I (ático)','Grec I (àtic)']},
+  sheetType:{exam:['Examen','Examen'],review:['Ficha de repaso','Fitxa de repàs']},
+  greekSentenceTask:{analyze:['Analiza y traduce','Analitza i traduïx'],translate:['Traduce','Traduïx']},
+  glossScope:{all:['Todo el vocabulario','Tot el vocabulari'],outside:['Solo palabras que no entran en el examen','Només paraules que no entren en l’examen'],required:['Solo vocabulario exigible','Només vocabulari exigible']},
+  cultureType:{all:['Todos','Tots'],short:['Respuesta breve','Resposta breu'],essay:['Desarrollo','Desenvolupament'],tf:['Verdadero/falso','Vertader/fals'],mc:['Elección múltiple','Elecció múltiple']}
+ };
+ for(const [id,values] of Object.entries(options))for(const option of $(id)?.options||[]){
+  const pair=values[option.value];if(pair&&option.textContent!==t(...pair))option.textContent=t(...pair);
+ }
+ $('greekSentenceTask')?.setAttribute('aria-label',t('Enunciado de las oraciones','Enunciat de les oracions'));
+ $('paper')?.setAttribute('aria-label',t('Vista previa editable del examen','Vista prèvia editable de l’examen'));
+ $('examEditorPanel')?.setAttribute('aria-label',t('Configuración y exportación','Configuració i exportació'));
+}
 function examinaTranslateConfiguration(){
  const va=$('lang').value==='va';
  $('generate').textContent=va?'Sortejar altres preguntes':'Sortear otras preguntas';
@@ -935,7 +1005,7 @@ function examinaTranslateConfiguration(){
   el.textContent=va?(labels[base]||base):base;
  }
 }
-function translateUI(){localizeExamAutoTitle();examinaTranslateConfiguration();document.documentElement.lang=$('lang').value==='va'?'ca-valencia':'es';document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=tr(e.dataset.i18n));$('term').querySelectorAll('option').forEach((o,i)=>o.textContent=($('lang').value==='va'?['1r trimestre','2n trimestre','3r trimestre']:['1.er trimestre','2.º trimestre','3.er trimestre'])[i]);$('name').placeholder=courseName();document.querySelectorAll('.vocab-tabbar,.quick-actions,#examLayout aside.panel,#vocabManager').forEach(el=>window.ExaminaValencianGloss?.translateDom?.(el,$('lang').value));}
+function translateUI(){localizeExamAutoTitle();examinaTranslateConfiguration();document.documentElement.lang=$('lang').value==='va'?'ca-valencia':'es';document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=tr(e.dataset.i18n));$('term').querySelectorAll('option').forEach((o,i)=>o.textContent=($('lang').value==='va'?['1r trimestre','2n trimestre','3r trimestre']:['1.er trimestre','2.º trimestre','3.er trimestre'])[i]);$('name').placeholder=courseName();document.querySelectorAll('.vocab-tabbar,.quick-actions,#examLayout aside.panel,#vocabManager').forEach(el=>window.ExaminaValencianGloss?.translateDom?.(el,$('lang').value));localizeExamEditorChrome();}
 
 $('sheetType').addEventListener('change',()=>{localizeExamAutoTitle();if(!refreshExamHeaderFields({title:true}))generate();else{window.ExaminaScoring?.sync?.();applyExamVisualFormat();window.ExaminaVisualFormat?.render?.()}});
 // Un solo vínculo por palabra editable: conserva la vista previa como fuente
@@ -1244,7 +1314,7 @@ function refreshManualMorphWordsCore(forceGreekDraft=false){
   .forEach(el=>add(el,'Análisis morfológico'));
  paper.querySelectorAll('.exam-etymology [data-corpus-id]').forEach(el=>add(el,'Etimología'));
  if(!targets.length){
-  host.textContent='No hay formas morfológicas verificadas para editar en esta generación.';
+  host.textContent=examUiText('No hay formas morfológicas verificadas para editar en esta generación.','No hi ha formes morfològiques verificades per a editar en esta generació.');
   return;
  }
  const counters=Object.create(null);
@@ -1253,11 +1323,13 @@ function refreshManualMorphWordsCore(forceGreekDraft=false){
   const row=document.createElement('div');row.className='exam-word-editor';
   const editorKind=({'Declinación':'decl','Conjugación':'verb','Forma verbal':'verb','Pronombre':'pronouns','Análisis morfológico':'forms','Etimología':'etymology'})[kind];
   row.dataset.editorKind=editorKind||'';
-  const caption=document.createElement('label');caption.textContent=kind+' '+(i+1);
+  const caption=document.createElement('label');
+  const captionName=examUiText(kind,({'Declinación':'Declinació','Conjugación':'Conjugació','Forma verbal':'Forma verbal','Pronombre':'Pronom','Análisis morfológico':'Anàlisi morfològica','Etimología':'Etimologia'})[kind]||kind);
+  caption.textContent=captionName+' '+(i+1);
   const input=document.createElement('input');input.type='text';
   const mode=kind==='Etimología'?'etymology':el.textContent.trim().endsWith(':')?'colon':'plain';
   input.value=examEditorPreviewValue(el,mode);
-  input.setAttribute('aria-label',kind+' '+(i+1));
+  input.setAttribute('aria-label',captionName+' '+(i+1));
   linkExamWordEditor(el,input,mode,(editorKind||kind)+':'+i);
   input.addEventListener('input',()=>{
    if(el.matches('.exam-nouns thead tr:first-child th[colspan], .exam-verbs thead tr:first-child th[colspan]')){
@@ -1282,9 +1354,9 @@ function refreshManualMorphWordsCore(forceGreekDraft=false){
   if(cacheKind){
    const button=document.createElement('button');button.type='button';
    button.className='secondary exam-regenerate-word';
-   button.title=greekMorph?'Regenerar solo esta forma':'Cambiar solo esta palabra';
+   button.title=greekMorph?examUiText('Regenerar solo esta forma','Regenerar només esta forma'):examUiText('Cambiar solo esta palabra','Canviar només esta paraula');
    button.textContent=$('lang').value==='va'?'Una altra':'Otra';
-   button.setAttribute('aria-label','Regenerar '+kind.toLowerCase()+' '+(i+1));
+   button.setAttribute('aria-label','Regenerar '+captionName.toLowerCase()+' '+(i+1));
    button.dataset.regenerateKind=cacheKind;
    button.dataset.regenerateIndex=String(Number(el.parentElement.dataset.analysisSlot??i));
    button.onclick=()=>regenerateExamWord(cacheKind,Number(el.parentElement.dataset.analysisSlot??i));
@@ -1470,7 +1542,7 @@ const normLex=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').r
 const headLex=x=>String(x||'').split(',')[0].replace(/\s*\([^)]*\).*/,'').trim();
 function examKey(x){return normLex(headLex(x))}
 function saveRequired(){try{localStorage.setItem('examina_required_v9',JSON.stringify(examRequired))}catch(e){}updateRequiredStatus()}
-function updateRequiredStatus(){let c=currentCourse();$('examVocabStatus').textContent=examRequired.filter(x=>x.course===c).length+' entradas exigibles registradas en este curso.'}
+function updateRequiredStatus(){let c=currentCourse();$('examVocabStatus').textContent=examRequired.filter(x=>x.course===c).length+examUiText(' entradas exigibles registradas en este curso.',' entrades exigibles registrades en este curs.')}
 /* Importación inicial de los dos documentos latinos ya entregados por el
  * profesor. Se ejecuta una sola vez y no vuelve a poblar una lista que el
  * usuario haya vaciado o editado después. El banco general no es su fuente. */
@@ -5505,7 +5577,7 @@ $('auditMorph').onclick=()=>{const chosen=selectedUnits(),entries=latinSharedBan
 };
 $('examExtra').addEventListener('input',refreshSentenceGlossary);$('autoGloss').addEventListener('change',refreshSentenceGlossary);
  // El alcance y las clases del glosario actualizan la vista previa y el Word.
- for(const id of ['glossScope','glossNouns','glossVerbs','glossAdjectives','glossPronouns','glossArticles','glossParticles','glossOther','glossPrepositions','glossHideRequired'])$(id).addEventListener('change',refreshSentenceGlossary);$('course').addEventListener('change',updateRequiredStatus);updateRequiredStatus();refreshCourse();
+ for(const id of ['glossScope','glossNouns','glossVerbs','glossAdjectives','glossPronouns','glossArticles','glossParticles','glossOther','glossPrepositions','glossHideRequired'])$(id).addEventListener('change',refreshSentenceGlossary);$('course').addEventListener('change',updateRequiredStatus);$('lang').addEventListener('change',updateRequiredStatus);updateRequiredStatus();refreshCourse();
 
 // Gestor editable del vocabulario exigible, con almacenamiento local y exportación.
 (function(){
@@ -6970,24 +7042,25 @@ function greekExamControls(){
  // enlace bidireccional entre el título del Word y su campo de menú.
  const headerTitle=$('paper').querySelector('.exam-header-line:first-child > span:first-child');
  if(headerTitle)linkExamWordEditor(headerTitle,$('name'));
- const labels={declension:'Declinación',conjugation:'Conjugación',forms:'Análisis morfológico',pronouns:'Pronombres',etymology:'Derivados etimológicos'};
- for(const [kind,label] of Object.entries(labels)){
+ const labels={declension:['Declinación','Declinació'],conjugation:['Conjugación','Conjugació'],forms:['Análisis morfológico','Anàlisi morfològica'],pronouns:['Pronombres','Pronoms'],etymology:['Derivados etimológicos','Derivats etimològics']};
+ for(const [kind,pair] of Object.entries(labels)){
+  const label=examUiText(...pair);
   const pool=greekChoicePool(kind),selected=greekExamState.ids[kind]||[];
   const row=document.createElement('div');row.className='greek-question-options';
   row.dataset.editorKind=({declension:'decl',conjugation:'verb',forms:'forms',pronouns:'pronouns',etymology:'etymology'})[kind];
   const heading=document.createElement('strong');heading.textContent=label;row.append(heading);
   if(kind==='etymology'){
    const status=document.createElement('p');status.className='hint';
-   status.textContent='Programa: '+greekEtymologyUnits.reduce((n,rows)=>n+rows.length,0)+' entradas en 12 unidades; '+greekEtymologyBank.entries.filter(x=>x.verified).length+' étimos con dos derivados. Los demás no se incluyen en exámenes.';
+   status.textContent='Programa: '+greekEtymologyUnits.reduce((n,rows)=>n+rows.length,0)+examUiText(' entradas en 12 unidades; ',' entrades en 12 unitats; ')+greekEtymologyBank.entries.filter(x=>x.verified).length+examUiText(' étimos con dos derivados. Los demás no se incluyen en exámenes.',' ètims amb dos derivats. La resta no s’inclou en els exàmens.');
    row.append(status);
    const details=document.createElement('details');
-   const summary=document.createElement('summary');summary.textContent='Ver los étimos de las 12 unidades';details.append(summary);
+   const summary=document.createElement('summary');summary.textContent=examUiText('Ver los étimos de las 12 unidades','Veure els ètims de les 12 unitats');details.append(summary);
    greekEtymologyUnits.forEach((entries,i)=>{
     const unit=document.createElement('div');unit.style.marginTop='8px';
     const heading=document.createElement('strong');heading.textContent='UD'+(i+1);unit.append(heading);
     for(const [word,derivatives] of entries){
      const item=document.createElement('div');item.className='hint';
-     item.textContent=word+' — '+(derivatives||'Pendiente de dos derivados');
+     item.textContent=word+' — '+(derivatives||examUiText('Pendiente de dos derivados','Pendent de dos derivats'));
      unit.append(item);
     }
     details.append(unit);
@@ -6998,15 +7071,16 @@ function greekExamControls(){
   // No repetir las formas ya visibles en sus campos de texto editables.
   if(!selected.length){
    const current=document.createElement('div');current.className='hint';
-   current.textContent='Seleccionadas: ninguna';row.append(current);
+   current.textContent=examUiText('Seleccionadas: ninguna','Seleccionades: cap');row.append(current);
   }
   const actions=document.createElement('div');actions.className='greek-question-actions';
-  const select=document.createElement('select');select.setAttribute('aria-label','Elegir '+label);
+  const select=document.createElement('select');select.setAttribute('aria-label',examUiText('Elegir ','Triar ')+label);
   for(const item of pool.filter(x=>!selected.includes(x.id))){const option=document.createElement('option');option.value=item.id;option.textContent=kind==='conjugation'?headLex(item.lemmas[0]):item.prompt;select.append(option)}
   actions.append(select);
-  const add=document.createElement('button');add.type='button';add.className='secondary';add.textContent='Añadir al apartado';
+  const add=document.createElement('button');add.type='button';add.className='secondary';add.textContent=examUiText('Añadir al apartado','Afegir a l’apartat');
   add.disabled=!select.options.length;add.addEventListener('click',()=>greekAddChoice(kind,select.value));actions.append(add);
   const regen=document.createElement('button');regen.type='button';regen.className='secondary';regen.textContent='Regenerar '+label.toLowerCase();
+  regen.dataset.regenerateQuestion=row.dataset.editorKind;regen.classList.add('exam-regenerate-question');
   const alternatives=pool.filter(item=>!selected.includes(item.id));
   const enoughAlternatives=kind==='forms'&&examMorphQuotasActive()?
    ['nouns','adjectives','verbs','pronouns'].every(category=>
@@ -7014,7 +7088,7 @@ function greekExamControls(){
     selected.filter(id=>examGreekWordClass(pool.find(item=>item.id===id))===category).length):
    alternatives.length>=selected.length;
   regen.disabled=!selected.length||!enoughAlternatives;
-  if(regen.disabled)regen.title='No hay suficientes alternativas para regenerar este apartado.';
+  if(regen.disabled)regen.title=examUiText('No hay suficientes alternativas para regenerar este apartado.','No hi ha prou alternatives per a regenerar este apartat.');
   regen.addEventListener('click',()=>greekRegenerate(kind));actions.append(regen);row.append(actions);
   for(const [index,id] of selected.entries()){const item=pool.find(x=>x.id===id);if(!item)continue;
    const word=document.createElement('div');word.className='exam-word-editor';
@@ -7048,18 +7122,18 @@ function greekExamControls(){
    edit.append(input);word.append(edit);
    const single=document.createElement('button');single.type='button';
    single.className='secondary exam-regenerate-word';
-   single.title='Cambiar solo esta palabra';
+   single.title=examUiText('Cambiar solo esta palabra','Canviar només esta paraula');
    single.textContent=$('lang').value==='va'?'Una altra':'Otra';
    single.setAttribute('aria-label','Regenerar '+label.toLowerCase()+' '+(index+1));
    single.onclick=()=>regenerateExamWord(({declension:'decl',conjugation:'verb',forms:'forms',pronouns:'pronouns',etymology:'etymology'})[kind],index);
    word.append(single);
    const remove=document.createElement('button');remove.type='button';remove.className='secondary';
-   remove.textContent='Quitar forma '+(index+1);
-   remove.setAttribute('aria-label','Quitar '+(kind==='conjugation'?headLex(item.lemmas[0]):item.prompt));
+   remove.textContent=examUiText('Quitar forma ','Llevar forma ')+(index+1);
+   remove.setAttribute('aria-label',examUiText('Quitar ','Llevar ')+(kind==='conjugation'?headLex(item.lemmas[0]):item.prompt));
    remove.addEventListener('click',()=>greekRemoveChoice(kind,id));word.append(remove);
    row.append(word);
   }
-  if(!pool.length){const note=document.createElement('p');note.className='hint';note.textContent='No hay entradas verificadas para las unidades seleccionadas.';row.append(note)}
+  if(!pool.length){const note=document.createElement('p');note.className='hint';note.textContent=examUiText('No hay entradas verificadas para las unidades seleccionadas.','No hi ha entrades verificades per a les unitats seleccionades.');row.append(note)}
   host.append(row);
  }
  const note=document.createElement('p');note.className='hint';
@@ -8553,7 +8627,16 @@ function latinLexStatus(kind,rows,message=''){
  const status=$('lex-status-'+kind);
  if(status){
   const review=rows.some(x=>x.reviewRequired);
-  status.textContent=message||(!rows.length?'No hay formas compatibles.':review?'Revisar formas no documentadas.':'');
+  const localized={
+   'No hay suficientes formas compatibles para regenerar.':'No hi ha prou formes compatibles per a regenerar.',
+   'No hay otras formas compatibles.':'No hi ha altres formes compatibles.',
+   'No hay otra forma compatible.':'No hi ha cap altra forma compatible.',
+   'Disponible desde UD2.':'Disponible des de la UD2.',
+   'Filtro no aplicado: no quedan cuatro étimos compatibles con las normas exigibles.':'Filtre no aplicat: no queden quatre ètims compatibles amb les normes exigibles.'
+  };
+  status.textContent=message?examUiText(message,localized[message]||message):
+   !rows.length?examUiText('No hay formas compatibles.','No hi ha formes compatibles.'):
+    review?examUiText('Revisar formas no documentadas.','Revisar formes no documentades.'):'';
   status.hidden=!status.textContent;
   status.dataset.resultState=message||!rows.length?'missing':review?'review':'available';
  }
@@ -9200,9 +9283,12 @@ function updateExamActivation(render=generate,{preserveHeader=true,changedKind=n
  legacyCountArea.append(greekFormCount);
  $('count-greek-forms').onchange=resizeOnlyExamAnalysis;
  const moduleLabels={
-  decl:'Declinación y concordancia',verb:'Formas verbales',forms:'Análisis morfológico de palabras sueltas',
-  pronouns:'Análisis de pronombres',lex:'Léxico',culture:'Cultura',sent:'Oraciones y traducción',etymology:'Derivación etimológica'
+  decl:['Declinación y concordancia','Declinació i concordança'],verb:['Formas verbales','Formes verbals'],
+  forms:['Análisis morfológico de palabras sueltas','Anàlisi morfològica de paraules soltes'],
+  pronouns:['Análisis de pronombres','Anàlisi de pronoms'],lex:['Léxico','Lèxic'],culture:['Cultura','Cultura'],
+  sent:['Oraciones y traducción','Oracions i traducció'],etymology:['Derivación etimológica','Derivació etimològica']
  };
+ const lexMenuTitles={preverbs:['Modificación preverbial','Modificació preverbial'],phonetics:['Evolución fonética','Evolució fonètica'],prefixes:['Prefijos','Prefixos'],latinisms:['Latinismos','Llatinismes']};
  function questionKeys(){
   const course=currentCourse();
   if(course==='latin4')return ['decl','verb','forms',...latin4NominalKinds,'lex','culture','sent'];
@@ -9213,8 +9299,9 @@ function updateExamActivation(render=generate,{preserveHeader=true,changedKind=n
   if(kind==='latin-third-declension')return $('lang').value==='va'?'Taula de tercera declinació':'Tabla de tercera declinación';
   if(latin4NominalKinds.includes(kind))return latin4NominalTitle(kind);
   const morph=['morf','morphology'].includes($('model').value);
-  if(morph)return ({decl:'Declinación de sintagmas',verb:'Tabla de verbos',pronouns:'Tabla con pronombres'})[kind]||moduleLabels[kind];
-  return ({decl:'Declinación de sustantivos o sintagmas',verb:'Conjugación de verbos'})[kind]||moduleLabels[kind];
+  const specific=morph?{decl:['Declinación de sintagmas','Declinació de sintagmes'],verb:['Tabla de verbos','Taula de verbs'],pronouns:['Tabla con pronombres','Taula amb pronoms']}:
+   {decl:['Declinación de sustantivos o sintagmas','Declinació de substantius o sintagmes'],verb:['Conjugación de verbos','Conjugació de verbs']};
+  return examUiText(...(specific[kind]||moduleLabels[kind]));
  }
  const mono=(id)=>document.createElement('div');
  function makeLabel(text,control){const label=document.createElement('label');label.textContent=text+' ';label.append(control);return label}
@@ -9237,7 +9324,7 @@ function updateExamActivation(render=generate,{preserveHeader=true,changedKind=n
    const change=()=>original.dispatchEvent(new Event('change',{bubbles:true}));
    if(kind==='forms')change();else updateExamActivation(change,{changedKind:kind});
   });
-  box.append(makeLabel(kind==='forms'?'Número de formas':'Número de elementos',number));
+  box.append(makeLabel(kind==='forms'?examUiText('Número de formas','Nombre de formes'):examUiText('Número de elementos','Nombre d’elements'),number));
  }
  function lexConfig(box,previousFilters={}){
   const course=currentCourse(),data=latinLexBanks[course]||{};
@@ -9245,8 +9332,10 @@ function updateExamActivation(render=generate,{preserveHeader=true,changedKind=n
    const group=document.createElement('div');group.className='lex-subparts';group.dataset.lexPart=kind;
    const check=document.createElement('input');check.type='checkbox';check.checked=latinLexPartEnabled[course+'/'+kind]!==false;
    check.onchange=()=>{window.ExaminaSavePreviousExam?.();latinLexPartEnabled[course+'/'+kind]=check.checked;updateExamActivation()};
-   group.append(makeLabel(latinLexTitles[kind],check));
-   const all=document.createElement('button');all.type='button';all.className='secondary';all.textContent=kind==='preverbs'?'Regenerar los dos verbos':'Regenerar las cuatro formas';
+   const partTitle=examUiText(...lexMenuTitles[kind]);
+   group.append(makeLabel(partTitle,check));
+   const filters=document.createElement('div');filters.className='lex-part-filters';group.append(filters);
+   const all=document.createElement('button');all.type='button';all.className='secondary';all.textContent=kind==='preverbs'?examUiText('Regenerar los dos verbos','Regenerar els dos verbs'):examUiText('Regenerar las cuatro formas','Regenerar les quatre formes');
    all.onclick=()=>regenerateLatinLexPart(kind);group.append(all);
    for(let i=0;i<latinLexExpectedCount(kind);i++){
     const row=document.createElement('div');row.className='lex-word-control';
@@ -9255,44 +9344,45 @@ function updateExamActivation(render=generate,{preserveHeader=true,changedKind=n
     const input=configureExamClassicalField(document.createElement('input'));input.type='text';
     if(kind==='preverbs'&&course==='latin1'){
      input.id='lex-verb-'+i;
-     input.placeholder='Verbo '+(i+1)+' · '+(i===0?3:2)+' derivados';
-     input.setAttribute('aria-label','Editar verbo '+(i+1)+' de modificación preverbial');
+     input.placeholder=examUiText('Verbo ','Verb ')+(i+1)+' · '+(i===0?3:2)+examUiText(' derivados',' derivats');
+     input.setAttribute('aria-label',examUiText('Editar verbo ','Editar verb ')+(i+1)+examUiText(' de modificación preverbial',' de modificació preverbial'));
      input.addEventListener('input',()=>setLatinPreverbWord(i,input.value));
      input.addEventListener('change',()=>{
       setLatinPreverbWord(i,input.value);
      });
     }else{
      input.id='lex-edit-'+kind+'-'+i;
-     input.setAttribute('aria-label','Editar forma '+(i+1)+' de '+latinLexTitles[kind]);
+     input.setAttribute('aria-label','Editar forma '+(i+1)+' de '+partTitle);
      input.addEventListener('input',()=>{
       if(kind==='phonetics')setLatinPhoneticWord(i,input.value);
       else setLatinLexWord(kind,i,input.value);
      });
     }
     const button=document.createElement('button');button.type='button';button.className='secondary';
-    button.title='Cambiar solo esta forma';
+    button.title=examUiText('Cambiar solo esta forma','Canviar només esta forma');
     button.textContent=$('lang').value==='va'?'Una altra':'Otra';
-    button.setAttribute('aria-label','Regenerar forma '+(i+1)+' de '+latinLexTitles[kind]);
+    button.setAttribute('aria-label','Regenerar forma '+(i+1)+' de '+partTitle);
     button.onclick=()=>regenerateLatinLexWord(kind,i);
     row.append(input,button);group.append(row);
    }
    const status=document.createElement('p');status.id='lex-status-'+kind;status.className='hint';
    status.setAttribute('aria-live','polite');group.append(status);box.append(group);
   }
-  const select=(id,label,values)=>{
+  const filterHost=kind=>box.querySelector('[data-lex-part="'+kind+'"] .lex-part-filters')||box;
+  const select=(id,label,values,kind)=>{
    const input=document.createElement('select');input.id=id;
    values.forEach(([v,title])=>{const opt=document.createElement('option');opt.value=v;opt.textContent=title;input.append(opt)});
    if(values.some(([value])=>value===previousFilters[id]))input.value=previousFilters[id];
-   input.onchange=()=>updateExamActivation(generate,{changedKind:id==='lex-prefix'?'prefixes':'latinisms'});box.append(makeLabel(label,input));
+   input.onchange=()=>updateExamActivation(generate,{changedKind:kind});filterHost(kind).append(makeLabel(label,input));
   };
   const prefixes=[...new Set((data.prefixes||[]).map(x=>x.prefix).filter(Boolean))].sort();
-  select('lex-prefix','Prefijo',[['all','Todos'],...prefixes.map(x=>[x,x])]);
+  select('lex-prefix',examUiText('Prefijo','Prefix'),[['all',examUiText('Todos','Tots')],...prefixes.map(x=>[x,x])],'prefixes');
   if(course==='latin1'&&(data.phonetics||[]).some(x=>x.id?.startsWith('LAT1-FON-'))){
    const accordion=document.createElement('details');accordion.className='lex-norms-accordion';
-   const summary=document.createElement('summary');summary.textContent='Normas exigibles';accordion.append(summary);
+   const summary=document.createElement('summary');summary.textContent=examUiText('Normas exigibles','Normes exigibles');accordion.append(summary);
    const field=document.createElement('fieldset');field.className='lex-norms';
    field.dataset.lat1PhoneticNorms='1';
-   const legend=document.createElement('legend');legend.textContent='Normas fonéticas';field.append(legend);
+   const legend=document.createElement('legend');legend.textContent=examUiText('Normas fonéticas','Normes fonètiques');field.append(legend);
    const allowed=latin1PhoneticAllowed(selectedUnits());
    for(const rule of phoneticRules){
     const input=document.createElement('input');input.type='checkbox';input.value=rule.id;
@@ -9321,28 +9411,31 @@ function updateExamActivation(render=generate,{preserveHeader=true,changedKind=n
      }
      persistPhoneticRules();
     };
-    field.append(makeLabel(rule.id+' · '+rule.name,input));
+    const namesVa=['Obertura','Afèresi','Apòcope','Assimilació','Aspiració','Consonantització','Diftongació','Dissimilació','Epèntesi','Evolució de grafies gregues','Metàtesi','Monoftongació','Palatalització','Pròtesi','Simplificació','Síncope','Sonorització','Vocalització'];
+    const ruleName=examUiText(rule.name,namesVa[Number(rule.id.slice(1))-1]||rule.name);
+    field.append(makeLabel(rule.id+' · '+ruleName,input));
    }
    const phoneticGroup=box.querySelector('[data-lex-part="phonetics"]');
    accordion.append(field);
-   if(phoneticGroup)phoneticGroup.append(accordion);
+   if(phoneticGroup)filterHost('phonetics').append(accordion);
    syncLatin1PhoneticRuleControls();
   }
   if(course==='latin1'){
-   select('lex-parity','Latinismos',[['all','Todos'],['odd','Impares'],['even','Pares']]);
-   const from=document.createElement('input');from.id='lex-from';from.type='number';from.min='1';from.placeholder='Desde';
-   const to=document.createElement('input');to.id='lex-to';to.type='number';to.min='1';to.placeholder='Hasta';
+   select('lex-parity',examUiText('Latinismos','Llatinismes'),[['all',examUiText('Todos','Tots')],['odd',examUiText('Impares','Senars')],['even',examUiText('Pares','Parells')]],'latinisms');
+   const from=document.createElement('input');from.id='lex-from';from.type='number';from.min='1';from.placeholder=examUiText('Desde','Des de');
+   const to=document.createElement('input');to.id='lex-to';to.type='number';to.min='1';to.placeholder=examUiText('Hasta','Fins a');
    from.value=previousFilters['lex-from']||'';
    to.value=previousFilters['lex-to']||'';
-   from.onchange=to.onchange=()=>updateExamActivation(generate,{changedKind:'latinisms'});box.append(makeLabel('Intervalo desde',from),makeLabel('Hasta',to));
+   from.onchange=to.onchange=()=>updateExamActivation(generate,{changedKind:'latinisms'});filterHost('latinisms').append(makeLabel(examUiText('Intervalo desde','Interval des de'),from),makeLabel(examUiText('Hasta','Fins a'),to));
   }
  }
 
  function quotaConfig(box){
   const info=document.createElement('p');info.className='hint';
-  info.textContent='Cuotas por clase de palabra (0 = sin cuota). Solo se seleccionan formas flexivas verificadas; nunca invariables.';
+  info.textContent=examUiText('Cuotas por clase de palabra (0 = sin cuota). Solo se seleccionan formas flexivas verificadas; nunca invariables.','Quotes per classe de paraula (0 = sense quota). Només se seleccionen formes flexives verificades; mai invariables.');
   box.append(info);
-  for(const [kind,title] of [['nouns','Sustantivos'],['adjectives','Adjetivos'],['verbs','Verbos'],['pronouns','Pronombres']]){
+  for(const [kind,es,va] of [['nouns','Sustantivos','Substantius'],['adjectives','Adjetivos','Adjectius'],['verbs','Verbos','Verbs'],['pronouns','Pronombres','Pronoms']]){
+   const title=examUiText(es,va);
    const num=document.createElement('input');num.type='number';num.min='0';num.max='30';num.id='quota-'+kind;num.value=examQuotaMemory[kind]||0;
    num.onchange=()=>{if(!acceptExamNumber(num,examQuotaMemory[kind]||0))return;examQuotaMemory[kind]=num.valueAsNumber;invalidateOnlyExamAnalysis();resizeOnlyExamAnalysis()};
    box.append(makeLabel(title,num));
@@ -9396,12 +9489,12 @@ function updateExamActivation(render=generate,{preserveHeader=true,changedKind=n
    const on=examQuestionEnabled(kind);
    detail.dataset.available='true';detail.dataset.included=String(on);
    const check=document.createElement('input');check.type='checkbox';check.className='exam-question-toggle';
-   check.checked=on;check.setAttribute('aria-label','Incluir '+questionTitle(kind));
+   check.checked=on;check.setAttribute('aria-label',examUiText('Incluir ','Incloure ')+questionTitle(kind));
    check.addEventListener('click',event=>event.stopPropagation());
    const statusLabel=document.createElement('span');statusLabel.className='exam-question-status';
-   statusLabel.textContent=on?'Incluida':'Omitida';
+   statusLabel.textContent=on?examUiText('Incluida','Inclosa'):examUiText('Omitida','Omesa');
    check.onchange=()=>{window.ExaminaSavePreviousExam?.();examQuestionChoiceState[currentCourse()+'/'+$('model').value+'/'+kind]=check.checked;
-    detail.dataset.included=String(check.checked);statusLabel.textContent=check.checked?'Incluida':'Omitida';
+    detail.dataset.included=String(check.checked);statusLabel.textContent=check.checked?examUiText('Incluida','Inclosa'):examUiText('Omitida','Omesa');
     if(kind==='latin-third-declension')latinThirdDeclensionSettings.enabled=check.checked;
     if(currentCourse()==='greek1')greekExamState=null;
     updateExamActivation()};
@@ -9411,11 +9504,13 @@ function updateExamActivation(render=generate,{preserveHeader=true,changedKind=n
    if(kind==='lex')lexConfig(body,previousFilters);
    if(kind==='forms')quotaConfig(body);
    countControl(body,kind,morph);
-   if(['decl','verb','forms','pronouns','lex','etymology','culture','latin-third-declension',...latin4NominalKinds].includes(kind)){
+   // Griego completo ya dispone de una regeneración por apartado en el editor especializado.
+   const specializedGreek=currentCourse()==='greek1'&&$('model').value==='complete'&&['decl','verb','forms','pronouns','etymology'].includes(kind);
+   if(!specializedGreek&&['decl','verb','forms','pronouns','lex','etymology','culture','latin-third-declension',...latin4NominalKinds].includes(kind)){
     const button=document.createElement('button');button.type='button';button.className='secondary';
-    const description=currentCourse()==='greek1'&&morph?'Regenerar pregunta completa':'Regenerar palabras de esta pregunta';
+    const description=currentCourse()==='greek1'&&morph?examUiText('Regenerar pregunta completa','Regenerar la pregunta completa'):examUiText('Regenerar palabras de esta pregunta','Regenerar paraules d’esta pregunta');
     button.title=description;button.setAttribute('aria-label',description);
-    button.textContent='Regenerar pregunta';
+    button.textContent=examUiText('Regenerar pregunta','Regenerar pregunta');
     button.dataset.regenerateQuestion=kind;
     button.disabled=kind==='lex'&&!Object.values(latinLexBanks[currentCourse()]||{}).some(x=>x.length);
     button.onclick=()=>regenerateExamQuestion(kind);body.append(button);
@@ -10184,6 +10279,7 @@ html[data-appearance="oled"] body.exam-redesign #exam-ui-shell :is(#exam-ui-core
    }
   }
   updateVisibility();
+  localizeExamEditorChrome();
  }
  function mount(){
   if(mounted||!$('primaryExamSettings')||!$('morphOptions'))return;
@@ -10857,6 +10953,25 @@ html[data-appearance="oled"] body.exam-redesign #exam-ui-shell :is(#exam-ui-core
   body.exam-redesign #examEditorPanel :is(#exam-ui-core,#examScoring,#examVisualSettings,#group-drafts) {
    padding:11px;
   }
+ }
+}
+</style>
+<style id="examina-phase-three-menu">
+/* Solo pantalla: una tipografía para la interfaz, clásica para las formas. */
+@media screen{
+ body.exam-redesign #examEditorPanel #exam-ui-shell :is(button,input,select,textarea,summary){font-family:inherit}
+ body.exam-redesign #examEditorPanel #exam-ui-shell :is(input,textarea)[lang="la"],
+ body.exam-redesign #examEditorPanel #exam-ui-shell :is(input,textarea)[lang="grc"]{font-family:Palatino,"Palatino Linotype",Georgia,serif;font-size:16px}
+ #examQuestionMenus .lex-part-filters:empty{display:none}
+ #examQuestionMenus .lex-part-filters{display:grid;gap:5px;padding:4px 0}
+ #examQuestionMenus .lex-part-filters>label{display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0}
+ #examQuestionMenus .lex-part-filters>label>select{min-width:0;max-width:65%}
+ #examQuestionMenus .lex-part-filters>label>input[type="number"]{flex:0 0 5rem;width:5rem;text-align:end}
+ #examQuestionMenus .lex-subparts>label:first-child{color:var(--soft-ink)}
+ #examQuestionMenus .exam-question-config :is(.exam-regenerate-word,[data-regenerate-question],.lex-word-control>button,.greek-question-actions>button){font-size:12px;line-height:1.3}
+ @media(min-width:951px){
+  body.exam-redesign #examEditorPanel[data-editor-section="examQuestionSettings"] #examQuestionSettings>h3,
+  body.exam-redesign #examEditorPanel[data-editor-section="examScoring"] #examScoring>h3{display:none}
  }
 }
 </style>
