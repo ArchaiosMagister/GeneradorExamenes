@@ -5030,7 +5030,7 @@ function wordExamHeader(el){
 function wordCmTwips(cm){return Math.round(cm*1440/2.54)}
 function wordExamParagraph(el){
  const cls=el.classList,props=['<w:keepLines/>'];let runs=wordInline(el);
- const greekFull=currentCourse()==='greek1'&&!!el.closest('.greek-choice-complete-exam');
+ const greekFull=currentCourse()==='greek1'&&!!el.closest('.exam-sheet.greek-choice-complete-exam');
  const listHang=greekFull?wordCmTwips(.65):360;
  const shift=examIndentPt()*20;
  if(cls.contains('exam-question')){
