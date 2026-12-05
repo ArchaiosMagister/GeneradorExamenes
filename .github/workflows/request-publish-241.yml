@@ -1,0 +1,26 @@
+name: Solicitar publicación autorizada PR 241
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened]
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  dispatch:
+    if: github.event.pull_request.head.ref == 'release/dispatch-ligaduras-241' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Solicitar el flujo de publicación existente
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMIT: e22ed05a66c4ebb0b0f250a1e33960bb2d0206c8
+          CI_RUN: '47525634772'
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$COMMIT"
+          gh workflow run publish-online.yml --repo "$GITHUB_REPOSITORY" --ref main -f commit="$COMMIT" -f ci_run="$CI_RUN"
