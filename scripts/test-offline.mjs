@@ -52,6 +52,9 @@ const localSentenceFetch="await fetch(sentenceBankPath)";
 assert(html.includes("examinaEmbeddedAsset(sentenceBankPath)||"));
 assert(html.includes('"data/latin4-sentences.json":['));
 assert(html.includes('"data/latin1-sentences.json":['));
+assert(html.includes('"data/greek1-sentences.json":['),'Falta Griego I en HTML autónomo');
+assert.equal(payload['data/greek1-sentences.json'].length,350);
+assert(payload['data/greek1-sentences.json'].every(x=>x.course==='greek1'&&x.approved===true));
 const network=[...html.replace(localSentenceFetch,'').matchAll(/\bfetch\(/g)];
 assert.equal(network.length,6,'El acceso opcional a los lectores comparte una función de descarga');
 assert(html.includes('Instalar Eulexis (un clic)'),

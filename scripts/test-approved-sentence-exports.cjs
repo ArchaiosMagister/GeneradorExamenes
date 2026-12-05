@@ -44,7 +44,7 @@ async function run(browser,file,courseId){
  const page=await context.newPage(),errors=[];
  page.on('pageerror',error=>errors.push(error.message));
  await page.goto('http://127.0.0.1:'+server.address().port+'/'+file,{waitUntil:'load'});
- await page.waitForFunction(()=>approvedSentenceBank.length===450&&!!window.ExaminaPdfExport);
+ await page.waitForFunction(()=>approvedSentenceBank.length===800&&!!window.ExaminaPdfExport);
  const initial=await page.evaluate(courseId=>{
   for(const [id,value] of [['course',courseId],['model','tablas'],['lang','es']]){
    const field=$(id);field.value=value;field.dispatchEvent(new Event('change',{bubbles:true}));

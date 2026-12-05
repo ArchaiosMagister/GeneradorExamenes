@@ -36,7 +36,7 @@ async function run(browser,file,courseId){
  page.on('pageerror',error=>errors.push(error.message));
  try{
   await page.goto('http://127.0.0.1:'+server.address().port+'/'+file);
-  await page.waitForFunction(()=>approvedSentenceBank.length===450&&!!window.ExaminaOfflineLemmatizer.currentData());
+  await page.waitForFunction(()=>approvedSentenceBank.length===800&&!!window.ExaminaOfflineLemmatizer.currentData());
   const generated=await page.evaluate(courseId=>{
    for(const[id,value]of[['course',courseId],['model','tablas'],['lang','es']]){
     const control=$(id);control.value=value;control.dispatchEvent(new Event('change',{bubbles:true}));
