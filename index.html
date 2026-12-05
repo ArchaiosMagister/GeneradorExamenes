@@ -952,7 +952,25 @@ function configureExamClassicalField(field){
  if(field.matches('input,textarea'))field.setAttribute('autocomplete','off');
  return field;
 }
-// Validación al confirmar: una cantidad inválida no regenera el examen.
+function fitExamSentenceField(field){
+ if(!field||CSS.supports('field-sizing','content')||!field.getClientRects().length)return;
+ field.style.height='auto';
+ const border=field.offsetHeight-field.clientHeight;
+ const limit=field.matches('[data-sentence-editor]')?224:384;
+ field.style.height=Math.min(limit,field.scrollHeight+border)+'px';
+}
+function fitVisibleExamSentenceFields(){
+ for(const field of document.querySelectorAll('#newSentences,#morphSyntagms,[data-sentence-editor]'))
+  fitExamSentenceField(field);
+}
+document.addEventListener('input',event=>{
+ if(event.target.matches?.('#newSentences,#morphSyntagms,[data-sentence-editor]'))fitExamSentenceField(event.target);
+});
+document.addEventListener('toggle',event=>{
+ if(event.target.matches?.('#examEditorPanel details[open]'))requestAnimationFrame(fitVisibleExamSentenceFields);
+},true);
+window.addEventListener('resize',()=>requestAnimationFrame(fitVisibleExamSentenceFields));
+ // Validación al confirmar: una cantidad inválida no regenera el examen.
 // Los intervalos admiten vacío, que significa sin límite.
 function validExamNumber(field,optional=false){
  if(!field||field.validity.badInput)return false;
@@ -1790,7 +1808,7 @@ function updateApprovedSentenceControls(){
  if(panel.hidden)return;
  const rows=panel.querySelector('[data-rows]');
  rows.replaceChildren();
- if(state.mode!=='automatic')return;
+ if(state.mode!=='automatic'){fitExamSentenceField(bulk);return}
  list.querySelectorAll('[data-sentence-slot]').forEach((slot,index)=>{
   const row=document.createElement('div'),label=document.createElement('label');
   const lock=document.createElement('input');
@@ -1816,6 +1834,7 @@ function updateApprovedSentenceControls(){
    slot.dispatchEvent(new Event('input',{bubbles:true}));
   };
   row.append(field,label,button);rows.append(row);
+  fitExamSentenceField(field);
  });
 }
 function replaceApprovedSentences(indices){
@@ -1832,7 +1851,7 @@ function replaceApprovedSentences(indices){
  for(const index of targets){
   if(slots[index].textContent!==result.lines[index])slots[index].textContent=result.lines[index];
   const field=$('approvedSentenceControls').querySelector('[data-rows]').children[index]?.querySelector('[data-sentence-editor]');
-  if(field)field.value=result.lines[index];
+  if(field){field.value=result.lines[index];fitExamSentenceField(field)}
  }
  const saved=sentenceLines().slice();
  result.lines.forEach((text,index)=>{saved[index]=text});
@@ -2599,6 +2618,7 @@ $('paper').addEventListener('click',event=>{
 });
 function syncSentenceEditor(updateControls=true){
  $('newSentences').value=sentenceLines().join('\n');
+ fitExamSentenceField($('newSentences'));
  if(updateControls)updateApprovedSentenceControls();
 }
 $('newSentences').addEventListener('input',()=>{
@@ -2619,7 +2639,7 @@ $('paper').addEventListener('input',event=>{
  saveSentenceLines(lines);
  syncSentenceEditor(false);
  const field=$('approvedSentenceControls')?.querySelector('[data-rows]')?.children[index]?.querySelector('[data-sentence-editor]');
- if(field&&field.value!==slot.textContent)field.value=slot.textContent;
+ if(field&&field.value!==slot.textContent){field.value=slot.textContent;fitExamSentenceField(field)}
  scheduleSentenceGlossaryRefresh();
 });
 $('paper').addEventListener('keydown',event=>{
