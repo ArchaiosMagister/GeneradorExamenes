@@ -36,8 +36,10 @@ async function checkLock(page,kind,options={}){
   if(toggle&&!toggle.checked)toggle.click();
   const lock=field();
   if(!lock||lock.disabled||!slot())throw Error('Falta bloqueo '+kind);
+  const initial=slot();
   lock.click();
   const locked=slot();
+  const toggleStable=locked===initial&&examItemLocked(kind,0);
   const before=locked.textContent;
   const original=$('paper').querySelector('.exam-sheet');
   const sibling=examLockSlot(kind,1);
@@ -46,6 +48,7 @@ async function checkLock(page,kind,options={}){
    if(kind.startsWith('lex-'))regenerateLatinLexWord(kind.slice(4),index);
    else if(['change-number','retroversion','roots'].includes(kind))window.ExaminaGreekChoiceGroups.replaceGenerated(kind,index);
    else if(kind==='third')$('latinThirdDeclensionRows')?.querySelector('[data-regenerate-third-declension="'+index+'"]')?.click();
+   else if(['latin4-nominal-decl','latin4-nominal-stem'].includes(kind))regenerateLatin4NominalWord(kind,index);
    else regenerateExamWord(kind,index);
   };
   const group=()=>{
@@ -70,8 +73,9 @@ async function checkLock(page,kind,options={}){
   group();
   const allStable=all.every((i,j)=>examLockSlot(kind,i)===old[j]&&examItemLocked(kind,i));
   const html=window.ExaminaUnifiedCurrentExam()?.html||'';
-  return {initialDisabled,directStable,stable,siblingChanged,sameSheet,allStable,draft:html.includes('data-exam-item-locked')};
+  return {initialDisabled,toggleStable,directStable,stable,siblingChanged,sameSheet,allStable,draft:html.includes('data-exam-item-locked')};
  },{kind,options});
+ assert(result.toggleStable,kind+': marcar un bloqueo no puede reconstruir el estímulo ni la pregunta');
  assert(result.initialDisabled,kind+': Otra debe quedar deshabilitado');
  assert(result.directStable&&result.stable&&result.sameSheet,kind+': se alteró una posición protegida: '+JSON.stringify(result));
  if(options.expectAlternative)assert.equal(result.siblingChanged,true,kind+': no se regeneró la posición libre');
@@ -103,8 +107,36 @@ async function checkLock(page,kind,options={}){
     await page.waitForFunction(()=>!!$('examPanelShortcuts')&&!!window.ExaminaOfflineLemmatizer.currentData()&&!!latinLexBanks.latin1?.phonetics?.length);
     await configure(page,'latin1','morf');
     await checkLock(page,'forms',{expectAlternative:true});
+    await checkLock(page,'third',{question:'latin-third-declension'});
     await configure(page,'latin4','tablas');
     await checkLock(page,'lex-prefixes',{question:'lex'});
+    await checkLock(page,'latin4-nominal-decl',{expectAlternative:true});
+    await checkLock(page,'latin4-nominal-stem',{expectAlternative:true});
+    await checkLock(page,'third',{question:'latin4-nominal-table'});
+    // Una casilla de bloqueo no es un cambio en el número de filas; un ajuste
+    // real que pudiera perder estímulos protegidos debe rechazarse.
+    const rejected=await page.evaluate(()=>{
+     const count=$('latinThirdDeclensionCount'),before=count.value;
+     const row=examLockSlot('third',0);
+     count.value=String(Number(before)+1);count.dispatchEvent(new Event('change',{bubbles:true}));
+     return count.value===before&&examLockSlot('third',0)===row&&examItemLocked('third',0);
+    });
+    assert(rejected,'Cantidad de filas protegidas no debe cambiar');
+    // Ocultar/mostrar una pregunta y cambiar ES/VA no deben alterar su estímulo.
+    const preserved=await page.evaluate(()=>{
+     const kind='latin4-nominal-decl',row=examLockSlot(kind,0),text=row.textContent;
+     const toggle=()=>document.querySelector('#examQuestionMenus [data-question="'+kind+'"] .exam-question-toggle');
+     toggle().click();toggle().click();
+     const restored=examLockSlot(kind,0);
+     const omitted=!!restored&&restored.textContent===text&&examItemLocked(kind,0);
+     $('lang').value='va';$('lang').dispatchEvent(new Event('change',{bubbles:true}));
+     const translated=examLockSlot(kind,0);
+     const localized=!!translated&&translated.textContent===text&&examItemLocked(kind,0)&&
+      !!document.querySelector('#examQuestionMenus [data-exam-lock-control="'+kind+':0"]:checked');
+     $('lang').value='es';$('lang').dispatchEvent(new Event('change',{bubbles:true}));
+     return {omitted,localized};
+    });
+    assert.deepEqual(preserved,{omitted:true,localized:true},'Omisión y cambio de idioma deben conservar bloqueo');
     await configure(page,'greek1','complete');
     await page.waitForFunction(()=>!!document.querySelector('[data-exam-lock-control="change-number:0"]'));
     await checkLock(page,'change-number',{expectAlternative:true});
