@@ -440,10 +440,11 @@
   summary.append(check,name,status);detail.append(summary);
   detail.dataset.included=String(check.checked);
   check.onchange=()=>{
+    window.ExaminaSavePreviousExam?.();
    flags[$('model').value][config.key]=check.checked;save();
    detail.dataset.included=String(check.checked);
    status.textContent=check.checked?'Incluida':'Omitida';
-   generateGreekExam();refreshCustomRows();
+   updateExamActivation(generateGreekExam);refreshCustomRows();
   };
   const body=document.createElement('div');body.className='exam-question-config';detail.append(body);
   if(config.key!=='roots'){

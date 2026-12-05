@@ -338,6 +338,43 @@ async function checkFile(browser,filename){
  await sentence.fill('Puer amat.');
  assert((await page.locator('#newSentences').inputValue()).startsWith('Puer amat.'),
   filename+': oraciones no sincronizadas');
+ // Fase 1: conservar las ediciones al alternar preguntas y restaurar borradores.
+ for(const [course,model,unit] of [['latin1','tablas','UD7'],['latin1','morf','UD7'],['latin4','tablas','UD7'],['greek1','morphology','UD7'],['greek1','complete','UD7']]){
+  await configure(page,course,model,unit);
+  const formToggle=page.locator('#examQuestionMenus [data-question="forms"] > summary input');
+  if(!await formToggle.isChecked())await formToggle.check();
+  const word=page.locator('#paper [data-exam-editor-key*="/forms:"]').first();
+  assert(await word.count(),course+'/'+model+': falta enlace estable de análisis');
+  const marker=course==='greek1'?'ἄλλο_δοκιμή':'ædificāre_fase1';
+  const key=await word.getAttribute('data-exam-editor-key');
+  const field=page.locator('#examQuestionMenus input[data-exam-editor-key="'+key+'"]');
+  await page.locator('#examQuestionMenus [data-question="forms"]').evaluate(node=>node.open=true);
+  await field.fill(marker);
+  await word.evaluate(node=>window.examinaPhase1PreservedNode=node);
+  const toggle=page.locator('#examQuestionMenus [data-question="verb"] > summary input');
+  const was=await toggle.isChecked();
+  await toggle.setChecked(!was);
+  assert.equal(await word.textContent(),marker,course+'/'+model+': activar/desactivar verbo alteró análisis');
+  assert(await word.evaluate(node=>node===window.examinaPhase1PreservedNode),course+'/'+model+': sustituyó un nodo ajeno a la activación');
+  await toggle.setChecked(was);
+  assert.equal(await word.textContent(),marker,course+'/'+model+': reactivar verbo alteró análisis');
+  await formToggle.uncheck();
+  assert.equal(await word.count(),0,course+'/'+model+': análisis no omitido');
+  await formToggle.check();
+  assert.equal(await word.textContent(),marker,course+'/'+model+': no recuperó edición del apartado omitido');
+  assert.equal(await field.inputValue(),marker,course+'/'+model+': campo no rehidratado');
+  await formToggle.uncheck();
+  const saved=await page.evaluate(()=>window.ExaminaUnifiedCurrentExam());
+  assert(saved.questionActivation.omitted.some(([name])=>name.endsWith(':forms')));
+  await formToggle.check();
+  await page.evaluate(d=>window.ExaminaUnifiedRestoreDraft(d),saved);
+  assert.equal(await formToggle.isChecked(),false,course+'/'+model+': borrador no recuperó inclusión');
+  await formToggle.check();
+  assert.equal(await word.textContent(),marker,course+'/'+model+': borrador no recuperó apartado omitido');
+ }
+ await configure(page,'latin1','mixto','UD6');
+ await page.locator('#group-sentences').evaluate(el=>el.open=true);
+ await page.locator('#newSentences').fill('Puer amat.');
  // Word debe reflejar lo que está en la vista después de la edición.
  const pending=page.waitForEvent('download');
  await page.evaluate(()=>exportWord(false));

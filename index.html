@@ -745,6 +745,10 @@ UD2;amicus, -i"></textarea><div class="buttons"><button type="button" class="sec
 puella"></textarea><p class="hint">Esta lista complementa la detección automática. Revisa siempre el vocabulario antes de imprimir.</p></div></div></details><div class="field" id="examReselect" hidden><button id="generate" type="button" class="secondary" aria-describedby="examReselectHint">Sortear otras preguntas</button><p class="hint" id="examReselectHint">Sustituye las preguntas del banco. Puedes recuperar el examen anterior desde Borradores.</p></div><details id="group-export" class="settings-group" open><summary>Descargar e imprimir</summary><div class="settings-group-body"><div class="buttons"><button class="secondary" id="docx" type="button">Descargar Word (.docx)</button><button class="secondary" id="print" data-i18n="print">Imprimir / PDF</button></div></div></details><details id="group-drafts" class="settings-group"><summary>Borradores del examen</summary><div class="settings-group-body"><div class="buttons"><button class="secondary" id="saveDraft" type="button">Guardar borrador</button><button class="secondary" id="restoreDraft" type="button">Recuperar borrador</button><button class="secondary" id="downloadDraft" type="button">Exportar borrador (.json)</button><button class="secondary" id="loadDraft" type="button">Importar borrador (.json)</button><input type="file" id="draftFile" accept=".json,application/json" hidden></div><p class="hint" id="draftStatus" role="status" aria-live="polite">Los borradores guardan las modificaciones manuales del examen. Recuperarlos no modifica los bancos de vocabulario.</p></div></details><h3 class="settings-section-caption">Bancos y herramientas</h3><details id="group-culture" class="settings-group"><summary>Cultura clásica</summary><div class="settings-group-body"><div class="field"><h2 data-i18n="culture">Cultura clásica</h2><p class="hint" id="cultureHint">Solo Latín de 4.º ESO. Banco de preguntas por las ocho unidades de Cultura de Latín 4.º; puedes añadir más preguntas.</p><label for="cultureType">Tipo de pregunta</label><select id="cultureType"><option value="all">Todos / Tots</option><option value="short">Respuesta breve / Resposta breu</option><option value="essay">Desarrollo / Desenvolupament</option><option value="tf">Verdadero/falso / Vertader/fals</option><option value="mc">Elección múltiple / Elecció múltiple</option></select><label for="newCulture">Añadir cultura (unidad;tipo;pregunta;respuesta;opciones separadas por |)</label><textarea id="newCulture" rows="4" placeholder="UD1;short;¿Quién era Júpiter?;El dios principal del panteón romano.
 UD1;mc;¿Qué lengua se hablaba en Roma?;B;Griego|Latín|Etrusco"></textarea><button type="button" class="secondary" id="importCulture">Importar preguntas de cultura</button><p class="hint" id="cultureStatus"></p></div></div></details><details id="group-import" class="settings-group"><summary>Importación y copias de datos</summary><div class="settings-group-body"><div class="field"><label for="newvocab">Añadir vocabulario al curso seleccionado (CSV: unidad;enunciado;significado)</label><textarea id="newvocab" rows="4" placeholder="UD13;puella, -ae;muchacha"></textarea><div class="buttons"><button class="secondary" id="importVocab" type="button">Importar léxico</button><button class="secondary" id="exportData" type="button">Copia de datos (.json)</button><button class="secondary" id="importData" type="button">Restaurar copia</button><input type="file" id="restoreFile" accept=".json" hidden></div><p class="hint" id="dataStatus"></p></div></div></details><details id="group-morph" class="settings-group"><summary>Herramientas morfológicas</summary><div class="settings-group-body"><div class="field" id="morphWorkbench"><div class="buttons"><button type="button" id="auditMorph" class="secondary">Auditar vocabulario de las unidades elegidas</button><button type="button" id="runMorphTests" class="secondary">Ejecutar pruebas morfológicas</button></div><div id="morphAudit" aria-live="polite"></div><h2>Laboratorio morfológico · offline</h2><label for="morphEntry">Lema del banco (o escribe un enunciado)</label><input id="morphEntry" list="morphEntries" placeholder="rex, regis (m.)"><datalist id="morphEntries"></datalist><div class="buttons"><button type="button" id="morphAnalyze" class="secondary">Generar paradigma</button><button type="button" id="morphCsv" class="secondary">Exportar tabla CSV</button></div><p class="hint">Paradigmas latinos generados por reglas internas conservadoras, con pruebas de regresión puntuales. Los lemas no reconocidos se bloquean; no se inventan formas. Griego ático: flexión limitada a paradigmas explícitos. Corpus externos pendientes.</p><div id="morphResult" aria-live="polite"></div></div></div></details></aside></main><footer class="footer">Prototipo local: no requiere conexión ni envía datos a ningún servidor. Revisa los lemas, las formas y las traducciones antes de utilizar cualquier examen en una evaluación real. <a href="https://github.com/ArchaiosMagister/GeneradorExamenes/blob/main/docs/lematizacion-lectores.md" target="_blank" rel="noopener noreferrer">Fuentes y licencias de lematización</a> (Collatinus, Eulexis, UniMorph y Wikcionario).</footer><script src="culture-lat4.js"></script><script src="lexicon-valenciano.js"></script><script src="required-latin-units.js"></script><script>const examQuestionChoiceState=Object.create(null);
 const examSelectionCache=new Map();
+const examActivationCountIds=['count-decl','count-verb','count-forms','count-greek-forms','count-lex','count-sent',
+ 'morphOffer','morphDecline','morphVerbs','morphWords'];
+const examOmittedSections=new Map();
+let examOmittedScope='',examActivationDepth=0;
 const examQuotaKinds=['nouns','adjectives','verbs','pronouns'];
 const examQuotaMemory={nouns:0,adjectives:0,verbs:0,pronouns:0};
 // Historial limitado y por configuración: evita reciclar las últimas tandas de fonética.
@@ -933,7 +937,7 @@ function examinaTranslateConfiguration(){
 }
 function translateUI(){localizeExamAutoTitle();examinaTranslateConfiguration();document.documentElement.lang=$('lang').value==='va'?'ca-valencia':'es';document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=tr(e.dataset.i18n));$('term').querySelectorAll('option').forEach((o,i)=>o.textContent=($('lang').value==='va'?['1r trimestre','2n trimestre','3r trimestre']:['1.er trimestre','2.º trimestre','3.er trimestre'])[i]);$('name').placeholder=courseName();document.querySelectorAll('.vocab-tabbar,.quick-actions,#examLayout aside.panel,#vocabManager').forEach(el=>window.ExaminaValencianGloss?.translateDom?.(el,$('lang').value));}
 
-$('sheetType').addEventListener('change',()=>{const c=currentCourse();$('name').value=($('sheetType').value==='review'?($('lang').value==='va'?'Fitxa de repàs de ':'Ficha de repaso de '):($('lang').value==='va'?'Examen de ':'Examen de '))+({'latin1':$('lang').value==='va'?'Llatí I':'Latín I','latin4':$('lang').value==='va'?'Llatí 4t ESO':'Latín 4.º ESO','greek1':$('lang').value==='va'?'Grec I':'Griego I'})[c];generate()});
+$('sheetType').addEventListener('change',()=>{localizeExamAutoTitle();if(typeof updateExamActivation==='function')updateExamActivation(generate,{preserveHeader:false});else generate()});
 // Un solo vínculo por palabra editable: conserva la vista previa como fuente
 // de verdad y evita generar de nuevo otras preguntas al escribir.
 let examEditorLinks=new WeakMap(),examEditorLinkSerial=0;
@@ -943,12 +947,14 @@ function examEditorPreviewValue(target,mode='plain'){
  else if(mode==='colon')value=value.replace(/:\s*$/u,'');
  return value.trim();
 }
-function linkExamWordEditor(target,input,mode='plain'){
+function linkExamWordEditor(target,input,mode='plain',slotKey='title'){
  if(!target||!input)return;
  if(manualMorphAnalysisKind(target))
   target.setAttribute('contenteditable','plaintext-only');
  const id='exam-word-link-'+(++examEditorLinkSerial);
  target.dataset.examEditorLink=id;input.dataset.examEditorLink=id;
+ const key=currentCourse()+'/'+$('model').value+'/'+slotKey;
+ target.dataset.examEditorKey=key;input.dataset.examEditorKey=key;
  examEditorLinks.set(target,{input,mode});
 }
 // Resolver la entrada léxica de las formas manuales sin volver a sortear el examen.
@@ -1132,12 +1138,14 @@ function refreshManualMorphWordsCore(forceGreekDraft=false){
  targets.forEach(({el,kind})=>{
   const i=counters[kind]||0;counters[kind]=i+1;
   const row=document.createElement('div');row.className='exam-word-editor';
+  const editorKind=({'Declinación':'decl','Conjugación':'verb','Forma verbal':'verb','Pronombre':'pronouns','Análisis morfológico':'forms','Etimología':'etymology'})[kind];
+  row.dataset.editorKind=editorKind||'';
   const caption=document.createElement('label');caption.textContent=kind+' '+(i+1);
   const input=document.createElement('input');input.type='text';
   const mode=kind==='Etimología'?'etymology':el.textContent.trim().endsWith(':')?'colon':'plain';
   input.value=examEditorPreviewValue(el,mode);
   input.setAttribute('aria-label',kind+' '+(i+1));
-  linkExamWordEditor(el,input,mode);
+  linkExamWordEditor(el,input,mode,(editorKind||kind)+':'+i);
   input.addEventListener('input',()=>{
    if(el.matches('.exam-nouns thead tr:first-child th[colspan], .exam-verbs thead tr:first-child th[colspan]')){
     el.innerHTML=examParadigmHeading(input.value,kind==='Conjugación'?'conjugation':'declension');
@@ -5467,6 +5475,7 @@ function snapshotExam(){
  schema:'examina-exam-draft',version:1,course:currentCourse(),model:$('model').value,
  language:$('lang').value,created:new Date().toISOString(),title:$('name').value,
  selectionFilters:snapshotExamSelectionFilters(),
+  ...(typeof snapshotExamActivation==='function'?{questionActivation:snapshotExamActivation()}:{}),
  ...(currentCourse()==='latin1'&&$('model').value==='morf'?{latinThirdDeclension:{...latinThirdDeclensionSettings}}:{}),
  ...(currentCourse()==='latin4'?{latin4Third:{...latin4ThirdSettings}}:{}),
  sheetType:$('sheetType')?.value==='review'?'review':'exam',
@@ -5566,6 +5575,7 @@ function restoreDraftCore(d){
  if(Number.isInteger(d.sentenceCount)&&d.sentenceCount>=1&&d.sentenceCount<=15)
   $('count-sent').value=String(d.sentenceCount);
  restoreExamSelectionFilters(d.selectionFilters);
+ if(typeof restoreExamActivationFlags==='function')restoreExamActivationFlags(d.questionActivation);
  $('paper').innerHTML=cleanDraftHtml(d.html);
  if(typeof d.answerData==='string'&&d.answerData.length<200000){
   const holder=document.createElement('div');
@@ -5629,6 +5639,8 @@ function restoreDraftCore(d){
    [key.startsWith('greek1/translation/')?'greek1/complete/'+key.slice('greek1/translation/'.length):key,value])):d.scores;
   window.ExaminaScoring?.restore?.(scores);
  }else window.ExaminaScoring?.sync?.(); // Borradores de versiones anteriores.
+ if(typeof restoreExamOmittedSections==='function')restoreExamOmittedSections(d.questionActivation,cleanDraftHtml);
+ if(d.questionActivation)window.ExaminaRefreshQuestionMenus?.();
  $('draftStatus').textContent='Borrador recuperado ('+d.course+', '+new Date(d.created).toLocaleString()+'). Campos editables y puntuaciones restaurados.';
 }
 window.ExaminaUnifiedRestoreDraft=restoreDraft;
@@ -5638,7 +5650,7 @@ $('downloadDraft').onclick=()=>downloadBlob('examen_borrador_'+currentCourse()+'
 $('loadDraft').onclick=()=>$('draftFile').click();
 $('draftFile').onchange=async()=>{const file=$('draftFile').files[0];if(!file)return;try{if(file.size>2000000)throw Error('El archivo es demasiado grande');restoreDraft(JSON.parse(await file.text()))}catch(e){$('draftStatus').textContent='No se pudo importar: '+e.message}finally{$('draftFile').value=''}};
 // Guardar el examen actual antes de cada regeneración, incluso si se editó directamente.
-window.ExaminaSavePreviousExam=()=>{if($('paper').innerHTML.trim())saveDraftTo(PREVIOUS_KEY)};
+window.ExaminaSavePreviousExam=()=>{if(!examActivationDepth&&$('paper').innerHTML.trim())saveDraftTo(PREVIOUS_KEY)};
 const originalGenerate=generate;
 function localizeExamPreview(){
  syncSentenceEditor();
@@ -5669,6 +5681,7 @@ $('generate').onclick=()=>{
   :'¿Sortear otras preguntas? Puedes recuperar el examen anterior desde Borradores.'))return;
  const sentences=$('newSentences').value;
  examSelectionCache.clear();
+ examOmittedSections.clear();examOmittedScope='';
  if(currentCourse()==='greek1')greekExamState=null;
  generate();
  if($('newSentences').value!==sentences){
@@ -6768,6 +6781,7 @@ function greekExamControls(){
  for(const [kind,label] of Object.entries(labels)){
   const pool=greekChoicePool(kind),selected=greekExamState.ids[kind]||[];
   const row=document.createElement('div');row.className='greek-question-options';
+  row.dataset.editorKind=({declension:'decl',conjugation:'verb',forms:'forms',pronouns:'pronouns',etymology:'etymology'})[kind];
   const heading=document.createElement('strong');heading.textContent=label;row.append(heading);
   if(kind==='etymology'){
    const status=document.createElement('p');status.className='hint';
@@ -6825,7 +6839,7 @@ function greekExamControls(){
    input.value=target?examEditorPreviewValue(target,mode):
     kind==='conjugation'?headLex(item.lemmas[0]):item.prompt;
    input.setAttribute('aria-label','Editar '+label+' '+id);
-   linkExamWordEditor(target,input,mode);
+   linkExamWordEditor(target,input,mode,row.dataset.editorKind+':'+index);
    input.addEventListener('input',()=>{
     if(!target)return;
     const value=input.value.trim();
@@ -8571,6 +8585,207 @@ loadTeacherLatinLexBanks();
  panel.append(host);
 })();
 
+/* Integridad editorial: la inclusión de una pregunta no equivale a sortear
+ * otra vez el examen. El generador determina estructura y elegibilidad;
+ * las secciones conservadas se identifican por tipo, no por número visible. */
+function examActivationScope(){
+ const fields=[...examActivationCountIds,'lex-prefix','lex-parity','lex-from','lex-to',
+  'lex-phenomenon','cultureType','greekSentenceTask'];
+ return JSON.stringify([currentCourse(),$('model').value,$('lang').value,selectedUnits(false),
+  $('cumulative').checked,fields.map(id=>$(id)?.value??null),examMorphQuotaValues(),
+  ['n','adj','pro'].map(kind=>$('morphCategory-'+kind)?.checked!==false),
+  [...selectedPhoneticRules].sort(),currentCourse()==='latin1'&&$('model').value==='morf'?
+   [latinThirdDeclensionSettings.count,latinThirdDeclensionSettings.adjectives]:null]);
+}
+function examActivationKey(node){
+ if(node.matches('.greek-choice-option[data-greek-option]'))return 'greek:'+node.dataset.greekOption;
+ if(!node.matches('.exam-question'))return '';
+ const kind=node.dataset.morphKind||node.dataset.examKind||node.dataset.greekKind;
+ if(!kind||kind==='greek-competence'||kind==='greek-plurilingual')return '';
+ return (node.dataset.morphKind?'morph:':node.dataset.greekKind?'greek:':'exam:')+kind;
+}
+function examActivationParts(sheet){
+ const parts=new Map();
+ if(!sheet)return parts;
+ const children=[...sheet.children];
+ for(let i=0;i<children.length;i++){
+  const node=children[i],key=examActivationKey(node);
+  if(!key)continue;
+  const nodes=[node];
+  if(!node.matches('.greek-choice-option')){
+   for(let j=i+1;j<children.length;j++){
+    const next=children[j];
+    if(next.matches('.exam-question,.greek-choice-option,#answerkey,[data-answer-anchor],#examSentenceGlossary,.exam-glossary,.sentence-glossary,.final-gloss,.hint'))break;
+    nodes.push(next);
+   }
+  }
+  parts.set(key,{nodes,answers:[]});
+ }
+ const answer=sheet.querySelector(':scope > #answerkey');
+ if(answer){
+  for(const li of answer.querySelectorAll(':scope > ol > li[data-morph-kind],:scope > ol > li[data-exam-kind]')){
+   const key=li.dataset.morphKind?'morph:'+li.dataset.morphKind:'exam:'+li.dataset.examKind;
+   if(parts.has(key))parts.get(key).answers=[li];
+  }
+  for(const node of answer.children){
+   const kind=node.dataset.greekKind||node.dataset.greekExtraAnswer;
+   const part=parts.get('greek:'+kind);
+   if(!part)continue;
+   const nodes=[node];
+   if(node.matches('h3[data-greek-kind]'))
+    for(let n=node.nextElementSibling;n&&!n.matches('h3,[data-greek-extra-answer]');n=n.nextElementSibling)nodes.push(n);
+   part.answers=nodes;
+  }
+ }
+ for(const node of sheet.querySelectorAll('.lex-subquestion[data-lex-kind]'))
+  parts.set('lex:'+node.dataset.lexKind,{nodes:[node],answers:[]});
+ return parts;
+}
+function examActivationCopy(part){
+ return {nodes:part.nodes.map(node=>node.cloneNode(true)),answers:part.answers.map(node=>node.cloneNode(true))};
+}
+function snapshotExamActivation(){
+ const context=currentCourse()+'/'+$('model').value+'/';
+ const scope=examActivationScope();
+ return {scope,
+  counts:Object.fromEntries(examActivationCountIds.filter(id=>$(id)).map(id=>[id,$(id).value])),
+  questions:Object.fromEntries(Object.entries(examQuestionChoiceState).filter(([key,value])=>key.startsWith(context)&&typeof value==='boolean')),
+  lex:Object.fromEntries(Object.entries(latinLexPartEnabled).filter(([key,value])=>key.startsWith(currentCourse()+'/')&&typeof value==='boolean')),
+  omitted:examOmittedScope===scope?Array.from(examOmittedSections,([key,part])=>[key,{
+   nodes:part.nodes.map(node=>node.outerHTML),answers:part.answers.map(node=>node.outerHTML)}]):[]};
+}
+function restoreExamActivationFlags(saved){
+ examOmittedSections.clear();examOmittedScope='';
+ if(!saved||typeof saved!=='object')return;
+ const prefix=currentCourse()+'/'+$('model').value+'/';
+ for(const key of Object.keys(examQuestionChoiceState))if(key.startsWith(prefix))delete examQuestionChoiceState[key];
+ for(const [key,value] of Object.entries(saved.questions||{}))
+  if(key.startsWith(prefix)&&/^[a-z0-9-]+$/i.test(key.slice(prefix.length))&&typeof value==='boolean')examQuestionChoiceState[key]=value;
+ const course=currentCourse(),lexPrefix=course+'/';
+ for(const kind of latinLexModules[course]||[]){
+  const key=lexPrefix+kind;delete latinLexPartEnabled[key];
+  if(typeof saved.lex?.[key]==='boolean')latinLexPartEnabled[key]=saved.lex[key];
+ }
+ for(const id of examActivationCountIds){
+  const field=$(id),value=saved.counts?.[id];
+  if(!field||typeof value!=='string'||!/^\d{1,2}$/.test(value))continue;
+  if(field.options){if([...field.options].some(option=>option.value===value))field.value=value}
+  else if(Number(value)>=Number(field.min||1)&&Number(value)<=Number(field.max||30))field.value=value;
+ }
+}
+function restoreExamOmittedSections(saved,clean){
+ examOmittedSections.clear();examOmittedScope=examActivationScope();
+ if(!saved||saved.scope!==examOmittedScope||!Array.isArray(saved.omitted))return;
+ let bytes=0;
+ const parse=html=>{
+  if(typeof html!=='string'||(bytes+=html.length)>300000)return null;
+  const holder=document.createElement('template');holder.innerHTML=clean(html);
+  return holder.content.children.length===1?holder.content.firstElementChild:null;
+ };
+ for(const pair of saved.omitted.slice(0,32)){
+  if(!Array.isArray(pair)||pair.length!==2)continue;
+  const [key,part]=pair;
+  if(typeof key!=='string'||!/^(exam|morph|greek|lex):[a-z0-9-]+$/i.test(key)||!Array.isArray(part?.nodes)||!Array.isArray(part?.answers))continue;
+  const nodes=part.nodes.slice(0,64).map(parse),answers=part.answers.slice(0,64).map(parse);
+  if(nodes.length&&nodes.every(Boolean)&&answers.every(Boolean)&&
+   (examActivationKey(nodes[0])===key||key==='lex:'+nodes[0].dataset.lexKind))
+   examOmittedSections.set(key,{nodes,answers});
+ }
+}
+function examActivationReplace(fresh,prior){
+ if(fresh.nodes[0]===prior.nodes[0])return;
+ const saved=prior;
+ const marker=node=>node.matches('.greek-choice-option,.lex-subquestion')?
+  node.querySelector('.greek-choice-subquestion .exam-letter,:scope > .exam-letter'):
+  node.querySelector('.exam-q-number');
+ const from=marker(fresh.nodes[0]),to=marker(saved.nodes[0]);
+ if(from&&to)to.textContent=from.textContent;
+ fresh.nodes[0].before(...saved.nodes);fresh.nodes.forEach(node=>node.remove());
+ if(fresh.answers.length&&saved.answers.length){
+  fresh.answers[0].before(...saved.answers);fresh.answers.forEach(node=>node.remove());
+ }
+}
+function syncExamActivationEditors(){
+ if(currentCourse()==='greek1'&&$('model').value==='complete'){
+  restoreGreekCompleteSelection();
+  if(window.greekLastExam&&greekExamState){
+   const items=Object.entries(greekExamState.ids).flatMap(([kind,ids])=>greekChoicePool(kind).filter(item=>ids.includes(item.id)));
+   window.greekLastExam.ids=items.map(item=>item.id);
+   window.greekLastExam.covered=[...new Set(items.flatMap(item=>item.contentUnits||[]))];
+   window.greekLastExam.missing=greekMarkedUnits().map(examUnitNumber).filter(unit=>!window.greekLastExam.covered.includes(unit));
+  }
+  greekExamControls();
+  window.ExaminaGreekChoiceGroups?.ensureMenu?.();
+ }else refreshManualMorphWords();
+ syncMorphSyntagmTextarea();
+ const slots=[...$('paper').querySelectorAll('[data-sentence-slot]')];
+ if(slots.length){
+  const lines=sentenceLines().slice();
+  slots.forEach((slot,index)=>lines[index]=slot.textContent);
+  saveSentenceLines(lines);
+ }
+ syncSentenceEditor();
+ for(const kind of latinLexModules[currentCourse()]||[])
+  for(const slot of $('paper').querySelectorAll('[data-lex-slot^="'+kind+':"]')){
+   const index=Number(slot.dataset.lexSlot.split(':')[1]);
+   const input=kind==='preverbs'?$('lex-verb-'+index):$('lex-edit-'+kind+'-'+index);
+   if(input)input.value=slot.querySelector('i')?.textContent??slot.textContent;
+  }
+ window.ExaminaScoring?.sync?.();
+ applyExamVisualFormat();window.ExaminaVisualFormat?.render?.();
+ if(currentCourse()==='greek1')window.greekLastPreview=publicExamHtml();
+ else window.examinaLastLatinPreview=publicExamHtml();
+}
+function updateExamActivation(render=generate,{preserveHeader=true,changedKind=null}={}){
+ return withInternalAnswers(()=>{
+  const paper=$('paper'),original=paper.querySelector('.exam-sheet');
+  if(!original)return render();
+  const scope=examActivationScope();
+  if(examOmittedScope!==scope){examOmittedScope=scope;examOmittedSections.clear()}
+  const previous=examActivationParts(original);
+  const rollback=original.cloneNode(true);
+  const oldHeader=original.querySelector(':scope > .exam-header');
+  // Pronombres se cacheaban como [] cuando la pregunta estaba omitida.
+  if(examQuestionEnabled('pronouns')){
+   const key=examCacheSignature('pronouns'),rows=examSelectionCache.get(key);
+   if(Array.isArray(rows)&&!rows.length)examSelectionCache.delete(key);
+  }
+  const changed=key=>changedKind&&[changedKind,({decl:'declension',verb:'conjugation',sent:'sentences'})[changedKind]].includes(key.split(':')[1]);
+  examActivationDepth++;
+  try{
+   render();
+   const fresh=paper.querySelector('.exam-sheet');
+   if(!fresh){paper.replaceChildren(original);syncExamActivationEditors();return false}
+   if(fresh===original)return true;
+   const next=examActivationParts(fresh);
+   for(const [key,part] of previous)
+    if(!changed(key)&&!next.has(key)&&key!=='exam:lex')examOmittedSections.set(key,examActivationCopy(part));
+   const lexKeys=parts=>[...parts.keys()].filter(key=>key.startsWith('lex:')).join('|');
+   for(const [key,part] of next){
+    if(key.startsWith('lex:')||changed(key)||(key==='exam:lex'&&lexKeys(previous)!==lexKeys(next)))continue;
+    const prior=previous.get(key)||examOmittedSections.get(key);
+    if(prior)examActivationReplace(part,prior);
+    examOmittedSections.delete(key);
+   }
+   for(const [key,part] of examActivationParts(fresh)){
+    if(!key.startsWith('lex:')||changed(key))continue;
+    const prior=previous.get(key)||examOmittedSections.get(key);
+    if(prior)examActivationReplace(part,prior);
+    examOmittedSections.delete(key);
+   }
+   if(oldHeader&&preserveHeader){const header=fresh.querySelector(':scope > .exam-header');if(header)header.replaceWith(oldHeader)}
+   // Reusar la hoja y los nodos de las preguntas no afectadas, también sus
+   // referencias internas, para no invalidar otros editores ni sus datos.
+   original.replaceChildren(...fresh.childNodes);
+   paper.replaceChildren(original);
+   syncExamActivationEditors();
+   return true;
+  }catch(error){
+   paper.replaceChildren(rollback);syncExamActivationEditors();throw error;
+  }finally{examActivationDepth--}
+ });
+}
+
 /* Configuración y editores de las preguntas del examen. */
 (function configureExamSidebar(){
  const panel=document.querySelector('#examLayout>.panel');
@@ -8629,8 +8844,13 @@ loadTeacherLatinLexBanks();
   number.type='number';number.min='1';number.max='30';
   number.value=original?.value||(kind==='forms'?'4':'2');
   number.addEventListener('change',()=>{
-   if(original){original.value=number.value;original.dispatchEvent(new Event('change',{bubbles:true}))}
-   else generate();
+   if(!original)return;
+   const wanted=Number(number.value),min=Number(original.min||1),max=Number(original.max||30);
+   if(!Number.isInteger(wanted)||wanted<min||wanted>max||(original.options&&![...original.options].some(option=>option.value===number.value&&!option.disabled))){number.value=original.value;return}
+   window.ExaminaSavePreviousExam?.();
+   original.value=number.value;
+   const change=()=>original.dispatchEvent(new Event('change',{bubbles:true}));
+   if(kind==='forms')change();else updateExamActivation(change,{changedKind:kind});
   });
   box.append(makeLabel(kind==='forms'?'Número de formas':'Número de elementos',number));
  }
@@ -8639,7 +8859,7 @@ loadTeacherLatinLexBanks();
   for(const kind of latinLexModules[course]||[]){
    const group=document.createElement('div');group.className='lex-subparts';group.dataset.lexPart=kind;
    const check=document.createElement('input');check.type='checkbox';check.checked=latinLexPartEnabled[course+'/'+kind]!==false;
-   check.onchange=()=>{latinLexPartEnabled[course+'/'+kind]=check.checked;generate()};
+   check.onchange=()=>{window.ExaminaSavePreviousExam?.();latinLexPartEnabled[course+'/'+kind]=check.checked;updateExamActivation()};
    group.append(makeLabel(latinLexTitles[kind],check));
    const all=document.createElement('button');all.type='button';all.className='secondary';all.textContent=kind==='preverbs'?'Regenerar los dos verbos':'Regenerar las cuatro formas';
    all.onclick=()=>regenerateLatinLexPart(kind);group.append(all);
@@ -8654,8 +8874,7 @@ loadTeacherLatinLexBanks();
      input.setAttribute('aria-label','Editar verbo '+(i+1)+' de modificación preverbial');
      input.addEventListener('input',()=>setLatinPreverbWord(i,input.value));
      input.addEventListener('change',()=>{
-      if(!input.value.trim())regenerateLatinLexWord('preverbs',i);
-      else setLatinPreverbWord(i,input.value);
+      setLatinPreverbWord(i,input.value);
      });
     }else{
      input.id='lex-edit-'+kind+'-'+i;
@@ -8794,11 +9013,11 @@ loadTeacherLatinLexBanks();
    check.addEventListener('click',event=>event.stopPropagation());
    const statusLabel=document.createElement('span');statusLabel.className='exam-question-status';
    statusLabel.textContent=on?'Incluida':'Omitida';
-   check.onchange=()=>{examQuestionChoiceState[currentCourse()+'/'+$('model').value+'/'+kind]=check.checked;
+   check.onchange=()=>{window.ExaminaSavePreviousExam?.();examQuestionChoiceState[currentCourse()+'/'+$('model').value+'/'+kind]=check.checked;
     detail.dataset.included=String(check.checked);statusLabel.textContent=check.checked?'Incluida':'Omitida';
-    if(latin4NominalKinds.includes(kind)){refreshLatin4NominalQuestion(kind);return}
-    if(kind==='latin-third-declension'){latinThirdDeclensionSettings.enabled=check.checked;refreshLatinThirdDeclensionTable();return}
-    if(currentCourse()==='greek1')greekExamState=null;generate()};
+    if(kind==='latin-third-declension')latinThirdDeclensionSettings.enabled=check.checked;
+    if(currentCourse()==='greek1')greekExamState=null;
+    updateExamActivation()};
    const name=document.createElement('span');name.className='exam-question-name';name.textContent=questionTitle(kind);
    summary.append(check,name,statusLabel);
    if(kind==='sent'){sentenceFields.hidden=false;body.append(sentenceFields);updateApprovedSentenceControls()}
@@ -8844,9 +9063,9 @@ loadTeacherLatinLexBanks();
   const host=$('manualMorphWords');if(!host)return;
   for(const item of [...host.children]){
    const caption=(item.querySelector('strong,span,label')?.textContent||'').toLocaleLowerCase();
-   let kind=/declina/.test(caption)?'decl':/conjuga|forma verbal|verbo/.test(caption)?'verb':
+   let kind=item.dataset.editorKind||(/declina/.test(caption)?'decl':/conjuga|forma verbal|verbo/.test(caption)?'verb':
     /pronombre/.test(caption)?'pronouns':/análisis|morfológic|forma para analizar/.test(caption)?'forms':
-    /derivados|etimol/.test(caption)?'etymology':/oraciones/.test(caption)?'sent':null;
+    /derivados|etimol/.test(caption)?'etymology':/oraciones/.test(caption)?'sent':null);
    if(!kind||!questionHost.querySelector('[data-editor-for="'+kind+'"]'))continue;
    questionHost.querySelector('[data-editor-for="'+kind+'"]').append(item);
   }
@@ -8860,6 +9079,7 @@ loadTeacherLatinLexBanks();
   if(currentCourse()!=='greek1'||$('model').value!=='complete')return;
   prevGreekControls();distributeEditors();
  };
+ window.ExaminaRefreshQuestionMenus=questionMenus;
  document.addEventListener('examina-lex-ready',()=>questionMenus());
  for(const id of ['course','model','lang'])$(id).addEventListener('change',questionMenus);
  document.addEventListener('change',event=>{
