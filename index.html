@@ -1011,6 +1011,7 @@ $('sheetType').addEventListener('change',()=>{localizeExamAutoTitle();if(!refres
 // Un solo vínculo por palabra editable: conserva la vista previa como fuente
 // de verdad y evita generar de nuevo otras preguntas al escribir.
 let examEditorLinks=new WeakMap(),examEditorLinkSerial=0;
+const examLockControls=new WeakMap();
 // Política compartida de los editores de textos clásicos. No normaliza el
 // valor escrito: NFC/NFD y ligaduras pertenecen al texto del profesor.
 function configureExamClassicalField(field){
@@ -7976,7 +7977,6 @@ function rerollUnlockedExamItems(kind,operation){
  }
  return changed;
 }
-const examLockControls=new WeakMap();
 function syncExamItemLockControl(input){
  const control=examLockControls.get(input);if(!control)return;
  const slot=examLockSlot(control.kind,control.index);
@@ -9476,6 +9476,11 @@ function updateExamActivation(render=generate,{preserveHeader=true,changedKind=n
     input.disabled=!allowed.has(rule.id);
     input.onchange=()=>{
      const wasSelected=selectedPhoneticRules.has(rule.id);
+     if(examItemPositions('lex-phonetics').some(index=>examItemLocked('lex-phonetics',index))){
+      input.checked=wasSelected;
+      latinLexStatus('phonetics',examSelectionCache.get(examCacheSignature('lex-phonetics'))||[],
+       examUiText('Desbloquea las formas antes de cambiar las normas.','Desbloqueja les formes abans de canviar les normes.'));return;
+     }
      if(input.checked)selectedPhoneticRules.add(rule.id);
      else selectedPhoneticRules.delete(rule.id);
      const paper=$('paper').querySelector('.exam-sheet');
