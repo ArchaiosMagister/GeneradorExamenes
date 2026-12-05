@@ -1,0 +1,48 @@
+name: Reconstruir y validar los campos de fase 2
+on:
+  push:
+    branches:
+      - feature/consolidacion-interfaz-fase-2
+    paths:
+      - '.github/workflows/rebuild-phase2-offline.yml'
+permissions:
+  contents: write
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v1.56.1-noble
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reconstruir HTML autónomo
+        run: |
+          set -eu
+          node scripts/build-offline.mjs
+          node scripts/check-web.mjs
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet -- offline.html; then
+            git add offline.html
+            git commit -m "Reconstruir HTML autónomo con los editores de fase 2"
+            git push origin HEAD:feature/consolidacion-interfaz-fase-2
+          fi
+      - name: Verificar reparto y estructura
+        run: |
+          node scripts/test-chromium-plan.cjs
+          node scripts/test-exam-models.cjs
+          node scripts/test-regeneration-fail-closed.cjs
+      - name: Instalar Playwright
+        run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - name: Regresiones Chromium y WebKit
+        run: |
+          status=0
+          node scripts/test-phase-two-fields.cjs || status=1
+          EXAM_TEST_BROWSER=webkit node scripts/test-phase-two-fields.cjs || status=1
+          for test in test-approved-sentence-glossary.cjs test-approved-sentence-isolation.cjs test-approved-sentence-exports.cjs test-greek1-sentence-integration.cjs test-sentence-points-and-drafts.cjs test-bidirectional-editors.cjs; do
+            node "scripts/$test" || status=1
+          done
+          exit "$status"
