@@ -4362,6 +4362,10 @@ function refreshLatin4NominalQuestionCore(kind,reroll=false){
  const oldKey=keyList.querySelector('[data-exam-kind="'+kind+'"]');
  const enabled=examQuestionEnabled(kind);
  if(reroll&&!oldBody)return;
+ if(reroll&&kind!=='latin4-nominal-table'){
+  const partial=rerollUnlockedExamItems(kind,index=>regenerateLatin4NominalWord(kind,index));
+  if(partial!==null)return partial;
+ }
  if(reroll&&kind==='latin4-nominal-table'){
   const partial=rerollUnlockedExamItems('third',index=>$('latinThirdDeclensionRows')?.querySelector('[data-regenerate-third-declension="'+index+'"]')?.click());
   if(partial!==null)return partial;
@@ -4401,9 +4405,63 @@ function refreshLatin4NominalQuestionCore(kind,reroll=false){
  }
  sheet.querySelectorAll('.exam-question .exam-q-number').forEach((number,index)=>number.textContent=(index+1)+'.');
  refreshLatinThirdDeclensionButtons();
+ refreshLatin4NominalButtons();
  window.ExaminaScoring?.sync?.();
  applyExamVisualFormat();
  window.examinaLastLatinPreview=publicExamHtml();
+}
+function latin4NominalIndividualChoices(kind){
+ if(currentCourse()!=='latin4'||!['latin4-nominal-decl','latin4-nominal-stem'].includes(kind))return [];
+ const pool=latin4NominalPromptPool(kind,selectedUnits());
+ const used=new Set([...$('paper').querySelectorAll('[data-latin4-nominal-body="'+kind+'"] [data-latin4-noun]')].map(node=>node.dataset.latin4Noun));
+ return pool.filter(row=>!used.has(examKey(row[0])));
+}
+function regenerateLatin4NominalWord(kind,index){
+ return withInternalAnswers(()=>{
+  if(!['latin4-nominal-decl','latin4-nominal-stem'].includes(kind)||!Number.isInteger(index)||index<0||!examQuestionEnabled(kind)||examItemLocked(kind,index))return false;
+  const paper=$('paper'),body=paper.querySelector('[data-latin4-nominal-body="'+kind+'"]');
+  const nodes=[...body?.querySelectorAll('[data-latin4-noun]')||[]];
+  const old=nodes[index],key=paper.querySelector('#answerkey > ol > li[data-exam-kind="'+kind+'"] > ol');
+  const oldAnswer=key?.children[index];
+  const pool=latin4NominalPromptPool(kind,selectedUnits());
+  const rows=nodes.map(node=>pool.find(row=>examKey(row[0])===node.dataset.latin4Noun));
+  const options=latin4NominalIndividualChoices(kind);
+  if(!old||!oldAnswer||rows.length!==6||!rows.every(Boolean)||!options.length)return false;
+  const row=sample(options,1)[0],va=$('lang').value==='va';
+  const next=old.cloneNode(false);next.dataset.latin4Noun=examKey(row[0]);
+  delete next.dataset.examItemLocked;delete next.dataset.examUserEdited;delete next.dataset.examEditorId;
+  next.innerHTML='<i>'+esc(row[0])+'</i> <span class="reference-answer-line"></span>';
+  const answer=document.createElement('li');
+  answer.innerHTML='<i>'+esc(row[0])+'</i> — '+esc(latin4NominalPromptAnswer(kind,row,va));
+  window.ExaminaSavePreviousExam?.();
+  rows[index]=row;examSelectionCache.set(examCacheSignature(kind),rows);
+  old.replaceWith(next);oldAnswer.replaceWith(answer);
+  refreshLatin4NominalButtons(kind,index);
+  window.examinaLastLatinPreview=publicExamHtml();
+  return true;
+ });
+}
+function refreshLatin4NominalButtons(focusKind,focusIndex){
+ for(const kind of ['latin4-nominal-decl','latin4-nominal-stem']){
+  const host=document.querySelector('#examQuestionMenus [data-editor-for="'+kind+'"]');
+  if(!host)continue;
+  host.replaceChildren();
+  if(currentCourse()!=='latin4'||!examQuestionEnabled(kind))continue;
+  const nodes=[...$('paper').querySelectorAll('[data-latin4-nominal-body="'+kind+'"] [data-latin4-noun]')];
+  const choices=latin4NominalIndividualChoices(kind);
+  nodes.forEach((node,index)=>{
+   const control=document.createElement('div');control.className='exam-word-editor';
+   const prompt=document.createElement('span');prompt.className='exam-nominal-prompt';
+   prompt.textContent=(index+1)+'. '+(node.querySelector('i')?.textContent||node.textContent.trim());
+   const button=document.createElement('button');button.type='button';button.className='secondary exam-regenerate-word';
+   button.textContent=examUiText('Otra','Una altra');
+   button.setAttribute('aria-label',examUiText('Regenerar término ','Regenerar terme ')+(index+1));
+   button.dataset.regenerateNominal=kind+':'+index;button.disabled=!choices.length;
+   button.onclick=()=>regenerateLatin4NominalWord(kind,index);
+   control.append(prompt,button);attachExamItemLock(control,kind,index,button);host.append(control);
+   if(kind===focusKind&&index===focusIndex)button.focus();
+  });
+ }
 }
 function latinThirdDeclensionAvailable(chosen=selectedUnits()){
  return currentCourse()==='latin1'&&$('model').value==='morf'&&latinFocusUnit(chosen)>=4;
@@ -7951,6 +8009,7 @@ function examLockSlot(kind,index){
  const sheet=$('paper')?.querySelector('.exam-sheet');
  if(!sheet)return null;
  const slot=kind==='third'?sheet.querySelector('tr[data-third-declension-slot="'+index+'"]'):
+  ['latin4-nominal-decl','latin4-nominal-stem'].includes(kind)?sheet.querySelectorAll('[data-latin4-nominal-body="'+kind+'"] [data-latin4-noun]')[index]:
   ['change-number','retroversion','roots'].includes(kind)?sheet.querySelector('[data-greek-choice-slot="'+kind+':'+index+'"]'):
   examRegenerationSlot(sheet,kind,index);
  return slot&&!slot.closest('#answerkey')?slot:null;
@@ -9556,6 +9615,8 @@ function updateExamActivation(render=generate,{preserveHeader=true,changedKind=n
   adjectives.closest('label').hidden=adjectives.disabled;
   field.addEventListener('change',event=>{
    const control=event.target;
+   // Los bloqueos de filas también emiten change: no son ajustes de tabla.
+   if(!['latinThirdDeclensionAdjectives','latinThirdDeclensionCount'].includes(control.id))return;
    const settings=activeLatinThirdSettings();
    if(control.id==='latinThirdDeclensionAdjectives'){
     if(examQuestionHasLocks('third')){control.checked=settings.adjectives;return;}
@@ -9657,7 +9718,7 @@ function updateExamActivation(render=generate,{preserveHeader=true,changedKind=n
   }
  }
  const prevRefresh=refreshManualMorphWords;
- refreshManualMorphWords=function(...args){prevRefresh(...args);distributeEditors();refreshLatinThirdDeclensionButtons();syncExamItemLockControls()};
+ refreshManualMorphWords=function(...args){prevRefresh(...args);distributeEditors();refreshLatinThirdDeclensionButtons();refreshLatin4NominalButtons();syncExamItemLockControls()};
  const prevGreekControls=greekExamControls;
  greekExamControls=function(){
   // Solo el examen completo crea controles de selección adicionales.
@@ -11078,7 +11139,12 @@ html[data-appearance="oled"] body.exam-redesign #exam-ui-shell :is(#exam-ui-core
  }
  #examQuestionMenus label.exam-item-lock>input[type=checkbox]{width:17px;height:17px;min-height:0;margin:0;accent-color:var(--accent)}
  #examQuestionMenus label.exam-item-lock:has(input:checked){color:var(--soft-ink);font-weight:650}
- @media(pointer:coarse){#examQuestionMenus label.exam-item-lock{min-height:44px;padding-inline:4px}#examQuestionMenus label.exam-item-lock>input[type=checkbox]{width:23px;height:23px}}
+ #examQuestionMenus .exam-nominal-prompt{flex:1 1 8rem;min-width:0;overflow-wrap:anywhere;font-family:Palatino,"Palatino Linotype",Georgia,serif}
+ @media(max-width:760px),(pointer:coarse){
+  #examQuestionMenus label.exam-item-lock{min-height:44px;padding-inline:4px;touch-action:manipulation}
+  #examQuestionMenus label.exam-item-lock>input[type=checkbox]{width:23px;height:23px}
+  body.exam-redesign #exam-ui-shell #examQuestionMenus :is(.exam-regenerate-word,.lex-word-control>button,[data-regenerate-question]){min-height:44px;touch-action:manipulation}
+ }
  #examQuestionMenus .lex-part-filters:empty{display:none}
  #examQuestionMenus .lex-part-filters{display:grid;gap:5px;padding:4px 0}
  #examQuestionMenus .lex-part-filters>label{display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0}
