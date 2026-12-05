@@ -458,6 +458,7 @@
    body.append(field);
    count.onchange=()=>{
     const api=APIs[config.key](),previous=api.state().quantity;
+    if(!acceptExamNumber(count,previous))return;
     api.setCount(count.value);
     // Evitar reconstrucción duplicada al perder el foco: un clic posterior
     // no puede cancelarse porque el botón se haya sustituido en pleno mousedown.
@@ -494,7 +495,7 @@
     const slot=config.kind+':'+i;
     const row=document.createElement('div');row.className='exam-word-editor';
     const label=document.createElement('label');label.textContent='Elemento '+(i+1);
-    const input=document.createElement('input');input.type='text';
+    const input=configureExamClassicalField(document.createElement('input'));input.type='text';
     input.dataset.greekCustomEdit=slot;
     input.value=itemText(node);
     input.addEventListener('input',()=>{
