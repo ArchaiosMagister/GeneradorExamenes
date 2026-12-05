@@ -65,7 +65,7 @@ for(const a of verbal.entries){
 assert.equal(forms,26,'UD13: cantidad de formas del inventario');
 assert.equal(byId.get('greek1-13.22').text.includes('κεκελεύκασιν'),true);
 assert.equal(byId.get('greek1-14.03').text.includes('μεγάλα ἐστίν'),true);
-const correctedLemmas=new Map([['φιλόσοφος','φιλόσοφος'],['φιλόσοφοι','φιλόσοφος'],['φιλοσόφῳ','φιλόσοφος'],['φιλοσόφου','φιλόσοφος'],['σοφία','σοφία'],['σοφίαν','σοφία'],['σοφίας','σοφία'],['ἥκουσιν','ἥκω'],['βασιλεὺς','βασιλεύς'],['διδάσκαλος','διδάσκαλος'],['Ἀθηναία','Ἀθηναῖος'],['οὗ','ὅς'],['πόσοι','πόσος']]);
+const correctedLemmas=new Map([['φιλόσοφος','φιλόσοφος'],['φιλόσοφοι','φιλόσοφος'],['φιλοσόφῳ','φιλόσοφος'],['φιλοσόφου','φιλόσοφος'],['σοφία','σοφία'],['σοφίαν','σοφία'],['σοφίας','σοφία'],['ἥκουσιν','ἥκω'],['βασιλεὺς','βασιλεύς'],['διδάσκαλος','διδάσκαλος'],['Ἀθηναία','Ἀθηναῖος'],['οὗ','ὅς'],['ἣ','ὅς'],['ᾗ','ὅς'],['ὃ','ὅς'],['οἳ','ὅς'],['διδασκάλου','διδάσκαλος'],['πόσοι','πόσος']]);
 for(const rows of [lexicon.records,required.records])for(const row of rows)for(const token of row.tokens){const expected=correctedLemmas.get(token[0]);if(expected)assert.equal(token[1],expected,'Lema incorrecto '+row.id+': '+token[0]);}
 const requiredById=new Map(required.records.map(x=>[x.id,x]));
 for(const row of lexicon.records)assert.deepEqual(row.tokens.map(t=>t[1]),requiredById.get(row.id).tokens.map(t=>t[1]),'Registros de lema desincronizados '+row.id);

@@ -58,3 +58,6 @@ En la última comprobación: 350/350 identificadores únicos; 350/350 textos dis
 ## Revisión cruzada del 5-12-2026
 
 Se han corregido 28 atribuciones léxicas semánticamente equivocadas, unificado 29 asignaciones ortográficas, sincronizado ambos inventarios y reconstruido la cobertura del glosario. La anotación anterior de UD14.03 sobre `μεγάλά ἐστιν` se rectifica: la versión del corpus `μεγάλα ἐστίν` es correcta de acuerdo con Smyth, §§183d–184. El umbral bloqueante de pseudoduplicados queda armonizado en 0,75. Véase `docs/banco-griego1-tres-comprobaciones-20261205.md`. **Siguen pendientes las certificaciones externas y la integración del motor; no publicar.**
+
+
+**Segunda pasada léxica, mismo día:** se corrigen además los siete pronombres relativos `ἣ`, `ᾗ`, `ὃ` y `οἳ` mal clasificados como formas del artículo `ὁ`, y el genitivo `διδασκάλου`, que pertenece al nombre `διδάσκαλος` y no al verbo `διδάσκω`. Total acumulado: **36 atribuciones léxicas semánticas corregidas**.
