@@ -6510,7 +6510,15 @@ function currentExamGlossTargets(automatic){
   '.exam-gloss-lemma,.exam-gloss-unknown .exam-reader-lookup':'.exam-gloss-lemma')]
   .map(node=>node.dataset.identity));
 }
-async function loadExamGlossReadings(reader,greek,pending,automatic,active){
+// Las consultas automáticas y el diálogo comparten la misma caché y se
+// serializan para no repetir un análisis que todavía está en curso.
+let examGlossReadingQueue=Promise.resolve();
+function loadExamGlossReadings(...args){
+ const run=examGlossReadingQueue.then(()=>args[4]()?loadExamGlossReadingsCore(...args):false);
+ examGlossReadingQueue=run.catch(()=>{});
+ return run;
+}
+async function loadExamGlossReadingsCore(reader,greek,pending,automatic,active){
   // Una respuesta completa sin ganador significa ambigüedad, no fallo de red.
   // El índice local de Eulexis puede aportar un lema, pero no un enunciado.
   const course=currentCourse(),bank=greek?vocab.filter(row=>courseOf(row)===course):latinSentenceGlossaryBank(course);
@@ -6570,7 +6578,7 @@ function automaticGlossSignature(context,pending){
 function queueAutomaticSentenceGloss(){
  const panel=$('examSentenceGlossary');
  if(automaticSentenceGlossTimer!==null){clearTimeout(automaticSentenceGlossTimer);automaticSentenceGlossTimer=null}
- if(!panel||!$('autoGloss').checked||automaticSentenceGlossRunning||$('examContextGlossDialog'))return;
+ if(!panel||!$('autoGloss').checked||sentenceSelection().mode!=='automatic'||automaticSentenceGlossRunning||$('examContextGlossDialog'))return;
  const pending=automaticGlossPending(currentCourse()==='greek1');
  if(!pending.length)return;
  const signature=automaticGlossSignature(sentenceContext(),pending);
@@ -6589,7 +6597,7 @@ window.addEventListener('online',()=>{
 });
 async function completeSentenceGlossInBackground(){
  if(automaticSentenceGlossRunning||$('examContextGlossDialog')||!$('autoGloss').checked||
-    !$('examSentenceGlossary'))return;
+    sentenceSelection().mode!=='automatic'||!$('examSentenceGlossary'))return;
  const course=currentCourse(),context=sentenceContext(),greek=course==='greek1',reader=examReader(course);
  const pending=automaticGlossPending(greek);
  if(!pending.length)return;
@@ -6598,7 +6606,7 @@ async function completeSentenceGlossInBackground(){
  if(automaticGlossRetry.signature!==signature)automaticGlossRetry={signature,count:0,at:0};
  if(automaticGlossRetry.count>=3)return;
  automaticSentenceGlossRunning=true;
- const active=()=>sentenceContext()===context&&$('autoGloss').checked;
+ const active=()=>sentenceContext()===context&&sentenceSelection().mode==='automatic'&&$('autoGloss').checked&&!$('examContextGlossDialog');
  let incomplete=false,changed=false;
  try{
   incomplete=await loadExamGlossReadings(reader,greek,pending,true,active);
@@ -6653,7 +6661,7 @@ async function openContextGlossLookup(automatic=false){
  const status=dialog.querySelector('[role=status]'),form=dialog.querySelector('form');
  status.textContent=t('Consultando ','Consultant ')+reader+'…';
  dialog.querySelector('[type=button]').onclick=()=>dialog.close();
- dialog.addEventListener('close',()=>dialog.remove(),{once:true});
+ dialog.addEventListener('close',()=>{dialog.remove();queueAutomaticSentenceGloss()},{once:true});
  document.body.append(dialog);dialog.showModal();
  if(automatic)form.querySelector('[type=submit]').hidden=true;
  try{
@@ -12465,7 +12473,8 @@ function regenerateExamQuestionCore(kind){
  if(['morf','morphology'].includes($('model').value)&&
   ['decl','verb','forms','pronouns'].includes(kind)){
   const field=kind==='decl'?$('morphSyntagms'):null;
-  const originalText=field?.value,originalEmpty=field?.dataset.examSyntagmEmpty;
+  const originalText=field?.value,originalEmpty=field?.dataset.examSyntagmEmpty,
+   originalScope=field?.dataset.examSyntagmScope;
   // Una regeneración expresa de sintagmas sustituye solo esas propuestas.
   if(field){field.value='';delete field.dataset.examSyntagmEmpty}
   if(renderOnlyRegeneratedMorphQuestion(kind,generate)){
@@ -12474,7 +12483,13 @@ function regenerateExamQuestionCore(kind){
    return;
   }
   restoreSelection();
-  if(field){field.value=originalText;if(originalEmpty)field.dataset.examSyntagmEmpty=originalEmpty}
+  if(field){
+   field.value=originalText;
+   if(originalEmpty===undefined)delete field.dataset.examSyntagmEmpty;
+   else field.dataset.examSyntagmEmpty=originalEmpty;
+   if(originalScope===undefined)delete field.dataset.examSyntagmScope;
+   else field.dataset.examSyntagmScope=originalScope;
+  }
   return;
  }
  if(currentCourse()!=='greek1'&&$('model').value!=='morf'&&
@@ -13125,6 +13140,26 @@ function examActivationLocalize(fresh,prior){
   try{field.value=prior.language;previous=api.candidates()}finally{field.value=lang}
   const map=translationMap(previous.map(row=>[row.prompt,next.get(row.id)]));
   get(prior,'[data-greek-choice-slot^="retroversion:"]').forEach(node=>translateDirect(node,map));
+ }
+ // Las soluciones nominales se conservan junto a las preguntas. Traducir
+ // su rúbrica y la respuesta del mismo lema, nunca otra fila del sorteo.
+ for(const kind of ['latin4-nominal-decl','latin4-nominal-stem']){
+  const old=prior.answers.find(node=>node.dataset.examKind===kind);
+  const next=fresh.answers.find(node=>node.dataset.examKind===kind);
+  if(!old||!next)continue;
+  const title=old.querySelector(':scope > strong'),nextTitle=next.querySelector(':scope > strong');
+  if(title&&nextTitle&&untouched(title))title.textContent=nextTitle.textContent;
+  const pool=latin4NominalPromptPool(kind,selectedUnits());
+  for(const node of old.querySelectorAll(':scope > ol > li')){
+   const entry=node.querySelector(':scope > i')?.textContent;
+   const row=pool.find(item=>item[0]===entry);
+   if(!row||!untouched(node))continue;
+   const before=latin4NominalPromptAnswer(kind,row,prior.language==='va');
+   const after=latin4NominalPromptAnswer(kind,row,lang==='va');
+   for(const text of node.childNodes)
+    if(text.nodeType===3&&text.nodeValue.trim()==='— '+before)
+     text.nodeValue=text.nodeValue.replace(before,after);
+  }
  }
  prior.language=lang;
 }
