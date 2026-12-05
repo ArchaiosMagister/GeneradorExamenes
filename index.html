@@ -1485,7 +1485,7 @@ const sentenceBankPath='data/latin4-sentences.json';
 const sentenceBankPaths=[sentenceBankPath,'data/latin1-sentences.json','data/greek1-sentences.json'];
 let approvedSentenceBank=[];
 const sentenceSelectionSettings=new Map();
-const sentenceKey=text=>text.normalize('NFKC').toLowerCase().replace(/\s+/gu,' ').trim();
+const sentenceKey=text=>text.normalize('NFKC').toLowerCase().replace(/æ/g,'ae').replace(/œ/g,'oe').replace(/\s+/gu,' ').trim();
 const sentenceWords=text=>sentenceKey(text).match(/\p{L}+/gu)||[];
 const sentenceConnectors=new Set(['et','ac','atque','sed','neque','aut','autem','tamen','nam','enim','itaque','igitur','quia']);
 const greekSentenceConnectors=new Set(['και','δε','μεν','αλλα','ουτε','γαρ','ουν']);

@@ -61,6 +61,24 @@ for(const [course,corpus,lastUnit] of [['latin4',latin4,8],['latin1',latin1,10],
 assert.equal(eligibleSentenceRows(bank,'greek1',[10],'balanced').length,250);
 assert(!eligibleSentenceRows(bank,'latin1',[0],'balanced').length);
 assert(eligibleSentenceRows(bank,'latin4',[2],'balanced').some(row=>row.id==='latin4-2.20'));
+// Las grafías docentes se conservan desde el corpus hasta la selección.
+const latin=[...latin4,...latin1];
+assert(latin.some(row=>row.text.includes('Æmilia')));
+assert(latin.some(row=>/\bprœl/i.test(row.text)));
+assert(latin.some(row=>row.text.includes('amœnus')));
+assert(latin.some(row=>/\bpoet(?:a|æ)\b/i.test(row.text)));
+assert(!latin.some(row=>/ae|\b(?:proel|amoen)|pœt/i.test(row.text)));
+for(const row of latin.filter(row=>/[æœ]/i.test(row.text))){
+ const generated=selectApprovedSentences({bank:[row],course:row.course,units:[row.unit],difficulty:'balanced',
+  lines:[''],indices:[0],random:()=>0});
+ assert.equal(generated.lines[0],row.text);
+ const legacy=row.text.replace(/[æÆ]/g,m=>m==='Æ'?'Ae':'ae').replace(/[œŒ]/g,m=>m==='Œ'?'Oe':'oe');
+ const retained=selectApprovedSentences({bank:[row],course:row.course,units:[row.unit],difficulty:'balanced',
+  lines:[legacy,''],indices:[1],random:()=>0});
+ assert.equal(retained.lines[0],legacy,'No reescribir borradores docentes');
+ assert.equal(retained.lines[1],'','No duplicar una frase por diferencia de ligadura');
+ assert.equal(retained.missing.length,0,'Reconocer grafías de borradores anteriores');
+}
 // Una aprobación de otro curso no activa una entrada pendiente de revisión.
 assert(!eligibleSentenceRows([{...latin1[0],approved:false}], 'latin1',[1],'balanced').length);
 const run=options=>selectApprovedSentences({bank,course:'latin4',units:[4,6],difficulty:'balanced',
@@ -98,5 +116,6 @@ const offline=fs.readFileSync(require.resolve('../offline.html'),'utf8');
 for(const [course,corpus] of [['latin4',latin4],['latin1',latin1],['greek1',greek1]]){
  assert(offline.includes('"data/'+course+'-sentences.json":['));
  assert(offline.includes(corpus.at(-1).text));
+ assert(offline.includes(JSON.stringify(corpus)),'Corpus autónomo distinto del publicado: '+course);
 }
 console.log('Bancos aprobados de Griego I, Latín I y Latín 4.º: integridad, elegibilidad, variedad, sustitución aislada y distribución autónoma.');
