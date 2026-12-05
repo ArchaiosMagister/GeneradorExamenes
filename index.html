@@ -1361,6 +1361,7 @@ function refreshManualMorphWordsCore(forceGreekDraft=false){
    button.dataset.regenerateIndex=String(Number(el.parentElement.dataset.analysisSlot??i));
    button.onclick=()=>regenerateExamWord(cacheKind,Number(el.parentElement.dataset.analysisSlot??i));
    row.append(button);
+   attachExamItemLock(row,cacheKind,Number(button.dataset.regenerateIndex),button);
   }
   host.append(row);
  });
@@ -4360,6 +4361,10 @@ function refreshLatin4NominalQuestionCore(kind,reroll=false){
  const oldKey=keyList.querySelector('[data-exam-kind="'+kind+'"]');
  const enabled=examQuestionEnabled(kind);
  if(reroll&&!oldBody)return;
+ if(reroll&&kind==='latin4-nominal-table'){
+  const partial=rerollUnlockedExamItems('third',index=>$('latinThirdDeclensionRows')?.querySelector('[data-regenerate-third-declension="'+index+'"]')?.click());
+  if(partial!==null)return partial;
+ }
  const chosen=selectedUnits();
  if(reroll){
   if(kind==='latin4-nominal-table'){
@@ -4551,6 +4556,8 @@ function refreshLatinThirdDeclensionTableCore(reroll=false){
  const following=':is([data-morph-kind="verb"],[data-morph-kind="pronouns"],[data-morph-kind="forms"])';
  const anchor=sheet.querySelector('.exam-question'+following+',.hint,#answerkey,[data-answer-anchor]');
  if(reroll){
+  const partial=rerollUnlockedExamItems('third',index=>$('latinThirdDeclensionRows')?.querySelector('[data-regenerate-third-declension="'+index+'"]')?.click());
+  if(partial!==null)return partial;
   const used=new Set(Array.from(table?.querySelectorAll('[data-third-declension-slot]')||[],row=>row.dataset.lemma));
   examSelectionCache.delete(examCacheSignature('latin-third-declension'));
   latinThirdDeclensionRows(selectedUnits(),used);
@@ -4636,6 +4643,7 @@ function refreshLatinThirdDeclensionButtonsCore(focusIndex){
   const answer=paper.querySelector('[data-third-declension-answer="'+index+'"]');
   button.disabled=!choices.length||!answer;
   button.onclick=()=>{
+   if(examItemLocked('third',Number(index)))return;
    const {word,form}=sample(choices,1)[0];
    const markup=latinThirdDeclensionRowMarkup({...form,word},index,va);
    row.outerHTML=markup.task;
@@ -4644,7 +4652,7 @@ function refreshLatinThirdDeclensionButtonsCore(focusIndex){
    window.examinaLastLatinPreview=publicExamHtml();
    refreshLatinThirdDeclensionButtons(index);
   };
-  control.append(prompt,button);host.append(control);
+  control.append(prompt,button);attachExamItemLock(control,'third',Number(index),button);host.append(control);
   if(index===focusIndex)button.focus();
  }
 }
@@ -6942,6 +6950,9 @@ function greekAddChoice(kind,id){
 }
 function greekRemoveChoice(kind,id){
  if(!greekExamState)return;
+ const base={declension:'decl',conjugation:'verb',forms:'forms',pronouns:'pronouns',etymology:'etymology'}[kind];
+ const index=greekExamState.ids[kind]?.indexOf(id);
+ if(base&&index>=0&&examItemLocked(base,index))return;
  window.ExaminaSavePreviousExam?.();
  greekExamState.ids[kind]=greekExamState.ids[kind].filter(x=>x!==id);
  updateExamActivation(generateGreekExam,{changedKind:kind,retainGreekItems:true});
@@ -7011,6 +7022,9 @@ function greekRegenerate(...args){return withInternalAnswers(()=>greekRegenerate
 function greekRegenerateCore(kind){
  if(!greekExamState||currentCourse()!=='greek1'||$('model').value==='morphology'||
   !['declension','conjugation','forms','pronouns','etymology'].includes(kind))return false;
+ const base={declension:'decl',conjugation:'verb',forms:'forms',pronouns:'pronouns',etymology:'etymology'}[kind];
+ const partial=rerollUnlockedExamItems(base,index=>regenerateExamWord(base,index));
+ if(partial!==null)return partial;
  const pool=greekChoicePool(kind),previous=[...(greekExamState.ids[kind]||[])];
  const candidates=pool.filter(x=>!previous.includes(x.id));
  // Con cuotas, el sorteo debe reconstruirse por categoría y no por el total.
@@ -7131,6 +7145,7 @@ function greekExamControls(){
    remove.textContent=examUiText('Quitar forma ','Llevar forma ')+(index+1);
    remove.setAttribute('aria-label',examUiText('Quitar ','Llevar ')+(kind==='conjugation'?headLex(item.lemmas[0]):item.prompt));
    remove.addEventListener('click',()=>greekRemoveChoice(kind,id));word.append(remove);
+   attachExamItemLock(word,row.dataset.editorKind,index,single,remove);
    row.append(word);
   }
   if(!pool.length){const note=document.createElement('p');note.className='hint';note.textContent=examUiText('No hay entradas verificadas para las unidades seleccionadas.','No hi ha entrades verificades per a les unitats seleccionades.');row.append(note)}
@@ -7929,6 +7944,67 @@ function examRegenerationSlot(sheet,kind,index){
  }
  return null;
 }
+// El bloqueo es metadato del estímulo real, no del formulario efímero.
+// Se conserva al mover el nodo, guardar/recuperar el borrador o cambiar idioma.
+function examLockSlot(kind,index){
+ const sheet=$('paper')?.querySelector('.exam-sheet');
+ if(!sheet)return null;
+ const slot=kind==='third'?sheet.querySelector('tr[data-third-declension-slot="'+index+'"]'):
+  ['change-number','retroversion','roots'].includes(kind)?sheet.querySelector('[data-greek-choice-slot="'+kind+':'+index+'"]'):
+  examRegenerationSlot(sheet,kind,index);
+ return slot&&!slot.closest('#answerkey')?slot:null;
+}
+function examItemLocked(kind,index){return !!examLockSlot(kind,index)?.hasAttribute('data-exam-item-locked')}
+function examItemPositions(kind){
+ const indices=[];
+ for(let index=0;index<100;index++){
+  if(!examLockSlot(kind,index))break;
+  indices.push(index);
+ }
+ return indices;
+}
+function rerollUnlockedExamItems(kind,operation){
+ const positions=examItemPositions(kind);
+ if(!positions.some(index=>examItemLocked(kind,index)))return null;
+ let changed=false;
+ // Cada operación es la misma que «Otra»: conserva cuotas y las demás posiciones.
+ for(const index of positions){
+  const before=examLockSlot(kind,index);
+  if(!before||examItemLocked(kind,index))continue;
+  operation(index);
+  if(examLockSlot(kind,index)!==before)changed=true;
+ }
+ return changed;
+}
+const examLockControls=new WeakMap();
+function syncExamItemLockControl(input){
+ const control=examLockControls.get(input);if(!control)return;
+ const slot=examLockSlot(control.kind,control.index);
+ const locked=!!slot?.hasAttribute('data-exam-item-locked');
+ input.checked=locked;input.disabled=!slot;
+ if(control.button)control.button.disabled=control.disabled||locked;
+ if(control.remove)control.remove.disabled=control.removeDisabled||locked;
+}
+function syncExamItemLockControls(){
+ for(const input of document.querySelectorAll('#examQuestionMenus [data-exam-lock-control],#manualMorphWords [data-exam-lock-control]'))
+  syncExamItemLockControl(input);
+}
+function attachExamItemLock(row,kind,index,button=null,remove=null){
+ const label=document.createElement('label');label.className='exam-item-lock';
+ const input=document.createElement('input');input.type='checkbox';input.dataset.examLockControl=kind+':'+index;
+ input.setAttribute('aria-label',examUiText('Bloquear elemento ','Bloquejar element ')+(index+1));
+ label.append(input,document.createTextNode(' '+examUiText('Bloquear','Bloquejar')));
+ examLockControls.set(input,{kind,index,button,disabled:!!button?.disabled,remove,removeDisabled:!!remove?.disabled});
+ input.onchange=()=>{
+  const slot=examLockSlot(kind,index);if(!slot){syncExamItemLockControl(input);return}
+  window.ExaminaSavePreviousExam?.();
+  slot.toggleAttribute('data-exam-item-locked',input.checked);
+  syncExamItemLockControl(input);
+  if(currentCourse()==='greek1')window.greekLastPreview=publicExamHtml();
+  else window.examinaLastLatinPreview=publicExamHtml();
+ };
+ row.append(label);syncExamItemLockControl(input);
+}
 function replaceExamAnswer(previous,updated,selector,index){
  const oldEntry=previous?.querySelectorAll(selector)[index];
  const newEntry=updated?.querySelectorAll(selector)[index];
@@ -8038,6 +8114,7 @@ function greekMorphologyReplacementPool(kind,limit=greekLimit(),eligible=greekMo
 }
 function regenerateLatinMorphologyVerb(...args){return withInternalAnswers(()=>regenerateLatinMorphologyVerbCore(...args))}
 function regenerateLatinMorphologyVerbCore(index){
+ if(examItemLocked('verb',index))return;
  const paper=$('paper');
  const rows=[...paper.querySelectorAll('.reference-verb-table tbody tr')];
  const solutions=[...paper.querySelectorAll('#answerkey li[data-morph-kind="verb"] > p')];
@@ -8185,6 +8262,7 @@ function restoreMorphologyDraftSelection(){
 function regenerateExamWord(...args){return withInternalAnswers(()=>regenerateExamWordCore(...args))}
 function regenerateExamWordCore(kind,index){
  if(!['decl','verb','forms','pronouns','etymology'].includes(kind)||!Number.isInteger(index)||index<0)return;
+ if(examItemLocked(kind,index))return;
  const greek=currentCourse()==='greek1',morph=['morf','morphology'].includes($('model').value);
  if((kind==='pronouns'&&!greek)||(kind==='etymology'&&(!greek||morph)))return;
  if(!greek&&morph&&kind==='verb')return regenerateLatinMorphologyVerb(index);
@@ -8373,6 +8451,10 @@ function regenerateExamQuestion(...args){return withInternalAnswers(()=>regenera
 function regenerateExamQuestionCore(kind){
  // Un control omitido, obsoleto o no disponible nunca debe regenerar el examen.
  if(!examQuestionEnabled(kind))return false;
+ if(['decl','verb','forms','pronouns','etymology'].includes(kind)){
+  const partial=rerollUnlockedExamItems(kind,index=>regenerateExamWord(kind,index));
+  if(partial!==null)return partial;
+ }
  if(latin4NominalKinds.includes(kind))return refreshLatin4NominalQuestion(kind,true);
  if(kind==='latin-third-declension')return refreshLatinThirdDeclensionTable(true);
  // El léxico está dividido en subpreguntas independientes. No borrar el
@@ -8758,6 +8840,8 @@ function regenerateLatinLexPart(...args){return withInternalAnswers(()=>regenera
 function regenerateLatinLexPartCore(kind){
  const course=currentCourse(),chosen=selectedUnits();
  if(!examSelectedLexParts(course).includes(kind))return false;
+ const partial=rerollUnlockedExamItems('lex-'+kind,index=>regenerateLatinLexWord(kind,index));
+ if(partial!==null)return partial;
  const key=examCacheSignature('lex-'+kind);
  const current=examSelectionCache.get(key);
  const count=latinLexExpectedCount(kind),identity=row=>latinLexTermKey(row,kind);
@@ -8791,6 +8875,7 @@ function regenerateLatinLexPartCore(kind){
 function regenerateLatinLexWord(...args){return withInternalAnswers(()=>regenerateLatinLexWordCore(...args))}
 function regenerateLatinLexWordCore(kind,index){
  if(!Number.isInteger(index)||index<0||index>=latinLexExpectedCount(kind))return;
+ if(examItemLocked('lex-'+kind,index))return;
  if(!examRegenerationSlot($('paper').querySelector('.exam-sheet'),'lex-'+kind,index))return;
  const course=currentCourse(),chosen=selectedUnits(),oldKey=examCacheSignature('lex-'+kind);
  const previous=examSelectionCache.get(oldKey);
@@ -9363,7 +9448,7 @@ function updateExamActivation(render=generate,{preserveHeader=true,changedKind=n
     button.textContent=$('lang').value==='va'?'Una altra':'Otra';
     button.setAttribute('aria-label','Regenerar forma '+(i+1)+' de '+partTitle);
     button.onclick=()=>regenerateLatinLexWord(kind,i);
-    row.append(input,button);group.append(row);
+    row.append(input,button);attachExamItemLock(row,'lex-'+kind,i,button);group.append(row);
    }
    const status=document.createElement('p');status.id='lex-status-'+kind;status.className='hint';
    status.setAttribute('aria-live','polite');group.append(status);box.append(group);
@@ -9553,13 +9638,13 @@ function updateExamActivation(render=generate,{preserveHeader=true,changedKind=n
   }
  }
  const prevRefresh=refreshManualMorphWords;
- refreshManualMorphWords=function(...args){prevRefresh(...args);distributeEditors();refreshLatinThirdDeclensionButtons()};
+ refreshManualMorphWords=function(...args){prevRefresh(...args);distributeEditors();refreshLatinThirdDeclensionButtons();syncExamItemLockControls()};
  const prevGreekControls=greekExamControls;
  greekExamControls=function(){
   // Solo el examen completo crea controles de selección adicionales.
   // En traducción, una segunda redistribución vaciaba editores ya trasladados.
   if(currentCourse()!=='greek1'||$('model').value!=='complete')return;
-  prevGreekControls();distributeEditors();
+  prevGreekControls();distributeEditors();syncExamItemLockControls();
  };
  window.ExaminaRefreshQuestionMenus=questionMenus;
  document.addEventListener('examina-lex-ready',()=>questionMenus());
@@ -10962,6 +11047,13 @@ html[data-appearance="oled"] body.exam-redesign #exam-ui-shell :is(#exam-ui-core
  body.exam-redesign #examEditorPanel #exam-ui-shell :is(button,input,select,textarea,summary){font-family:inherit}
  body.exam-redesign #examEditorPanel #exam-ui-shell :is(input,textarea)[lang="la"],
  body.exam-redesign #examEditorPanel #exam-ui-shell :is(input,textarea)[lang="grc"]{font-family:Palatino,"Palatino Linotype",Georgia,serif;font-size:16px}
+ #examQuestionMenus :is(.exam-word-editor,.lex-word-control)>label.exam-item-lock{
+  display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;margin:0;
+  white-space:nowrap;font-size:12px;color:var(--muted)
+ }
+ #examQuestionMenus label.exam-item-lock>input[type=checkbox]{width:17px;height:17px;min-height:0;margin:0;accent-color:var(--accent)}
+ #examQuestionMenus label.exam-item-lock:has(input:checked){color:var(--soft-ink);font-weight:650}
+ @media(pointer:coarse){#examQuestionMenus label.exam-item-lock{min-height:44px;padding-inline:4px}#examQuestionMenus label.exam-item-lock>input[type=checkbox]{width:23px;height:23px}}
  #examQuestionMenus .lex-part-filters:empty{display:none}
  #examQuestionMenus .lex-part-filters{display:grid;gap:5px;padding:4px 0}
  #examQuestionMenus .lex-part-filters>label{display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0}
