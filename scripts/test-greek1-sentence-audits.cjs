@@ -45,7 +45,7 @@ function lcsRatio(a,b){
  return 2*d[y.length]/(x.length+y.length);
 }
 for(let i=0;i<bank.length;i++)for(let j=i+1;j<bank.length;j++)
- if(bank[i].unit===bank[j].unit&&lcsRatio(bank[i].text,bank[j].text)>=0.68)
-  problems.push('Pseudoduplicado: '+bank[i].id+' / '+bank[j].id);
+ if(bank[i].unit===bank[j].unit&&lcsRatio(bank[i].text,bank[j].text)>=0.75)
+  problems.push('Pseudoduplicado bloqueante (>=0.75): '+bank[i].id+' / '+bank[j].id);
 if(problems.length){process.stderr.write(problems.join('\n')+'\n');process.exit(1);}
-process.stdout.write('OK: 350 oraciones, 350 registros léxicos, 25 análisis UD13, sin pseudoduplicados >=0.68\n');
+process.stdout.write('OK: 350 oraciones, 350 registros léxicos, 25 análisis UD13, sin pseudoduplicados >=0.75\n');

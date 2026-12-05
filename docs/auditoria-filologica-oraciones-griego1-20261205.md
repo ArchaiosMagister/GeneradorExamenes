@@ -36,7 +36,7 @@ Se han leído las **350 oraciones** de UD1–14, examinando congruencia con la p
 
 - **2.25, 3.21, 3.25 y 4.25:** sustituidas construcciones coordinadas, explicadas en el cuaderno a partir de UD5, por frases compatibles con el contenido de su unidad.
 - **8.16:** `τίνος τὰ χρήματά ἐστιν;`, con segundo acento ante el enclítico ἐστιν.
-- **14.03:** `τὰ τείχη τῆς πόλεως μεγάλά ἐστιν.`, con acento adicional en μεγάλά ante el enclítico.
+- **14.03:** `τὰ τείχη τῆς πόλεως μεγάλα ἐστίν.`, grafía correcta: μεγάλα es paroxítono y el enclítico bisílabo ἐστίν conserva el acento (Smyth, §§183d y 184).
 - **10.09:** reemplazada la asociación menos natural de huir y dejar un libro por una construcción militar más coherente.
 - **13.07, 13.22 y 13.24:** mejorada la dificultad real de tres oraciones con relativo, genitivo absoluto y perfecto, manteniendo el foco verbal de UD13.
 - **1.25 y 4.24:** alternativas menos próximas a otras frases del mismo bloque.
@@ -53,3 +53,8 @@ En la última comprobación: 350/350 identificadores únicos; 350/350 textos dis
 4. **Pruebas del motor:** este archivo no está integrado en el generador; siguen pendientes pruebas de glosario, regeneración, filtros, exportaciones, restauración de borradores y funcionamiento web/PWA, en castellano y valenciano.
 
 **Conclusión editorial:** No se han hallado incoherencias sintácticas sistemáticas que invaliden por completo el corpus. Las correcciones realizadas son sustantivas, pero los controles disponibles no justifican afirmar precisión filológica al 100 %. Conservar la PR #240 en borrador y no cambiar `approved` antes del último cotejo y aprobación docente.
+
+
+## Revisión cruzada del 5-12-2026
+
+Se han corregido 28 atribuciones léxicas semánticamente equivocadas, unificado 29 asignaciones ortográficas, sincronizado ambos inventarios y reconstruido la cobertura del glosario. La anotación anterior de UD14.03 sobre `μεγάλά ἐστιν` se rectifica: la versión del corpus `μεγάλα ἐστίν` es correcta de acuerdo con Smyth, §§183d–184. El umbral bloqueante de pseudoduplicados queda armonizado en 0,75. Véase `docs/banco-griego1-tres-comprobaciones-20261205.md`. **Siguen pendientes las certificaciones externas y la integración del motor; no publicar.**
