@@ -90,12 +90,12 @@ export async function renderOffline(root=projectRoot){
  const erroresFon=[...erroresBancoFonetico(phonetics),...erroresProgramacionFonetica(lat1Phonetics)];
  if(erroresFon.length)throw new Error('Criterios docentes fonéticos: '+erroresFon.slice(0,12).join('; '));
  const sentenceAssets={};
- for(const [course,count] of [['latin4',200],['latin1',250]]){
+ for(const [course,count] of [['latin4',200],['latin1',250],['greek1',350]]){
   const path='data/'+course+'-sentences.json';
   const bank=JSON.parse(await readFile(resolve(root,path),'utf8'));
   if(!Array.isArray(bank)||bank.length!==count||new Set(bank.map(row=>row.id)).size!==count||
    !bank.every(row=>row.course===course&&row.approved===true&&typeof row.text==='string'&&row.text.trim()&&
-    Number.isInteger(row.unit)&&row.unit>=1&&row.unit<=(course==='latin1'?10:8)&&
+    Number.isInteger(row.unit)&&row.unit>=1&&row.unit<=(course==='greek1'?14:course==='latin1'?10:8)&&
     ['B','M','A'].includes(row.difficulty)&&Array.isArray(row.tags)&&row.tags.length&&row.tags.every(tag=>typeof tag==='string'&&tag.trim())))
    throw new Error('Banco de oraciones docente incompleto: '+path);
   sentenceAssets[path]=bank;

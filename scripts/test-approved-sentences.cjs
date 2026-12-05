@@ -4,7 +4,8 @@ const fs=require('node:fs');
 const vm=require('node:vm');
 const latin4=require('../data/latin4-sentences.json');
 const latin1=require('../data/latin1-sentences.json');
-const bank=[...latin4,...latin1];
+const greek1=require('../data/greek1-sentences.json');
+const bank=[...latin4,...latin1,...greek1];
 const html=fs.readFileSync(require.resolve('../index.html'),'utf8');
 const code=html.slice(html.indexOf('const sentenceBankPath='),html.indexOf('function sentenceSelection(){'));
 const {eligibleSentenceRows,selectApprovedSentences,sentenceCurricularTopics,sentenceFeatures}=vm.runInNewContext(
@@ -29,9 +30,9 @@ for(const [unit,index,positive,negative] of topicCases){
  for(const tag of positive)assert(matches(tag),'UD'+unit+': no se reconoce '+tag);
  for(const tag of negative)assert(!matches(tag),'UD'+unit+': falsa cobertura con '+tag);
 }
-assert.equal(bank.length,450);
-assert.equal(new Set(bank.map(row=>row.id)).size,450);
-for(const [course,corpus,lastUnit] of [['latin4',latin4,8],['latin1',latin1,10]]){
+assert.equal(bank.length,800);
+assert.equal(new Set(bank.map(row=>row.id)).size,800);
+for(const [course,corpus,lastUnit] of [['latin4',latin4,8],['latin1',latin1,10],['greek1',greek1,14]]){
  assert.equal(corpus.length,25*lastUnit);
  assert.equal(new Set(corpus.map(row=>row.text)).size,corpus.length);
  for(let unit=1;unit<=lastUnit;unit++){
@@ -47,7 +48,7 @@ for(const [course,corpus,lastUnit] of [['latin4',latin4,8],['latin1',latin1,10]]
   for(const difficulty of ['B','M','A']){
    const eligible=eligibleSentenceRows(bank,course,[unit],difficulty);
    assert(eligible.every(row=>row.course===course&&row.unit<=unit&&row.difficulty===difficulty));
-   if(course==='latin1')assert.equal(rows.filter(row=>row.difficulty===difficulty).length,{B:7,M:12,A:6}[difficulty]);
+   if(course!=='latin4')assert.equal(rows.filter(row=>row.difficulty===difficulty).length,{B:7,M:12,A:6}[difficulty]);
   }
   const picked=selectApprovedSentences({bank,course,units:[unit],difficulty:'balanced',
    lines:['','','','',''],indices:[0,1,2,3,4],random:()=>0});
@@ -57,7 +58,7 @@ for(const [course,corpus,lastUnit] of [['latin4',latin4,8],['latin1',latin1,10]]
  }
  assert.equal(eligibleSentenceRows(corpus,course==='latin1'?'latin4':'latin1',[lastUnit],'balanced').length,0);
 }
-assert(!eligibleSentenceRows(bank,'greek1',[10],'balanced').length);
+assert.equal(eligibleSentenceRows(bank,'greek1',[10],'balanced').length,250);
 assert(!eligibleSentenceRows(bank,'latin1',[0],'balanced').length);
 assert(eligibleSentenceRows(bank,'latin4',[2],'balanced').some(row=>row.id==='latin4-2.20'));
 // Una aprobación de otro curso no activa una entrada pendiente de revisión.
@@ -94,8 +95,8 @@ const isolated=selectApprovedSentences({bank:collisionBank,course:'latin1',units
 assert.equal(isolated.lines[0],shared);
 assert.equal(isolated.lines[1],'Nauta aquam portat.');
 const offline=fs.readFileSync(require.resolve('../offline.html'),'utf8');
-for(const [course,corpus] of [['latin4',latin4],['latin1',latin1]]){
+for(const [course,corpus] of [['latin4',latin4],['latin1',latin1],['greek1',greek1]]){
  assert(offline.includes('"data/'+course+'-sentences.json":['));
  assert(offline.includes(corpus.at(-1).text));
 }
-console.log('Bancos aprobados de Latín I y Latín 4.º: integridad, elegibilidad, variedad, sustitución aislada y distribución autónoma.');
+console.log('Bancos aprobados de Griego I, Latín I y Latín 4.º: integridad, elegibilidad, variedad, sustitución aislada y distribución autónoma.');
