@@ -72,6 +72,9 @@
   text(el('pdfDownload'),'Exportar PDF');
   text(el('print'),'Imprimir');
   text(el('group-drafts')?.querySelector('summary'),tr('Intercambiar borradores (.json)','Intercanviar esborranys (.json)'));
+  text(el('group-morph')?.querySelector('summary'),tr('Herramientas morfológicas','Eines morfològiques'));
+  text(el('group-import')?.querySelector('summary'),tr('Importación y copias de datos','Importació i còpies de dades'));
+  root.ExaminaValencianGloss?.translateDom?.(el('academicWorkspace'),va()?'va':'es');
   text(el('saveDraft'),tr('Guardar borrador','Guardar esborrany'));
   text(el('restoreDraft'),tr('Recuperar borrador','Recuperar esborrany'));
   text(el('downloadDraft'),tr('Descargar borrador editable (.json)','Descarregar esborrany editable (.json)'));
@@ -218,6 +221,7 @@
    const button=doc.createElement('button');
    button.type='button';
    button.dataset.target=id;
+   button.setAttribute('aria-controls',id);
    button.dataset.labelEs=es;button.dataset.labelVa=val;
    button.textContent=tr(es,val);
    button.setAttribute('aria-pressed','false');
