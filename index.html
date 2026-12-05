@@ -5967,6 +5967,10 @@ function restoreDraftCore(d){
  }else window.ExaminaScoring?.sync?.(); // Borradores de versiones anteriores.
  if(typeof restoreExamOmittedSections==='function')restoreExamOmittedSections(d.questionActivation,cleanDraftHtml);
  if(d.questionActivation)window.ExaminaRefreshQuestionMenus?.();
+ // El menú general se reconstruye después de restoreChoices y retira sus
+ // alternativas. Restaurarlas ahora, sin esperar al MutationObserver ni sortear.
+ if(d.course==='greek1')window.ExaminaGreekChoiceGroups?.ensureMenu?.();
+ syncExamItemLockControls();
  $('draftStatus').textContent='Borrador recuperado ('+d.course+', '+new Date(d.created).toLocaleString()+'). Campos editables y puntuaciones restaurados.';
 }
 window.ExaminaUnifiedRestoreDraft=restoreDraft;
