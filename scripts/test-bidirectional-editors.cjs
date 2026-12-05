@@ -468,6 +468,37 @@ async function checkFile(browser,filename){
  await configure(page,'latin1','mixto','UD6');
  await page.locator('#group-sentences').evaluate(el=>el.open=true);
  await page.locator('#newSentences').fill('Puer amat.');
+
+ // Glosario real: resolver formas del banco y textos introducidos manualmente.
+ await page.evaluate(()=>{
+  $('autoGloss').checked=true;$('glossHideRequired').checked=false;
+  sentenceSelection().mode='manual';
+  $('newSentences').value='Dux urbem petiverat.\\nPoeta de periculis narrat.'.replace(/\\n/g,'\n');
+  $('newSentences').dispatchEvent(new Event('input',{bubbles:true}));
+  refreshSentenceGlossary();
+ });
+ await page.waitForFunction(()=>['pericul','pet'].every(stem=>
+  [...document.querySelectorAll('#examSentenceGlossary .gloss-item')].some(node=>node.textContent.toLowerCase().includes(stem))));
+ const examples=await page.evaluate(()=>[...document.querySelectorAll('#examSentenceGlossary .gloss-item')].map(node=>node.textContent).join(' '));
+ assert.match(examples,/pericul[\s\S]*?peligro/i);
+ assert.match(examples,/peto[\s\S]*?pedir/i);
+ // Un fallo transitorio no debe convertir una palabra desconocida en una
+ // consulta ya completada. Simulación de transporte; no depende de la red.
+ await page.evaluate(()=>{
+  window.__glossReaderCalls=0;
+  window.queryExamReader=async (_reader,jobs)=>{
+   window.__glossReaderCalls++;
+   if(window.__glossReaderCalls===1)throw Error('Fallo temporal de prueba');
+   return jobs.map(job=>job.words[job.index].toLowerCase()==='margaritae'?
+    {readings:[{lemme:'margarita'}],winner:{lemme:'margarita',citation:'margarita, –æ',lang:'es',trad:'perla'}}:{readings:[]});
+  };
+  $('newSentences').value='Margaritae.';
+  $('newSentences').dispatchEvent(new Event('input',{bubbles:true}));
+  refreshSentenceGlossary();
+ });
+ await page.waitForFunction(()=>window.__glossReaderCalls>=2&&
+  [...document.querySelectorAll('#examSentenceGlossary .gloss-item')].some(node=>/margarita.*perla/i.test(node.textContent)),{},{timeout:20000});
+ await page.locator('#newSentences').fill('Puer amat.');
  // Word debe reflejar lo que está en la vista después de la edición.
  const pending=page.waitForEvent('download');
  await page.evaluate(()=>exportWord(false));

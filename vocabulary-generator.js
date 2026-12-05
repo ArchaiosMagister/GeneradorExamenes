@@ -1266,7 +1266,225 @@ const greekSpellingNotes={
 };
 const vocabularyIndexCache=new WeakMap(),greekReferenceCache=new WeakMap();
 const documentedSources=new Set([0,1,5,6,7]);
-function analyze(data,text,course,bank,{contextual=false,unit=''}={}){
+// Referencia léxica de ORACIONES, separada del banco curricular y del índice
+// de ejercicios. Solo formas explícitas, no inferencias de flexiones de otros
+// lemas. Se conserva la cita y acepción docentes si existen. Las formas que
+// admiten otra lectura léxica se dejan como propuestas revisables.
+// Latín: contraste de las formas del banco con Collatinus 11 (lector-latino
+// 6e3a05c55dfd0514d1bd507a246172f103b49e92); glosas escolares originales.
+// Griego: paradigmas escolares explícitos; Eulexis sigue siendo el lector
+// complementario. No se redistribuyen sus diccionarios ni traducciones.
+// periculum y los perfectos petivi/petii: Lewis–Short (Logeion).
+const sentenceGlossReferenceRows={
+ lat: [
+  ["periculum, –i","peligro","perill","periculum periculi periculo pericula periculorum periculis"],
+  ["peto, petivi, petitum (3ª)","dirigirse a, pedir","dirigir-se a, demanar","petivi petivisti petivit petivimus petivistis petiverunt petivere petiveram petiveras petiverat petiveramus petiveratis petiverant petivero petiveris petiverit petiverimus petiveritis petiverint petiverim petivissem petivisses petivisset petivissemus petivissetis petivissent petivisse"],
+  ["cera, –æ","cera","cera","ceram"],
+  ["ianua, –æ","puerta","porta","ianuam"],
+  ["claudo, clausi, clausum (3ª)","cerrar","tancar","claudit claudunt claudebantur clausæ clausam clausis claudi"],
+  ["amœnus, –a, –um","agradable","agradable","amœnus"],
+  ["Sicilia, –æ","Sicilia","Sicília","Sicilia"],
+  ["vinum, –i","vino","vi","vinum"],
+  ["discordia, –æ","discordia","discòrdia","discordiam"],
+  ["interdum (adv.)","a veces","a vegades","interdum"],
+  ["salto, saltavi, saltatum (1ª)","bailar, saltar","ballar, saltar","saltare"],
+  ["canto, cantavi, cantatum (1ª)","cantar","cantar","cantare cantabunt"],
+  ["delecto, delectavi, delectatum (1ª)","agradar, deleitar","agradar, delectar","delectat"],
+  ["laboriosus, –a, –um","trabajador, laborioso","treballador, laboriós","laboriosum"],
+  ["equus, –i","caballo","cavall","equum equi equus"],
+  ["colligo, collegi, collectum (3ª)","recoger, reunir","recollir, reunir","colligere colliguntur colligunt colligent"],
+  ["lilium, –i","lirio","lliri","lilia"],
+  ["stultus, –a, –um","necio, insensato","neci, insensat","stultum"],
+  ["atrium, –i","atrio","atri","atrio"],
+  ["dolabra, –æ","azada, hacha","aixada, destral","dolabra"],
+  ["lignum, –i","madera","fusta","lignum"],
+  ["seco, secui, sectum (1ª)","cortar","tallar","secabat secabant"],
+  ["gallina, –æ","gallina","gallina","gallinæ"],
+  ["acutus, –a, –um","agudo, afilado","agut, esmolat","acutis",true],
+  ["ramus, –i","rama","branca","ramos"],
+  ["irrigo, irrigavi, irrigatum (1ª)","regar","regar","irrigabat irrigant"],
+  ["amphora, –æ","ánfora","àmfora","amphoras"],
+  ["oppidanus, –a, –um","habitante de una ciudad, urbano","habitant d'una ciutat, urbà","oppidani"],
+  ["antiquus, –a, –um","antiguo","antic","antiquo antiquam antiquis"],
+  ["antiquo, antiquavi, antiquatum (1ª)","derogar","derogar","antiquo",true],
+  ["sto, steti, statum (1ª)","estar de pie, permanecer","estar dret, romandre","stabant"],
+  ["angustus, –a, –um","estrecho","estret","angustas",true],
+  ["extra (prep. + ac.)","fuera de","fora de","extra"],
+  ["oleum, –i","aceite","oli","oleum"],
+  ["vendo, vendidi, venditum (3ª)","vender","vendre","vendebat vendiderunt"],
+  ["lana, –æ","lana","llana","lanam"],
+  ["levo, levavi, levatum (1ª)","levantar, aliviar","alçar, alleujar","levabat"],
+  ["propero, properavi, properatum (1ª)","apresurarse","afanyar-se","properabatis properat properavit properabas"],
+  ["cena, –æ","cena","sopar","cenam"],
+  ["porto, portavi, portatum (1ª)","llevar","portar","portate portaverunt portavit portaverant"],
+  ["scribo, scripsi, scriptum (3ª)","escribir","escriure","scribite scripta"],
+  ["vobiscum (vobis + cum)","con vosotros","amb vosaltres","vobiscum"],
+  ["nobiscum (nobis + cum)","con nosotros","amb nosaltres","nobiscum"],
+  ["mecum (me + cum)","conmigo","amb mi","mecum"],
+  ["secum (se + cum)","consigo","amb si mateix","secum"],
+  ["ceno, cenavi, cenatum (1ª)","cenar","sopar","cenatis"],
+  ["reprehendo, reprehendi, reprehensum (3ª)","reprender","reprendre","reprehendebantur"],
+  ["venio, veni, ventum (4ª)","venir","vindre","venite",true],
+  ["veneo, venivi, venitum (irr.)","ser vendido","ser venut","venite",true],
+  ["lego, legi, lectum (3ª)","leer, recoger","llegir, recollir","legite"],
+  ["probo, probavi, probatum (1ª)","aprobar, probar","aprovar, provar","probantur probant probaverat"],
+  ["cunctus, –a, –um","todo, entero","tot, sencer","cuncti"],
+  ["negligenter (adv.)","negligentemente","negligentment","negligenter"],
+  ["tracto, tractavi, tractatum (1ª)","tratar, manejar","tractar, manejar","tractantur"],
+  ["mitto, misi, missum (3ª)","enviar","enviar","mittite"],
+  ["custodio, custodivi, custoditum (4ª)","vigilar, custodiar","vigilar, custodiar","custodiebant custodivit custodit"],
+  ["arena, –æ","arena","arena","arena"],
+  ["iaceo, iacui, – (2ª)","yacer","jaure","iacebat"],
+  ["merces, mercedis (f.)","salario, recompensa","salari, recompensa","merces",true],
+  ["merx, mercis (f.)","mercancía","mercaderia","merces",true],
+  ["habito, habitavi, habitatum (1ª)","habitar, vivir","habitar, viure","habitaverant habitavimus"],
+  ["litus, litoris (n.)","litoral, orilla","litoral, riba","litus",true],
+  ["lino, levi, litum (3ª)","untar","untar","litus",true],
+  ["discedo, discessi, discessum (3ª)","marcharse","anar-se'n","discessit discedent"],
+  ["o (interj.)","oh","oh","o"],
+  ["servo, servavi, servatum (1ª)","conservar, salvar","conservar, salvar","servate servatæ servaverunt"],
+  ["defendo, defendi, defensum (3ª)","defender","defendre","defendite defensa"],
+  ["pons, pontis (m.)","puente","pont","pontem pons"],
+  ["gaudium, –i","alegría","alegria","gaudio"],
+  ["frango, fregi, fractum (3ª)","romper","trencar","fregerant fractam"],
+  ["lætus, –a, –um","alegre","alegre","lætus læti"],
+  ["arceo, arcui, – (2ª)","rechazar, mantener alejado","rebutjar, mantindre allunyat","arcebat"],
+  ["corona, –æ","corona","corona","coronam"],
+  ["lavo, lavi, lautum (1ª)","lavar","llavar","laverunt"],
+  ["eligo, elegi, electum (3ª)","elegir","triar","elegerunt"],
+  ["victor, victoris (m.)","vencedor","vencedor","victores"],
+  ["inops, inopis","pobre, sin recursos","pobre, sense recursos","inops"],
+  ["gratia, –æ","gratitud, favor","gratitud, favor","gratias"],
+  ["novus, –a, –um","nuevo","nou","nova",true],
+  ["novo, novavi, novatum (1ª)","renovar","renovar","nova",true],
+  ["cingo, cinxi, cinctum (3ª)","rodear","envoltar","cingebatur"],
+  ["donum, –i","regalo","regal","donum dona"],
+  ["dono, donavi, donatum (1ª)","regalar, conceder","regalar, concedir","dona",true],
+  ["arca, –æ","arca, cofre","arca, cofre","arca"],
+  ["diligenter (adv.)","diligentemente, con cuidado","diligentment, amb cura","diligenter diligentius"],
+  ["explico, explicavi, explicatum (1ª)","explicar, desplegar","explicar, desplegar","explicavi"],
+  ["Quintus, –i","Quinto (nombre propio)","Quint (nom propi)","Quintus"],
+  ["maturus, –a, –um","maduro","madur","maturos"],
+  ["vox, vocis (f.)","voz","veu","vocibus"],
+  ["prope (adv. / prep. + ac.)","cerca, cerca de","prop, prop de","prope"],
+  ["claudus, –a, –um","cojo","coix","claudi",true],
+  ["diversus, –a, –um","diverso, diferente","divers, diferent","diversas"],
+  ["diligo, dilexi, dilectum (3ª)","amar, estimar","estimar","diligunt"],
+  ["strepitus, –us","ruido, estrépito","soroll, estrèpit","strepitum",true],
+  ["strepo, strepui, strepitum (3ª)","hacer ruido","fer soroll","strepitum",true],
+  ["fugio, fugi, fugitum (mx.)","huir","fugir","fugisse"],
+  ["transeo, transii, transitum (irr.)","atravesar","travessar","transisse"],
+  ["credo, credidi, creditum (3ª)","creer, confiar","creure, confiar","credit"],
+  ["facilis, –e","fácil","fàcil","facilius",true],
+  ["facile (adv.)","fácilmente","fàcilment","facilius",true],
+  ["diligens, diligentis","diligente","diligent","diligentissimus diligentius"],
+  ["imber, imbris (m.)","lluvia","pluja","imbre"],
+  ["deinde (adv.)","después, a continuación","després, a continuació","deinde"],
+  ["gaudeo, gavisus sum (2ª)","alegrarse","alegrar-se","gavisi"],
+  ["soleo, solitus sum (2ª)","soler","soler","soliti"],
+  ["solitus, –a, –um","habitual, acostumbrado","habitual, acostumat","soliti",true],
+  ["firmus, –a, –um","firme","ferm","firmissimum"],
+  ["reparo, reparavi, reparatum (1ª)","reparar, restablecer","reparar, restablir","reparatum"],
+  ["audeo, ausus sum (2ª)","atreverse","atrevir-se","ausæ"],
+  ["intellego, intellexi, intellectum (3ª)","comprender","comprendre","intellexerunt"],
+  ["bonus, –a, –um","bueno","bo","meliorem"],
+  ["viator, viatoris (m.)","viajero","viatger","viator"],
+  ["vigilo, vigilavi, vigilatum (1ª)","velar, vigilar","vetlar, vigilar","vigilaverunt"],
+  ["tempestas, tempestatis (f.)","tempestad","tempesta","tempestate"],
+  ["quinque (num.)","cinco","cinc","quinque"],
+  ["admoneo, admonui, admonitum (2ª)","advertir, recordar","advertir, recordar","admonuit"],
+  ["memini (irr.)","recordar, acordarse","recordar, recordar-se","meminerant"],
+  ["prudenter (adv.)","prudentemente","prudentment","prudenter"],
+  ["specto, spectavi, spectatum (1ª)","mirar, contemplar","mirar, contemplar","spectant spectas"],
+  ["amicus, –a, –um","amigo, amistoso","amic, amistós","amicæ",true],
+  ["amica, –æ","amiga","amiga","amicæ",true],
+  ["numero, numeravi, numeratum (1ª)","contar","comptar","numerat numerant"],
+  ["igitur (conj.)","por tanto, pues","per tant, doncs","igitur"],
+  ["fluo, fluxi, fluxum (3ª)","fluir","fluir","fluebat fluunt"],
+  ["quietus, –a, –um","tranquilo","tranquil","quietam",true],
+  ["quiesco, quievi, quietum (3ª)","descansar, estar tranquilo","descansar, estar tranquil","quietam",true],
+  ["descendo, descendi, descensum (3ª)","descender","descendir","descendebant"],
+  ["resisto, restiti, – (3ª)","resistir","resistir","restitimus"],
+  ["libertas, libertatis (f.)","libertad","llibertat","libertatem"],
+  ["antea (adv.)","antes","abans","antea"],
+  ["confirmo, confirmavi, confirmatum (1ª)","confirmar, reforzar","confirmar, reforçar","confirmavit"],
+  ["manus, –us","mano","mà","manibus"],
+  ["teneo, tenui, tentum (2ª)","tener, sostener","tindre, sostindre","tenet"],
+  ["significo, significavi, significatum (1ª)","indicar, significar","indicar, significar","significavit"],
+  ["timeo, timui, – (2ª)","temer","témer","timuerunt"],
+  ["acies, –ei","línea de combate, filo","línia de combat, tall","aciem"],
+  ["conspicio, conspexi, conspectum (mx.)","divisar, ver","albirar, veure","conspexerunt"],
+  ["natura, –æ","naturaleza","naturalesa","naturam",true],
+  ["nascor, natus sum (3ª)","nacer","nàixer","naturam",true],
+  ["investigo, investigavi, investigatum (1ª)","investigar","investigar","investigant"],
+  ["servio, servivi, servitum (4ª)","servir","servir","serviebat"],
+  ["audio, audivi, auditum (4ª)","oír","oir","audite"],
+  ["vasto, vastavi, vastatum (1ª)","devastar","devastar","vastati vastatum"],
+  ["moror, moratus sum (1ª)","demorarse, detenerse","demorar-se, detindre's","morati"],
+  ["deleo, delevi, deletum (2ª)","destruir","destruir","deletus"],
+  ["egredior, egressus sum (mx.)","salir","eixir","egressi"],
+  ["gratulor, gratulatus sum (1ª)","felicitar","felicitar","gratulati"]
+ ],
+ grc: [
+  ["ποιητής, –οῦ","poeta","poeta","ποιητῇ"],
+  ["μέγας, μεγάλη, μέγα","grande","gran","μεγάλην"],
+  ["οὗτος, αὕτη, τοῦτο","este, ese","este, eixe","ταύτας"],
+  ["ἐκεῖνος, –η, –ο","aquel","aquell","ἐκείνῳ ἐκείνῃ"],
+  ["ὄνομα, ὀνόματος (τό)","nombre","nom","ὀνόματα"],
+  ["φεύγω","huir","fugir","φεύγων φευγόντων"],
+  ["φυλάττω","guardar, vigilar","guardar, vigilar","φυλάττοντες ἐφύλαττον ἐφύλαττεν πεφύλαχεν πεφυλάχασιν"],
+  ["λέγω","decir","dir","λέγοντος λεγόντων λέγοντα ἔλεγον"],
+  ["γίγνομαι","llegar a ser, suceder","arribar a ser, succeir","γιγνομένης"],
+  ["φέρω","llevar","portar","φέροντες ἔφερον"],
+  ["εἰμί","ser, estar","ser, estar","οὔσης"],
+  ["λαμβάνω","tomar, recibir","prendre, rebre","λαμβάνων"],
+  ["ἔρχομαι","ir, venir","anar, vindre","ἐρχομένους"],
+  ["φαίνω","mostrar, brillar","mostrar, brillar","φαίνοντος"],
+  ["παρέχω","proporcionar","proporcionar","παρέχουσα παρέξει παρεῖχεν"],
+  ["κελεύω","ordenar","ordenar","κελεύοντος κελεύσει ἐκέλευσε κεκέλευκεν κεκελεύκασιν ἐκεκελεύκει"],
+  ["γράφω","escribir","escriure","γράψει ἔγραψεν γεγράφασιν ἐγεγράφει γέγραφεν"],
+  ["ἄγω","conducir, llevar","conduir, portar","ἄξει",true],
+  ["ἄγνυμι","romper","trencar","ἄξει",true],
+  ["μάχομαι","luchar","lluitar","ἐμάχοντο"],
+  ["ἀκούω","oír, escuchar","oir, escoltar","ἀκούσονται ἤκουεν"],
+  ["πέμπω","enviar","enviar","πέμψει ἔπεμψαν"],
+  ["μένω","permanecer","romandre","ἔμενεν"],
+  ["ἔχω","tener","tindre","ἕξουσιν"],
+  ["πιστεύω","creer, confiar","creure, confiar","ἐπίστευον πεπίστευκεν"],
+  ["πείθω","persuadir","persuadir","πείσει"],
+  ["παιδεύω","educar","educar","ἐπαίδευεν πεπαίδευκεν"],
+  ["διώκω","perseguir","perseguir","ἐδίωξαν ἐδίωξεν"],
+  ["μαθητής, –οῦ","discípulo","deixeble","μαθηταῖς"],
+  ["σῴζω","salvar","salvar","ἔσωσαν"],
+  ["κωλύω","impedir","impedir","κεκώλυκεν ἐκεκωλύκει"],
+  ["βασιλεύω","reinar","regnar","βεβασίλευκεν"],
+  ["παύω","hacer cesar","fer cessar","πέπαυκεν"],
+  ["θύω","sacrificar","sacrificar","τέθυκεν τεθύκασιν"],
+  ["δουλεία, –ας","esclavitud","esclavitud","δουλείας"],
+  ["τεῖχος, τείχους (τό)","muralla","muralla","τείχη"]
+ ]
+};
+const sentenceGlossReference=new Map();
+function sentenceReferenceCandidates(form,lang){
+ if(!sentenceGlossReference.has(lang)){
+  const index=new Map(),normal=lang==='lat'?latinKey:greekAccentKey;
+  for(const [entry,meaning,meaning_va,forms,review] of sentenceGlossReferenceRows[lang]){
+   const lemma=lang==='lat'?latinKey(head(entry)):key(head(entry));
+   for(const surface of forms.split(' ')){
+    const k=normal(surface);
+    if(!index.has(k))index.set(k,[]);
+    const candidate={lemma,entry,meaning,meaning_va,attested:!review,
+     origin:'referencia explícita de oraciones',
+     ...(lang==='grc'?{exactForms:new Set([greekSpelling(surface)])}:{})};
+    index.get(k).push(candidate);
+   }
+  }
+  sentenceGlossReference.set(lang,index);
+ }
+ const normal=lang==='lat'?latinKey:greekAccentKey;
+ return sentenceGlossReference.get(lang).get(normal(form))||[];
+}
+function analyze(data,text,course,bank,{contextual=false,unit='',sentenceGlossary=false}={}){
  const lang=course==='gr1'?'grc':'lat';
  const catalog=data.vocabulary?.[lang]||{};
  const scope=unitRange(unit);
@@ -1414,7 +1632,12 @@ function analyze(data,text,course,bank,{contextual=false,unit=''}={}){
   // La normalización ayuda a encontrar formas; la grafía exacta con
   // diacríticos decide el lema cuando hay coincidencia documentada.
   const written=lang==='grc'?greekSpelling(form):'';
-  const greekCandidates=lang==='grc'?[...indexedCandidates,...supplement]:[];
+  // Solo el glosario de oraciones emplea esta referencia. El índice
+  // académico y el generador de vocabulario conservan su propio ámbito.
+  const reference=contextual&&sentenceGlossary&&
+   ![...indexedCandidates,...regular,...supplement,...directInvariable,...curated].some(c=>c.attested)
+   ?sentenceReferenceCandidates(form,lang):[];
+  const greekCandidates=lang==='grc'?[...indexedCandidates,...supplement,...reference]:[];
   const exactGreek=greekCandidates.filter(x=>x.exactForms?.has(written));
   const accentKey=lang==='grc'?greekAccentKey(written):written;
   const contextualAccents=exactGreek.length||accentKey===written?[]:
@@ -1424,7 +1647,7 @@ function analyze(data,text,course,bank,{contextual=false,unit=''}={}){
    [...indexedCandidates.filter(x=>
     !(supplement.length&&!x.attested&&!x.meaning)&&
     !(regularLemmas.has(x.lemma)&&!x.attested)),
-    ...supplement,...directInvariable,...curated,...regular,...enclitic];
+    ...supplement,...directInvariable,...curated,...regular,...enclitic,...reference];
   if(contextual){
    for(const row of bankIndex.get('H'+normal)||[]){
     if(lang==='grc'&&greekSpelling(head(row.entry))!==written)continue;
@@ -1481,6 +1704,10 @@ function analyze(data,text,course,bank,{contextual=false,unit=''}={}){
    if(!previous||score(candidate)>score(previous))compact.set(id,candidate);
   }
   let candidates=[...compact.values()];
+  // Si el índice ofrecía una ficha incompatible con su clase léxica,
+  // la referencia explícita sigue siendo válida como propuesta independiente.
+  if(!candidates.length&&contextual&&sentenceGlossary)
+   candidates=sentenceReferenceCandidates(form,lang);
   // Distinguir artículos de relativos de idéntica grafía sin acentos.
   if(lang==='grc'&&['ο','η','το'].includes(normal)){
    const accents={ο:['ὁ'],η:['ἡ'],το:['τὸ','τό']};

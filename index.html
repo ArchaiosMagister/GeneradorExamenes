@@ -2005,13 +2005,20 @@ function createExamReaderFrame(name,source){
    try{
     const core=await (engine??=load());
     if(batch){
-     if(name==='Collatinus')await (tags??=read('data/tags.txt').then(value=>core.loadTags(value)));
+     // Las etiquetas de contexto son un complemento: una descarga fallida
+     // nunca debe impedir una lematización inequívoca.
      const analyses=new Map(),answers=[];
      for(const {words,index,plainClause} of jobs){
       const token=words[index];
       if(!analyses.has(token))analyses.set(token,await core.analyse(token));
       const readings=analyses.get(token);
-      const preferred=name==='Collatinus'?contextualLatin(core,words,index,readings,plainClause):null;
+      let preferred=null;
+      if(name==='Collatinus'&&readings.length>1){
+       try{
+        await (tags??=read('data/tags.txt').then(value=>core.loadTags(value)));
+        preferred=contextualLatin(core,words,index,readings,plainClause);
+       }catch{tags=null}
+      }
       const eligible=name==='Eulexis'?readings.filter(item=>item.exact):readings;
       const winner=preferred!=null?eligible.find(item=>item.lid===preferred):
        eligible.length===1?eligible[0]:null;
@@ -2278,12 +2285,17 @@ function currentExamGlossTargets(automatic){
   .map(node=>node.dataset.identity));
 }
 async function loadExamGlossReadings(reader,greek,pending,automatic,active){
-  const hasRanking=result=>!!result?.winner||
-   result?.readings?.filter(item=>!greek||item.exact).length===1;
+  // Una respuesta completa sin ganador significa ambigüedad, no fallo de red.
+  // El índice local de Eulexis puede aportar un lema, pero no un enunciado.
+  const course=currentCourse(),bank=greek?vocab.filter(row=>courseOf(row)===course):latinSentenceGlossaryBank(course);
+  const localRows=new Map(pending.filter(item=>item.job).map(item=>
+   [reader+JSON.stringify(item.job),examGlossCandidates.get(item.identity)]));
+  const hasRanking=(result,key)=>!!result?.readerComplete||
+   !!(localRows.get(key)&&automaticExamGlossChoice(localRows.get(key),result,course,bank));
   const jobs=new Map();
   for(const {job} of pending)if(job){
    const key=reader+JSON.stringify(job);
-   if(!examContextReadings.has(key)||(automatic&&!hasRanking(examContextReadings.get(key))))jobs.set(key,job);
+   if(!examContextReadings.has(key)||(automatic&&!hasRanking(examContextReadings.get(key),key)))jobs.set(key,job);
   }
    const entries=[...jobs];
   const data=window.ExaminaOfflineLemmatizer.currentData();
@@ -2302,13 +2314,14 @@ async function loadExamGlossReadings(reader,greek,pending,automatic,active){
    });
   }
   let incomplete=false;
-  const remote=installed?(automatic?entries.filter(([key])=>!hasRanking(examContextReadings.get(key))):[]):entries;
+  const remote=installed?(automatic?entries.filter(([key])=>!hasRanking(examContextReadings.get(key),key)):[]):entries;
   for(let start=0;start<remote.length&&active();start+=80){
    const batch=remote.slice(start,start+80);
    try{
     const results=await queryExamReader(reader,batch.map(([,job])=>job));
     if(results.length!==batch.length)throw Error('Respuesta incompleta');
-    batch.forEach(([key],i)=>examContextReadings.set(key,results[i]));
+    if(results.some(result=>!result||!Array.isArray(result.readings)))throw Error('Respuesta inválida');
+    batch.forEach(([key],i)=>examContextReadings.set(key,{...results[i],readerComplete:true}));
    }catch(error){
     if(!automatic)throw error;
     incomplete=true;break;
@@ -2317,52 +2330,77 @@ async function loadExamGlossReadings(reader,greek,pending,automatic,active){
   return incomplete;
 }
 let automaticSentenceGlossTimer=null,automaticSentenceGlossRunning=false;
-let lastAutomaticSentenceGloss='';
+let lastAutomaticSentenceGloss='',automaticGlossRetry={signature:'',count:0,at:0};
+const automaticGlossManualReview=new Set();
+function automaticGlossPending(greek){
+ return [...currentExamGlossTargets(true)].flatMap(identity=>{
+  const row=examGlossCandidates.get(identity),job=row&&!row.warning&&examReaderJob(row,greek);
+  return job&&!examGlossDecisions[identity]&&!automaticGlossManualReview.has(identity)?[{identity,job}]:[];
+ });
+}
+function automaticGlossSignature(context,pending){
+ return JSON.stringify([context,pending.map(x=>x.identity)]);
+}
 function queueAutomaticSentenceGloss(){
  const panel=$('examSentenceGlossary');
- if(!panel||!$('autoGloss').checked||sentenceSelection().mode!=='automatic')return;
- if(automaticSentenceGlossTimer!==null)clearTimeout(automaticSentenceGlossTimer);
+ if(automaticSentenceGlossTimer!==null){clearTimeout(automaticSentenceGlossTimer);automaticSentenceGlossTimer=null}
+ if(!panel||!$('autoGloss').checked||automaticSentenceGlossRunning||$('examContextGlossDialog'))return;
+ const pending=automaticGlossPending(currentCourse()==='greek1');
+ if(!pending.length)return;
+ const signature=automaticGlossSignature(sentenceContext(),pending);
+ if(signature===lastAutomaticSentenceGloss)return;
+ if(automaticGlossRetry.signature!==signature)automaticGlossRetry={signature,count:0,at:0};
+ if(automaticGlossRetry.count>=3)return; // botón de consulta manual y evento online siguen disponibles
+ const delay=Math.max(450,automaticGlossRetry.at-Date.now());
  automaticSentenceGlossTimer=setTimeout(()=>{
   automaticSentenceGlossTimer=null;
   completeSentenceGlossInBackground();
- },450);
+ },delay);
 }
+window.addEventListener('online',()=>{
+ automaticGlossRetry={signature:'',count:0,at:0};lastAutomaticSentenceGloss='';
+ queueAutomaticSentenceGloss();
+});
 async function completeSentenceGlossInBackground(){
  if(automaticSentenceGlossRunning||$('examContextGlossDialog')||!$('autoGloss').checked||
-    sentenceSelection().mode!=='automatic'||!$('examSentenceGlossary'))return;
+    !$('examSentenceGlossary'))return;
  const course=currentCourse(),context=sentenceContext(),greek=course==='greek1',reader=examReader(course);
- const pending=[...currentExamGlossTargets(true)].flatMap(identity=>{
-  const row=examGlossCandidates.get(identity);
-  const job=row&&examReaderJob(row,greek);
-  return job&&!examGlossDecisions[identity]?[{identity,job}]:[];
- });
+ const pending=automaticGlossPending(greek);
  if(!pending.length)return;
- const signature=JSON.stringify([context,pending.map(x=>x.identity)]);
+ const signature=automaticGlossSignature(context,pending);
  if(signature===lastAutomaticSentenceGloss)return;
- lastAutomaticSentenceGloss=signature;
+ if(automaticGlossRetry.signature!==signature)automaticGlossRetry={signature,count:0,at:0};
+ if(automaticGlossRetry.count>=3)return;
  automaticSentenceGlossRunning=true;
- const active=()=>sentenceContext()===context&&sentenceSelection().mode==='automatic'&&$('autoGloss').checked;
+ const active=()=>sentenceContext()===context&&$('autoGloss').checked;
+ let incomplete=false,changed=false;
  try{
-  await loadExamGlossReadings(reader,greek,pending,true,active);
+  incomplete=await loadExamGlossReadings(reader,greek,pending,true,active);
   if(!active()||!$('examSentenceGlossary'))return;
   const current=currentExamGlossTargets(true);
   const bank=greek?vocab.filter(row=>courseOf(row)===course):latinSentenceGlossaryBank(course);
-  let changed=false;
   for(const {identity,job} of pending){
-   if(!current.has(identity)||examGlossDecisions[identity])continue;
+   if(!current.has(identity)||examGlossDecisions[identity]||automaticGlossManualReview.has(identity))continue;
    const row=examGlossCandidates.get(identity);
    const result=examContextReadings.get(reader+JSON.stringify(job));
    const choice=row&&automaticExamGlossChoice(row,result,course,bank);
    if(choice){examGlossDecisions[identity]=choice;changed=true}
   }
-  // Las lecturas que queden pendientes ya se han analizado para este contexto.
-  const unresolved=pending.filter(x=>!examGlossDecisions[x.identity]);
-  lastAutomaticSentenceGloss=JSON.stringify([context,unresolved.map(x=>x.identity)]);
   if(changed){saveExamGlossDecisions();refreshSentenceGlossary()}
  }catch{
-  // Si el lector no está disponible, los selectores y la consulta manual siguen operativos.
+  incomplete=true; // no confundir fallo de red con ambigüedad lingüística
  }finally{
   while(examContextReadings.size>400)examContextReadings.delete(examContextReadings.keys().next().value);
+  if(active()&&$('examSentenceGlossary')){
+   const unresolved=automaticGlossPending(greek),remaining=automaticGlossSignature(context,unresolved);
+   const sameContext=unresolved.every(item=>pending.some(old=>old.identity===item.identity));
+   if(incomplete&&sameContext){
+    const count=automaticGlossRetry.count+1;
+    automaticGlossRetry={signature:remaining,count,at:Date.now()+1500*Math.pow(3,count-1)};
+   }else if(!incomplete&&sameContext){
+    lastAutomaticSentenceGloss=remaining;automaticGlossRetry={signature:'',count:0,at:0};
+   }
+  }
   automaticSentenceGlossRunning=false;
   queueAutomaticSentenceGloss();
  }
@@ -2480,6 +2518,7 @@ $('paper').addEventListener('click',event=>{
  if(lookup){openExternalGlossLookup(lookup.dataset.identity);return}
  const button=event.target.closest('.exam-gloss-reset');
  if(!button)return;
+ automaticGlossManualReview.add(button.dataset.identity);
  delete examGlossDecisions[button.dataset.identity];
  saveExamGlossDecisions();
  refreshSentenceGlossary();
@@ -2571,7 +2610,7 @@ function analyzeExamVocabulary(text,course,bank,phraseChoices=[]){
  if(!engine)return [];
  const data=window.ExaminaOfflineLemmatizer.currentData()||emptyExamLemmaIndex;
  const code=({latin1:'lat1',latin4:'lat4',greek1:'gr1'})[course];
- const analyzed=engine.analyze(data,text,code,bank,{contextual:true});
+ const analyzed=engine.analyze(data,text,code,bank,{contextual:true,sentenceGlossary:true});
  const combinations=engine.passivePhrases?.(data,analyzed,code,bank)||[];
  const joined=[],consumed=new Set();
  for(const phrase of combinations){

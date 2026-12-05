@@ -68,3 +68,26 @@ const vaXml=api.documentXml(project);
 assert.match(vaXml,/Vocabulario por unidades de Latín I/);
 assert.match(vaXml,/des de|davant de|hui|per/,'La glosa valenciana de invariables debe exportarse');
 console.log('Corpus latino y Word castellano/valenciano: validación superada.');
+
+ // Cobertura local del glosario: todas las frases aprobadas, sin red.
+ // No certifica la lectura contextual de las formas ambiguas.
+ for(const [course,code,expected] of [['latin1','lat1',250],['latin4','lat4',200],['greek1','gr1',350]]){
+  const approved=JSON.parse(fs.readFileSync(path.join(root,'data/'+course+'-sentences.json'),'utf8')).filter(row=>row.approved===true);
+  assert.equal(approved.length,expected);
+  const shared=bank.filter(row=>code==='gr1'?row.course==='greek1':!row.course||['latin1','latin4'].includes(row.course));
+  const rows=api.analyze(dataset,approved.map(row=>row.text).join('\n'),code,shared,{contextual:true,sentenceGlossary:true});
+  assert.equal(rows.filter(row=>row.status==='unknown').length,0,course+': '+rows.filter(row=>row.status==='unknown').map(row=>row.form).join(', '));
+  console.log(course+': '+approved.length+' oraciones, '+rows.length+' palabras, '+rows.filter(row=>row.status==='review').length+' lecturas por revisar');
+ }
+ const options={contextual:true,sentenceGlossary:true};
+ const glossaryRows=api.analyze(dataset,'Periculis petiverat petivit pericula amicæ.', 'lat1',latin,options);
+ for(const [form,lemma] of [['Periculis','periculum'],['petiverat','peto'],['petivit','peto'],['pericula','periculum']]){
+  const row=glossaryRows.find(row=>row.form===form);
+  assert.equal(row?.status,'documented',form);
+  assert.equal(row.lemma,lemma,form);
+  assert.ok(row.meaning,form);
+  assert.ok(api.localizedVocabularyGloss(row,'lat1','va').ready,form+' en valenciano');
+ }
+ assert.equal(glossaryRows.find(row=>row.form==='amicæ').status,'review','No elegir entre amica y amicus sin contexto');
+ assert.equal(api.analyze(independent,'periculis','lat1',[],{contextual:true})[0].status,'unknown','El respaldo del glosario no debe invadir otros motores');
+ console.log('Cobertura de oraciones y regresión de periculis/petiverat superadas.');
