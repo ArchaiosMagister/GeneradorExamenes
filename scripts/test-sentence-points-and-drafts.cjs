@@ -177,7 +177,7 @@ async function checkApprovedBank(browser,file,courseId){
   panel.querySelector('[data-rows] input[type=checkbox]').click();
   slots[0].textContent='Puella rosam portat.';
   slots[0].dispatchEvent(new InputEvent('input',{bubbles:true}));
-  const field=panel.querySelector('[data-rows] input[type=text]');
+  const field=panel.querySelector('[data-rows] [data-sentence-editor]');
   const linked=field.value===slots[0].textContent;
   field.value='Puella rosam portat.';
   field.dispatchEvent(new InputEvent('input',{bubbles:true}));

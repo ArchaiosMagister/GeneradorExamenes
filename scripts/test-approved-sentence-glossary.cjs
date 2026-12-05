@@ -53,7 +53,7 @@ async function run(browser,file,courseId){
   // Tres ediciones del examen (no del corpus): una elección léxica docente,
   // una frase que se cambiará y otra frase que debe conservar su vocabulario.
   await page.evaluate(()=>{
-   const fields=$('approvedSentenceControls').querySelectorAll('[data-rows] input[type=text]');
+   const fields=$('approvedSentenceControls').querySelectorAll('[data-rows] [data-sentence-editor]');
    ['Galli pugnant.','Puella rosas portat.','Puer librum legit.'].forEach((text,index)=>{
     fields[index].value=text;fields[index].dispatchEvent(new InputEvent('input',{bubbles:true}));
    });
@@ -118,7 +118,7 @@ async function run(browser,file,courseId){
      winner:{lemme:'silva',citation:'silva, –ae',lang:'es',trad:'bosque'}};
     return {readings:[{lemme:'sum'},{lemme:'edo'}]};
    });
-   const field=$('approvedSentenceControls').querySelectorAll('[data-rows] input[type=text]')[1];
+   const field=$('approvedSentenceControls').querySelectorAll('[data-rows] [data-sentence-editor]')[1];
    field.value='Testivam testovam videt.';
    field.dispatchEvent(new InputEvent('input',{bubbles:true}));
   });
