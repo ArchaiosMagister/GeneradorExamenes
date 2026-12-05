@@ -83,7 +83,7 @@ async function test(browser,file,lang){
 
   const manual='ὁ μαθητὴς τὴν σοφίαν φιλεῖ.';
   await page.evaluate(manual=>{
-   const panel=$('approvedSentenceControls'),field=panel.querySelector('[data-rows] input[type="text"]');
+   const panel=$('approvedSentenceControls'),field=panel.querySelector('[data-rows] [data-sentence-editor]');
    field.value=manual;field.dispatchEvent(new InputEvent('input',{bubbles:true}));
    panel.querySelectorAll('[data-rows] input[type="checkbox"]')[1].click();
   },manual);
