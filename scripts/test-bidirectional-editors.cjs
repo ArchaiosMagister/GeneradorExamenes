@@ -494,6 +494,9 @@ async function checkFile(browser,filename){
   };
   $('newSentences').value='Margaritae.';
   $('newSentences').dispatchEvent(new Event('input',{bubbles:true}));
+  // Simular el texto de un sorteo para probar el reintento sin tocar el banco.
+  // La consulta de red de oraciones manuales sigue siendo explícita.
+  sentenceSelection().mode='automatic';
   refreshSentenceGlossary();
  });
  await page.waitForFunction(()=>window.__glossReaderCalls>=2&&
