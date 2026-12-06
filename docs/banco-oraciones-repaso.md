@@ -120,3 +120,32 @@ Los bloques léxicos UD9–10 y UD11–12 del programa no son las diez UD gramat
 Se consultó el cuadro de contenidos de las diez unidades del cuaderno original, pero falló el acceso a la copia de biblioteca al intentar extraer exhaustivamente sus oraciones para el cotejo adicional. **No se declara completado ese cotejo de duplicidades con todos los ejemplos del cuaderno.** No hay que reconstruir el corpus; completar esa comprobación si se dispone de la copia.
 
 Se incorporan scripts/test-latin1-review-lexical-audit.cjs y la ampliación de scripts/test-review-sentence-drafts.cjs. Se han ejecutado controles equivalentes sobre los datos mediante JavaScript; no se ha ejecutado Node/CI ni navegador para esta fase. Pendiente completar Griego I y luego integrar y probar la webapp, las glosas ES/VA, selección y almacenamiento de ámbitos independientes y exportaciones. No publicar ni exponer el registro editorial como solucionario.
+
+## Griego I — 560 oraciones de repaso y revisión editorial (6-12-2026)
+
+Catorce UD (sin UD0), 40 candidatas por UD, 10 B/20 M/10 A. Se ha leído el cuadro de contenidos del cuaderno docente y seguido el temario vigente. El artículo se usa como apoyo en UD1–2, tal como hacen los ejemplos del propio cuaderno; su paradigma se exige desde UD3. Los bloques de vocabulario exigible se conservan indivisibles (UD1–4 y UD6–7). No se anticipa la enseñanza de tiempos o de construcciones por el mero hecho de que se haya facilitado una glosa.
+
+| UD | Foco |
+| --- | --- |
+| 1 | Segunda declinación masculina, copulativas y εἰμί. |
+| 2 | Segunda declinación neutra y presente predicativo. |
+| 3 | Primera declinación y artículo. |
+| 4 | Preposiciones y régimen verbal. |
+| 5 | Adjetivos de primera clase, sustantivación, coordinación. |
+| 6 | Media/pasiva e infinitivo. |
+| 7 | Personales, demostrativos y anafórico. |
+| 8 | Interrogativos/indefinidos y tercera declinación. |
+| 9 | Relativo. |
+| 10 | Participio de presente y genitivo absoluto. |
+| 11 | Imperfecto y futuro. |
+| 12 | Aoristos sigmáticos y temáticos. |
+| 13 | Perfecto y pluscuamperfecto. |
+| 14 | Temas en silbante y contractos. |
+
+Se han corregido 43 candidatas tras el borrador completo, con historial en `data/review/greek1-audit-changes.json`. Cotejo normalizado frente a 350 oraciones griegas de examen, 394 ejemplos de la copia corregida del cuaderno en el repositorio y las demás candidatas del mismo idioma: 0 coincidencias conforme a las pruebas. Control complementario de dos ediciones de token contra examen: 0 alertas.
+
+Registro `data/review/greek1-lexical-audit.json`: 4484 apariciones; 207 lemas con glosas propuestas en castellano, 0 asignaciones o significados sin registrar. 1092 apariciones asignadas a partir del índice docente, 450 a partir de la auditoría previa de examen, 787 por lectura editorial y 2155 elementos funcionales. Estas lecturas no equivalen a certificación filológica independiente; deben verificarse las acepciones, la morfología contextual, las tildes y espíritus y las etiquetas genéricas antes de activar la selección. No se convierten las glosas en vocabulario exigible.
+
+## Entrega de los tres bancos
+
+1.280 candidatas: Latín 4.º 320, Latín I 400, Griego I 560. Los 800 registros de examen y los dos blobs latinos de repaso previos a esta fase se conservan idénticos. Cero colisiones según los controles estáticos conjuntos. Se han ejecutado controles equivalentes de estructura, cuotas, duplicidad y registro léxico con JavaScript; se amplía `scripts/test-review-sentence-drafts.cjs` y se añade `scripts/test-greek1-review-lexical-audit.cjs`. No se han ejecutado Node/CI ni pruebas de navegador en esta fase. Siguen pendientes la comprobación adicional de las oraciones del cuaderno de Latín I, cierre filológico contextual y etiquetas específicas de Griego I, glosas y enunciados ES/VA, e integración técnica y pruebas de los tres ámbitos. Todos los borradores conservan approved:false; no se han publicado.

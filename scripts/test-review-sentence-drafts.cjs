@@ -55,6 +55,16 @@ function validate(rows,exam){
   for(const [d,n] of Object.entries({B:10,M:20,A:10}))assert.equal(lot.filter(row=>row.difficulty===d).length,n,'Latín I UD'+unit+' '+d);
   lot.forEach((row,i)=>assert.equal(row.id,'review-latin1-'+unit+'.'+String(i+1).padStart(2,'0')));
  }
+ // Griego I: 14 unidades, excluida la UD0 introductoria.
+ const gr=rows.filter(row=>row.course==='greek1');
+ assert.equal(gr.length,560);
+ for(let unit=1;unit<=14;unit++){
+  const lot=gr.filter(row=>row.unit===unit);
+  assert.equal(lot.length,40,'Griego I UD'+unit);
+  for(const [d,n] of Object.entries({B:10,M:20,A:10}))assert.equal(lot.filter(row=>row.difficulty===d).length,n,'Griego I UD'+unit+' '+d);
+  lot.forEach((row,i)=>assert.equal(row.id,'review-greek1-'+unit+'.'+String(i+1).padStart(2,'0')));
+ }
+ assert.equal(rows.length,1280);
  const issues=overlaps(rows,exam);
  assert.equal(issues.length,0,JSON.stringify(issues,null,2));
  return Object.fromEntries(units);
