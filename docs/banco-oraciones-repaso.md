@@ -20,3 +20,26 @@ Latín I: seguir docs/banco-oraciones-latin1.md (10 UD). Griego I: seguir docs/b
 - No sobrescribir ediciones del profesor; mantener glosario y lematización automática, sustitución independiente, ligaduras latinas, griego politónico y ES/VA. Advertir insuficiencia sin recurrir al otro banco. No incorporar solucionarios ni autocorrección.
 - Revisar por unidad cada candidata (morfología, sintaxis, regímenes, léxico, dificultad y proximidad semántica), completar las 32 UD y certificar el número de entradas antes de aprobarlas. Añadir comprobaciones de aislamiento en navegador, exportaciones, restauración de borradores y cambio de tipo, versión offline reproducible y PWA.
 - No activar ni publicar hasta tener completos y revisados los bancos y superar CI.
+
+## Latín 4.º ESO — corpus completo en borrador (6-12-2026)
+
+Se han preparado las 320 oraciones, 40 por UD1–8, con 10 básicas, 20 medias y 10 avanzadas por unidad. Todas son entradas nuevas de ámbito review, todavía no habilitadas. Latín I conserva las 40 candidatas de su UD1. Los bancos de examen permanecen intactos.
+
+| UD | Foco adoptado |
+| --- | --- |
+| 1 | Primera declinación (incluidos masculinos), sujeto, CD, genitivo, dativo, vocativo y copulativas con formas verbales dadas, sin preposiciones ni adjetivos. |
+| 2 | Segunda declinación, neutros y pluralia tantum, presente de indicativo, ablativo de medio y modo sin adjetivos ni preposiciones. |
+| 3 | Adjetivos de primera clase, concordancia, posesivos de primera clase y preposiciones, incluido contraste de lugar/dirección. |
+| 4 | Imperfecto activo de las conjugaciones regulares y de sum, contraste con presente. |
+| 5 | Tercera declinación sustantiva (consonánticos, temas en -i y neutros), paradigmas especiales, genitivo plural y ablativos, sin adjetivos de tercera. |
+| 6 | Perfecto activo y de sum, presente e imperfecto pasivos, agente y causa eficiente. |
+| 7 | Adjetivos de tercera declinación y pluscuamperfecto activo y de sum; vetus y dives. |
+| 8 | Cuarta y quinta declinaciones, personales y reflexivos; no se anticipan demostrativos ni relativos. |
+
+Criterio conservador: se ha descartado anticipar adjetivos de primera clase en UD2 y de tercera en UD6, aunque aparecen en algunas oraciones del banco de examen vigente. No se han alterado esos ejemplos originales. Las formas de presente de UD1 siguen el modelo existente (formas verbales dadas).
+
+Revisión inicial: se revisó manualmente el reparto curricular, se eliminaron candidatos muy próximos, se sustituyó el irregular offert en UD2 y se revisaron voces pasivas, complementos de agente/causa eficiente, genitivos y pronombres. Se reforzó la cobertura de 2.ª persona singular y plural en imperfecto pasivo, y los reflexivos de UD8. No se han generado oraciones a partir de permutaciones automáticas.
+
+Comprobación reproducible: IDs, ámbito, estado no aprobado, 40 por unidad, reparto B/M/A, ligaduras, colisiones normalizadas y cláusulas repetidas. La comprobación estática realizada sobre el corpus completo no detectó coincidencias con los 450 textos de los bancos latinos de examen ni con las 40 candidatas de Latín I. Los 350 textos griegos pertenecen a otra lengua y sus IDs también se cotejan. Un control complementario de frases de cinco o más palabras con dos ediciones de token y casi todos los vocablos compartidos tampoco detectó candidatos frente a los exámenes latinos.
+
+Pendiente: segunda revisión filológica individual con el cuaderno y el vocabulario exigible (el cotejo estático no demuestra ausencia de toda proximidad semántica ni acredita por sí solo todos los paradigmas); después, habilitar el banco e integrar los estados independientes del selector, glosario, PWA y exportaciones. No se ha ejecutado CI de navegador para esta fase de datos.

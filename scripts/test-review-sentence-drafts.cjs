@@ -36,6 +36,16 @@ function validate(rows,exam){
   if(row.course!=='greek1')assert(!/ae|\b(?:proel|amoen)|pœt/i.test(row.text),row.id);
  }
  for(const [k,n] of units)assert(n>=35&&n<=40,k+': '+n);
+ // Latín 4.º: corpus completo, sin permitir que una UD desaparezca.
+ const lat4=rows.filter(row=>row.course==='latin4');
+ assert.equal(lat4.length,320);
+ for(let unit=1;unit<=8;unit++){
+  const lot=lat4.filter(row=>row.unit===unit);
+  assert.equal(lot.length,40,'Latín 4.º UD'+unit);
+  for(const [d,n] of Object.entries({B:10,M:20,A:10}))assert.equal(lot.filter(row=>row.difficulty===d).length,n,'Latín 4.º UD'+unit+' '+d);
+  lot.forEach((row,i)=>assert.equal(row.id,'review-latin4-'+unit+'.'+String(i+1).padStart(2,'0')));
+ }
+
  const issues=overlaps(rows,exam);
  assert.equal(issues.length,0,JSON.stringify(issues,null,2));
  return Object.fromEntries(units);
