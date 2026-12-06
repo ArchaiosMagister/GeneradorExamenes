@@ -18,34 +18,21 @@
       "A": 14
     },
     "comparedRows": 1170,
-    "exactOrOneTokenCollisions": [
-      {
-        "a": "latin1-1.29",
-        "text": "Puer librum claudit.",
-        "b": "latin4-2.01",
-        "old": "Puer librum legit.",
-        "dist": 1,
-        "same": false
-      },
-      {
-        "a": "latin1-1.32",
-        "text": "Pueri diu currunt.",
-        "b": "review-latin1-9.02",
-        "old": "Pueri celerius currunt.",
-        "dist": 1,
-        "same": false
-      }
-    ],
+    "exactOrOneTokenCollisions": [],
     "lexicalOccurrences": {
-      "required": 152,
-      "support-gloss": 77,
-      "grammatical": 23,
-      "grammar-support": 5
-    }
+      "required": 157,
+      "support-gloss": 73,
+      "grammar-support": 5,
+      "grammatical": 21
+    },
+    "exactClauseCollisions": [],
+    "nearTwoTokenReview": [],
+    "missingSupportGlosses": []
   },
   "notes": [
-    "Candidatas redactadas individualmente. No publicar ni incorporar al banco activo hasta revisar colisiones, lemas de apoyo y progresión.",
-    "El léxico de apoyo se glosa cuando no es exigible. Las formas y lemas son anotaciones editoriales, no solucionario para el alumno. La comparación léxica se basa en los lemas consignados por lectura manual."
+    "Candidatas redactadas individualmente. No publicar ni incorporar al banco activo hasta revisar proximidad semántica y progresión.",
+    "UD1: primera y segunda declinaciones, presente e infinitivo. Se admiten atributos de primera clase y possum con infinitivo como en el banco aprobado. No se anticipan preposiciones, tercera declinación, tiempos ni construcciones posteriores.",
+    "Se cotejan separadamente las fuentes de vocabulario general y exigible. El léxico de apoyo se glosa cuando no es exigible. Las formas y lemas son anotaciones editoriales, no solucionario para el alumno. Las lecturas son contextuales y no están certificadas por un analizador independiente."
   ],
   "rows": [
     {
@@ -80,7 +67,8 @@
           "lemma": "aegroto",
           "requiredFrom": null,
           "generalFrom": null,
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "estar enfermo"
         }
       ]
     },
@@ -116,7 +104,8 @@
           "lemma": "specto",
           "requiredFrom": null,
           "generalFrom": null,
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "mirar, contemplar"
         }
       ]
     },
@@ -152,7 +141,8 @@
           "lemma": "noceo",
           "requiredFrom": null,
           "generalFrom": null,
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "perjudicar"
         }
       ]
     },
@@ -161,34 +151,28 @@
       "course": "latin1",
       "unit": 1,
       "difficulty": "B",
-      "text": "Puer librum claudit.",
+      "text": "Sapientiæ studemus.",
       "tags": [
-        "CD",
-        "Presente activo"
+        "Dativo",
+        "Presente activo",
+        "Primera persona plural"
       ],
       "approved": false,
       "scope": "exam",
       "lexicalReview": [
         {
-          "form": "puer",
-          "lemma": "puer",
+          "form": "sapientiae",
+          "lemma": "sapientia",
           "requiredFrom": "UD1",
           "generalFrom": "UD1",
           "status": "required"
         },
         {
-          "form": "librum",
-          "lemma": "liber",
+          "form": "studemus",
+          "lemma": "studeo",
           "requiredFrom": "UD1",
           "generalFrom": "UD1",
           "status": "required"
-        },
-        {
-          "form": "claudit",
-          "lemma": "claudo",
-          "requiredFrom": null,
-          "generalFrom": null,
-          "status": "support-gloss"
         }
       ]
     },
@@ -225,7 +209,8 @@
           "lemma": "timeo",
           "requiredFrom": "UD5",
           "generalFrom": "UD5",
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "temer"
         }
       ]
     },
@@ -262,7 +247,8 @@
           "lemma": "silva",
           "requiredFrom": "UD3",
           "generalFrom": "UD3",
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "bosque"
         },
         {
           "form": "est",
@@ -278,31 +264,33 @@
       "course": "latin1",
       "unit": 1,
       "difficulty": "B",
-      "text": "Pueri diu currunt.",
+      "text": "Marce, nondum studes?",
       "tags": [
-        "Nominativo plural",
-        "Presente activo"
+        "Vocativo",
+        "Interrogación directa",
+        "Presente activo",
+        "Segunda persona singular"
       ],
       "approved": false,
       "scope": "exam",
       "lexicalReview": [
         {
-          "form": "pueri",
-          "lemma": "puer",
+          "form": "marce",
+          "lemma": "marcus",
           "requiredFrom": "UD1",
           "generalFrom": "UD1",
           "status": "required"
         },
         {
-          "form": "diu",
-          "lemma": "diu",
-          "requiredFrom": "UD9–10",
-          "generalFrom": "UD9–10",
-          "status": "grammatical"
+          "form": "nondum",
+          "lemma": "nondum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
         },
         {
-          "form": "currunt",
-          "lemma": "curro",
+          "form": "studes",
+          "lemma": "studeo",
           "requiredFrom": "UD1",
           "generalFrom": "UD1",
           "status": "required"
@@ -377,7 +365,8 @@
           "lemma": "displiceo",
           "requiredFrom": null,
           "generalFrom": null,
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "desagradar"
         }
       ]
     },
@@ -413,7 +402,8 @@
           "lemma": "saluto",
           "requiredFrom": "UD3",
           "generalFrom": "UD3",
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "saludar"
         }
       ]
     },
@@ -443,7 +433,8 @@
           "lemma": "obscurus",
           "requiredFrom": null,
           "generalFrom": null,
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "oscuro"
         },
         {
           "form": "est",
@@ -486,7 +477,8 @@
           "lemma": "protego",
           "requiredFrom": null,
           "generalFrom": null,
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "proteger"
         }
       ]
     },
@@ -516,14 +508,16 @@
           "lemma": "incola",
           "requiredFrom": null,
           "generalFrom": null,
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "habitante"
         },
         {
           "form": "fugiunt",
           "lemma": "fugio",
           "requiredFrom": "UD6",
           "generalFrom": "UD6",
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "huir"
         }
       ]
     },
@@ -554,7 +548,8 @@
           "lemma": "verbum",
           "requiredFrom": "UD3",
           "generalFrom": "UD3",
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "palabra"
         },
         {
           "form": "reginam",
@@ -612,7 +607,8 @@
           "lemma": "adoro",
           "requiredFrom": null,
           "generalFrom": null,
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "adorar"
         }
       ]
     },
@@ -642,14 +638,16 @@
           "lemma": "periculum",
           "requiredFrom": null,
           "generalFrom": null,
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "peligro"
         },
         {
           "form": "vitare",
           "lemma": "vito",
           "requiredFrom": "UD4",
           "generalFrom": "UD4",
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "evitar"
         },
         {
           "form": "debent",
@@ -700,7 +698,8 @@
           "lemma": "commodo",
           "requiredFrom": null,
           "generalFrom": null,
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "prestar"
         },
         {
           "form": "potest",
@@ -745,7 +744,8 @@
           "lemma": "praemium",
           "requiredFrom": null,
           "generalFrom": null,
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "premio, recompensa"
         },
         {
           "form": "dat",
@@ -797,7 +797,8 @@
           "lemma": "orno",
           "requiredFrom": null,
           "generalFrom": null,
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "adornar"
         }
       ]
     },
@@ -806,12 +807,12 @@
       "course": "latin1",
       "unit": 1,
       "difficulty": "M",
-      "text": "Romanorum arma barbaros terrent.",
+      "text": "Romanorum libros pueris legimus.",
       "tags": [
         "Genitivo plural",
-        "Neutro plural",
+        "Dativo plural",
         "CD",
-        "Presente activo"
+        "Primera persona plural"
       ],
       "approved": false,
       "scope": "exam",
@@ -824,25 +825,25 @@
           "status": "required"
         },
         {
-          "form": "arma",
-          "lemma": "arma",
-          "requiredFrom": "UD5",
-          "generalFrom": "UD5",
-          "status": "support-gloss"
+          "form": "libros",
+          "lemma": "liber",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
         },
         {
-          "form": "barbaros",
-          "lemma": "barbarus",
-          "requiredFrom": "UD2",
-          "generalFrom": "UD2",
-          "status": "support-gloss"
+          "form": "pueris",
+          "lemma": "puer",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
         },
         {
-          "form": "terrent",
-          "lemma": "terreo",
-          "requiredFrom": "UD11-12",
-          "generalFrom": "UD11-12",
-          "status": "support-gloss"
+          "form": "legimus",
+          "lemma": "lego",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
         }
       ]
     },
@@ -880,14 +881,16 @@
           "lemma": "auxilium",
           "requiredFrom": null,
           "generalFrom": null,
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "ayuda"
         },
         {
           "form": "petit",
           "lemma": "peto",
           "requiredFrom": "UD8",
           "generalFrom": "UD8",
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "buscar, pedir, dirigirse a (según contexto)"
         }
       ]
     },
@@ -924,14 +927,16 @@
           "lemma": "numerus",
           "requiredFrom": "UD2",
           "generalFrom": "UD2",
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "número"
         },
         {
           "form": "ignorat",
           "lemma": "ignoro",
           "requiredFrom": null,
           "generalFrom": null,
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "ignorar, desconocer"
         }
       ]
     },
@@ -968,7 +973,8 @@
           "lemma": "copia",
           "requiredFrom": "UD2",
           "generalFrom": "UD2",
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "abundancia"
         },
         {
           "form": "habet",
@@ -1005,14 +1011,16 @@
           "lemma": "rego",
           "requiredFrom": "UD5",
           "generalFrom": "UD5",
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "gobernar"
         },
         {
           "form": "laboriosum",
           "lemma": "laboriosus",
           "requiredFrom": null,
           "generalFrom": null,
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "trabajoso, arduo"
         },
         {
           "form": "est",
@@ -1108,7 +1116,8 @@
           "lemma": "video",
           "requiredFrom": "UD2",
           "generalFrom": "UD2",
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "ver"
         },
         {
           "form": "possum",
@@ -1166,7 +1175,8 @@
           "lemma": "credo",
           "requiredFrom": null,
           "generalFrom": null,
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "creer, dar crédito a"
         }
       ]
     },
@@ -1211,7 +1221,8 @@
           "lemma": "aspicio",
           "requiredFrom": null,
           "generalFrom": null,
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "mirar"
         }
       ]
     },
@@ -1248,14 +1259,16 @@
           "lemma": "vito",
           "requiredFrom": "UD4",
           "generalFrom": "UD4",
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "evitar"
         },
         {
           "form": "cupit",
           "lemma": "cupio",
           "requiredFrom": "UD11-12",
           "generalFrom": "UD11-12",
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "desear"
         }
       ]
     },
@@ -1300,14 +1313,16 @@
           "lemma": "via",
           "requiredFrom": "UD2",
           "generalFrom": "UD2",
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "camino"
         },
         {
           "form": "monstrat",
           "lemma": "monstro",
           "requiredFrom": "UD3",
           "generalFrom": "UD3",
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "mostrar"
         }
       ]
     },
@@ -1410,7 +1425,8 @@
           "lemma": "peto",
           "requiredFrom": "UD8",
           "generalFrom": "UD8",
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "buscar, pedir, dirigirse a (según contexto)"
         }
       ]
     },
@@ -1455,14 +1471,16 @@
           "lemma": "ludus",
           "requiredFrom": "UD6",
           "generalFrom": "UD6",
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "juego"
         },
         {
           "form": "spectat",
           "lemma": "specto",
           "requiredFrom": null,
           "generalFrom": null,
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "mirar, contemplar"
         }
       ]
     },
@@ -1500,7 +1518,8 @@
           "lemma": "mandatum",
           "requiredFrom": "UD9–10",
           "generalFrom": "UD9–10",
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "orden, encargo"
         },
         {
           "form": "dat",
@@ -1537,7 +1556,8 @@
           "lemma": "consilium",
           "requiredFrom": "UD5",
           "generalFrom": "UD5",
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "decisión, plan"
         },
         {
           "form": "servae",
@@ -1558,7 +1578,8 @@
           "lemma": "placeo",
           "requiredFrom": null,
           "generalFrom": null,
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "agradar"
         }
       ]
     },
@@ -1567,39 +1588,48 @@
       "course": "latin1",
       "unit": 1,
       "difficulty": "M",
-      "text": "Poeta, libros legere debes.",
+      "text": "Marce, Claudiæ librum nondum legis?",
       "tags": [
         "Vocativo",
-        "Infinitivo concertado",
+        "Genitivo",
+        "CD",
+        "Interrogación directa",
         "Segunda persona singular"
       ],
       "approved": false,
       "scope": "exam",
       "lexicalReview": [
         {
-          "form": "poeta",
-          "lemma": "poeta",
+          "form": "marce",
+          "lemma": "marcus",
           "requiredFrom": "UD1",
           "generalFrom": "UD1",
           "status": "required"
         },
         {
-          "form": "libros",
+          "form": "claudiae",
+          "lemma": "claudia",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "librum",
           "lemma": "liber",
           "requiredFrom": "UD1",
           "generalFrom": "UD1",
           "status": "required"
         },
         {
-          "form": "legere",
-          "lemma": "lego",
+          "form": "nondum",
+          "lemma": "nondum",
           "requiredFrom": "UD1",
           "generalFrom": "UD1",
           "status": "required"
         },
         {
-          "form": "debes",
-          "lemma": "debeo",
+          "form": "legis",
+          "lemma": "lego",
           "requiredFrom": "UD1",
           "generalFrom": "UD1",
           "status": "required"
@@ -1611,7 +1641,7 @@
       "course": "latin1",
       "unit": 1,
       "difficulty": "A",
-      "text": "Regina terram amat, sed filius bellum cupit.",
+      "text": "Regina populum amat, sed filius bellum cupit.",
       "tags": [
         "CD",
         "Coordinación",
@@ -1628,8 +1658,8 @@
           "status": "required"
         },
         {
-          "form": "terram",
-          "lemma": "terra",
+          "form": "populum",
+          "lemma": "populus",
           "requiredFrom": "UD1",
           "generalFrom": "UD1",
           "status": "required"
@@ -1667,7 +1697,8 @@
           "lemma": "cupio",
           "requiredFrom": "UD11-12",
           "generalFrom": "UD11-12",
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "desear"
         }
       ]
     },
@@ -1719,7 +1750,8 @@
           "lemma": "cupio",
           "requiredFrom": "UD11-12",
           "generalFrom": "UD11-12",
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "desear"
         },
         {
           "form": "sed",
@@ -1740,14 +1772,16 @@
           "lemma": "littera",
           "requiredFrom": "UD7",
           "generalFrom": "UD7",
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "letra"
         },
         {
           "form": "cognoscit",
           "lemma": "cognosco",
           "requiredFrom": "UD5",
           "generalFrom": "UD5",
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "conocer"
         }
       ]
     },
@@ -1756,13 +1790,11 @@
       "course": "latin1",
       "unit": 1,
       "difficulty": "A",
-      "text": "Nautæ terram nondum vident; cælum autem obscurum est.",
+      "text": "Nautæ terram nondum vident; itaque deas invocant.",
       "tags": [
-        "Yuxtaposición",
         "Coordinación",
         "CD",
-        "Atributo",
-        "Presente de sum"
+        "Presente activo"
       ],
       "approved": false,
       "scope": "exam",
@@ -1793,35 +1825,30 @@
           "lemma": "video",
           "requiredFrom": "UD2",
           "generalFrom": "UD2",
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "ver"
         },
         {
-          "form": "caelum",
-          "lemma": "caelum",
-          "requiredFrom": "UD1",
-          "generalFrom": "UD1",
-          "status": "required"
-        },
-        {
-          "form": "autem",
-          "lemma": "autem",
+          "form": "itaque",
+          "lemma": "itaque",
           "requiredFrom": "UD5",
           "generalFrom": "UD5",
           "status": "grammatical"
         },
         {
-          "form": "obscurum",
-          "lemma": "obscurus",
-          "requiredFrom": null,
-          "generalFrom": null,
-          "status": "support-gloss"
-        },
-        {
-          "form": "est",
-          "lemma": "sum",
+          "form": "deas",
+          "lemma": "dea",
           "requiredFrom": "UD1",
           "generalFrom": "UD1",
           "status": "required"
+        },
+        {
+          "form": "invocant",
+          "lemma": "invoco",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "invocar"
         }
       ]
     },
@@ -1859,7 +1886,8 @@
           "lemma": "excito",
           "requiredFrom": null,
           "generalFrom": null,
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "despertar"
         },
         {
           "form": "debent",
@@ -1887,14 +1915,16 @@
           "lemma": "diu",
           "requiredFrom": "UD9–10",
           "generalFrom": "UD9–10",
-          "status": "grammatical"
+          "status": "support-gloss",
+          "glossEs": "durante mucho tiempo"
         },
         {
           "form": "dormiunt",
           "lemma": "dormio",
           "requiredFrom": "UD2",
           "generalFrom": "UD2",
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "dormir"
         }
       ]
     },
@@ -1967,7 +1997,8 @@
           "lemma": "placeo",
           "requiredFrom": null,
           "generalFrom": null,
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "agradar"
         }
       ]
     },
@@ -1976,7 +2007,7 @@
       "course": "latin1",
       "unit": 1,
       "difficulty": "A",
-      "text": "Populus Dianæ auxilium petit atque deæ templum ornat.",
+      "text": "Dianæ sagittas poeta describit; pueri autem poetæ verba legunt.",
       "tags": [
         "Genitivo",
         "CD",
@@ -1987,13 +2018,6 @@
       "scope": "exam",
       "lexicalReview": [
         {
-          "form": "populus",
-          "lemma": "populus",
-          "requiredFrom": "UD1",
-          "generalFrom": "UD1",
-          "status": "required"
-        },
-        {
           "form": "dianae",
           "lemma": "diana",
           "requiredFrom": "UD1",
@@ -2001,46 +2025,63 @@
           "status": "required"
         },
         {
-          "form": "auxilium",
-          "lemma": "auxilium",
+          "form": "sagittas",
+          "lemma": "sagitta",
           "requiredFrom": null,
           "generalFrom": null,
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "flecha"
         },
         {
-          "form": "petit",
-          "lemma": "peto",
-          "requiredFrom": "UD8",
-          "generalFrom": "UD8",
-          "status": "support-gloss"
+          "form": "poeta",
+          "lemma": "poeta",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
         },
         {
-          "form": "atque",
-          "lemma": "atque",
-          "requiredFrom": "UD6",
-          "generalFrom": "UD6",
+          "form": "describit",
+          "lemma": "describo",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "describir"
+        },
+        {
+          "form": "pueri",
+          "lemma": "puer",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "autem",
+          "lemma": "autem",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
           "status": "grammatical"
         },
         {
-          "form": "deae",
-          "lemma": "dea",
+          "form": "poetae",
+          "lemma": "poeta",
           "requiredFrom": "UD1",
           "generalFrom": "UD1",
           "status": "required"
         },
         {
-          "form": "templum",
-          "lemma": "templum",
+          "form": "verba",
+          "lemma": "verbum",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "support-gloss",
+          "glossEs": "palabra"
+        },
+        {
+          "form": "legunt",
+          "lemma": "lego",
           "requiredFrom": "UD1",
           "generalFrom": "UD1",
           "status": "required"
-        },
-        {
-          "form": "ornat",
-          "lemma": "orno",
-          "requiredFrom": null,
-          "generalFrom": null,
-          "status": "support-gloss"
         }
       ]
     },
@@ -2106,14 +2147,16 @@
           "lemma": "fabula",
           "requiredFrom": "UD9–10",
           "generalFrom": "UD9–10",
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "relato, fábula"
         },
         {
           "form": "narrat",
           "lemma": "narro",
           "requiredFrom": "UD5",
           "generalFrom": "UD5",
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "contar"
         }
       ]
     },
@@ -2144,14 +2187,16 @@
           "lemma": "barbarus",
           "requiredFrom": "UD2",
           "generalFrom": "UD2",
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "bárbaro"
         },
         {
           "form": "timent",
           "lemma": "timeo",
           "requiredFrom": "UD5",
           "generalFrom": "UD5",
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "temer"
         },
         {
           "form": "itaque",
@@ -2172,14 +2217,16 @@
           "lemma": "porta",
           "requiredFrom": null,
           "generalFrom": null,
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "puerta"
         },
         {
           "form": "claudunt",
           "lemma": "claudo",
           "requiredFrom": null,
           "generalFrom": null,
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "cerrar"
         }
       ]
     },
@@ -2297,21 +2344,24 @@
           "lemma": "fabula",
           "requiredFrom": "UD9–10",
           "generalFrom": "UD9–10",
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "relato, fábula"
         },
         {
           "form": "scribere",
           "lemma": "scribo",
           "requiredFrom": "UD3",
           "generalFrom": "UD3",
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "escribir"
         },
         {
           "form": "cupit",
           "lemma": "cupio",
           "requiredFrom": "UD11-12",
           "generalFrom": "UD11-12",
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "desear"
         },
         {
           "form": "sed",
@@ -2332,7 +2382,8 @@
           "lemma": "consilium",
           "requiredFrom": "UD5",
           "generalFrom": "UD5",
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "decisión, plan"
         },
         {
           "form": "capit",
@@ -2348,7 +2399,7 @@
       "course": "latin1",
       "unit": 1,
       "difficulty": "A",
-      "text": "Reginæ consilium populo placet; filius autem reginæ consilio non favet.",
+      "text": "Reginæ consilium populo placet, sed Marcus reginæ non credit.",
       "tags": [
         "Genitivo",
         "Dativo",
@@ -2370,7 +2421,8 @@
           "lemma": "consilium",
           "requiredFrom": "UD5",
           "generalFrom": "UD5",
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "decisión, plan"
         },
         {
           "form": "populo",
@@ -2384,21 +2436,22 @@
           "lemma": "placeo",
           "requiredFrom": null,
           "generalFrom": null,
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "agradar"
         },
         {
-          "form": "filius",
-          "lemma": "filius",
+          "form": "sed",
+          "lemma": "sed",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "grammatical"
+        },
+        {
+          "form": "marcus",
+          "lemma": "marcus",
           "requiredFrom": "UD1",
           "generalFrom": "UD1",
           "status": "required"
-        },
-        {
-          "form": "autem",
-          "lemma": "autem",
-          "requiredFrom": "UD5",
-          "generalFrom": "UD5",
-          "status": "grammatical"
         },
         {
           "form": "reginae",
@@ -2408,13 +2461,6 @@
           "status": "required"
         },
         {
-          "form": "consilio",
-          "lemma": "consilium",
-          "requiredFrom": "UD5",
-          "generalFrom": "UD5",
-          "status": "support-gloss"
-        },
-        {
           "form": "non",
           "lemma": "non",
           "requiredFrom": "UD2",
@@ -2422,11 +2468,12 @@
           "status": "grammatical"
         },
         {
-          "form": "favet",
-          "lemma": "faveo",
-          "requiredFrom": "UD5",
-          "generalFrom": "UD5",
-          "status": "support-gloss"
+          "form": "credit",
+          "lemma": "credo",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "creer, dar crédito a"
         }
       ]
     },
@@ -2472,7 +2519,8 @@
           "lemma": "ira",
           "requiredFrom": "UD5",
           "generalFrom": "UD5",
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "ira"
         },
         {
           "form": "neque",
@@ -2493,14 +2541,16 @@
           "lemma": "periculum",
           "requiredFrom": null,
           "generalFrom": null,
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "peligro"
         },
         {
           "form": "neglegere",
           "lemma": "neglego",
           "requiredFrom": null,
           "generalFrom": null,
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "descuidar"
         },
         {
           "form": "debent",
@@ -2546,7 +2596,8 @@
           "lemma": "servo",
           "requiredFrom": "UD5",
           "generalFrom": "UD5",
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "conservar"
         },
         {
           "form": "debemus",
@@ -2581,14 +2632,16 @@
           "lemma": "memoria",
           "requiredFrom": null,
           "generalFrom": null,
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "memoria, recuerdo"
         },
         {
           "form": "servant",
           "lemma": "servo",
           "requiredFrom": "UD5",
           "generalFrom": "UD5",
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "conservar"
         }
       ]
     },
@@ -2626,7 +2679,8 @@
           "lemma": "incola",
           "requiredFrom": null,
           "generalFrom": null,
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "habitante"
         },
         {
           "form": "monere",
@@ -2654,14 +2708,16 @@
           "lemma": "barbarus",
           "requiredFrom": "UD2",
           "generalFrom": "UD2",
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "bárbaro"
         },
         {
           "form": "appropinquant",
           "lemma": "appropinquo",
           "requiredFrom": "UD2",
           "generalFrom": "UD2",
-          "status": "support-gloss"
+          "status": "support-gloss",
+          "glossEs": "acercarse"
         }
       ]
     }
