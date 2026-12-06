@@ -1,4 +1,6 @@
-# Banco exclusivo de fichas de repaso — trabajo en curso
+# Banco exclusivo de fichas de repaso
+
+El estado actual figura en [Cierre e integración](#cierre-e-integración). Los apartados anteriores a ese cierre documentan las fases de elaboración.
 
 ## Objetivo
 
@@ -149,3 +151,23 @@ Registro `data/review/greek1-lexical-audit.json`: 4484 apariciones; 207 lemas co
 ## Entrega de los tres bancos
 
 1.280 candidatas: Latín 4.º 320, Latín I 400, Griego I 560. Los 800 registros de examen y los dos blobs latinos de repaso previos a esta fase se conservan idénticos. Cero colisiones según los controles estáticos conjuntos. Se han ejecutado controles equivalentes de estructura, cuotas, duplicidad y registro léxico con JavaScript; se amplía `scripts/test-review-sentence-drafts.cjs` y se añade `scripts/test-greek1-review-lexical-audit.cjs`. No se han ejecutado Node/CI ni pruebas de navegador en esta fase. Siguen pendientes la comprobación adicional de las oraciones del cuaderno de Latín I, cierre filológico contextual y etiquetas específicas de Griego I, glosas y enunciados ES/VA, e integración técnica y pruebas de los tres ámbitos. Todos los borradores conservan approved:false; no se han publicado.
+
+## Cierre e integración
+
+Se incorporan los tres corpus existentes a la selección de **Ficha de repaso**. Cada una de las 32 unidades conserva 40 oraciones, con 10 básicas, 20 medias y 10 avanzadas. Los tres archivos de examen conservan los mismos blobs que el commit de partida `6bfdd0b34fdd5193a3623dd1fc4c71ce4e4ca0b9`.
+
+- **Griego I.** Se precisaron las etiquetas de las 560 oraciones. En UD3 se sustituyeron dos genitivos regidos que anticipaban la UD4. Se desambiguó el interrogativo de UD8 con un destinatario en dativo y un verbo de segunda persona. En UD9 se corrigió `καλή ἐστιν`. El historial registra los textos y etiquetas por identificador. Se actualizaron formas, frecuencias y glosas en el registro léxico. [Smyth, §§ 182–183](https://grammars.alpheios.net/smyth/xhtml/body.1_div1.1_div2.7.html)
+- **Latín 4.º ESO y Latín I.** Se conservaron los textos y las etiquetas de los corpus ya auditados. Se releyeron los textos de las 18 unidades frente a la progresión registrada y se verificaron las cuotas y las colisiones entre los bancos. El cotejo íntegro con los ejemplos del cuaderno original de Latín I sigue pendiente de disponer de la copia.
+- **Sorteo y estado.** La ficha da prioridad a las unidades marcadas y admite gramática acumulativa hasta la más avanzada. Cada combinación de asignatura, modelo y tipo conserva sus filas, cantidad, dificultad, unidades propias, bloqueos y, en griego, el enunciado de la actividad. Los borradores antiguos sin tipo se recuperan como exámenes. Se puede editar en ambos sentidos y sustituir una fila sin regenerar las otras preguntas.
+- **Vocabulario y distribución.** Las glosas revisadas en castellano y valenciano se aplican al contexto de las oraciones de repaso y se pueden editar. Las correcciones del profesor tienen prioridad y se guardan en el borrador. Collatinus y Eulexis siguen disponibles para las consultas y la lematización de las formas pendientes. La web y la PWA cargan los mismos corpus, incorporados también en el HTML autónomo. El empaquetado distribuye las glosas de apoyo y deja fuera los registros editoriales de repaso.
+
+Para reproducir la distribución, ejecutar `node scripts/build-review-sentence-glosses.cjs --check` y `node scripts/build-offline.mjs`. Las pruebas de regresión cubren el agotamiento de un banco, la conservación de enunciados editados al cambiar de tipo, las ediciones del glosario, la recarga, los borradores antiguos y la pertenencia de las oraciones a su corpus en las exportaciones.
+
+Comprobaciones superadas en local
+
+- Cuatro pruebas específicas de corpus y auditorías, con 8.790 apariciones verificadas y cero colisiones según los controles de texto normalizado, reordenación, distancia de un token y cláusula repetida.
+- Lote de 91 comprobaciones sin navegador, siete pruebas Python, índice de lematización regenerado sin cambios y HTML autónomo reproducible.
+- Regresión de aislamiento en Chromium, tanto en el sitio como en `file://` con la red deshabilitada.
+- Word y PDF en Chromium y WebKit para examen y repaso en los tres cursos, tanto en el sitio como en el HTML autónomo. La PWA instalada también sorteó oraciones del banco de repaso sin conexión.
+- Consultas reales de Collatinus y Eulexis con los ejemplos del test complementario.
+- Matriz local de Chromium completada con 90 ejecuciones, incluidas las reejecuciones de los casos corregidos o que requerían la ruta local de Playwright. La batería de compatibilidad cubrió WebKit, perfiles móviles, exportación y persistencia.

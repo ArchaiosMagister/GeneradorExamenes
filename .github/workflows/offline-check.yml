@@ -29,6 +29,7 @@ jobs:
         run: |
           node scripts/build-lemma-index.mjs
           git diff --exit-code -- data/lemmas/teacher-forms.json
+          node scripts/build-review-sentence-glosses.cjs --check
           node scripts/build-offline.mjs
           git diff --exit-code -- offline.html
       - name: Empaquetar una sola vez el sitio que se probará

@@ -10,5 +10,5 @@ for(let i=0;i<rows.length;i++){const r=rows[i],a=audit.rows[i];assert.equal(r.id
  for(const [w,l,display,first,s] of a.items){assert(l&&display,r.id+' '+w);assert(['required','gloss','grammatical'].includes(s));if(s==='required')assert(first!==null&&first<=r.unit);if(s==='gloss')assert(gl.get(l),r.id+' '+l);n++;}
 }
 assert.equal(n,audit.checks.totalOccurrences);assert.equal(audit.unresolved.length,0);assert(audit.glossary.every(x=>x.glossEs));assert.equal(audit.missingMeanings.length,0);
-for(let u=1;u<=14;u++){const lot=rows.filter(x=>x.unit===u);for(const [d,c] of Object.entries({B:10,M:20,A:10}))assert.equal(lot.filter(x=>x.difficulty===d).length,c);assert(lot.every(x=>x.scope==='review'&&x.approved===false));lot.forEach((x,i)=>assert.equal(x.id,'review-greek1-'+u+'.'+String(i+1).padStart(2,'0')));}
+for(let u=1;u<=14;u++){const lot=rows.filter(x=>x.unit===u);for(const [d,c] of Object.entries({B:10,M:20,A:10}))assert.equal(lot.filter(x=>x.difficulty===d).length,c);assert(lot.every(x=>x.scope==='review'&&x.approved===true));lot.forEach((x,i)=>assert.equal(x.id,'review-greek1-'+u+'.'+String(i+1).padStart(2,'0')));}
 console.log('Griego I: 560 oraciones, '+n+' apariciones y glosas registradas.');

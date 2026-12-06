@@ -6,7 +6,7 @@
 const browserTimings=[
  ['test-academic-evidence-browser.cjs',5],
  ['test-auditoria-ui.cjs',4],
- ['test-approved-sentence-exports.cjs',36],
+ ['test-approved-sentence-exports.cjs',72],
  ['test-approved-sentence-glossary.cjs',8],
  ['test-approved-sentence-isolation.cjs',13],
  ['test-bidirectional-editors.cjs',83],
@@ -76,6 +76,7 @@ const browserTimings=[
  ['test-question-visual-layout.cjs',7],
  ['test-regeneration-audit.cjs',16],
  ['test-real-exam-audit.cjs',128],
+ ['test-review-sentence-scopes.cjs',16],
  ['test-sentence-points-and-drafts.cjs',15],
  ['test-single-word-regeneration.cjs',38],
  ['test-sintagmas-aprobados-169.cjs',7],

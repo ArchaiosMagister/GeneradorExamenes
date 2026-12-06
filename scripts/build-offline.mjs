@@ -90,17 +90,22 @@ export async function renderOffline(root=projectRoot){
  const erroresFon=[...erroresBancoFonetico(phonetics),...erroresProgramacionFonetica(lat1Phonetics)];
  if(erroresFon.length)throw new Error('Criterios docentes fonéticos: '+erroresFon.slice(0,12).join('; '));
  const sentenceAssets={};
- for(const [course,count] of [['latin4',200],['latin1',250],['greek1',350]]){
-  const path='data/'+course+'-sentences.json';
+ for(const [course,scope,count] of [
+  ['latin4','exam',200],['latin1','exam',250],['greek1','exam',350],
+  ['latin4','review',320],['latin1','review',400],['greek1','review',560]
+ ]){
+  const path=scope==='review'?'data/review/'+course+'-sentences-draft.json':'data/'+course+'-sentences.json';
   const bank=JSON.parse(await readFile(resolve(root,path),'utf8'));
   if(!Array.isArray(bank)||bank.length!==count||new Set(bank.map(row=>row.id)).size!==count||
-   !bank.every(row=>row.course===course&&row.approved===true&&typeof row.text==='string'&&row.text.trim()&&
+   !bank.every(row=>row.course===course&&row.approved===true&&(scope==='review'?row.scope==='review':row.scope==null||row.scope==='exam')&&typeof row.text==='string'&&row.text.trim()&&
     Number.isInteger(row.unit)&&row.unit>=1&&row.unit<=(course==='greek1'?14:course==='latin1'?10:8)&&
     ['B','M','A'].includes(row.difficulty)&&Array.isArray(row.tags)&&row.tags.length&&row.tags.every(tag=>typeof tag==='string'&&tag.trim())))
    throw new Error('Banco de oraciones docente incompleto: '+path);
   sentenceAssets[path]=bank;
  }
- const assets={...sentenceAssets,'data/unimorph/lat-v.json':latin,'data/lemmas/teacher-forms.json':lemmatizer,...lexicalAssets,[syllabusPath]:syllabus,[latin4ProgressPath]:latin4Progress,[lat1PhoneticsPath]:lat1Phonetics,'data/fonetica/banco_examenes.json':phonetics};
+ const reviewGlossPath='data/review/sentence-glosses.json';
+ const reviewGlosses=JSON.parse(await readFile(resolve(root,reviewGlossPath),'utf8'));
+ const assets={...sentenceAssets,[reviewGlossPath]:reviewGlosses,'data/unimorph/lat-v.json':latin,'data/lemmas/teacher-forms.json':lemmatizer,...lexicalAssets,[syllabusPath]:syllabus,[latin4ProgressPath]:latin4Progress,[lat1PhoneticsPath]:lat1Phonetics,'data/fonetica/banco_examenes.json':phonetics};
  // Evita cerrar prematuramente el elemento HTML script inerte.
  const json=JSON.stringify(assets).replace(/</g,'\\u003c');
  const marker='<script>';

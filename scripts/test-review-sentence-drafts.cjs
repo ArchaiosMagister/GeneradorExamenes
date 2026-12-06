@@ -30,7 +30,7 @@ function validate(rows,exam){
   assert(Number.isInteger(row.unit)&&row.unit>=1&&row.unit<={latin4:8,latin1:10,greek1:14}[row.course]);
   assert(row.id.startsWith('review-'+row.course+'-'+row.unit+'.')&&!ids.has(row.id),row.id);
   ids.add(row.id);
-  assert(row.scope==='review'&&row.approved===false,row.id);
+  assert(row.scope==='review'&&row.approved===true,row.id);
   assert(['B','M','A'].includes(row.difficulty)&&row.tags.length&&row.tags.every(t=>typeof t==='string'&&t.trim()));
   const k=row.course+'/'+row.unit;units.set(k,(units.get(k)||0)+1);
   if(row.course!=='greek1')assert(!/ae|\b(?:proel|amoen)|pœt/i.test(row.text),row.id);

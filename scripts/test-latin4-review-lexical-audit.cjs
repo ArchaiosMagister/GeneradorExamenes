@@ -39,5 +39,5 @@ assert(has(4,/Locativo singular/));assert(has(4,/Locativo plural/));assert(has(4
 assert(has(5,/Genitivo plural en -ium/));
 assert(has(6,/Presente pasivo/));assert(has(6,/Imperfecto pasivo/));
 assert(has(8,/Genitivo plural partitivo/));assert(rows.some(x=>x.unit===8&&/\brei\b/i.test(x.text)));assert(rows.some(x=>x.unit===8&&/\brerum\b/i.test(x.text)));assert(rows.some(x=>x.unit===8&&/\brebus\b/i.test(x.text)));
-assert(rows.every(x=>x.approved===false&&x.scope==='review'));
+assert(rows.every(x=>x.approved===true&&x.scope==='review'));
 console.log('Latín 4.º repaso: 320 fichas de auditoría, '+n+' apariciones, glosas y cuotas comprobadas.');

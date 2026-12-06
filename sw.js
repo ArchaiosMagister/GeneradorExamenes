@@ -10,6 +10,8 @@ const CORE_FILES=[
  './icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png',
  './icons/apple-touch-icon-180.png','./icons/favicon-48.png',
  './data/latin4-sentences.json','./data/latin1-sentences.json','./data/greek1-sentences.json','./data/unimorph/lat-v.json','./data/lemmas/teacher-forms.json',
+ './data/review/latin4-sentences-draft.json','./data/review/latin1-sentences-draft.json','./data/review/greek1-sentences-draft.json',
+ './data/review/sentence-glosses.json',
  './data/latinismos-docente.json','./data/prefijos-docente.json','./data/modificacion-preverbial-docente.json',
  './data/modificacion-preverbial-unidades-lat1.json','./data/lat4-progresion-lexico.json',
  './data/fonetica/banco_examenes.json','./data/fonetica/lat1-programacion.json'
