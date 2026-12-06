@@ -37,7 +37,7 @@ jobs:
           node scripts/test-regeneration-fail-closed.cjs
       - name: Instalar Playwright
         run: npm install --no-save --ignore-scripts playwright@1.56.1
-      - name: Regresiones de bloqueo, tablas nominales, cantidades y restauración griega
+      - name: Regresiones de bloqueo, sorteo general, alternativas griegas y ergonomía táctil
         run: |
           status=0
           node scripts/test-phase-four-locks.cjs || status=1
