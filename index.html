@@ -2908,7 +2908,13 @@ function analyzeExamVocabulary(text,course,bank,phraseChoices=[]){
   return {...row,lemma:chosen.lemma,entry:chosen.entry,meaning:chosen.meaning||'',
    meaning_va:chosen.meaning_va||'',status:'manual'};
  });
- return engine.entries([...recovered,...joined]);
+ // entries() deduplica por lema, enunciado y significado castellano.
+ // Si solo se ha editado el valenciano, una aparición automática anterior
+ // podría ocultar la decisión del docente. Priorizar antes de deduplicar,
+ // sin alterar las identidades contextuales ni los bancos compartidos.
+ const rows=[...recovered,...joined];
+ rows.sort((a,b)=>Number(b.teacherEdited===true)-Number(a.teacherEdited===true));
+ return engine.entries(rows);
 }
 // El glosario reconoce el vocabulario latino de AMBOS cursos sin convertir
 // una ficha de otro curso en vocabulario exigible ni modificar su unidad.
