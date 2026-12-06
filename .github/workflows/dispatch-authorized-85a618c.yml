@@ -1,0 +1,24 @@
+name: Activar publicación autorizada 85a618c (temporal)
+on:
+  push:
+    branches: [ops/publicar-85a618c]
+    paths: [.github/workflows/dispatch-authorized-85a618c.yml]
+permissions:
+  actions: write
+  contents: read
+jobs:
+  dispatch:
+    if: github.ref == 'refs/heads/ops/publicar-85a618c'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Confirmar SHA autorizado y CI satisfactoria; ejecutar publicación existente
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMIT: '85a618c9fc0db012d64d5a9b28ecba5235831b25'
+          CI_RUN: '47674367594'
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$COMMIT"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$CI_RUN" | jq -e --arg sha "$COMMIT" --arg repo "$GITHUB_REPOSITORY" 'select(.path == ".github/workflows/offline-check.yml" and .head_branch == "main" and .head_sha == $sha and .head_repository.full_name == $repo and .status == "completed" and .conclusion == "success") | .id'
+          gh api --method POST "repos/$GITHUB_REPOSITORY/actions/workflows/publish-online.yml/dispatches" -f ref=main -f "inputs[commit]=$COMMIT" -f "inputs[ci_run]=$CI_RUN"
