@@ -43,3 +43,34 @@ Revisión inicial: se revisó manualmente el reparto curricular, se eliminaron c
 Comprobación reproducible: IDs, ámbito, estado no aprobado, 40 por unidad, reparto B/M/A, ligaduras, colisiones normalizadas y cláusulas repetidas. La comprobación estática realizada sobre el corpus completo no detectó coincidencias con los 450 textos de los bancos latinos de examen ni con las 40 candidatas de Latín I. Los 350 textos griegos pertenecen a otra lengua y sus IDs también se cotejan. Un control complementario de frases de cinco o más palabras con dos ediciones de token y casi todos los vocablos compartidos tampoco detectó candidatos frente a los exámenes latinos.
 
 Pendiente: segunda revisión filológica individual con el cuaderno y el vocabulario exigible (el cotejo estático no demuestra ausencia de toda proximidad semántica ni acredita por sí solo todos los paradigmas); después, habilitar el banco e integrar los estados independientes del selector, glosario, PWA y exportaciones. No se ha ejecutado CI de navegador para esta fase de datos.
+
+## Auditoría editorial del corpus completo de Latín 4.º ESO · 6-12-2026
+
+**320/320 oraciones revisadas** frente a los contenidos del cuaderno docente y las listas exigibles del repositorio. Se mantienen los 40 registros por unidad y las dificultades 10 B / 20 M / 10 A. Frente al primer borrador completo, 108 entradas han cambiado (texto: 104; solo etiquetas: 4). Historial de sustituciones y motivos: `data/review/latin4-audit-changes.json`.
+
+El cuaderno confirma infinitivo en UD2, vocativo e imperativo en UD3 y locativo en UD4. Se han completado esos contenidos, el genitivo de neutros en -i de UD5, la cobertura de personas en pasiva de UD6, la anterioridad temporal de UD7 y la flexión de res, rei y los genitivos pronominales de UD8. Se reserva el vocativo como contenido específico de UD3, aunque el cuaderno y el banco de exámenes contienen ejemplos previos; no se ha tocado el banco de exámenes. Se conservan en UD1 las formas verbales dadas, conforme a los ejercicios del cuaderno.
+
+### Cotejo léxico
+
+Registro interno `data/review/latin4-lexical-audit.json`, vinculado al blob exacto del corpus y de las fuentes. 1736 apariciones de palabras, 810 formas normalizadas distintas, 242 lemas que necesitan glosa en al menos una UD; cada uno tiene propuesta de significado en castellano. 0 apariciones sin asignación editorial; esto no equivale a una certificación automatizada por un analizador independiente. Se identificaron 1252 apariciones con coincidencia lema-forma en el índice docente y 484 sin coincidencia exacta en los índices consultados (resueltas mediante lectura editorial). No se promueven esas lecturas al banco general. Las preposiciones, conectores y pronombres se cuentan por separado; la glosa pendiente de traducción al valenciano no se publica.
+
+| UD | Exigibles | Necesitan glosa | Elementos gramaticales | Pronombres |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 121 | 51 | 16 | 0 |
+| 2 | 137 | 34 | 17 | 0 |
+| 3 | 92 | 102 | 50 | 0 |
+| 4 | 101 | 88 | 39 | 0 |
+| 5 | 78 | 107 | 37 | 0 |
+| 6 | 86 | 80 | 46 | 0 |
+| 7 | 123 | 74 | 34 | 0 |
+| 8 | 106 | 69 | 27 | 21 |
+
+Se ha reducido la carga léxica de UD1–2: 132 → 51 y 111 → 34 apariciones no exigibles en la clasificación léxica aplicada. El resto del vocabulario no exigible se conserva como apoyo, con glosa; no anticipa por sí mismo un fenómeno gramatical.
+
+### Separación y pruebas
+
+Cotejo de las 320 oraciones contra los 450 textos latinos de examen, las 40 candidatas de Latín I, los demás registros de repaso de 4.º y 122 ejemplos textuales identificados en el cuaderno (incluyendo continuaciones recuperables): 0 colisiones conforme a los cuatro controles. No se afirma que la extracción de ejercicios abarque todo el texto de las 89 páginas o elementos no recuperables. No se han modificado los bancos de examen.
+
+El script `node scripts/test-latin4-review-lexical-audit.cjs` protege la vinculación exacta del informe, la cobertura de apariciones y las glosas, las cuotas y las principales incorporaciones curriculares. Las comprobaciones equivalentes se han hecho sobre los datos mediante ejecución de JavaScript en esta auditoría. El script se incorpora para futuras ejecuciones locales/CI; todavía no se ha ejecutado el proceso de navegador ni validado la exportación de las fichas.
+
+**Estado:** auditoría editorial terminada, corpus todavía no seleccionable. Pendiente integración de ámbitos, glosas en ES/VA y pruebas de la interfaz, Word/PDF, glosario y modo autónomo; no se publica esta rama.
