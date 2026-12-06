@@ -8,9 +8,11 @@ const {pathToFileURL}=require('node:url');
 const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
 
 const kinds=['nouns','adjectives','verbs','pronouns'];
-const files=['index.html','offline.html'];
-const languages=['es','va'];
-const models=['morphology','complete'];
+const {greekQuotaConfigurations}=require('./chromium-plan.cjs');
+const args=process.argv.slice(2);
+const match=args.length===1?/^--matrix-part=([1-4])$/.exec(args[0]):null;
+if(args.length&&!match)throw Error('Uso: test-greek-all-unit-form-quotas.cjs [--matrix-part=1..4]');
+const configurations=greekQuotaConfigurations(match?Number(match[1]):undefined);
 async function setConfig(page,lang,model){
  await page.evaluate(({lang,model})=>{
   function change(id,value){
@@ -102,7 +104,7 @@ async function checkUnit(page,unit,model){
 (async()=>{
  const browser=await chromium.launch({headless:true});
  try{
-  for(const file of files)for(const lang of languages)for(const model of models){
+  for(const {file,lang,model} of configurations){
    const context=await browser.newContext({viewport:{width:1380,height:900}});
    const page=await context.newPage(),errors=[];
    page.on('pageerror',error=>errors.push(String(error)));
@@ -114,6 +116,6 @@ async function checkUnit(page,unit,model){
    console.log('GREEK_QUOTA_MATRIX '+JSON.stringify({file,lang,model,report}));
    await context.close();
   }
-  console.log('PASS: 14 UDs x 4 categorías x 4 incrementos y mezcla; ES/VA, web/autónoma, morfología/completo.');
+  console.log('PASS: 14 UDs x 4 categorías x 4 incrementos y mezcla; '+configurations.length+' configuraciones'+(match?' (parte '+match[1]+'/4)':' (matriz completa)')+'.');
  }finally{await browser.close()}
 })().catch(error=>{console.error(error);process.exitCode=1});

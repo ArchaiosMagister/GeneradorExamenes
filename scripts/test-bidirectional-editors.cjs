@@ -338,6 +338,170 @@ async function checkFile(browser,filename){
  await sentence.fill('Puer amat.');
  assert((await page.locator('#newSentences').inputValue()).startsWith('Puer amat.'),
   filename+': oraciones no sincronizadas');
+ // Fase 1: conservar las ediciones al alternar preguntas y restaurar borradores.
+ for(const [course,model,unit] of [['latin1','tablas','UD7'],['latin1','morf','UD7'],['latin4','tablas','UD7'],['greek1','morphology','UD7'],['greek1','complete','UD7']]){
+  await configure(page,course,model,unit);
+  const formToggle=page.locator('#examQuestionMenus [data-question="forms"] > summary input');
+  if(!await formToggle.isChecked())await formToggle.check();
+  const word=page.locator('#paper [data-exam-editor-key*="/forms:"]').first();
+  assert(await word.count(),course+'/'+model+': falta enlace estable de análisis');
+  const marker=course==='greek1'?'ἄλλο_δοκιμή':'ædificāre_fase1';
+  const key=await word.getAttribute('data-exam-editor-key');
+  const field=page.locator('#examQuestionMenus input[data-exam-editor-key="'+key+'"]');
+  await page.locator('#examQuestionMenus [data-question="forms"]').evaluate(node=>node.open=true);
+  await field.fill(marker);
+  const scoreKey=await page.evaluate(()=>{
+   window.ExaminaScoring.sync();
+   const row=window.ExaminaScoring.rows().find(x=>x.key.endsWith('/forms'));
+   if(!row)return null;
+   const control=[...document.querySelectorAll('input[data-scoring-key]')].find(x=>x.dataset.scoringKey===row.key&&!x.disabled);
+   if(!control)return null;
+   control.value='1,75';control.dispatchEvent(new Event('input',{bubbles:true}));
+   return row.key;
+  });
+  await word.evaluate(node=>window.examinaPhase1PreservedNode=node);
+  const toggle=page.locator('#examQuestionMenus [data-question="verb"] > summary input');
+  const was=await toggle.isChecked();
+  await toggle.setChecked(!was);
+  assert.equal(await word.textContent(),marker,course+'/'+model+': activar/desactivar verbo alteró análisis');
+  assert(await word.evaluate(node=>node===window.examinaPhase1PreservedNode),course+'/'+model+': sustituyó un nodo ajeno a la activación');
+  await toggle.setChecked(was);
+  assert.equal(await word.textContent(),marker,course+'/'+model+': reactivar verbo alteró análisis');
+  await formToggle.uncheck();
+  assert.equal(await word.count(),0,course+'/'+model+': análisis no omitido');
+  await formToggle.check();
+  assert.equal(await word.textContent(),marker,course+'/'+model+': no recuperó edición del apartado omitido');
+  assert.equal(await field.inputValue(),marker,course+'/'+model+': campo no rehidratado');
+  await formToggle.uncheck();
+  // Cambiar la cantidad mediante el control real de otra pregunta.
+  await page.locator('#examQuestionMenus [data-question="verb"] input[type="number"]').first().evaluate(input=>{
+   const value=Number(input.value);
+   input.value=String(value===1?2:1);input.dispatchEvent(new Event('change',{bubbles:true}));
+  });
+  assert.equal(await word.count(),0,course+'/'+model+': la pregunta omitida apareció al cambiar otra cantidad');
+  await page.evaluate(()=>{$('lang').value=$('lang').value==='va'?'es':'va';$('lang').dispatchEvent(new Event('change',{bubbles:true}))});
+  assert.equal(await word.count(),0,course+'/'+model+': el idioma reactivó una pregunta omitida');
+  const saved=await page.evaluate(()=>window.ExaminaUnifiedCurrentExam());
+  if(scoreKey)assert.equal(saved.scores[scoreKey],175,course+'/'+model+': puntos de apartado omitido');
+  assert(saved.questionActivation.omitted.some(([name])=>name.endsWith(':forms')));
+  await formToggle.check();
+  await page.evaluate(d=>window.ExaminaUnifiedRestoreDraft(d),saved);
+  assert.equal(await formToggle.isChecked(),false,course+'/'+model+': borrador no recuperó inclusión');
+  await formToggle.check();
+  assert.equal(await word.textContent(),marker,course+'/'+model+': borrador no recuperó apartado omitido');
+  const live=await word.evaluate(node=>{window.examinaPhase1LocaleNode=node;return node.textContent});
+  const languageBefore=await page.locator('#lang').inputValue();
+  await page.evaluate(()=>{$('lang').value=$('lang').value==='va'?'es':'va';$('lang').dispatchEvent(new Event('change',{bubbles:true}))});
+  assert.equal(await word.textContent(),live,course+'/'+model+': cambio de idioma alteró la forma editada');
+  assert(await word.evaluate(node=>node===window.examinaPhase1LocaleNode),course+'/'+model+': idioma sustituyó un nodo académico');
+  assert.equal(await field.inputValue(),live,course+'/'+model+': idioma desincronizó el campo');
+  if(scoreKey)assert.equal(await page.evaluate(key=>window.ExaminaScoring.snapshot()[key],scoreKey),175,course+'/'+model+': idioma alteró puntuación');
+  const lang=languageBefore==='va'?'es':'va';
+  const heading=await page.evaluate(()=>{
+   const word=$('paper').querySelector('[data-exam-editor-key*="/forms:"]');
+   const option=word?.closest('.greek-choice-option');
+   if(option)return option.querySelector('.greek-choice-subquestion')?.textContent||'';
+   return $('paper').querySelector('.exam-question[data-exam-kind="forms"],.exam-question[data-morph-kind="forms"],.exam-question[data-greek-kind="forms"]')?.textContent||'';
+  });
+  assert.match(heading,lang==='va'?/anàlisi|analitza|analitzar/i:/análisis|analiza|analizar/i,course+'/'+model+': enunciado no localizado');
+  await page.evaluate(()=>{$('lang').value='es';$('lang').dispatchEvent(new Event('change',{bubbles:true}))});
+ }
+ // Fase 1: los cambios de metadatos nunca regeneran el contenido.
+ await configure(page,'latin1','morf','UD7');
+ const headerCheck=await page.evaluate(()=>{
+  const word=$('paper').querySelector('[data-analysis-slot] > i');
+  word.textContent='ædificāre_fase1';word.dispatchEvent(new Event('input',{bubbles:true}));
+  $('name').value='Examen personalizado';$('name').dispatchEvent(new Event('input',{bubbles:true}));
+  $('seed').value='B';$('seed').dispatchEvent(new Event('input',{bubbles:true}));
+  const header=$('paper').querySelector('.exam-header-line:first-child');
+  const seed=header.firstElementChild.textContent.endsWith(' · B');
+  $('term').value='3';$('term').dispatchEvent(new Event('change',{bubbles:true}));
+  const term=header.lastElementChild.textContent===trimesterHeading();
+  const stable=word.isConnected&&word.textContent==='ædificāre_fase1';
+  const offered=$('morphOffer');offered.value=String(Number(offered.value)===3?4:3);
+  offered.dispatchEvent(new Event('change',{bubbles:true}));
+  const afterOffer=word.isConnected&&word.textContent==='ædificāre_fase1';
+  $('sheetType').value='review';$('sheetType').dispatchEvent(new Event('change',{bubbles:true}));
+  const afterReview=word.isConnected&&word.textContent==='ædificāre_fase1'&&
+   header.firstElementChild.textContent.startsWith('Examen personalizado');
+  const draft=window.ExaminaUnifiedCurrentExam();
+  $('seed').value='A';$('term').value='1';
+  window.ExaminaUnifiedRestoreDraft(draft);
+  const restored=$('seed').value==='B'&&$('term').value==='3';
+  $('sheetType').value='exam';$('sheetType').dispatchEvent(new Event('change',{bubbles:true}));
+  return {seed,term,stable,afterOffer,afterReview,restored};
+ });
+ assert(Object.values(headerCheck).every(Boolean),filename+': metadatos/configuración '+JSON.stringify(headerCheck));
+
+ // El filtro de un subapartado de léxico no debe reconstruir los demás.
+ await configure(page,'latin1','tablas','UD9–10');
+ const lexFilter=await page.evaluate(()=>{
+  const word=$('paper').querySelector('[data-analysis-slot] > i');
+  const other=$('paper').querySelector('[data-lex-slot="preverbs:0"] i');
+  if(!word||!other||!$('lex-parity'))return false;
+  word.textContent='servōrum_fase1';word.dispatchEvent(new Event('input',{bubbles:true}));
+  other.textContent='amō_fase1';other.dispatchEvent(new Event('input',{bubbles:true}));
+  const selector=$('lex-parity');selector.value=selector.value==='odd'?'even':'odd';
+  selector.dispatchEvent(new Event('change',{bubbles:true}));
+  return word.isConnected&&other.isConnected&&word.textContent==='servōrum_fase1'&&other.textContent==='amō_fase1'&&
+   !!$('paper').querySelector('[data-lex-kind="latinisms"]');
+ });
+ assert(lexFilter,filename+': un filtro de latinismos alteró otro ejercicio');
+
+ // Añadir y quitar una forma conserva los términos ya editados, incluso
+ // dentro de la propia alternativa griega.
+ await configure(page,'greek1','complete','UD7');
+ const greekChange=await page.evaluate(()=>{
+  const word=$('paper').querySelector('[data-greek-form-surface]');
+  const other=$('paper').querySelector('.greek-choice-option[data-greek-option="declension"] table');
+  if(!word||!other)return false;
+  word.textContent='ἄλλο_δοκιμή';word.dispatchEvent(new Event('input',{bubbles:true}));
+  const candidate=greekChoicePool('forms').find(item=>!greekExamState.ids.forms.includes(item.id));
+  if(!candidate)return false;
+  greekAddChoice('forms',candidate.id);
+  const added=word.isConnected&&other.isConnected&&word.textContent==='ἄλλο_δοκιμή'&&greekExamState.ids.forms.includes(candidate.id);
+  greekRemoveChoice('forms',candidate.id);
+  return added&&word.isConnected&&other.isConnected&&word.textContent==='ἄλλο_δοκιμή'&&!greekExamState.ids.forms.includes(candidate.id);
+ });
+ assert(greekChange,filename+': añadir/quitar forma griega alteró otra edición');
+
+ await configure(page,'latin1','mixto','UD6');
+ await page.locator('#group-sentences').evaluate(el=>el.open=true);
+ await page.locator('#newSentences').fill('Puer amat.');
+
+ // Glosario real: resolver formas del banco y textos introducidos manualmente.
+ await page.evaluate(()=>{
+  $('autoGloss').checked=true;$('glossHideRequired').checked=false;
+  sentenceSelection().mode='manual';
+  $('newSentences').value='Dux urbem petiverat.\\nPoeta de periculis narrat.'.replace(/\\n/g,'\n');
+  $('newSentences').dispatchEvent(new Event('input',{bubbles:true}));
+  refreshSentenceGlossary();
+ });
+ await page.waitForFunction(()=>['pericul','pet'].every(stem=>
+  [...document.querySelectorAll('#examSentenceGlossary .gloss-item')].some(node=>node.textContent.toLowerCase().includes(stem))));
+ const examples=await page.evaluate(()=>[...document.querySelectorAll('#examSentenceGlossary .gloss-item')].map(node=>node.textContent).join(' '));
+ assert.match(examples,/pericul[\s\S]*?peligro/i);
+ assert.match(examples,/peto[\s\S]*?pedir/i);
+ // Un fallo transitorio no debe convertir una palabra desconocida en una
+ // consulta ya completada. Simulación de transporte; no depende de la red.
+ await page.evaluate(()=>{
+  window.__glossReaderCalls=0;
+  window.queryExamReader=async (_reader,jobs)=>{
+   window.__glossReaderCalls++;
+   if(window.__glossReaderCalls===1)throw Error('Fallo temporal de prueba');
+   return jobs.map(job=>job.words[job.index].toLowerCase()==='margaritae'?
+    {readings:[{lemme:'margarita'}],winner:{lemme:'margarita',citation:'margarita, –æ',lang:'es',trad:'perla'}}:{readings:[]});
+  };
+  $('newSentences').value='Margaritae.';
+  $('newSentences').dispatchEvent(new Event('input',{bubbles:true}));
+  // Simular el texto de un sorteo para probar el reintento sin tocar el banco.
+  // La consulta de red de oraciones manuales sigue siendo explícita.
+  sentenceSelection().mode='automatic';
+  refreshSentenceGlossary();
+ });
+ await page.waitForFunction(()=>window.__glossReaderCalls>=2&&
+  [...document.querySelectorAll('#examSentenceGlossary .gloss-item')].some(node=>/margarita.*perla/i.test(node.textContent)),{},{timeout:20000});
+ await page.locator('#newSentences').fill('Puer amat.');
  // Word debe reflejar lo que está en la vista después de la edición.
  const pending=page.waitForEvent('download');
  await page.evaluate(()=>exportWord(false));

@@ -105,7 +105,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
 
   const forms=await page.evaluate(()=>{
    const inExam=()=>[...document.querySelectorAll('#paper [data-analysis-slot] > i:first-child')].map(x=>x.textContent);
-   const inEditor=()=>[...document.querySelectorAll('[data-editor-for="forms"] .exam-word-editor input')].map(x=>x.value);
+   const inEditor=()=>[...document.querySelectorAll('[data-editor-for="forms"] .exam-word-editor input[type="text"][data-exam-editor-key]')].map(x=>x.value);
    const before=inExam(),editorBefore=inEditor(),index=2;
    document.querySelectorAll('[data-editor-for="forms"] .exam-regenerate-word')[index].click();
    return {before,editorBefore,index,after:inExam(),editorAfter:inEditor()};

@@ -13,15 +13,15 @@ for(const filename of ['index.html','offline.html']){
   const previous=[{id:'original'}],other=[{id:'otra pregunta'}],previousThird=[{id:'tercera'}];
   const cache=new Map([[kind,previous],['other',other],['latin-third-declension',previousThird]]);
   const calls={global:0,isolated:0,greek:0};
-  const field={value:'sintagma editado'};
+  const field={value:'sintagma editado',dataset:{examSyntagmEmpty:'1',examSyntagmScope:'contexto original'}};
   const sandbox={
-   examQuestionEnabled:()=>enabled,latin4NominalKinds:[],
+   examQuestionEnabled:()=>enabled,latin4NominalKinds:[],rerollUnlockedExamItems:()=>null,
    currentCourse:()=>course,$:id=>id==='model'?{value:model}:field,
    examCacheSignature:k=>k,examSelectionCache:cache,latinThirdDeclensionAvailable:()=>third,
    greekExamState:greekState,greekRegenerate:()=>{calls.greek++;return success},
    generate:()=>{calls.global++},
    renderOnlyRegeneratedLatinQuestion:()=>{calls.isolated++;return success},
-   renderOnlyRegeneratedMorphQuestion:()=>{calls.isolated++;return success},
+   renderOnlyRegeneratedMorphQuestion:()=>{calls.isolated++;if(kind==='decl')field.dataset.examSyntagmScope='contexto temporal';return success},
   };
   vm.createContext(sandbox);
   vm.runInContext(source+';regenerateExamQuestionCore('+JSON.stringify(kind)+')',sandbox);
@@ -30,6 +30,7 @@ for(const filename of ['index.html','offline.html']){
   if(!success)assert.equal(cache.get(kind),previous,filename+': se perdió el sorteo previo');
   if(third&&!success)assert.equal(cache.get('latin-third-declension'),previousThird);
   assert.equal(field.value,'sintagma editado');
+  assert.deepEqual(field.dataset,{examSyntagmEmpty:'1',examSyntagmScope:'contexto original'});
   return calls;
  }
  assert.equal(scenario({kind:'obsoleta',enabled:false}).isolated,0);

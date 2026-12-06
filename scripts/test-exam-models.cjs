@@ -8,7 +8,8 @@ function part(start,end){
  assert(a>=0&&b>a,'Fragmento no encontrado: '+start);
  return html.slice(a,b);
 }
-const morphologyHelpers=part('function examFormEnunciationMarkup(','function syncManualMorphEnunciation(')+
+const morphologyHelpers=part('function morphSyntagmScope(){','function syncMorphSyntagmTextarea(){')+
+ part('function examFormEnunciationMarkup(','function syncManualMorphEnunciation(')+
  part('/* Editable syntagm slots;','function generateLatinMorphologyReference(){');
 const latinCode=part('const latinPronounRows=','let culture=')+morphologyHelpers+
  part('function generateLatinMorphologyReference(){','/* El título refleja las unidades').replace('function generateLatinMorphologyReference(', 'function generateLatinMorphologyReference(')+
@@ -36,7 +37,7 @@ function latinSuite(){
  const scope={course:'latin1',units:['UD3']};
  const sandbox={
   withInternalAnswers:operation=>operation(),publicExamHtml:()=>state.paper.innerHTML,
-  $:id=>state[id]||(state[id]={value:'',checked:true}),
+  $:id=>state[id]||(state[id]={value:'',checked:true,dataset:{}}),
   currentCourse:()=>scope.course,selectedUnits:()=>scope.units,
   sample:(a,n)=>a.slice(0,n),countFor:id=>Number(state['count-'+id]?.value)||5,
   window:{},document:{getElementById:()=>null},tr:x=>x,esc:x=>String(x),normLex:x=>String(x).toLowerCase(),
@@ -236,10 +237,10 @@ function greekSuite(){
  const scope={limit:7};
  const sandbox={
   withInternalAnswers:operation=>operation(),publicExamHtml:()=>state.paper.innerHTML,
-  $:id=>state[id]||(state[id]={checked:true,value:''}),
+  $:id=>state[id]||(state[id]={checked:true,value:'',dataset:{}}),
   sample:(a,n)=>a.slice(0,n),countFor:id=>Number(state['count-'+id]?.value)||5,
   sentenceList,sentenceGlossary,sentenceLines:()=>[],
-  currentCourse:()=> 'greek1',
+  currentCourse:()=> 'greek1',selectedUnits:()=>['UD'+scope.limit],
   greekVerifiedCorpus:rows,greekMorphologyEligible:(x,n)=>x.minUnit<=n,
   // En este test sintético no hay banco nominal ni diccionario de adjetivos.
   greekAvailableSyntagmAdjectives:()=>[],greekAvailableSyntagmModifiers:()=>[],

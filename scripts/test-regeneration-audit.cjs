@@ -175,6 +175,46 @@ async function run(page,filename){
     examRegenerationSlot(exercise(),kind,1)===second&&
     examSelectionCache.get(examCacheSignature(kind))?.[1]?.x.entry===expected[1];
   }
+  // Reproducir la colisión del sorteo aleatorio de forma determinista:
+  // dos fichas de sum tienen enunciados distintos, pero normLex los iguala.
+  select('latin1','tablas','UD7');
+  $('cumulative').checked=true;$('count-verb').value='2';
+  const verbPool=latin4ConjugationPool(selectedUnits());
+  const variants=verbPool.filter(item=>examKey(item.x.entry)==='sum');
+  const companion=verbPool.find(item=>examKey(item.x.entry)!=='sum');
+  if(variants.length<2||!companion||
+     new Set(variants.map(item=>normLex(latinVerbExamEnunciation(item.x.entry,selectedUnits(),item.p)))).size!==1)
+   throw Error('La regresión necesita las dos variantes documentadas de sum');
+  for(const variant of variants){
+   for(const evidence of ['visible','internal','legacy']){
+    $('count-verb').value='2';
+    const chosen=[variant,companion];
+    examSelectionCache.set(examCacheSignature('verb'),chosen);generate();
+    const sheet=exercise(),first=examRegenerationSlot(sheet,'verb',0);
+    if(first?.dataset.latinEntry!==variant.x.entry)throw Error('No se generó la variante exacta: '+variant.x.entry);
+    if(evidence!=='legacy')edit(first,'Enunciado revisado por el docente');
+    const beforeText=first.textContent;
+    const draft=JSON.parse(JSON.stringify(window.ExaminaUnifiedCurrentExam()));
+    // En borradores antiguos puede faltar la identidad de la tabla visible
+    // o de ambas tablas; el texto conserva entonces la puntuación original.
+    if(evidence!=='visible')draft.html=draft.html.replace(/ data-latin-entry="[^"]*"/g,'');
+    if(evidence!=='internal')draft.answerData=draft.answerData.replace(/ data-latin-entry="[^"]*"/g,'');
+    examSelectionCache.clear();
+    window.ExaminaUnifiedRestoreDraft(draft);
+    const restored=exercise(),restoredFirst=examRegenerationSlot(restored,'verb',0),
+     restoredSecond=examRegenerationSlot(restored,'verb',1);
+    const entries=examSelectionCache.get(examCacheSignature('verb'))?.map(item=>item.x.entry);
+    if(JSON.stringify(entries)!==JSON.stringify(chosen.map(item=>item.x.entry))||
+       restoredFirst?.textContent!==beforeText)
+     throw Error('Variante de sum mal restaurada ('+evidence+'): '+variant.x.entry+' → '+JSON.stringify(entries));
+    regenerateExamWord('verb',0);
+    if(exercise()!==restored||examRegenerationSlot(restored,'verb',0)===restoredFirst||
+       examRegenerationSlot(restored,'verb',1)!==restoredSecond||
+       examSelectionCache.get(examCacheSignature('verb'))?.[1]?.x.entry!==companion.x.entry)
+     throw Error('Regeneración no aislada tras restaurar sum ('+evidence+'): '+variant.x.entry);
+   }
+  }
+  results.verbVariantDraft=true;
   select('latin1','tablas','UD9–10');
   $('lex-parity').value='even';
   $('lex-parity').dispatchEvent(new Event('change',{bubbles:true}));
@@ -204,7 +244,7 @@ async function run(page,filename){
     assert.deepEqual(results,{
      answer:true,edited:true,draft:true,draftRegeneration:true,missingSlot:true,whole:true,
      greekDraft:true,greekRegeneration:true,latinDraft:true,latinRegeneration:true,greekCategories:[],
-     greekMorphDraft:true,syntagmEditor:true,greekMorphRegeneration:true,quotaDraft:true,declDraft:true,verbDraft:true,lexFilterDraft:true
+     greekMorphDraft:true,syntagmEditor:true,greekMorphRegeneration:true,quotaDraft:true,declDraft:true,verbDraft:true,verbVariantDraft:true,lexFilterDraft:true
     },filename);
     assert.deepEqual(errors,[],filename);
    }finally{await page.close()}

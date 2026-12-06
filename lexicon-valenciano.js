@@ -1417,6 +1417,17 @@
    return term[0]===term[0].toUpperCase()?match[0].toUpperCase()+match.slice(1):match;
   });
  }
+ // Inversa limitada a etiquetas morfológicas, nunca a los términos clásicos.
+ const morphologyES=Object.fromEntries(Object.entries(MORPHOLOGY_VA).map(([es,va])=>[va,es]));
+ const morphologyESPattern=new RegExp('(?<![\\p{L}\\p{M}])(?:'+Object.keys(morphologyES)
+  .sort((a,b)=>b.length-a.length).join('|')+')(?![\\p{L}\\p{M}])','giu');
+ function translateEditorialMorphology(text,language){
+  if(language==='va')return translateMorphology(text);
+  return text.replace(morphologyESPattern,term=>{
+   const match=morphologyES[term.toLowerCase()];
+   return term[0]===term[0].toUpperCase()?match[0].toUpperCase()+match.slice(1):match;
+  });
+ }
  const nodeBase=new WeakMap();
  function translateDom(root,language){
   if(!root||!root.ownerDocument||!root.ownerDocument.createTreeWalker)return;
@@ -1445,5 +1456,5 @@
    cached.last=node.nodeValue;
   }
  }
- global.ExaminaValencianGloss={lookup,forEntry,quoteGloss,translateDom,translateMorphology,count:Object.keys(translations).length};
+ global.ExaminaValencianGloss={lookup,forEntry,quoteGloss,translateDom,translateMorphology,translateEditorialMorphology,count:Object.keys(translations).length};
 })(window);

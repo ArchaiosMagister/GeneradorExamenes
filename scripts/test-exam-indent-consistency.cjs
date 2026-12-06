@@ -59,6 +59,8 @@ async function audit(page,course,model,lang,file){
   const cloned=paper.querySelector('.exam-sheet');
   const css=el=>el&&({margin:px(el,'marginLeft'),padding:px(el,'paddingLeft'),indent:px(el,'textIndent')});
   const out={
+   completeClassOnPaper:document.getElementById('paper').classList.contains('greek-choice-complete-exam'),
+   completeClassOnSheet:sheet.classList.contains('greek-choice-complete-exam'),
    questions:questions.map(el=>({
     css:css(el),number:css(el.querySelector(':scope .exam-q-number')),
     word:wordExamParagraph(el),
@@ -96,6 +98,8 @@ async function audit(page,course,model,lang,file){
  const context=file+' '+course+'/'+model+'/'+lang;
  const greek=course==='greek1';
  const greekComplete=greek&&model==='complete';
+ assert.equal(v.completeClassOnPaper,false,context+': el contenedor conserva una clase de otro modelo');
+ assert.equal(v.completeClassOnSheet,greekComplete,context+': clase de maquetación de la hoja incompatible con el modelo');
  assert(v.questions.length>0,context+': sin preguntas');
  for(const q of v.questions){
   close(q.css.margin,greek?0:18,context+' pregunta margen');
@@ -106,7 +110,7 @@ async function audit(page,course,model,lang,file){
   // En Griego I completo se replica el modelo Word: izquierda 0,60 cm,
   // sangría francesa de 0,65 cm; los demás modelos no se alteran.
   assert(isExpectedWordIndent(q.word,greekComplete?340:greek?360:720,
-   greekComplete?369:360),context+': Word pregunta no alineada');
+   greekComplete?369:360),context+': Word pregunta no alineada · '+q.text+' · '+q.word.match(/<w:ind[^>]*\/>/)?.[0]);
   assert(q.word.includes('<w:tab/>'),context+': Word sin tabulación tras número');
  }
  for(const p of v.paras){

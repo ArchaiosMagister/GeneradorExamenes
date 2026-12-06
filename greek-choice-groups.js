@@ -207,6 +207,9 @@
   return copy.textContent.replace(/^\s*\d+\.\s*/,'').trim();
  }
  function decorateItems(sheet){
+  if(!onlyGreek()||!sheet?.matches('.exam-sheet'))return;
+  // La clase describe únicamente la hoja de Griego completo, nunca el contenedor persistente.
+  $('paper').classList.remove('greek-choice-complete-exam');
   sheet.classList.add('greek-choice-complete-exam');
   for(const option of sheet.querySelectorAll('.greek-choice-option')){
    option.dataset.greekChoiceGroup=['etymology','roots'].includes(option.dataset.greekOption)
@@ -233,7 +236,7 @@
    if(x)x.textContent=String.fromCharCode(97+i)+'.';
   });
  }
- function scopeKey(){return JSON.stringify([$('model').value,greekMarkedUnits(),$('lang').value])}
+ function scopeKey(){return JSON.stringify([$('model').value,greekMarkedUnits()])}
  function regroup(){
   const sheet=$('paper').querySelector('.exam-sheet');
   if(!sheet||!greekMarkedUnits().length)return;
@@ -339,6 +342,11 @@
   if(!['declension','forms','conjugation','etymology'].includes(kind))return false;
   const ids=greekExamState?.ids?.[kind],oldSheet=$('paper').querySelector('.exam-sheet');
   if(!ids?.length||!oldSheet)return false;
+  // El regenerador de alternativas reemplaza al original: debe aplicar
+  // la misma protección de estímulos antes de reconstruir una alternativa.
+  const base={declension:'decl',forms:'forms',conjugation:'verb',etymology:'etymology'}[kind];
+  const partial=rerollUnlockedExamItems(base,index=>regenerateExamWord(base,index));
+  if(partial!==null)return partial;
   const pool=greekChoicePool(kind),candidates=pool.filter(x=>!ids.includes(x.id));
   // Esta presentación por alternativas sustituye al regenerador principal:
   // debe mantener también las cuatro cuotas docentes de análisis morfológico.
@@ -388,6 +396,14 @@
   if(!onlyGreek())return false;
   const api=kind==='change-number'?APIs.number():kind==='retroversion'?APIs.retro():APIs.roots();
   const oldSheet=$('paper').querySelector('.exam-sheet');if(!api||!oldSheet)return false;
+  if(regenerate){
+   if(kind==='roots'&&examItemLocked(kind,0))return false;
+   if(index!==null&&examItemLocked(kind,index))return false;
+   if(index===null&&kind!=='roots'){
+    const partial=rerollUnlockedExamItems(kind,position=>replaceGenerated(kind,position));
+    if(partial!==null)return partial;
+   }
+  }
   const result=!regenerate?api.current():kind==='roots'?api.regenerate():index===null?api.regenerateAll():api.regenerateOne(index);
   if(!result)return false;
   if(index!==null)edits.delete(kind+':'+index);
@@ -418,42 +434,45 @@
   });
  }
  const menuLabels={
-  decl:'1.a · Declina',forms:'1.b · Análisis morfológico',
-  verb:'1.e · Conjugación de verbos',etymology:'2.a · Derivación etimológica',
-  sent:'3 · Análisis y traducción de oraciones'
+  decl:['1.a · Declina','1.a · Declina'],forms:['1.b · Análisis morfológico','1.b · Anàlisi morfològica'],
+  verb:['1.e · Conjugación de verbos','1.e · Conjugació de verbs'],etymology:['2.a · Derivación etimológica','2.a · Derivació etimològica'],
+  sent:['3 · Análisis y traducción de oraciones','3 · Anàlisi i traducció d’oracions']
  };
  const extras=[
-  {key:'number',kind:'change-number',title:'1.c · Cambio de número'},
-  {key:'retro',kind:'retroversion',title:'1.d · Retroversión'},
-  {key:'roots',kind:'roots',title:'2.b · Étimos de palabras subrayadas'}
+  {key:'number',kind:'change-number',title:'1.c · Cambio de número',titleVa:'1.c · Canvi de nombre'},
+  {key:'retro',kind:'retroversion',title:'1.d · Retroversión',titleVa:'1.d · Retroversió'},
+  {key:'roots',kind:'roots',title:'2.b · Étimos de palabras subrayadas',titleVa:'2.b · Ètims de paraules subratllades'}
  ];
  function menuBox(config){
   const detail=document.createElement('details');detail.className='exam-question-panel';
   detail.dataset.greekCustom=config.key;detail.dataset.question=config.kind;
   const summary=document.createElement('summary');summary.className='exam-question-heading';
   const check=document.createElement('input');check.type='checkbox';check.className='exam-question-toggle';
-  check.checked=included(config.key);check.setAttribute('aria-label','Incluir '+config.title);
+  check.checked=included(config.key);check.setAttribute('aria-label',t('Incluir ','Incloure ')+t(config.title,config.titleVa));
   check.onclick=event=>event.stopPropagation();
-  const name=document.createElement('span');name.className='exam-question-name';name.textContent=config.title;
+  const name=document.createElement('span');name.className='exam-question-name';name.textContent=t(config.title,config.titleVa);
   const status=document.createElement('span');status.className='exam-question-status';
-  status.textContent=check.checked?'Incluida':'Omitida';
+  status.textContent=check.checked?t('Incluida','Inclosa'):t('Omitida','Omesa');
   summary.append(check,name,status);detail.append(summary);
   detail.dataset.included=String(check.checked);
   check.onchange=()=>{
+    window.ExaminaSavePreviousExam?.();
    flags[$('model').value][config.key]=check.checked;save();
    detail.dataset.included=String(check.checked);
-   status.textContent=check.checked?'Incluida':'Omitida';
-   generateGreekExam();refreshCustomRows();
+   status.textContent=check.checked?t('Incluida','Inclosa'):t('Omitida','Omesa');
+   updateExamActivation(generateGreekExam);refreshCustomRows();
   };
   const body=document.createElement('div');body.className='exam-question-config';detail.append(body);
   if(config.key!=='roots'){
    const count=document.createElement('input');count.type='number';count.min='1';count.max='20';
    count.dataset.greekCustomCount=config.key;
    count.value=APIs[config.key]()?.state().quantity||4;
-   const field=document.createElement('label');field.textContent='Número de sintagmas ';field.append(count);
+   const field=document.createElement('label');field.textContent=t('Número de sintagmas ','Nombre de sintagmes ');field.append(count);
    body.append(field);
    count.onchange=()=>{
     const api=APIs[config.key](),previous=api.state().quantity;
+    if(!acceptExamNumber(count,previous))return;
+    if(examItemPositions(config.kind).some(index=>examItemLocked(config.kind,index))&&Number(count.value)!==previous){rejectExamNumber(count,previous);return;}
     api.setCount(count.value);
     // Evitar reconstrucción duplicada al perder el foco: un clic posterior
     // no puede cancelarse porque el botón se haya sustituido en pleno mousedown.
@@ -463,9 +482,9 @@
    };
   }
   const regenerate=document.createElement('button');regenerate.type='button';
-  regenerate.className='secondary exam-regenerate-question';regenerate.textContent='Regenerar esta alternativa';
+  regenerate.className='secondary exam-regenerate-question';regenerate.textContent=t('Regenerar esta alternativa','Regenerar esta alternativa');
   regenerate.onclick=()=>{
-   if(!replaceGenerated(config.kind))regenerate.title='No hay nuevos elementos disponibles para las unidades marcadas.';
+   if(!replaceGenerated(config.kind))regenerate.title=t('No hay nuevos elementos disponibles para las unidades marcadas.','No hi ha elements nous disponibles per a les unitats marcades.');
   };
   body.append(regenerate);
   const rows=document.createElement('div');rows.className='greek-choice-editor-rows';rows.dataset.greekEditor=config.kind;
@@ -482,21 +501,22 @@
    if(config.kind==='roots'){
     const current=APIs.roots()?.current();
     const note=document.createElement('p');note.className='hint';
-    note.textContent=current?'Étimos: '+APIs.roots().answerRoots(current).join(' ; '):
-     'No hay oraciones válidas con los étimos de las unidades seleccionadas.';
+    note.textContent=current?t('Étimos: ','Ètims: ')+APIs.roots().answerRoots(current).join(' ; '):
+     t('No hay oraciones válidas con los étimos de las unidades seleccionadas.','No hi ha oracions vàlides amb els ètims de les unitats seleccionades.');
     editor.append(note);
    }
    for(const [i,node] of items.entries()){
     const slot=config.kind+':'+i;
     const row=document.createElement('div');row.className='exam-word-editor';
-    const label=document.createElement('label');label.textContent='Elemento '+(i+1);
-    const input=document.createElement('input');input.type='text';
+    const label=document.createElement('label');label.textContent=t('Elemento ','Element ')+(i+1);
+    const input=configureExamClassicalField(document.createElement('input'));input.type='text';
     input.dataset.greekCustomEdit=slot;
     input.value=itemText(node);
     input.addEventListener('input',()=>{
      edits.set(slot,input.value);
      const target=$('paper').querySelector('[data-greek-choice-slot="'+slot+'"]');
      if(target){
+      target.dataset.examUserEdited='1';
       if(config.kind==='roots')target.innerHTML=editedRoots(APIs.roots().current(),input.value);
       else{const letter=target.querySelector('.exam-letter');target.replaceChildren(letter,' '+input.value)}
       window.greekLastPreview=publicExamHtml();
@@ -506,14 +526,15 @@
     if(config.kind!=='roots'){
      const single=document.createElement('button');single.type='button';
      single.className='secondary exam-regenerate-word';
-     single.title='Cambiar solo este sintagma';
+     single.title=t('Cambiar solo este sintagma','Canviar només este sintagma');
      single.textContent=$('lang').value==='va'?'Una altra':'Otra';
-     single.setAttribute('aria-label','Regenerar sintagma '+(i+1)+' de '+config.title);
+     single.setAttribute('aria-label','Regenerar sintagma '+(i+1)+' de '+t(config.title,config.titleVa));
      // Delegación estable: el inspector puede reconstruir el menú durante
      // los cambios de puntuación sin invalidar el manejador del botón.
      single.dataset.greekChoiceSingle=config.kind+':'+i;
      row.append(single);
-    }
+     attachExamItemLock(row,config.kind,i,single);
+    }else attachExamItemLock(row,config.kind,i);
    }
   }
  }
@@ -528,9 +549,11 @@
     return;
    }
    $('greekPointsGrid').hidden=true;$('greekPointsLabel').hidden=true;
-   for(const [kind,name] of Object.entries(menuLabels)){
-    const x=host.querySelector('[data-question="'+kind+'"] .exam-question-name');
-    if(x)x.textContent=name;
+   for(const [kind,pair] of Object.entries(menuLabels)){
+    const panel=host.querySelector('[data-question="'+kind+'"]');
+    const x=panel?.querySelector('.exam-question-name'),name=t(...pair);
+    if(x&&x.textContent!==name)x.textContent=name;
+    panel?.querySelector('.exam-question-toggle')?.setAttribute('aria-label',t('Incluir ','Incloure ')+name);
    }
    for(const config of extras)
     if(!host.querySelector('[data-greek-custom="'+config.key+'"]'))host.append(menuBox(config));
@@ -538,7 +561,11 @@
     const panel=host.querySelector('[data-greek-custom="'+config.key+'"]');
     const check=panel?.querySelector('.exam-question-toggle');
     if(check){check.checked=included(config.key);panel.dataset.included=String(check.checked);
-     panel.querySelector('.exam-question-status').textContent=check.checked?'Incluida':'Omitida'}
+     const name=t(config.title,config.titleVa),caption=panel.querySelector('.exam-question-name');
+     if(caption.textContent!==name)caption.textContent=name;
+     check.setAttribute('aria-label',t('Incluir ','Incloure ')+name);
+     const status=panel.querySelector('.exam-question-status'),value=check.checked?t('Incluida','Inclosa'):t('Omitida','Omesa');
+     if(status.textContent!==value)status.textContent=value}
     const count=panel?.querySelector('[data-greek-custom-count]');
     if(count)count.value=APIs[config.key]().state().quantity;
    }
@@ -569,6 +596,7 @@
   if(!onlyGreek())return;
   const row=event.target?.closest?.('[data-greek-choice-slot]');if(!row)return;
   const slot=row.dataset.greekChoiceSlot;
+  row.dataset.examUserEdited='1';
   edits.set(slot,itemText(row));
   const input=document.querySelector('[data-greek-custom-edit="'+slot+'"]');
   if(input)input.value=edits.get(slot);
@@ -614,8 +642,9 @@
    save();
   }
   lastScope=scopeKey();edits.clear();
-  decorateItems($('paper'));
-  refreshNumberGlossary($('paper').querySelector('.exam-sheet'));
+  const sheet=$('paper').querySelector('.exam-sheet');
+  decorateItems(sheet);
+  refreshNumberGlossary(sheet);
   for(const row of $('paper').querySelectorAll('[data-greek-choice-slot]'))
    edits.set(row.dataset.greekChoiceSlot,itemText(row));
   ensureMenu();
