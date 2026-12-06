@@ -128,7 +128,7 @@ async function sentences(page,course,model,text){
    page.on('pageerror',error=>errors.push(error.message));
    try{
     await page.goto('http://127.0.0.1:'+server.address().port+'/'+file);
-    await page.waitForFunction(()=>approvedSentenceBank.length===800&&!!window.ExaminaOfflineLemmatizer.currentData());
+    await page.waitForFunction(()=>approvedSentenceBank.length===1300&&!!window.ExaminaOfflineLemmatizer.currentData());
     await morph(page,'latin1','morf','pœtæ ācu\u0304s');
     await morph(page,'greek1','morphology','ἄνθρωπος θεο\u0301ς');
     await sentences(page,'latin1','mixto','Pœta æquōra videt.');

@@ -15,7 +15,7 @@ const normalize=s=>String(s).normalize('NFD').replace(/\p{M}/gu,'').toLowerCase(
 const key=s=>normalize(s).replace(/v/g,'u');
 const tokens=s=>normalize(s).match(/[a-z]+/g)||[];
 const reports=new Map(audit.rows.map(r=>[r.id,r]));
-let support=0,ligatures=0;
+let support=0,fallback=0,ligatures=0;
 for(const row of fresh){
  assert(row.approved&&row.scope==='exam'&&row.tags.length);
  assert(!/ae|\b(?:proel|amoen)|pœt/i.test(row.text),row.id);
@@ -26,14 +26,16 @@ for(const row of fresh){
  for(const x of r.lexicalReview){
   assert(x.lemma,row.id);
   if(x.status==='required')assert(Number(x.requiredFrom.match(/\d+\s*$/)[0])<=row.unit,row.id);
-  if(x.status==='support-gloss'){
-   support++;assert(x.entry&&x.glossEs&&x.glossVa,row.id);
+  if(x.status==='support-gloss'||x.contextualFallback===true){
+   if(x.status==='support-gloss'){assert(!x.contextualFallback);support++;}
+   else{assert(['required','grammar-support'].includes(x.status),row.id);fallback++;}
+   assert(x.entry&&x.glossEs&&x.glossVa,row.id);
    expected.set(key(x.form),[x.lemma,x.entry,x.glossEs,x.glossVa]);
   }
  }
  assert.deepEqual(row.glossary||[],[...expected].map(([form,entry])=>[form,...entry]),row.id+' glosas');
 }
-assert.equal(support,audit.checks.lexical['support-gloss']);assert.equal(ligatures,136);
+assert.equal(support,audit.checks.lexical['support-gloss']);assert.equal(fallback,15);assert.equal(fallback,audit.checks.contextualFallback);assert.equal(ligatures,136);
 const html=read('index.html');
 const code=html.slice(html.indexOf('const sentenceKey='),html.indexOf('function sentenceSelection(){'));
 const {selectApprovedSentences}=vm.runInNewContext(code+'\n({selectApprovedSentences})');
@@ -77,10 +79,10 @@ for(const row of analyzed){
  assert.equal(out.source,'exam-bank');assert.equal(out.status,'documented');
  assert.equal(out.entry,gloss[1]);assert.equal(out.meaning,gloss[2]);assert.equal(out.meaning_va,gloss[3]);resolved++;
 }
-assert.equal(resolved,support,'Glosas de apoyo no recuperadas en contexto');
+assert.equal(resolved,support+fallback,'Glosas y citas de respaldo no recuperadas en contexto');
 const witness=fresh[0];
 assert(getContexts([witness],'latin1',latin1,review,{},()=> 'exam').size>0);
 assert.equal(getContexts([{text:witness.text.replace('filius','servus')}],'latin1',latin1,review,{},()=> 'exam').size,0);
 assert.equal(getContexts([witness],'latin4',latin1,review,{},()=> 'exam').size,0);
 assert.equal(getContexts([witness],'latin1',latin1,review,{},()=> 'review').size,0);
-console.log('Latín I: 750 oraciones, 250 originales intactas, '+support+' glosas bilingües contextuales; '+JSON.stringify(statistics));
+console.log('Latín I: 750 oraciones, 250 originales intactas, '+support+' glosas bilingües de apoyo y '+fallback+' citas de respaldo; '+JSON.stringify(statistics));
