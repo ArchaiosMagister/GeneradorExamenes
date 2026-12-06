@@ -71,11 +71,28 @@ console.log('Corpus latino y Word castellano/valenciano: validación superada.')
 
  // Cobertura local del glosario: todas las frases aprobadas, sin red.
  // No certifica la lectura contextual de las formas ambiguas.
- for(const [course,code,expected] of [['latin1','lat1',250],['latin4','lat4',200],['greek1','gr1',350]]){
+ for(const [course,code,expected] of [['latin1','lat1',750],['latin4','lat4',200],['greek1','gr1',350]]){
   const approved=JSON.parse(fs.readFileSync(path.join(root,'data/'+course+'-sentences.json'),'utf8')).filter(row=>row.approved===true);
   assert.equal(approved.length,expected);
   const shared=bank.filter(row=>code==='gr1'?row.course==='greek1':!row.course||['latin1','latin4'].includes(row.course));
-  const rows=api.analyze(dataset,approved.map(row=>row.text).join('\n'),code,shared,{contextual:true,sentenceGlossary:true});
+  const rawRows=api.analyze(dataset,approved.map(row=>row.text).join('\n'),code,shared,{contextual:true,sentenceGlossary:true});
+  // Las 500 nuevas frases tienen glosas editoriales de contexto, no
+  // entradas en el índice morfológico. Probar la ruta real de la web:
+  // texto íntegro de examen, sin conceder una lectura a otros textos.
+  let rows=rawRows;
+  if(course==='latin1'){
+   const contextCode=html.slice(html.indexOf('function reviewGlossContext('),html.indexOf('function analyzeExamVocabulary('));
+   const contexts=new Function('sentences','course','approvedSentenceBank','approvedReviewSentenceBank','reviewSentenceGlosses','sentenceDocumentType',contextCode+';return reviewGlossContext(sentences,course);')(approved,course,approved,[],{},()=> 'exam');
+   const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[æÆ]/g,'ae').replace(/[œŒ]/g,'oe').replace(/[᾽’']/g,'').toLowerCase().replace(/[^a-zα-ω\u0370-\u03ff\u1f00-\u1fff]/g,'');
+   const applied=new Map();
+   const apply=new Function('row','context','course','normLex','glossType','reviewGlossRows','examGlossIdentity',contextCode+';return applyReviewGloss(row,context,course);');
+   rows=rawRows.map(row=>apply(row,contexts.get(row.context),course,norm,e=>api.classifyVocabularyEntry(e,code),applied,(c,id)=>c+'|'+id));
+   // Las frases originales siguen teniendo que resolverse sin el respaldo nuevo.
+   const original=approved.filter(row=>Number(row.id.split('.')[1])<=25);
+   assert.equal(original.length,250);
+   const legacy=api.analyze(dataset,original.map(row=>row.text).join('\n'),code,shared,{contextual:true,sentenceGlossary:true});
+   assert.equal(legacy.filter(row=>row.status==='unknown').length,0,'Regresión del banco original');
+  }
   assert.equal(rows.filter(row=>row.status==='unknown').length,0,course+': '+rows.filter(row=>row.status==='unknown').map(row=>row.form).join(', '));
   console.log(course+': '+approved.length+' oraciones, '+rows.length+' palabras, '+rows.filter(row=>row.status==='review').length+' lecturas por revisar');
  }

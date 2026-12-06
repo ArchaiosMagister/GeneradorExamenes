@@ -1,0 +1,3185 @@
+{
+  "schema": 1,
+  "course": "latin1",
+  "scope": "exam",
+  "unit": 2,
+  "status": "draft-second-editorial-review",
+  "sources": {
+    "requiredVocabularyBlob": "1d7af569a0cb2fd5e6c29b75dcc644a2b5ea3f28",
+    "generalVocabularyBlob": "bbb5a0671fb1672c2fd920aa2da5048694338b9e",
+    "base": "ea3ff4fdf5e6c89253297b6e123b8f3e4a4f67d5"
+  },
+  "checks": {
+    "total": 50,
+    "counts": {
+      "B": 13,
+      "M": 23,
+      "A": 14
+    },
+    "comparedRows": 1620,
+    "exactOrOneTokenCollisions": [],
+    "exactClauseCollisions": [],
+    "nearTwoTokenReview": [],
+    "missingSupportGlosses": [],
+    "lexicalOccurrences": {
+      "required": 210,
+      "grammatical": 65,
+      "support-gloss": 47,
+      "grammar-support": 2
+    },
+    "ligatureRows": 17
+  },
+  "notes": [
+    "Candidatas redactadas individualmente. No activar antes de revisar morfosintaxis, regímenes, semántica y glosas contextualizadas ES/VA.",
+    "Las listas general y exigible se cotejan por separado. En UD9 se conserva la glosa para el bloque indivisible UD9–10; se considera exigible en UD10.",
+    "La comparación normalizada y las asignaciones léxicas no equivalen a certificación por analizador independiente. No son solucionario.",
+    "Segunda revisión editorial registrada en revisions-20261206.json; cotejo global con las otras nueve UD y los cuatro bancos existentes. Se preservan las glosas contextuales originales de las filas no modificadas."
+  ],
+  "rows": [
+    {
+      "id": "latin1-2.26",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "B",
+      "text": "Fessi asini sub tecto dormiebant.",
+      "tags": [
+        "Imperfecto activo",
+        "Preposición",
+        "Concordancia"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "fessi",
+          "lemma": "fessus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "asini",
+          "lemma": "asinus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "sub",
+          "lemma": "sub",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "tecto",
+          "lemma": "tectum",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "techo"
+        },
+        {
+          "form": "dormiebant",
+          "lemma": "dormio",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-2.27",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "B",
+      "text": "Antonius Romæ vivebat.",
+      "tags": [
+        "Locativo",
+        "Imperfecto activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "antonius",
+          "lemma": "antonius",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "romae",
+          "lemma": "roma",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "vivebat",
+          "lemma": "vivo",
+          "requiredFrom": "UD11-12",
+          "generalFrom": "UD11-12",
+          "status": "support-gloss",
+          "glossEs": "vivir"
+        }
+      ]
+    },
+    {
+      "id": "latin1-2.28",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "B",
+      "text": "Tarenti templum magnum erat.",
+      "tags": [
+        "Locativo",
+        "Concordancia",
+        "Imperfecto de sum"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "tarenti",
+          "lemma": "tarentus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "templum",
+          "lemma": "templum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "magnum",
+          "lemma": "magnus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "erat",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-2.29",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "B",
+      "text": "Barbari ad castra appropinquabant.",
+      "tags": [
+        "Pluralia tantum",
+        "Preposición",
+        "Imperfecto activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "barbari",
+          "lemma": "barbarus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "ad",
+          "lemma": "ad",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "castra",
+          "lemma": "castra",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "appropinquabant",
+          "lemma": "appropinquo",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-2.30",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "B",
+      "text": "Legatus cum Paulo ambulabat.",
+      "tags": [
+        "Preposición",
+        "Complemento de compañía",
+        "Imperfecto activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "legatus",
+          "lemma": "legatus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "cum",
+          "lemma": "cum",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "grammatical"
+        },
+        {
+          "form": "paulo",
+          "lemma": "paulus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "ambulabat",
+          "lemma": "ambulo",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-2.31",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "B",
+      "text": "Femina per longam viam ibat.",
+      "tags": [
+        "Preposición",
+        "Concordancia",
+        "Imperfecto activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "femina",
+          "lemma": "femina",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "per",
+          "lemma": "per",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "longam",
+          "lemma": "longus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "viam",
+          "lemma": "via",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "ibat",
+          "lemma": "eo",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-2.32",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "B",
+      "text": "Agricola aratro laborabat.",
+      "tags": [
+        "Ablativo instrumental",
+        "Imperfecto activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "agricola",
+          "lemma": "agricola",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "aratro",
+          "lemma": "aratrum",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "laborabat",
+          "lemma": "laboro",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-2.33",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "B",
+      "text": "Græci in Italia habitabant.",
+      "tags": [
+        "Gentilicio",
+        "Preposición",
+        "Imperfecto activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "graeci",
+          "lemma": "graecus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "in",
+          "lemma": "in",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "italia",
+          "lemma": "italia",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "habitabant",
+          "lemma": "habito",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "habitar"
+        }
+      ]
+    },
+    {
+      "id": "latin1-2.34",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "B",
+      "text": "Impigri servi agros arabant.",
+      "tags": [
+        "Concordancia",
+        "CD",
+        "Imperfecto activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "impigri",
+          "lemma": "impiger",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "servi",
+          "lemma": "servus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "agros",
+          "lemma": "ager",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "arabant",
+          "lemma": "aro",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-2.35",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "B",
+      "text": "Claudia prope murum sedebat.",
+      "tags": [
+        "Preposición",
+        "Imperfecto activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "claudia",
+          "lemma": "claudia",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "prope",
+          "lemma": "prope",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "murum",
+          "lemma": "murus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "sedebat",
+          "lemma": "sedeo",
+          "requiredFrom": "UD9–10",
+          "generalFrom": "UD9–10",
+          "status": "support-gloss",
+          "glossEs": "sentarse, estar sentado"
+        }
+      ]
+    },
+    {
+      "id": "latin1-2.36",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "B",
+      "text": "Vir mæstus humi iacebat.",
+      "tags": [
+        "Locativo",
+        "Concordancia",
+        "Imperfecto activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "vir",
+          "lemma": "vir",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "maestus",
+          "lemma": "maestus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "humi",
+          "lemma": "humus",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "iacebat",
+          "lemma": "iaceo",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "estar tumbado"
+        }
+      ]
+    },
+    {
+      "id": "latin1-2.37",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "B",
+      "text": "Cloaca sub via erat.",
+      "tags": [
+        "Preposición",
+        "Imperfecto de sum"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "cloaca",
+          "lemma": "cloaca",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "sub",
+          "lemma": "sub",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "via",
+          "lemma": "via",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "erat",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-2.38",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "B",
+      "text": "Multi pueri nocte dormiebant.",
+      "tags": [
+        "Concordancia",
+        "Adverbio",
+        "Imperfecto activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "multi",
+          "lemma": "multus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "pueri",
+          "lemma": "puer",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "nocte",
+          "lemma": "nocte",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "dormiebant",
+          "lemma": "dormio",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-2.39",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "M",
+      "text": "Antonius cum familia in villa parva vivebat.",
+      "tags": [
+        "Preposición",
+        "Complemento de compañía",
+        "Concordancia",
+        "Imperfecto activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "antonius",
+          "lemma": "antonius",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "cum",
+          "lemma": "cum",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "grammatical"
+        },
+        {
+          "form": "familia",
+          "lemma": "familia",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "in",
+          "lemma": "in",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "villa",
+          "lemma": "villa",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "parva",
+          "lemma": "parvus",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "pequeño"
+        },
+        {
+          "form": "vivebat",
+          "lemma": "vivo",
+          "requiredFrom": "UD11-12",
+          "generalFrom": "UD11-12",
+          "status": "support-gloss",
+          "glossEs": "vivir"
+        }
+      ]
+    },
+    {
+      "id": "latin1-2.40",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "M",
+      "text": "Romæ pueri linguam Græcam discebant.",
+      "tags": [
+        "Locativo",
+        "Concordancia",
+        "CD",
+        "Imperfecto activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "romae",
+          "lemma": "roma",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "pueri",
+          "lemma": "puer",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "linguam",
+          "lemma": "lingua",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "lengua"
+        },
+        {
+          "form": "graecam",
+          "lemma": "graecus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "discebant",
+          "lemma": "disco",
+          "requiredFrom": "UD6",
+          "generalFrom": "UD6",
+          "status": "support-gloss",
+          "glossEs": "aprender"
+        }
+      ]
+    },
+    {
+      "id": "latin1-2.41",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "M",
+      "text": "Post bellum legatus in Hispania manebat.",
+      "tags": [
+        "Preposición",
+        "Complemento de tiempo",
+        "Imperfecto activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "post",
+          "lemma": "post",
+          "requiredFrom": "UD7",
+          "generalFrom": "UD7",
+          "status": "grammatical"
+        },
+        {
+          "form": "bellum",
+          "lemma": "bellum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "legatus",
+          "lemma": "legatus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "in",
+          "lemma": "in",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "hispania",
+          "lemma": "hispania",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "manebat",
+          "lemma": "maneo",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "support-gloss",
+          "glossEs": "permanecer"
+        }
+      ]
+    },
+    {
+      "id": "latin1-2.42",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "M",
+      "text": "Primi Romani in parvis casis habitabant.",
+      "tags": [
+        "Concordancia",
+        "Preposición",
+        "Imperfecto activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "primi",
+          "lemma": "primus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "romani",
+          "lemma": "romanus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "in",
+          "lemma": "in",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "parvis",
+          "lemma": "parvus",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "pequeño"
+        },
+        {
+          "form": "casis",
+          "lemma": "casa",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "cabaña"
+        },
+        {
+          "form": "habitabant",
+          "lemma": "habito",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "habitar"
+        }
+      ]
+    },
+    {
+      "id": "latin1-2.43",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "M",
+      "text": "Per agros ad castra legatus veniebat.",
+      "tags": [
+        "Preposición",
+        "Pluralia tantum",
+        "Imperfecto activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "per",
+          "lemma": "per",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "agros",
+          "lemma": "ager",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "ad",
+          "lemma": "ad",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "castra",
+          "lemma": "castra",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "legatus",
+          "lemma": "legatus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "veniebat",
+          "lemma": "venio",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-2.44",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "M",
+      "text": "Servi asinos et tauros e stabulis ducebant.",
+      "tags": [
+        "CD",
+        "Coordinación",
+        "Preposición",
+        "Imperfecto activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "servi",
+          "lemma": "servus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "asinos",
+          "lemma": "asinus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "et",
+          "lemma": "et",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "tauros",
+          "lemma": "taurus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "e",
+          "lemma": "e",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "stabulis",
+          "lemma": "stabulum",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "ducebant",
+          "lemma": "duco",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-2.45",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "M",
+      "text": "Ante templum Græcum femina rosas vendebat.",
+      "tags": [
+        "Preposición",
+        "Concordancia",
+        "CD",
+        "Imperfecto activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "ante",
+          "lemma": "ante",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "templum",
+          "lemma": "templum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "graecum",
+          "lemma": "graecus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "femina",
+          "lemma": "femina",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "rosas",
+          "lemma": "rosa",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "vendebat",
+          "lemma": "vendo",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "vender"
+        }
+      ]
+    },
+    {
+      "id": "latin1-2.46",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "M",
+      "text": "Claudia in longa via multos Romanos videbat.",
+      "tags": [
+        "Preposición",
+        "Concordancia",
+        "CD",
+        "Imperfecto activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "claudia",
+          "lemma": "claudia",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "in",
+          "lemma": "in",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "longa",
+          "lemma": "longus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "via",
+          "lemma": "via",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "multos",
+          "lemma": "multus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "romanos",
+          "lemma": "romanus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "videbat",
+          "lemma": "video",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-2.47",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "M",
+      "text": "Roma procul a Corintho est.",
+      "tags": [
+        "Preposición",
+        "Presente de sum",
+        "Complemento de lugar"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "roma",
+          "lemma": "roma",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "procul",
+          "lemma": "procul",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "lejos"
+        },
+        {
+          "form": "a",
+          "lemma": "a",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "corintho",
+          "lemma": "corinthus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "est",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-2.48",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "M",
+      "text": "Titus domi cum filio libros legebat.",
+      "tags": [
+        "Locativo",
+        "Complemento de compañía",
+        "CD",
+        "Imperfecto activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "titus",
+          "lemma": "titus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "domi",
+          "lemma": "domus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "cum",
+          "lemma": "cum",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "grammatical"
+        },
+        {
+          "form": "filio",
+          "lemma": "filius",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "libros",
+          "lemma": "liber",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "legebat",
+          "lemma": "lego",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-2.49",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "M",
+      "text": "Paulus ab amico magnum auxilium petebat.",
+      "tags": [
+        "Preposición",
+        "Concordancia",
+        "CD",
+        "Imperfecto activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "paulus",
+          "lemma": "paulus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "ab",
+          "lemma": "ab",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "amico",
+          "lemma": "amicus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "magnum",
+          "lemma": "magnus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "auxilium",
+          "lemma": "auxilium",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "ayuda"
+        },
+        {
+          "form": "petebat",
+          "lemma": "peto",
+          "requiredFrom": "UD8",
+          "generalFrom": "UD8",
+          "status": "support-gloss",
+          "glossEs": "pedir"
+        }
+      ]
+    },
+    {
+      "id": "latin1-2.50",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "M",
+      "text": "Per longas vias Italiæ ambulabamus.",
+      "tags": [
+        "Preposición",
+        "Genitivo",
+        "Concordancia",
+        "Imperfecto activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "per",
+          "lemma": "per",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "longas",
+          "lemma": "longus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "vias",
+          "lemma": "via",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "italiae",
+          "lemma": "italia",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "ambulabamus",
+          "lemma": "ambulo",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-2.51",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "M",
+      "text": "Inter castra et oppidum pauca ædificia erant.",
+      "tags": [
+        "Preposición",
+        "Concordancia",
+        "Pluralia tantum",
+        "Imperfecto de sum"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "inter",
+          "lemma": "inter",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "castra",
+          "lemma": "castra",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "et",
+          "lemma": "et",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "oppidum",
+          "lemma": "oppidum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "pauca",
+          "lemma": "paucus",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "support-gloss",
+          "glossEs": "poco"
+        },
+        {
+          "form": "aedificia",
+          "lemma": "aedificium",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "erant",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-2.52",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "M",
+      "text": "Fessus agricola asinum ad stabulum agebat.",
+      "tags": [
+        "Concordancia",
+        "CD",
+        "Preposición",
+        "Imperfecto activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "fessus",
+          "lemma": "fessus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "agricola",
+          "lemma": "agricola",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "asinum",
+          "lemma": "asinus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "ad",
+          "lemma": "ad",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "stabulum",
+          "lemma": "stabulum",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "agebat",
+          "lemma": "ago",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "support-gloss",
+          "glossEs": "conducir’, ‘hacer"
+        }
+      ]
+    },
+    {
+      "id": "latin1-2.53",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "M",
+      "text": "Magnas copias Antonius in Galliam ducebat.",
+      "tags": [
+        "Concordancia",
+        "CD",
+        "Preposición",
+        "Imperfecto activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "magnas",
+          "lemma": "magnus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "copias",
+          "lemma": "copia",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "antonius",
+          "lemma": "antonius",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "in",
+          "lemma": "in",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "galliam",
+          "lemma": "gallia",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "ducebat",
+          "lemma": "duco",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-2.54",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "M",
+      "text": "Puella cum amica prope templum ambulabat.",
+      "tags": [
+        "Preposición",
+        "Complemento de compañía",
+        "Imperfecto activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "puella",
+          "lemma": "puella",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "cum",
+          "lemma": "cum",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "grammatical"
+        },
+        {
+          "form": "amica",
+          "lemma": "amica",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "amiga"
+        },
+        {
+          "form": "prope",
+          "lemma": "prope",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "templum",
+          "lemma": "templum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "ambulabat",
+          "lemma": "ambulo",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-2.55",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "M",
+      "text": "Græci in terris alienis templa ædificabant.",
+      "tags": [
+        "Preposición",
+        "Concordancia",
+        "CD",
+        "Imperfecto activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "graeci",
+          "lemma": "graecus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "in",
+          "lemma": "in",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "terris",
+          "lemma": "terra",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "alienis",
+          "lemma": "alienus",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "ajeno, extranjero"
+        },
+        {
+          "form": "templa",
+          "lemma": "templum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "aedificabant",
+          "lemma": "aedifico",
+          "requiredFrom": "UD9–10",
+          "generalFrom": "UD9–10",
+          "status": "support-gloss",
+          "glossEs": "construir"
+        }
+      ]
+    },
+    {
+      "id": "latin1-2.56",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "M",
+      "text": "Sub muro villæ multæ rosæ crescebant.",
+      "tags": [
+        "Preposición",
+        "Genitivo",
+        "Concordancia",
+        "Imperfecto activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "sub",
+          "lemma": "sub",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "muro",
+          "lemma": "murus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "villae",
+          "lemma": "villa",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "multae",
+          "lemma": "multus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "rosae",
+          "lemma": "rosa",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "crescebant",
+          "lemma": "cresco",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "crecer"
+        }
+      ]
+    },
+    {
+      "id": "latin1-2.57",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "M",
+      "text": "Familia Titi nocte domi manebat.",
+      "tags": [
+        "Genitivo",
+        "Locativo",
+        "Imperfecto activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "familia",
+          "lemma": "familia",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "titi",
+          "lemma": "titus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "nocte",
+          "lemma": "nocte",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "domi",
+          "lemma": "domus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "manebat",
+          "lemma": "maneo",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "support-gloss",
+          "glossEs": "permanecer"
+        }
+      ]
+    },
+    {
+      "id": "latin1-2.58",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "M",
+      "text": "Teneri pueri in magna villa ludebant.",
+      "tags": [
+        "Concordancia",
+        "Preposición",
+        "Imperfecto activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "teneri",
+          "lemma": "tener",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "pueri",
+          "lemma": "puer",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "in",
+          "lemma": "in",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "magna",
+          "lemma": "magnus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "villa",
+          "lemma": "villa",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "ludebant",
+          "lemma": "ludo",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-2.59",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "M",
+      "text": "Multi servi ex agro ad villam redibant.",
+      "tags": [
+        "Concordancia",
+        "Preposición",
+        "Imperfecto activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "multi",
+          "lemma": "multus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "servi",
+          "lemma": "servus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "ex",
+          "lemma": "ex",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "agro",
+          "lemma": "ager",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "ad",
+          "lemma": "ad",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "villam",
+          "lemma": "villa",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "redibant",
+          "lemma": "redeo",
+          "requiredFrom": "UD8",
+          "generalFrom": "UD8",
+          "status": "grammar-support"
+        }
+      ]
+    },
+    {
+      "id": "latin1-2.60",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "M",
+      "text": "Romæ multi servi cloacas purgabant.",
+      "tags": [
+        "Locativo",
+        "Concordancia",
+        "CD",
+        "Imperfecto activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "romae",
+          "lemma": "roma",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "multi",
+          "lemma": "multus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "servi",
+          "lemma": "servus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "cloacas",
+          "lemma": "cloaca",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "purgabant",
+          "lemma": "purgo",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "limpiar"
+        }
+      ]
+    },
+    {
+      "id": "latin1-2.61",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "M",
+      "text": "Via longa ad castra ducebat.",
+      "tags": [
+        "Concordancia",
+        "Preposición",
+        "Pluralia tantum",
+        "Imperfecto activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "via",
+          "lemma": "via",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "longa",
+          "lemma": "longus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "ad",
+          "lemma": "ad",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "castra",
+          "lemma": "castra",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "ducebat",
+          "lemma": "duco",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-2.62",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "A",
+      "text": "Antonius in Gallia erat, sed familia Antonii Romæ manebat.",
+      "tags": [
+        "Preposición",
+        "Locativo",
+        "Coordinación",
+        "Imperfecto de sum",
+        "Imperfecto activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "antonius",
+          "lemma": "antonius",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "in",
+          "lemma": "in",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "gallia",
+          "lemma": "gallia",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "erat",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "sed",
+          "lemma": "sed",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "familia",
+          "lemma": "familia",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "antonii",
+          "lemma": "antonius",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "romae",
+          "lemma": "roma",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "manebat",
+          "lemma": "maneo",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "support-gloss",
+          "glossEs": "permanecer"
+        }
+      ]
+    },
+    {
+      "id": "latin1-2.63",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "A",
+      "text": "Agricola mane asinos e stabulo ducebat et agros aratro arabat.",
+      "tags": [
+        "Preposición",
+        "Ablativo instrumental",
+        "Coordinación",
+        "Imperfecto activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "agricola",
+          "lemma": "agricola",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "mane",
+          "lemma": "mane",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "por la mañana"
+        },
+        {
+          "form": "asinos",
+          "lemma": "asinus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "e",
+          "lemma": "e",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "stabulo",
+          "lemma": "stabulum",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "ducebat",
+          "lemma": "duco",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "et",
+          "lemma": "et",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "agros",
+          "lemma": "ager",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "aratro",
+          "lemma": "aratrum",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "arabat",
+          "lemma": "aro",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-2.64",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "A",
+      "text": "Servi nocte dormire cupiebant, nam diu in agris laborabant.",
+      "tags": [
+        "Infinitivo concertado",
+        "Preposición",
+        "Coordinación",
+        "Imperfecto activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "servi",
+          "lemma": "servus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "nocte",
+          "lemma": "nocte",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "dormire",
+          "lemma": "dormio",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "cupiebant",
+          "lemma": "cupio",
+          "requiredFrom": "UD11-12",
+          "generalFrom": "UD11-12",
+          "status": "support-gloss",
+          "glossEs": "desear"
+        },
+        {
+          "form": "nam",
+          "lemma": "nam",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "grammatical"
+        },
+        {
+          "form": "diu",
+          "lemma": "diu",
+          "requiredFrom": "UD9–10",
+          "generalFrom": "UD9–10",
+          "status": "grammatical"
+        },
+        {
+          "form": "in",
+          "lemma": "in",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "agris",
+          "lemma": "ager",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "laborabant",
+          "lemma": "laboro",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-2.65",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "A",
+      "text": "Fessi eramus, itaque sub muro oppidi paulisper sedebamus.",
+      "tags": [
+        "Atributo",
+        "Preposición",
+        "Genitivo",
+        "Imperfecto de sum",
+        "Imperfecto activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "fessi",
+          "lemma": "fessus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "eramus",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "itaque",
+          "lemma": "itaque",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "grammatical"
+        },
+        {
+          "form": "sub",
+          "lemma": "sub",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "muro",
+          "lemma": "murus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "oppidi",
+          "lemma": "oppidum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "paulisper",
+          "lemma": "paulisper",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "un rato"
+        },
+        {
+          "form": "sedebamus",
+          "lemma": "sedeo",
+          "requiredFrom": "UD9–10",
+          "generalFrom": "UD9–10",
+          "status": "support-gloss",
+          "glossEs": "sentarse, estar sentado"
+        }
+      ]
+    },
+    {
+      "id": "latin1-2.66",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "A",
+      "text": "Romæ magnus numerus Græcorum habitabat; multi Græci pueros Romanos docebant.",
+      "tags": [
+        "Locativo",
+        "Genitivo",
+        "Concordancia",
+        "Yuxtaposición",
+        "Imperfecto activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "romae",
+          "lemma": "roma",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "magnus",
+          "lemma": "magnus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "numerus",
+          "lemma": "numerus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "graecorum",
+          "lemma": "graecus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "habitabat",
+          "lemma": "habito",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "habitar"
+        },
+        {
+          "form": "multi",
+          "lemma": "multus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "graeci",
+          "lemma": "graecus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "pueros",
+          "lemma": "puer",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "romanos",
+          "lemma": "romanus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "docebant",
+          "lemma": "doceo",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-2.67",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "A",
+      "text": "Nautæ ex Asia veniebant atque ad Italiam navigabant.",
+      "tags": [
+        "Preposición",
+        "Coordinación",
+        "Imperfecto activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "nautae",
+          "lemma": "nauta",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "ex",
+          "lemma": "ex",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "asia",
+          "lemma": "asia",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "veniebant",
+          "lemma": "venio",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "atque",
+          "lemma": "atque",
+          "requiredFrom": "UD6",
+          "generalFrom": "UD6",
+          "status": "grammatical"
+        },
+        {
+          "form": "ad",
+          "lemma": "ad",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "italiam",
+          "lemma": "italia",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "navigabant",
+          "lemma": "navigo",
+          "requiredFrom": "UD8",
+          "generalFrom": "UD8",
+          "status": "support-gloss",
+          "glossEs": "navegar"
+        }
+      ]
+    },
+    {
+      "id": "latin1-2.68",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "A",
+      "text": "Barbari castris appropinquabant; legatus autem cum copiis ad oppidum properabat.",
+      "tags": [
+        "Dativo",
+        "Pluralia tantum",
+        "Preposición",
+        "Coordinación",
+        "Imperfecto activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "barbari",
+          "lemma": "barbarus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "castris",
+          "lemma": "castra",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "appropinquabant",
+          "lemma": "appropinquo",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "legatus",
+          "lemma": "legatus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "autem",
+          "lemma": "autem",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "grammatical"
+        },
+        {
+          "form": "cum",
+          "lemma": "cum",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "grammatical"
+        },
+        {
+          "form": "copiis",
+          "lemma": "copia",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "ad",
+          "lemma": "ad",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "oppidum",
+          "lemma": "oppidum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "properabat",
+          "lemma": "propero",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "apresurarse"
+        }
+      ]
+    },
+    {
+      "id": "latin1-2.69",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "A",
+      "text": "Ante bellum agricolæ libere laborabant, post bellum autem multi servi erant.",
+      "tags": [
+        "Preposición",
+        "Atributo",
+        "Coordinación",
+        "Imperfecto de sum",
+        "Imperfecto activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "ante",
+          "lemma": "ante",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "bellum",
+          "lemma": "bellum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "agricolae",
+          "lemma": "agricola",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "libere",
+          "lemma": "libere",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "libremente"
+        },
+        {
+          "form": "laborabant",
+          "lemma": "laboro",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "post",
+          "lemma": "post",
+          "requiredFrom": "UD7",
+          "generalFrom": "UD7",
+          "status": "grammatical"
+        },
+        {
+          "form": "bellum",
+          "lemma": "bellum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "autem",
+          "lemma": "autem",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "grammatical"
+        },
+        {
+          "form": "multi",
+          "lemma": "multus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "servi",
+          "lemma": "servus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "erant",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-2.70",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "A",
+      "text": "Claudia domi cum filia manebat, sed Marcus cum amicis Tarenti ambulabat.",
+      "tags": [
+        "Locativo",
+        "Complemento de compañía",
+        "Coordinación",
+        "Imperfecto activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "claudia",
+          "lemma": "claudia",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "domi",
+          "lemma": "domus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "cum",
+          "lemma": "cum",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "grammatical"
+        },
+        {
+          "form": "filia",
+          "lemma": "filia",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "manebat",
+          "lemma": "maneo",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "support-gloss",
+          "glossEs": "permanecer"
+        },
+        {
+          "form": "sed",
+          "lemma": "sed",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "marcus",
+          "lemma": "marcus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "cum",
+          "lemma": "cum",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "grammatical"
+        },
+        {
+          "form": "amicis",
+          "lemma": "amicus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "tarenti",
+          "lemma": "tarentus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "ambulabat",
+          "lemma": "ambulo",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-2.71",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "A",
+      "text": "Pueri Romæ in ludis discebant; domi autem cum amicis ludebant.",
+      "tags": [
+        "Locativo",
+        "Preposición",
+        "Coordinación",
+        "Imperfecto activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "pueri",
+          "lemma": "puer",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "romae",
+          "lemma": "roma",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "in",
+          "lemma": "in",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "ludis",
+          "lemma": "ludus",
+          "requiredFrom": "UD6",
+          "generalFrom": "UD6",
+          "status": "support-gloss",
+          "glossEs": "juego, escuela (según contexto)"
+        },
+        {
+          "form": "discebant",
+          "lemma": "disco",
+          "requiredFrom": "UD6",
+          "generalFrom": "UD6",
+          "status": "support-gloss",
+          "glossEs": "aprender"
+        },
+        {
+          "form": "domi",
+          "lemma": "domus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "autem",
+          "lemma": "autem",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "grammatical"
+        },
+        {
+          "form": "cum",
+          "lemma": "cum",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "grammatical"
+        },
+        {
+          "form": "amicis",
+          "lemma": "amicus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "ludebant",
+          "lemma": "ludo",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-2.72",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "A",
+      "text": "Viri ædificia magna faciebant, feminæ autem cibum parabant.",
+      "tags": [
+        "Concordancia",
+        "CD",
+        "Coordinación",
+        "Imperfecto activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "viri",
+          "lemma": "vir",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "aedificia",
+          "lemma": "aedificium",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "magna",
+          "lemma": "magnus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "faciebant",
+          "lemma": "facio",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "feminae",
+          "lemma": "femina",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "autem",
+          "lemma": "autem",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "grammatical"
+        },
+        {
+          "form": "cibum",
+          "lemma": "cibus",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "alimento"
+        },
+        {
+          "form": "parabant",
+          "lemma": "paro",
+          "requiredFrom": "UD11-12",
+          "generalFrom": "UD11-12",
+          "status": "support-gloss",
+          "glossEs": "preparar"
+        }
+      ]
+    },
+    {
+      "id": "latin1-2.73",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "A",
+      "text": "Legatus nocte per silvas ibat, nam in viis barbari erant.",
+      "tags": [
+        "Preposición",
+        "Coordinación",
+        "Imperfecto de sum",
+        "Imperfecto activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "legatus",
+          "lemma": "legatus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "nocte",
+          "lemma": "nocte",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "per",
+          "lemma": "per",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "silvas",
+          "lemma": "silva",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "support-gloss",
+          "glossEs": "bosque"
+        },
+        {
+          "form": "ibat",
+          "lemma": "eo",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "nam",
+          "lemma": "nam",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "grammatical"
+        },
+        {
+          "form": "in",
+          "lemma": "in",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "viis",
+          "lemma": "via",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "barbari",
+          "lemma": "barbarus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "erant",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-2.74",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "A",
+      "text": "Magister de vita poetarum narrabat; pueri magna cum cura verba magistri audiebant.",
+      "tags": [
+        "Preposición",
+        "Genitivo plural",
+        "Ablativo de modo",
+        "Imperfecto activo",
+        "Yuxtaposición"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "magister",
+          "lemma": "magister",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "de",
+          "lemma": "de",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "vita",
+          "lemma": "vita",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "poetarum",
+          "lemma": "poeta",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "narrabat",
+          "lemma": "narro",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "support-gloss",
+          "glossEs": "contar"
+        },
+        {
+          "form": "pueri",
+          "lemma": "puer",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "magna",
+          "lemma": "magnus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "cum",
+          "lemma": "cum",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "grammatical"
+        },
+        {
+          "form": "cura",
+          "lemma": "cura",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "atención"
+        },
+        {
+          "form": "verba",
+          "lemma": "verbum",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "support-gloss",
+          "glossEs": "palabra"
+        },
+        {
+          "form": "magistri",
+          "lemma": "magister",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "audiebant",
+          "lemma": "audio",
+          "requiredFrom": "UD6",
+          "generalFrom": "UD6",
+          "status": "support-gloss",
+          "glossEs": "oír, escuchar"
+        }
+      ]
+    },
+    {
+      "id": "latin1-2.75",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "A",
+      "text": "Primo in Corsica habitabam, nunc Romæ cum familia vivo.",
+      "tags": [
+        "Locativo",
+        "Preposición",
+        "Contraste presente e imperfecto",
+        "Coordinación"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "primo",
+          "lemma": "primo",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "al principio"
+        },
+        {
+          "form": "in",
+          "lemma": "in",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "corsica",
+          "lemma": "corsica",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "habitabam",
+          "lemma": "habito",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "habitar"
+        },
+        {
+          "form": "nunc",
+          "lemma": "nunc",
+          "requiredFrom": "UD7",
+          "generalFrom": "UD7",
+          "status": "grammatical"
+        },
+        {
+          "form": "romae",
+          "lemma": "roma",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "cum",
+          "lemma": "cum",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "grammatical"
+        },
+        {
+          "form": "familia",
+          "lemma": "familia",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "vivo",
+          "lemma": "vivo",
+          "requiredFrom": "UD11-12",
+          "generalFrom": "UD11-12",
+          "status": "support-gloss",
+          "glossEs": "vivir"
+        }
+      ]
+    }
+  ]
+}

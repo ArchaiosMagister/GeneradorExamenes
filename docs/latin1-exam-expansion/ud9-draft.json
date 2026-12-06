@@ -1,0 +1,3443 @@
+{
+  "schema": 1,
+  "course": "latin1",
+  "scope": "exam",
+  "unit": 9,
+  "status": "draft-second-editorial-review",
+  "sources": {
+    "requiredVocabularyBlob": "1d7af569a0cb2fd5e6c29b75dcc644a2b5ea3f28",
+    "generalVocabularyBlob": "bbb5a0671fb1672c2fd920aa2da5048694338b9e",
+    "base": "ea3ff4fdf5e6c89253297b6e123b8f3e4a4f67d5"
+  },
+  "checks": {
+    "total": 50,
+    "counts": {
+      "B": 13,
+      "M": 23,
+      "A": 14
+    },
+    "comparedRows": 1620,
+    "exactOrOneTokenCollisions": [],
+    "exactClauseCollisions": [],
+    "nearTwoTokenReview": [],
+    "missingSupportGlosses": [],
+    "lexicalOccurrences": {
+      "grammar-support": 30,
+      "support-gloss": 52,
+      "required": 249,
+      "grammatical": 33
+    },
+    "ligatureRows": 12
+  },
+  "notes": [
+    "Candidatas redactadas individualmente. No activar antes de revisar morfosintaxis, regímenes, semántica y glosas contextualizadas ES/VA.",
+    "Las listas general y exigible se cotejan por separado. En UD9 se conserva la glosa para el bloque indivisible UD9–10; se considera exigible en UD10.",
+    "La comparación normalizada y las asignaciones léxicas no equivalen a certificación por analizador independiente. No son solucionario.",
+    "Segunda revisión editorial registrada en revisions-20261206.json; cotejo global con las otras nueve UD y los cuatro bancos existentes. Se preservan las glosas contextuales originales de las filas no modificadas."
+  ],
+  "rows": [
+    {
+      "id": "latin1-9.26",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "B",
+      "text": "Hic equus asino velocior est.",
+      "tags": [
+        "Comparativo con ablativo",
+        "Demostrativo",
+        "Atributo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "hic",
+          "lemma": "hic",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "equus",
+          "lemma": "equus",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "caballo"
+        },
+        {
+          "form": "asino",
+          "lemma": "asinus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "velocior",
+          "lemma": "velox",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "required"
+        },
+        {
+          "form": "est",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-9.27",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "B",
+      "text": "Hic ager illo minor est.",
+      "tags": [
+        "Comparativo irregular",
+        "Comparativo con ablativo",
+        "Demostrativo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "hic",
+          "lemma": "hic",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "ager",
+          "lemma": "ager",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "illo",
+          "lemma": "ille",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "minor",
+          "lemma": "parvus",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "pequeño"
+        },
+        {
+          "form": "est",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-9.28",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "B",
+      "text": "Illud templum antiquissimum est.",
+      "tags": [
+        "Superlativo",
+        "Demostrativo",
+        "Atributo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "illud",
+          "lemma": "ille",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "templum",
+          "lemma": "templum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "antiquissimum",
+          "lemma": "antiquus",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "antiguo"
+        },
+        {
+          "form": "est",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-9.29",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "B",
+      "text": "Marcus diligentius quam Titus laborat.",
+      "tags": [
+        "Adverbio comparativo",
+        "Comparación con quam"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "marcus",
+          "lemma": "marcus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "diligentius",
+          "lemma": "diligenter",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "con diligencia"
+        },
+        {
+          "form": "quam",
+          "lemma": "quam",
+          "requiredFrom": "UD9–10",
+          "generalFrom": "UD9–10",
+          "status": "grammar-support"
+        },
+        {
+          "form": "titus",
+          "lemma": "titus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "laborat",
+          "lemma": "laboro",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-9.30",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "B",
+      "text": "Vetus domus post bellum vendita est.",
+      "tags": [
+        "Perfecto pasivo",
+        "Concordancia",
+        "Cuarta declinación"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "vetus",
+          "lemma": "vetus",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "required"
+        },
+        {
+          "form": "domus",
+          "lemma": "domus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "post",
+          "lemma": "post",
+          "requiredFrom": "UD7",
+          "generalFrom": "UD7",
+          "status": "required"
+        },
+        {
+          "form": "bellum",
+          "lemma": "bellum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "vendita",
+          "lemma": "vendo",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "vender"
+        },
+        {
+          "form": "est",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-9.31",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "B",
+      "text": "Frumenti copia a militibus rapta est.",
+      "tags": [
+        "Perfecto pasivo",
+        "Agente",
+        "Genitivo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "frumenti",
+          "lemma": "frumentum",
+          "requiredFrom": "UD11-12",
+          "generalFrom": "UD11-12",
+          "status": "support-gloss",
+          "glossEs": "trigo"
+        },
+        {
+          "form": "copia",
+          "lemma": "copia",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "a",
+          "lemma": "a",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "militibus",
+          "lemma": "miles",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "required"
+        },
+        {
+          "form": "rapta",
+          "lemma": "rapio",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "required"
+        },
+        {
+          "form": "est",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-9.32",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "B",
+      "text": "Consilium consulis laudatum erat.",
+      "tags": [
+        "Pluscuamperfecto pasivo",
+        "Concordancia",
+        "Genitivo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "consilium",
+          "lemma": "consilium",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "required"
+        },
+        {
+          "form": "consulis",
+          "lemma": "consul",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "required"
+        },
+        {
+          "form": "laudatum",
+          "lemma": "laudo",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "required"
+        },
+        {
+          "form": "erat",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-9.33",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "B",
+      "text": "Præmium poetæ decretum est.",
+      "tags": [
+        "Perfecto pasivo",
+        "Dativo",
+        "Concordancia"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "praemium",
+          "lemma": "praemium",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "premio"
+        },
+        {
+          "form": "poetae",
+          "lemma": "poeta",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "decretum",
+          "lemma": "decerno",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "decretar, conceder"
+        },
+        {
+          "form": "est",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-9.34",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "B",
+      "text": "Legati ad consulem profecti erant.",
+      "tags": [
+        "Pluscuamperfecto deponente",
+        "Preposición"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "legati",
+          "lemma": "legatus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "ad",
+          "lemma": "ad",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "consulem",
+          "lemma": "consul",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "required"
+        },
+        {
+          "form": "profecti",
+          "lemma": "proficiscor",
+          "requiredFrom": "UD7",
+          "generalFrom": "UD7",
+          "status": "required"
+        },
+        {
+          "form": "erant",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-9.35",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "B",
+      "text": "Milites ducem secuti sunt.",
+      "tags": [
+        "Perfecto deponente",
+        "CD"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "milites",
+          "lemma": "miles",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "required"
+        },
+        {
+          "form": "ducem",
+          "lemma": "dux",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "required"
+        },
+        {
+          "form": "secuti",
+          "lemma": "sequor",
+          "requiredFrom": "UD9–10",
+          "generalFrom": "UD9–10",
+          "status": "support-gloss",
+          "glossEs": "seguir"
+        },
+        {
+          "form": "sunt",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-9.36",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "B",
+      "text": "Pauci in flumen descendere ausi sunt.",
+      "tags": [
+        "Perfecto semideponente",
+        "Infinitivo concertado",
+        "Sustantivación"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "pauci",
+          "lemma": "paucus",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "in",
+          "lemma": "in",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "flumen",
+          "lemma": "flumen",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "required"
+        },
+        {
+          "form": "descendere",
+          "lemma": "descendo",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "bajar"
+        },
+        {
+          "form": "ausi",
+          "lemma": "audeo",
+          "requiredFrom": "UD9–10",
+          "generalFrom": "UD9–10",
+          "status": "support-gloss",
+          "glossEs": "atreverse"
+        },
+        {
+          "form": "sunt",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-9.37",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "B",
+      "text": "Nautæ de salute amicorum gavisi sunt.",
+      "tags": [
+        "Perfecto semideponente",
+        "Genitivo plural",
+        "Preposición"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "nautae",
+          "lemma": "nauta",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "de",
+          "lemma": "de",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "salute",
+          "lemma": "salus",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "salvación, seguridad"
+        },
+        {
+          "form": "amicorum",
+          "lemma": "amicus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "gavisi",
+          "lemma": "gaudeo",
+          "requiredFrom": "UD9–10",
+          "generalFrom": "UD9–10",
+          "status": "support-gloss",
+          "glossEs": "alegrarse"
+        },
+        {
+          "form": "sunt",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-9.38",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "B",
+      "text": "Puella domi sedere solita erat.",
+      "tags": [
+        "Pluscuamperfecto semideponente",
+        "Infinitivo concertado",
+        "Locativo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "puella",
+          "lemma": "puella",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "domi",
+          "lemma": "domus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "sedere",
+          "lemma": "sedeo",
+          "requiredFrom": "UD9–10",
+          "generalFrom": "UD9–10",
+          "status": "support-gloss",
+          "glossEs": "sentarse"
+        },
+        {
+          "form": "solita",
+          "lemma": "soleo",
+          "requiredFrom": "UD7",
+          "generalFrom": "UD7",
+          "status": "required"
+        },
+        {
+          "form": "erat",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-9.39",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "text": "Equi multo celeriores quam asini sunt.",
+      "tags": [
+        "Comparativo con quam",
+        "Ablativo de diferencia",
+        "Atributo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "equi",
+          "lemma": "equus",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "caballo"
+        },
+        {
+          "form": "multo",
+          "lemma": "multus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "celeriores",
+          "lemma": "celer",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "required"
+        },
+        {
+          "form": "quam",
+          "lemma": "quam",
+          "requiredFrom": "UD9–10",
+          "generalFrom": "UD9–10",
+          "status": "grammar-support"
+        },
+        {
+          "form": "asini",
+          "lemma": "asinus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "sunt",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-9.40",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "text": "Æstate dies noctibus longiores sunt.",
+      "tags": [
+        "Comparativo con ablativo",
+        "Quinta declinación",
+        "Ablativo de tiempo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "aestate",
+          "lemma": "aestas",
+          "requiredFrom": "UD7",
+          "generalFrom": "UD7",
+          "status": "required"
+        },
+        {
+          "form": "dies",
+          "lemma": "dies",
+          "requiredFrom": "UD7",
+          "generalFrom": "UD7",
+          "status": "required"
+        },
+        {
+          "form": "noctibus",
+          "lemma": "nox",
+          "requiredFrom": "UD7",
+          "generalFrom": "UD7",
+          "status": "required"
+        },
+        {
+          "form": "longiores",
+          "lemma": "longus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "sunt",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-9.41",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "text": "Hic canis omnium canum velocissimus est.",
+      "tags": [
+        "Superlativo",
+        "Genitivo partitivo",
+        "Demostrativo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "hic",
+          "lemma": "hic",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "canis",
+          "lemma": "canis",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "required"
+        },
+        {
+          "form": "omnium",
+          "lemma": "omnis",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "required"
+        },
+        {
+          "form": "canum",
+          "lemma": "canis",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "required"
+        },
+        {
+          "form": "velocissimus",
+          "lemma": "velox",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "required"
+        },
+        {
+          "form": "est",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-9.42",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "text": "Scipio inter Romanos clarissimus erat.",
+      "tags": [
+        "Superlativo",
+        "Partitivo con inter",
+        "Imperfecto de sum"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "scipio",
+          "lemma": "scipio",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "required"
+        },
+        {
+          "form": "inter",
+          "lemma": "inter",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "romanos",
+          "lemma": "romanus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "clarissimus",
+          "lemma": "clarus",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "erat",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-9.43",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "text": "Ex his consiliis hoc utilissimum puto.",
+      "tags": [
+        "Superlativo",
+        "Partitivo con ex",
+        "Predicativo del CD"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "ex",
+          "lemma": "ex",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "his",
+          "lemma": "hic",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "consiliis",
+          "lemma": "consilium",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "required"
+        },
+        {
+          "form": "hoc",
+          "lemma": "hic",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "utilissimum",
+          "lemma": "utilis",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "required"
+        },
+        {
+          "form": "puto",
+          "lemma": "puto",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-9.44",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "text": "Marcus celerius quam frater cucurrit.",
+      "tags": [
+        "Adverbio comparativo",
+        "Comparación con quam",
+        "Perfecto activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "marcus",
+          "lemma": "marcus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "celerius",
+          "lemma": "celeriter",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "required"
+        },
+        {
+          "form": "quam",
+          "lemma": "quam",
+          "requiredFrom": "UD9–10",
+          "generalFrom": "UD9–10",
+          "status": "grammar-support"
+        },
+        {
+          "form": "frater",
+          "lemma": "frater",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "required"
+        },
+        {
+          "form": "cucurrit",
+          "lemma": "curro",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-9.45",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "text": "In schola Iulia diligentissime litteras scribebat.",
+      "tags": [
+        "Adverbio superlativo",
+        "Imperfecto activo",
+        "Preposición"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "in",
+          "lemma": "in",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "schola",
+          "lemma": "schola",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "escuela"
+        },
+        {
+          "form": "iulia",
+          "lemma": "iulia",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "diligentissime",
+          "lemma": "diligenter",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "con diligencia"
+        },
+        {
+          "form": "litteras",
+          "lemma": "littera",
+          "requiredFrom": "UD7",
+          "generalFrom": "UD7",
+          "status": "required"
+        },
+        {
+          "form": "scribebat",
+          "lemma": "scribo",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-9.46",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "text": "Cives pulcherrimum templum ædificaverunt.",
+      "tags": [
+        "Superlativo irregular",
+        "Concordancia",
+        "Perfecto activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "cives",
+          "lemma": "civis",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "required"
+        },
+        {
+          "form": "pulcherrimum",
+          "lemma": "pulcher",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "templum",
+          "lemma": "templum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "aedificaverunt",
+          "lemma": "aedifico",
+          "requiredFrom": "UD9–10",
+          "generalFrom": "UD9–10",
+          "status": "support-gloss",
+          "glossEs": "edificar"
+        }
+      ]
+    },
+    {
+      "id": "latin1-9.47",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "text": "Urbs a militibus post prœlium capta erat.",
+      "tags": [
+        "Pluscuamperfecto pasivo",
+        "Agente",
+        "Concordancia"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "urbs",
+          "lemma": "urbs",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "required"
+        },
+        {
+          "form": "a",
+          "lemma": "a",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "militibus",
+          "lemma": "miles",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "required"
+        },
+        {
+          "form": "post",
+          "lemma": "post",
+          "requiredFrom": "UD7",
+          "generalFrom": "UD7",
+          "status": "required"
+        },
+        {
+          "form": "proelium",
+          "lemma": "proelium",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "required"
+        },
+        {
+          "form": "capta",
+          "lemma": "capio",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "erat",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-9.48",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "text": "Legati ab ipso consule auditi sunt.",
+      "tags": [
+        "Perfecto pasivo",
+        "Agente",
+        "Ipse: énfasis"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "legati",
+          "lemma": "legatus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "ab",
+          "lemma": "ab",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "ipso",
+          "lemma": "ipse",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "consule",
+          "lemma": "consul",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "required"
+        },
+        {
+          "form": "auditi",
+          "lemma": "audio",
+          "requiredFrom": "UD6",
+          "generalFrom": "UD6",
+          "status": "required"
+        },
+        {
+          "form": "sunt",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-9.49",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "text": "Multæ arbores magno vento fractæ erant.",
+      "tags": [
+        "Pluscuamperfecto pasivo",
+        "Ablativo de causa eficiente",
+        "Concordancia"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "multae",
+          "lemma": "multus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "arbores",
+          "lemma": "arbor",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "árbol"
+        },
+        {
+          "form": "magno",
+          "lemma": "magnus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "vento",
+          "lemma": "ventus",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "viento"
+        },
+        {
+          "form": "fractae",
+          "lemma": "frango",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "romper"
+        },
+        {
+          "form": "erant",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-9.50",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "text": "Oppidi muri a civibus reparati sunt.",
+      "tags": [
+        "Perfecto pasivo",
+        "Agente",
+        "Genitivo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "oppidi",
+          "lemma": "oppidum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "muri",
+          "lemma": "murus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "a",
+          "lemma": "a",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "civibus",
+          "lemma": "civis",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "required"
+        },
+        {
+          "form": "reparati",
+          "lemma": "reparo",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "reparar"
+        },
+        {
+          "form": "sunt",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-9.51",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "text": "Prœlium ante lucem commissum est.",
+      "tags": [
+        "Perfecto pasivo",
+        "Neutro",
+        "Preposición"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "proelium",
+          "lemma": "proelium",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "required"
+        },
+        {
+          "form": "ante",
+          "lemma": "ante",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "lucem",
+          "lemma": "lux",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "required"
+        },
+        {
+          "form": "commissum",
+          "lemma": "committo",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "required"
+        },
+        {
+          "form": "est",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-9.52",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "text": "Meæ epistulæ ad vos missæ erant.",
+      "tags": [
+        "Pluscuamperfecto pasivo",
+        "Pronombre personal",
+        "Concordancia"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "meae",
+          "lemma": "meus",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "required"
+        },
+        {
+          "form": "epistulae",
+          "lemma": "epistula",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "ad",
+          "lemma": "ad",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "vos",
+          "lemma": "vos",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "missae",
+          "lemma": "mitto",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "erant",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-9.53",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "text": "Magnum donum a poeta regi datum est.",
+      "tags": [
+        "Perfecto pasivo",
+        "Dativo",
+        "Agente"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "magnum",
+          "lemma": "magnus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "donum",
+          "lemma": "donum",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "regalo"
+        },
+        {
+          "form": "a",
+          "lemma": "a",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "poeta",
+          "lemma": "poeta",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "regi",
+          "lemma": "rex",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "datum",
+          "lemma": "do",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "est",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-9.54",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "text": "Milites cum duce suo locuti sunt.",
+      "tags": [
+        "Perfecto deponente",
+        "Posesivo reflexivo",
+        "Complemento de compañía"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "milites",
+          "lemma": "miles",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "required"
+        },
+        {
+          "form": "cum",
+          "lemma": "cum",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "required"
+        },
+        {
+          "form": "duce",
+          "lemma": "dux",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "required"
+        },
+        {
+          "form": "suo",
+          "lemma": "suus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "locuti",
+          "lemma": "loquor",
+          "requiredFrom": "UD9–10",
+          "generalFrom": "UD9–10",
+          "status": "support-gloss",
+          "glossEs": "hablar"
+        },
+        {
+          "form": "sunt",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-9.55",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "text": "Nautæ ad insulam navigare conati erant.",
+      "tags": [
+        "Pluscuamperfecto deponente",
+        "Infinitivo concertado",
+        "Preposición"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "nautae",
+          "lemma": "nauta",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "ad",
+          "lemma": "ad",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "insulam",
+          "lemma": "insula",
+          "requiredFrom": "UD11-12",
+          "generalFrom": "UD11-12",
+          "status": "support-gloss",
+          "glossEs": "isla"
+        },
+        {
+          "form": "navigare",
+          "lemma": "navigo",
+          "requiredFrom": "UD8",
+          "generalFrom": "UD8",
+          "status": "required"
+        },
+        {
+          "form": "conati",
+          "lemma": "conor",
+          "requiredFrom": "UD7",
+          "generalFrom": "UD7",
+          "status": "required"
+        },
+        {
+          "form": "erant",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-9.56",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "text": "Consul hostium copias veritus est.",
+      "tags": [
+        "Perfecto deponente",
+        "Genitivo plural",
+        "CD"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "consul",
+          "lemma": "consul",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "required"
+        },
+        {
+          "form": "hostium",
+          "lemma": "hostis",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "copias",
+          "lemma": "copia",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "veritus",
+          "lemma": "vereor",
+          "requiredFrom": "UD7",
+          "generalFrom": "UD7",
+          "status": "required"
+        },
+        {
+          "form": "est",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-9.57",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "text": "Pueri matrem ante portam complexi sunt.",
+      "tags": [
+        "Perfecto deponente",
+        "CD",
+        "Preposición"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "pueri",
+          "lemma": "puer",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "matrem",
+          "lemma": "mater",
+          "requiredFrom": "UD11-12",
+          "generalFrom": "UD11-12",
+          "status": "support-gloss",
+          "glossEs": "madre"
+        },
+        {
+          "form": "ante",
+          "lemma": "ante",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "portam",
+          "lemma": "porta",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "puerta"
+        },
+        {
+          "form": "complexi",
+          "lemma": "complector",
+          "requiredFrom": "UD7",
+          "generalFrom": "UD7",
+          "status": "required"
+        },
+        {
+          "form": "sunt",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-9.58",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "text": "Legati consulibus auxilium polliciti sunt.",
+      "tags": [
+        "Perfecto deponente",
+        "Dativo",
+        "CD"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "legati",
+          "lemma": "legatus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "consulibus",
+          "lemma": "consul",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "required"
+        },
+        {
+          "form": "auxilium",
+          "lemma": "auxilium",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "ayuda"
+        },
+        {
+          "form": "polliciti",
+          "lemma": "polliceor",
+          "requiredFrom": "UD9–10",
+          "generalFrom": "UD9–10",
+          "status": "support-gloss",
+          "glossEs": "prometer"
+        },
+        {
+          "form": "sunt",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-9.59",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "text": "Femina de filii salute gavisa est.",
+      "tags": [
+        "Perfecto semideponente",
+        "Genitivo",
+        "Concordancia"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "femina",
+          "lemma": "femina",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "de",
+          "lemma": "de",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "filii",
+          "lemma": "filius",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "salute",
+          "lemma": "salus",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "salvación, seguridad"
+        },
+        {
+          "form": "gavisa",
+          "lemma": "gaudeo",
+          "requiredFrom": "UD9–10",
+          "generalFrom": "UD9–10",
+          "status": "support-gloss",
+          "glossEs": "alegrarse"
+        },
+        {
+          "form": "est",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-9.60",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "text": "Fratres in eodem vico ludere soliti erant.",
+      "tags": [
+        "Pluscuamperfecto semideponente",
+        "Idem: identidad",
+        "Infinitivo concertado"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "fratres",
+          "lemma": "frater",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "required"
+        },
+        {
+          "form": "in",
+          "lemma": "in",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "eodem",
+          "lemma": "idem",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "vico",
+          "lemma": "vicus",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "ludere",
+          "lemma": "ludo",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "soliti",
+          "lemma": "soleo",
+          "requiredFrom": "UD7",
+          "generalFrom": "UD7",
+          "status": "required"
+        },
+        {
+          "form": "erant",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-9.61",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "text": "Milites pontem transire ausi sunt.",
+      "tags": [
+        "Perfecto semideponente",
+        "Infinitivo concertado",
+        "Concordancia"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "milites",
+          "lemma": "miles",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "required"
+        },
+        {
+          "form": "pontem",
+          "lemma": "pons",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "puente"
+        },
+        {
+          "form": "transire",
+          "lemma": "transeo",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "required"
+        },
+        {
+          "form": "ausi",
+          "lemma": "audeo",
+          "requiredFrom": "UD9–10",
+          "generalFrom": "UD9–10",
+          "status": "support-gloss",
+          "glossEs": "atreverse"
+        },
+        {
+          "form": "sunt",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-9.62",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "A",
+      "text": "Castra hostium firmiora erant quam nostra, sed a nostris militibus nocte expugnata sunt.",
+      "tags": [
+        "Comparativo con quam",
+        "Perfecto pasivo",
+        "Agente",
+        "Coordinación"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "castra",
+          "lemma": "castra",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "hostium",
+          "lemma": "hostis",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "firmiora",
+          "lemma": "firmus",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "firme, sólido"
+        },
+        {
+          "form": "erant",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "quam",
+          "lemma": "quam",
+          "requiredFrom": "UD9–10",
+          "generalFrom": "UD9–10",
+          "status": "grammar-support"
+        },
+        {
+          "form": "nostra",
+          "lemma": "noster",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "required"
+        },
+        {
+          "form": "sed",
+          "lemma": "sed",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "a",
+          "lemma": "a",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "nostris",
+          "lemma": "noster",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "required"
+        },
+        {
+          "form": "militibus",
+          "lemma": "miles",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "required"
+        },
+        {
+          "form": "nocte",
+          "lemma": "nocte",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "expugnata",
+          "lemma": "expugno",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "sunt",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-9.63",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "A",
+      "text": "Magister dixit hoc carmen brevius esse quam illud; discipuli autem illud legere cupiebant.",
+      "tags": [
+        "Acusativo con infinitivo: presente activo",
+        "Comparativo con quam",
+        "Infinitivo concertado"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "magister",
+          "lemma": "magister",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "dixit",
+          "lemma": "dico",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "hoc",
+          "lemma": "hic",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "carmen",
+          "lemma": "carmen",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "required"
+        },
+        {
+          "form": "brevius",
+          "lemma": "brevis",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "required"
+        },
+        {
+          "form": "esse",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "quam",
+          "lemma": "quam",
+          "requiredFrom": "UD9–10",
+          "generalFrom": "UD9–10",
+          "status": "grammar-support"
+        },
+        {
+          "form": "illud",
+          "lemma": "ille",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "discipuli",
+          "lemma": "discipulus",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "autem",
+          "lemma": "autem",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "required"
+        },
+        {
+          "form": "illud",
+          "lemma": "ille",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "legere",
+          "lemma": "lego",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "cupiebant",
+          "lemma": "cupio",
+          "requiredFrom": "UD11-12",
+          "generalFrom": "UD11-12",
+          "status": "support-gloss",
+          "glossEs": "desear"
+        }
+      ]
+    },
+    {
+      "id": "latin1-9.64",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "A",
+      "text": "Romanorum dux dixit pacem bello utiliorem esse; legati eius verba laudaverunt.",
+      "tags": [
+        "Acusativo con infinitivo: presente activo",
+        "Comparativo con ablativo",
+        "Fórico con antecedente"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "romanorum",
+          "lemma": "romanus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "dux",
+          "lemma": "dux",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "required"
+        },
+        {
+          "form": "dixit",
+          "lemma": "dico",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "pacem",
+          "lemma": "pax",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "required"
+        },
+        {
+          "form": "bello",
+          "lemma": "bellum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "utiliorem",
+          "lemma": "utilis",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "required"
+        },
+        {
+          "form": "esse",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "legati",
+          "lemma": "legatus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "eius",
+          "lemma": "is",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "verba",
+          "lemma": "verbum",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "laudaverunt",
+          "lemma": "laudo",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-9.65",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "A",
+      "text": "Milites, qui ante lucem profecti erant, ad castra redierunt, quod pons deletus erat.",
+      "tags": [
+        "Pluscuamperfecto deponente",
+        "Oración de relativo",
+        "Pluscuamperfecto pasivo",
+        "Quod causal"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "milites",
+          "lemma": "miles",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "required"
+        },
+        {
+          "form": "qui",
+          "lemma": "qui",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "ante",
+          "lemma": "ante",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "lucem",
+          "lemma": "lux",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "required"
+        },
+        {
+          "form": "profecti",
+          "lemma": "proficiscor",
+          "requiredFrom": "UD7",
+          "generalFrom": "UD7",
+          "status": "required"
+        },
+        {
+          "form": "erant",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "ad",
+          "lemma": "ad",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "castra",
+          "lemma": "castra",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "redierunt",
+          "lemma": "redeo",
+          "requiredFrom": "UD8",
+          "generalFrom": "UD8",
+          "status": "required"
+        },
+        {
+          "form": "quod",
+          "lemma": "quod",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "pons",
+          "lemma": "pons",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "puente"
+        },
+        {
+          "form": "deletus",
+          "lemma": "deleo",
+          "requiredFrom": "UD6",
+          "generalFrom": "UD6",
+          "status": "required"
+        },
+        {
+          "form": "erat",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-9.66",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "A",
+      "text": "Legati nuntiaverunt urbem ab hostibus captam esse, sed multas villas servatas esse.",
+      "tags": [
+        "Acusativo con infinitivo: perfecto pasivo",
+        "Agente",
+        "Coordinación"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "legati",
+          "lemma": "legatus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "nuntiaverunt",
+          "lemma": "nuntio",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "required"
+        },
+        {
+          "form": "urbem",
+          "lemma": "urbs",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "required"
+        },
+        {
+          "form": "ab",
+          "lemma": "ab",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "hostibus",
+          "lemma": "hostis",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "captam",
+          "lemma": "capio",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "esse",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "sed",
+          "lemma": "sed",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "multas",
+          "lemma": "multus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "villas",
+          "lemma": "villa",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "servatas",
+          "lemma": "servo",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "required"
+        },
+        {
+          "form": "esse",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-9.67",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "A",
+      "text": "Cæsar, qui cum legatis locutus erat, dixit eos pacem non desiderare.",
+      "tags": [
+        "Pluscuamperfecto deponente",
+        "Oración de relativo",
+        "Acusativo con infinitivo: presente activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "caesar",
+          "lemma": "caesar",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "required"
+        },
+        {
+          "form": "qui",
+          "lemma": "qui",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "cum",
+          "lemma": "cum",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "required"
+        },
+        {
+          "form": "legatis",
+          "lemma": "legatus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "locutus",
+          "lemma": "loquor",
+          "requiredFrom": "UD9–10",
+          "generalFrom": "UD9–10",
+          "status": "support-gloss",
+          "glossEs": "hablar"
+        },
+        {
+          "form": "erat",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "dixit",
+          "lemma": "dico",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "eos",
+          "lemma": "is",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "pacem",
+          "lemma": "pax",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "required"
+        },
+        {
+          "form": "non",
+          "lemma": "non",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "desiderare",
+          "lemma": "desidero",
+          "requiredFrom": "UD6",
+          "generalFrom": "UD6",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-9.68",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "A",
+      "text": "Magister audivit pueros in horto ludere ausos esse, quod verba eius neglexerant.",
+      "tags": [
+        "Acusativo con infinitivo: perfecto semideponente",
+        "Quod causal",
+        "Fórico con antecedente"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "magister",
+          "lemma": "magister",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "audivit",
+          "lemma": "audio",
+          "requiredFrom": "UD6",
+          "generalFrom": "UD6",
+          "status": "required"
+        },
+        {
+          "form": "pueros",
+          "lemma": "puer",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "in",
+          "lemma": "in",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "horto",
+          "lemma": "hortus",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "jardín"
+        },
+        {
+          "form": "ludere",
+          "lemma": "ludo",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "ausos",
+          "lemma": "audeo",
+          "requiredFrom": "UD9–10",
+          "generalFrom": "UD9–10",
+          "status": "support-gloss",
+          "glossEs": "atreverse"
+        },
+        {
+          "form": "esse",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "quod",
+          "lemma": "quod",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "verba",
+          "lemma": "verbum",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "eius",
+          "lemma": "is",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "neglexerant",
+          "lemma": "neglego",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "descuidar"
+        }
+      ]
+    },
+    {
+      "id": "latin1-9.69",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "A",
+      "text": "Puellæ, quæ in templo cantare solitæ erant, a civibus sæpe laudabantur.",
+      "tags": [
+        "Pluscuamperfecto semideponente",
+        "Oración de relativo",
+        "Imperfecto pasivo",
+        "Agente"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "puellae",
+          "lemma": "puella",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "quae",
+          "lemma": "qui",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "in",
+          "lemma": "in",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "templo",
+          "lemma": "templum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "cantare",
+          "lemma": "canto",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "cantar"
+        },
+        {
+          "form": "solitae",
+          "lemma": "soleo",
+          "requiredFrom": "UD7",
+          "generalFrom": "UD7",
+          "status": "required"
+        },
+        {
+          "form": "erant",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "a",
+          "lemma": "a",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "civibus",
+          "lemma": "civis",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "required"
+        },
+        {
+          "form": "saepe",
+          "lemma": "saepe",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "laudabantur",
+          "lemma": "laudo",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-9.70",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "A",
+      "text": "Nautæ de amicorum adventu gavisi sunt; hi enim ex portu tutissimo venerant.",
+      "tags": [
+        "Perfecto semideponente",
+        "Superlativo",
+        "Demostrativo pronombre",
+        "Pluscuamperfecto activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "nautae",
+          "lemma": "nauta",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "de",
+          "lemma": "de",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "amicorum",
+          "lemma": "amicus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "adventu",
+          "lemma": "adventus",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "llegada"
+        },
+        {
+          "form": "gavisi",
+          "lemma": "gaudeo",
+          "requiredFrom": "UD9–10",
+          "generalFrom": "UD9–10",
+          "status": "support-gloss",
+          "glossEs": "alegrarse"
+        },
+        {
+          "form": "sunt",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "hi",
+          "lemma": "hic",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "enim",
+          "lemma": "enim",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "ex",
+          "lemma": "ex",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "portu",
+          "lemma": "portus",
+          "requiredFrom": "UD7",
+          "generalFrom": "UD7",
+          "status": "required"
+        },
+        {
+          "form": "tutissimo",
+          "lemma": "tutus",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "required"
+        },
+        {
+          "form": "venerant",
+          "lemma": "venio",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-9.71",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "A",
+      "text": "Consul legatis dixit milites per montes profectos esse et in colle manere.",
+      "tags": [
+        "Acusativo con infinitivo: perfecto deponente",
+        "Acusativo con infinitivo: presente activo",
+        "Coordinación"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "consul",
+          "lemma": "consul",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "required"
+        },
+        {
+          "form": "legatis",
+          "lemma": "legatus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "dixit",
+          "lemma": "dico",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "milites",
+          "lemma": "miles",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "required"
+        },
+        {
+          "form": "per",
+          "lemma": "per",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "montes",
+          "lemma": "mons",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "required"
+        },
+        {
+          "form": "profectos",
+          "lemma": "proficiscor",
+          "requiredFrom": "UD7",
+          "generalFrom": "UD7",
+          "status": "required"
+        },
+        {
+          "form": "esse",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "et",
+          "lemma": "et",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "in",
+          "lemma": "in",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "colle",
+          "lemma": "collis",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "colina"
+        },
+        {
+          "form": "manere",
+          "lemma": "maneo",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-9.72",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "A",
+      "text": "Filius matri dixit librum, quem magister dederat, omnium librorum utilissimum esse.",
+      "tags": [
+        "Acusativo con infinitivo: presente activo",
+        "Oración de relativo",
+        "Superlativo",
+        "Genitivo partitivo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "filius",
+          "lemma": "filius",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "matri",
+          "lemma": "mater",
+          "requiredFrom": "UD11-12",
+          "generalFrom": "UD11-12",
+          "status": "support-gloss",
+          "glossEs": "madre"
+        },
+        {
+          "form": "dixit",
+          "lemma": "dico",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "librum",
+          "lemma": "liber",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "quem",
+          "lemma": "qui",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "magister",
+          "lemma": "magister",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "dederat",
+          "lemma": "do",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "omnium",
+          "lemma": "omnis",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "required"
+        },
+        {
+          "form": "librorum",
+          "lemma": "liber",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "utilissimum",
+          "lemma": "utilis",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "required"
+        },
+        {
+          "form": "esse",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-9.73",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "A",
+      "text": "Senator a civibus laudatus est, quia civitatis causam diligentissime defenderat.",
+      "tags": [
+        "Perfecto pasivo",
+        "Adverbio superlativo",
+        "Quia causal",
+        "Pluscuamperfecto activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "senator",
+          "lemma": "senator",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "required"
+        },
+        {
+          "form": "a",
+          "lemma": "a",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "civibus",
+          "lemma": "civis",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "required"
+        },
+        {
+          "form": "laudatus",
+          "lemma": "laudo",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "required"
+        },
+        {
+          "form": "est",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "quia",
+          "lemma": "quia",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "required"
+        },
+        {
+          "form": "civitatis",
+          "lemma": "civitas",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "required"
+        },
+        {
+          "form": "causam",
+          "lemma": "causa",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "causa"
+        },
+        {
+          "form": "diligentissime",
+          "lemma": "diligenter",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "con diligencia"
+        },
+        {
+          "form": "defenderat",
+          "lemma": "defendo",
+          "requiredFrom": "UD8",
+          "generalFrom": "UD8",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-9.74",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "A",
+      "text": "Cives putabant pontem ante bellum reparatum esse; dux autem viam per montes tutiorem iudicavit.",
+      "tags": [
+        "Acusativo con infinitivo: perfecto pasivo",
+        "Comparativo",
+        "Predicativo del CD"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "cives",
+          "lemma": "civis",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "required"
+        },
+        {
+          "form": "putabant",
+          "lemma": "puto",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "required"
+        },
+        {
+          "form": "pontem",
+          "lemma": "pons",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "puente"
+        },
+        {
+          "form": "ante",
+          "lemma": "ante",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "bellum",
+          "lemma": "bellum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "reparatum",
+          "lemma": "reparo",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "reparar"
+        },
+        {
+          "form": "esse",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "dux",
+          "lemma": "dux",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "required"
+        },
+        {
+          "form": "autem",
+          "lemma": "autem",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "required"
+        },
+        {
+          "form": "viam",
+          "lemma": "via",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "per",
+          "lemma": "per",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "montes",
+          "lemma": "mons",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "required"
+        },
+        {
+          "form": "tutiorem",
+          "lemma": "tutus",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "required"
+        },
+        {
+          "form": "iudicavit",
+          "lemma": "iudico",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-9.75",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "A",
+      "text": "Dux ipse legatis auxilium pollicitus est, nam eorum civitas hostibus inferior erat.",
+      "tags": [
+        "Perfecto deponente",
+        "Ipse: énfasis",
+        "Comparativo con ablativo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "dux",
+          "lemma": "dux",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "required"
+        },
+        {
+          "form": "ipse",
+          "lemma": "ipse",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "legatis",
+          "lemma": "legatus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "auxilium",
+          "lemma": "auxilium",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "ayuda"
+        },
+        {
+          "form": "pollicitus",
+          "lemma": "polliceor",
+          "requiredFrom": "UD9–10",
+          "generalFrom": "UD9–10",
+          "status": "support-gloss",
+          "glossEs": "prometer"
+        },
+        {
+          "form": "est",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "nam",
+          "lemma": "nam",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "required"
+        },
+        {
+          "form": "eorum",
+          "lemma": "is",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "civitas",
+          "lemma": "civitas",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "required"
+        },
+        {
+          "form": "hostibus",
+          "lemma": "hostis",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "inferior",
+          "lemma": "inferior",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "inferior"
+        },
+        {
+          "form": "erat",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    }
+  ]
+}

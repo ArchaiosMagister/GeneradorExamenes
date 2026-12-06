@@ -52,6 +52,7 @@ const localSentenceFetch="await fetch(path).then(response=>response.ok?response.
 assert(html.includes('"data/latin4-sentences.json":['));
 assert(html.includes('"data/latin1-sentences.json":['));
 assert(html.includes('"data/greek1-sentences.json":['),'Falta Griego I en HTML autónomo');
+assert.equal(payload['data/latin1-sentences.json'].length,750);
 assert.equal(payload['data/greek1-sentences.json'].length,350);
 assert(payload['data/greek1-sentences.json'].every(x=>x.course==='greek1'&&x.approved===true));
 for(const [course,count] of [['latin4',320],['latin1',400],['greek1',560]]){

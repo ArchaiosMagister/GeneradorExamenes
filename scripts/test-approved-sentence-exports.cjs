@@ -44,7 +44,7 @@ async function run(browser,file,courseId,scope){
  const page=await context.newPage(),errors=[];
  page.on('pageerror',error=>errors.push(error.message));
  await page.goto('http://127.0.0.1:'+server.address().port+'/'+file,{waitUntil:'load'});
- await page.waitForFunction(()=>approvedSentenceBank.length===800&&approvedReviewSentenceBank.length===1280&&!!window.ExaminaPdfExport);
+ await page.waitForFunction(()=>approvedSentenceBank.length===1300&&approvedReviewSentenceBank.length===1280&&!!window.ExaminaPdfExport);
  const initial=await page.evaluate(({courseId,scope})=>{
   for(const [id,value] of [['course',courseId],['model',courseId==='greek1'?'complete':'tablas'],['lang','es']]){
    const field=$(id);field.value=value;field.dispatchEvent(new Event('change',{bubbles:true}));
@@ -55,16 +55,19 @@ async function run(browser,file,courseId,scope){
   examSelectionCache.clear();generate();
   const panel=$('approvedSentenceControls');
   const mode=panel.querySelector('[data-mode]');
+  // Ejercitar las ligaduras de las oraciones GENERADAS, no solo el texto manual.
+  if(courseId==='latin1'&&scope==='exam')latin1ExamRotation=approvedSentenceBank.filter(row=>row.course==='latin1'&&!/[æœ]/iu.test(row.text)).map(row=>row.id);
   mode.value='automatic';mode.dispatchEvent(new Event('change',{bubbles:true}));
   const sentences=[...$('paper').querySelectorAll('[data-sentence-slot]')].map(slot=>slot.textContent);
   return {sentences,approved:sentences.every(text=>activeSentenceBank().some(row=>row.course===courseId&&row.text===text&&row.unit<=6))};
  },{courseId,scope});
  assert.equal(initial.sentences.length,5,label+': cantidad de oraciones');
  assert(initial.approved&&initial.sentences.every(Boolean),label+': generación automática incompleta');
+ if(courseId==='latin1'&&scope==='exam')assert(initial.sentences.some(text=>/[æœ]/iu.test(text)),label+': no aparecen ligaduras en la generación');
 
  // Se edita la primera oración y se bloquea la segunda. Cambiar una tercera
  // conserva ambas decisiones y deja una muestra que mezcla las tres acciones.
- const edited=courseId==='greek1'?'ὁ μαθητὴς τὸ βιβλίον ἐν τῇ οἰκίᾳ γράφει.':'Magister puellis rosas atque tabulas dat.';
+ const edited=courseId==='greek1'?'ὁ μαθητὴς τὸ βιβλίον ἐν τῇ οἰκίᾳ γράφει.':courseId==='latin1'&&scope==='exam'?'Poeta puellæ de prœlio narrat.':'Magister puellis rosas atque tabulas dat.';
  const prepared=await page.evaluate(edited=>{
   const panel=$('approvedSentenceControls');
   const fields=panel.querySelectorAll('[data-rows] [data-sentence-editor]');

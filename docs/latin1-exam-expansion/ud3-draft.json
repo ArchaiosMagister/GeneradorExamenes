@@ -1,0 +1,3090 @@
+{
+  "schema": 1,
+  "course": "latin1",
+  "scope": "exam",
+  "unit": 3,
+  "status": "draft-second-editorial-review",
+  "sources": {
+    "requiredVocabularyBlob": "1d7af569a0cb2fd5e6c29b75dcc644a2b5ea3f28",
+    "generalVocabularyBlob": "bbb5a0671fb1672c2fd920aa2da5048694338b9e",
+    "base": "ea3ff4fdf5e6c89253297b6e123b8f3e4a4f67d5"
+  },
+  "checks": {
+    "total": 50,
+    "counts": {
+      "B": 13,
+      "M": 23,
+      "A": 14
+    },
+    "comparedRows": 1620,
+    "exactOrOneTokenCollisions": [],
+    "exactClauseCollisions": [],
+    "nearTwoTokenReview": [],
+    "missingSupportGlosses": [],
+    "lexicalOccurrences": {
+      "grammar-support": 31,
+      "required": 167,
+      "support-gloss": 52,
+      "grammatical": 59
+    },
+    "ligatureRows": 13
+  },
+  "notes": [
+    "Candidatas redactadas individualmente. No activar antes de revisar morfosintaxis, regímenes, semántica y glosas contextualizadas ES/VA.",
+    "Las listas general y exigible se cotejan por separado. En UD9 se conserva la glosa para el bloque indivisible UD9–10; se considera exigible en UD10.",
+    "La comparación normalizada y las asignaciones léxicas no equivalen a certificación por analizador independiente. No son solucionario.",
+    "Segunda revisión editorial registrada en revisions-20261206.json; cotejo global con las otras nueve UD y los cuatro bancos existentes. Se preservan las glosas contextuales originales de las filas no modificadas."
+  ],
+  "rows": [
+    {
+      "id": "latin1-3.26",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "B",
+      "text": "Mihi Claudia non credit.",
+      "tags": [
+        "Pronombre personal",
+        "Dativo",
+        "Presente activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "mihi",
+          "lemma": "ego",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "claudia",
+          "lemma": "claudia",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "non",
+          "lemma": "non",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "credit",
+          "lemma": "credo",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "creer, dar crédito a"
+        }
+      ]
+    },
+    {
+      "id": "latin1-3.27",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "B",
+      "text": "Aurum e Gallia importatur.",
+      "tags": [
+        "Presente pasivo",
+        "Preposición",
+        "Neutro"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "aurum",
+          "lemma": "aurum",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "e",
+          "lemma": "e",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "gallia",
+          "lemma": "gallia",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "importatur",
+          "lemma": "importo",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-3.28",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "B",
+      "text": "Tunica alba mihi datur.",
+      "tags": [
+        "Presente pasivo",
+        "Pronombre personal",
+        "Dativo",
+        "Concordancia"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "tunica",
+          "lemma": "tunica",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "alba",
+          "lemma": "albus",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "mihi",
+          "lemma": "ego",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "datur",
+          "lemma": "do",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-3.29",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "B",
+      "text": "A vobis semper laudabamur.",
+      "tags": [
+        "Pronombre personal",
+        "Imperfecto pasivo",
+        "Agente"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "a",
+          "lemma": "a",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "vobis",
+          "lemma": "vos",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "semper",
+          "lemma": "semper",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "laudabamur",
+          "lemma": "laudo",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "support-gloss",
+          "glossEs": "alabar"
+        }
+      ]
+    },
+    {
+      "id": "latin1-3.30",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "B",
+      "text": "Tite, amicum saluta.",
+      "tags": [
+        "Imperativo",
+        "Vocativo",
+        "CD"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "tite",
+          "lemma": "titus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "amicum",
+          "lemma": "amicus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "saluta",
+          "lemma": "saluto",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-3.31",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "B",
+      "text": "Pauci in silva dormiebant.",
+      "tags": [
+        "Adjetivo sustantivado",
+        "Preposición",
+        "Imperfecto activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "pauci",
+          "lemma": "paucus",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "in",
+          "lemma": "in",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "silva",
+          "lemma": "silva",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "dormiebant",
+          "lemma": "dormio",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-3.32",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "B",
+      "text": "Adversarius gladio vulneratur.",
+      "tags": [
+        "Presente pasivo",
+        "Ablativo instrumental"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "adversarius",
+          "lemma": "adversarius",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "gladio",
+          "lemma": "gladius",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "support-gloss",
+          "glossEs": "espada"
+        },
+        {
+          "form": "vulneratur",
+          "lemma": "vulnero",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-3.33",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "B",
+      "text": "Ego sæpe tibi scribo.",
+      "tags": [
+        "Pronombre personal",
+        "Dativo",
+        "Presente activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "ego",
+          "lemma": "ego",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "saepe",
+          "lemma": "saepe",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "tibi",
+          "lemma": "tu",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "scribo",
+          "lemma": "scribo",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-3.34",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "B",
+      "text": "A Græcis Troia oppugnabatur.",
+      "tags": [
+        "Imperfecto pasivo",
+        "Agente"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "a",
+          "lemma": "a",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "graecis",
+          "lemma": "graecus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "troia",
+          "lemma": "troia",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "oppugnabatur",
+          "lemma": "oppugno",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "support-gloss",
+          "glossEs": "atacar"
+        }
+      ]
+    },
+    {
+      "id": "latin1-3.35",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "B",
+      "text": "Discipule, tacite lege.",
+      "tags": [
+        "Imperativo",
+        "Vocativo",
+        "Adverbio"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "discipule",
+          "lemma": "discipulus",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "tacite",
+          "lemma": "tacite",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "en silencio"
+        },
+        {
+          "form": "lege",
+          "lemma": "lego",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-3.36",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "B",
+      "text": "Nobis epistulas mittitis.",
+      "tags": [
+        "Pronombre personal",
+        "Dativo",
+        "Segunda persona plural"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "nobis",
+          "lemma": "nos",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "epistulas",
+          "lemma": "epistula",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "mittitis",
+          "lemma": "mitto",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-3.37",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "B",
+      "text": "Verum dicite, pueri.",
+      "tags": [
+        "Imperativo",
+        "Adjetivo sustantivado",
+        "Vocativo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "verum",
+          "lemma": "verus",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "dicite",
+          "lemma": "dico",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "pueri",
+          "lemma": "puer",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-3.38",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "B",
+      "text": "Mecum in agro laboras.",
+      "tags": [
+        "Pronombre personal",
+        "Complemento de compañía",
+        "Presente activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "mecum",
+          "lemma": "mecum",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "in",
+          "lemma": "in",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "agro",
+          "lemma": "ager",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "laboras",
+          "lemma": "laboro",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-3.39",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "M",
+      "text": "Vos mihi viam ad villam monstratis.",
+      "tags": [
+        "Pronombre personal",
+        "Dativo",
+        "CD",
+        "Preposición"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "vos",
+          "lemma": "vos",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "mihi",
+          "lemma": "ego",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "viam",
+          "lemma": "via",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "ad",
+          "lemma": "ad",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "villam",
+          "lemma": "villa",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "monstratis",
+          "lemma": "monstro",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-3.40",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "M",
+      "text": "Ab adversariis aurum Romanorum eripitur.",
+      "tags": [
+        "Presente pasivo",
+        "Agente",
+        "Genitivo plural"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "ab",
+          "lemma": "ab",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "adversariis",
+          "lemma": "adversarius",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "aurum",
+          "lemma": "aurum",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "romanorum",
+          "lemma": "romanus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "eripitur",
+          "lemma": "eripio",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-3.41",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "M",
+      "text": "Tunica pulchra a magistra puellæ dabatur.",
+      "tags": [
+        "Imperfecto pasivo",
+        "Agente",
+        "Dativo",
+        "Concordancia"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "tunica",
+          "lemma": "tunica",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "pulchra",
+          "lemma": "pulcher",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "a",
+          "lemma": "a",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "magistra",
+          "lemma": "magistra",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "puellae",
+          "lemma": "puella",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "dabatur",
+          "lemma": "do",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-3.42",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "M",
+      "text": "Nautæ a barbaris in insula vulnerabantur.",
+      "tags": [
+        "Imperfecto pasivo",
+        "Agente",
+        "Preposición"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "nautae",
+          "lemma": "nauta",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "a",
+          "lemma": "a",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "barbaris",
+          "lemma": "barbarus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "in",
+          "lemma": "in",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "insula",
+          "lemma": "insula",
+          "requiredFrom": "UD11-12",
+          "generalFrom": "UD11-12",
+          "status": "support-gloss",
+          "glossEs": "isla"
+        },
+        {
+          "form": "vulnerabantur",
+          "lemma": "vulnero",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-3.43",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "M",
+      "text": "Non multa dico, sed tibi semper credo.",
+      "tags": [
+        "Adjetivo sustantivado",
+        "Pronombre personal",
+        "Coordinación",
+        "Presente activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "non",
+          "lemma": "non",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "multa",
+          "lemma": "multus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "dico",
+          "lemma": "dico",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "sed",
+          "lemma": "sed",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "tibi",
+          "lemma": "tu",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "semper",
+          "lemma": "semper",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "credo",
+          "lemma": "credo",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "creer, dar crédito a"
+        }
+      ]
+    },
+    {
+      "id": "latin1-3.44",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "M",
+      "text": "Domine, nobis mandata tua trade.",
+      "tags": [
+        "Imperativo",
+        "Pronombre personal",
+        "Dativo",
+        "Posesivo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "domine",
+          "lemma": "dominus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "nobis",
+          "lemma": "nos",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "mandata",
+          "lemma": "mandatum",
+          "requiredFrom": "UD9–10",
+          "generalFrom": "UD9–10",
+          "status": "support-gloss",
+          "glossEs": "orden"
+        },
+        {
+          "form": "tua",
+          "lemma": "tuus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "trade",
+          "lemma": "trado",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "support-gloss",
+          "glossEs": "entregar"
+        }
+      ]
+    },
+    {
+      "id": "latin1-3.45",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "M",
+      "text": "In bello copia frumenti in castris servabatur.",
+      "tags": [
+        "Imperfecto pasivo",
+        "Genitivo",
+        "Preposición"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "in",
+          "lemma": "in",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "bello",
+          "lemma": "bellum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "copia",
+          "lemma": "copia",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "frumenti",
+          "lemma": "frumentum",
+          "requiredFrom": "UD11-12",
+          "generalFrom": "UD11-12",
+          "status": "support-gloss",
+          "glossEs": "trigo"
+        },
+        {
+          "form": "in",
+          "lemma": "in",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "castris",
+          "lemma": "castra",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "servabatur",
+          "lemma": "servo",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "support-gloss",
+          "glossEs": "guardar"
+        }
+      ]
+    },
+    {
+      "id": "latin1-3.46",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "M",
+      "text": "A magistro versiculi Græci recitantur.",
+      "tags": [
+        "Presente pasivo",
+        "Agente",
+        "Concordancia"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "a",
+          "lemma": "a",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "magistro",
+          "lemma": "magister",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "versiculi",
+          "lemma": "versiculus",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "graeci",
+          "lemma": "graecus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "recitantur",
+          "lemma": "recito",
+          "requiredFrom": "UD6",
+          "generalFrom": "UD6",
+          "status": "support-gloss",
+          "glossEs": "recitar"
+        }
+      ]
+    },
+    {
+      "id": "latin1-3.47",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "M",
+      "text": "Marce, mihi epistulam scribe.",
+      "tags": [
+        "Imperativo",
+        "Pronombre personal",
+        "Dativo",
+        "Vocativo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "marce",
+          "lemma": "marcus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "mihi",
+          "lemma": "ego",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "epistulam",
+          "lemma": "epistula",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "scribe",
+          "lemma": "scribo",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-3.48",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "M",
+      "text": "Nos a vobis argentum emebamus.",
+      "tags": [
+        "Pronombre personal",
+        "Preposición",
+        "Imperfecto activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "nos",
+          "lemma": "nos",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "a",
+          "lemma": "a",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "vobis",
+          "lemma": "vos",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "argentum",
+          "lemma": "argentum",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "emebamus",
+          "lemma": "emo",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "comprar"
+        }
+      ]
+    },
+    {
+      "id": "latin1-3.49",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "M",
+      "text": "In oppido argentum occultum invenitur.",
+      "tags": [
+        "Presente pasivo",
+        "Concordancia",
+        "Preposición"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "in",
+          "lemma": "in",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "oppido",
+          "lemma": "oppidum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "argentum",
+          "lemma": "argentum",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "occultum",
+          "lemma": "occultus",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "invenitur",
+          "lemma": "invenio",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-3.50",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "M",
+      "text": "Boni vobis in magnis periculis favent.",
+      "tags": [
+        "Adjetivo sustantivado",
+        "Pronombre personal",
+        "Dativo",
+        "Concordancia"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "boni",
+          "lemma": "bonus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "vobis",
+          "lemma": "vos",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "in",
+          "lemma": "in",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "magnis",
+          "lemma": "magnus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "periculis",
+          "lemma": "periculum",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "peligro"
+        },
+        {
+          "form": "favent",
+          "lemma": "faveo",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "support-gloss",
+          "glossEs": "favorecer"
+        }
+      ]
+    },
+    {
+      "id": "latin1-3.51",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "M",
+      "text": "Ab agricolis agri propter bellum relinquuntur.",
+      "tags": [
+        "Presente pasivo",
+        "Agente",
+        "Preposición"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "ab",
+          "lemma": "ab",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "agricolis",
+          "lemma": "agricola",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "agri",
+          "lemma": "ager",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "propter",
+          "lemma": "propter",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "bellum",
+          "lemma": "bellum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "relinquuntur",
+          "lemma": "relinquo",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "support-gloss",
+          "glossEs": "abandonar"
+        }
+      ]
+    },
+    {
+      "id": "latin1-3.52",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "M",
+      "text": "A te pulchra verba semper audiebam.",
+      "tags": [
+        "Pronombre personal",
+        "Concordancia",
+        "Imperfecto activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "a",
+          "lemma": "a",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "te",
+          "lemma": "tu",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "pulchra",
+          "lemma": "pulcher",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "verba",
+          "lemma": "verbum",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "semper",
+          "lemma": "semper",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "audiebam",
+          "lemma": "audio",
+          "requiredFrom": "UD6",
+          "generalFrom": "UD6",
+          "status": "support-gloss",
+          "glossEs": "oír, escuchar"
+        }
+      ]
+    },
+    {
+      "id": "latin1-3.53",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "M",
+      "text": "Claudia, discipulos ad scholam duc.",
+      "tags": [
+        "Imperativo",
+        "Vocativo",
+        "Preposición",
+        "CD"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "claudia",
+          "lemma": "claudia",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "discipulos",
+          "lemma": "discipulus",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "ad",
+          "lemma": "ad",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "scholam",
+          "lemma": "schola",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "escuela"
+        },
+        {
+          "form": "duc",
+          "lemma": "duco",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-3.54",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "M",
+      "text": "Multa de Troia a poetis canuntur.",
+      "tags": [
+        "Adjetivo sustantivado",
+        "Presente pasivo",
+        "Agente",
+        "Preposición"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "multa",
+          "lemma": "multus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "de",
+          "lemma": "de",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "troia",
+          "lemma": "troia",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "a",
+          "lemma": "a",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "poetis",
+          "lemma": "poeta",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "canuntur",
+          "lemma": "cano",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-3.55",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "M",
+      "text": "A vobis epistulæ sæpe accipiuntur.",
+      "tags": [
+        "Presente pasivo",
+        "Agente",
+        "Pronombre personal"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "a",
+          "lemma": "a",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "vobis",
+          "lemma": "vos",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "epistulae",
+          "lemma": "epistula",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "saepe",
+          "lemma": "saepe",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "accipiuntur",
+          "lemma": "accipio",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "support-gloss",
+          "glossEs": "recibir"
+        }
+      ]
+    },
+    {
+      "id": "latin1-3.56",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "M",
+      "text": "Femina mihi tunicam novam monstrabat.",
+      "tags": [
+        "Pronombre personal",
+        "Dativo",
+        "Concordancia",
+        "Imperfecto activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "femina",
+          "lemma": "femina",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "mihi",
+          "lemma": "ego",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "tunicam",
+          "lemma": "tunica",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "novam",
+          "lemma": "novus",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "nuevo"
+        },
+        {
+          "form": "monstrabat",
+          "lemma": "monstro",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-3.57",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "M",
+      "text": "Vobiscum semper ad villam ambulabamus.",
+      "tags": [
+        "Pronombre personal",
+        "Complemento de compañía",
+        "Preposición",
+        "Imperfecto activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "vobiscum",
+          "lemma": "vobiscum",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "semper",
+          "lemma": "semper",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "ad",
+          "lemma": "ad",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "villam",
+          "lemma": "villa",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "ambulabamus",
+          "lemma": "ambulo",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-3.58",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "M",
+      "text": "Romæ pueri tunicis albis vestiuntur.",
+      "tags": [
+        "Presente pasivo",
+        "Locativo",
+        "Ablativo instrumental",
+        "Concordancia"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "romae",
+          "lemma": "roma",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "pueri",
+          "lemma": "puer",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "tunicis",
+          "lemma": "tunica",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "albis",
+          "lemma": "albus",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "vestiuntur",
+          "lemma": "vestio",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-3.59",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "M",
+      "text": "Adversarii paucis verbis vincuntur.",
+      "tags": [
+        "Presente pasivo",
+        "Ablativo instrumental",
+        "Concordancia"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "adversarii",
+          "lemma": "adversarius",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "paucis",
+          "lemma": "paucus",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "verbis",
+          "lemma": "verbum",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "vincuntur",
+          "lemma": "vinco",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-3.60",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "M",
+      "text": "Pueri, verum de amico narrate.",
+      "tags": [
+        "Imperativo",
+        "Adjetivo sustantivado",
+        "Preposición"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "pueri",
+          "lemma": "puer",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "verum",
+          "lemma": "verus",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "de",
+          "lemma": "de",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "amico",
+          "lemma": "amicus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "narrate",
+          "lemma": "narro",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "support-gloss",
+          "glossEs": "contar"
+        }
+      ]
+    },
+    {
+      "id": "latin1-3.61",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "M",
+      "text": "Castra a multis defendebantur.",
+      "tags": [
+        "Imperfecto pasivo",
+        "Adjetivo sustantivado",
+        "Agente"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "castra",
+          "lemma": "castra",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "a",
+          "lemma": "a",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "multis",
+          "lemma": "multus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "defendebantur",
+          "lemma": "defendo",
+          "requiredFrom": "UD8",
+          "generalFrom": "UD8",
+          "status": "support-gloss",
+          "glossEs": "defender"
+        }
+      ]
+    },
+    {
+      "id": "latin1-3.62",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "A",
+      "text": "Mihi litteras sæpe scribebatis, sed ego vobis respondere non poteram.",
+      "tags": [
+        "Pronombre personal",
+        "Dativo",
+        "Coordinación",
+        "Infinitivo concertado",
+        "Imperfecto activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "mihi",
+          "lemma": "ego",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "litteras",
+          "lemma": "littera",
+          "requiredFrom": "UD7",
+          "generalFrom": "UD7",
+          "status": "support-gloss",
+          "glossEs": "letra, carta (según contexto)"
+        },
+        {
+          "form": "saepe",
+          "lemma": "saepe",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "scribebatis",
+          "lemma": "scribo",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "sed",
+          "lemma": "sed",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "ego",
+          "lemma": "ego",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "vobis",
+          "lemma": "vos",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "respondere",
+          "lemma": "respondeo",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "responder"
+        },
+        {
+          "form": "non",
+          "lemma": "non",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "poteram",
+          "lemma": "possum",
+          "requiredFrom": "UD8",
+          "generalFrom": "UD8",
+          "status": "grammar-support"
+        }
+      ]
+    },
+    {
+      "id": "latin1-3.63",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "A",
+      "text": "Ab amicis auxilium petebamus; nunc ab adversariis in castris tenemur.",
+      "tags": [
+        "Pronombre personal implícito",
+        "Presente pasivo",
+        "Agente",
+        "Coordinación",
+        "Imperfecto activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "ab",
+          "lemma": "ab",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "amicis",
+          "lemma": "amicus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "auxilium",
+          "lemma": "auxilium",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "ayuda"
+        },
+        {
+          "form": "petebamus",
+          "lemma": "peto",
+          "requiredFrom": "UD8",
+          "generalFrom": "UD8",
+          "status": "support-gloss",
+          "glossEs": "pedir, buscar"
+        },
+        {
+          "form": "nunc",
+          "lemma": "nunc",
+          "requiredFrom": "UD7",
+          "generalFrom": "UD7",
+          "status": "grammatical"
+        },
+        {
+          "form": "ab",
+          "lemma": "ab",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "adversariis",
+          "lemma": "adversarius",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "in",
+          "lemma": "in",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "castris",
+          "lemma": "castra",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "tenemur",
+          "lemma": "teneo",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "retener"
+        }
+      ]
+    },
+    {
+      "id": "latin1-3.64",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "A",
+      "text": "Magister, doce me litteras Græcas; linguam enim Græcam discere cupio.",
+      "tags": [
+        "Imperativo",
+        "Pronombre personal",
+        "Doble acusativo",
+        "Concordancia",
+        "Infinitivo concertado"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "magister",
+          "lemma": "magister",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "doce",
+          "lemma": "doceo",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "me",
+          "lemma": "ego",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "litteras",
+          "lemma": "littera",
+          "requiredFrom": "UD7",
+          "generalFrom": "UD7",
+          "status": "support-gloss",
+          "glossEs": "letra, carta (según contexto)"
+        },
+        {
+          "form": "graecas",
+          "lemma": "graecus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "linguam",
+          "lemma": "lingua",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "lengua"
+        },
+        {
+          "form": "enim",
+          "lemma": "enim",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "graecam",
+          "lemma": "graecus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "discere",
+          "lemma": "disco",
+          "requiredFrom": "UD6",
+          "generalFrom": "UD6",
+          "status": "support-gloss",
+          "glossEs": "aprender"
+        },
+        {
+          "form": "cupio",
+          "lemma": "cupio",
+          "requiredFrom": "UD11-12",
+          "generalFrom": "UD11-12",
+          "status": "support-gloss",
+          "glossEs": "desear"
+        }
+      ]
+    },
+    {
+      "id": "latin1-3.65",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "A",
+      "text": "A nobis aurum in villam portatur, sed argentum in templo servatur.",
+      "tags": [
+        "Pronombre personal",
+        "Presente pasivo",
+        "Agente",
+        "Coordinación",
+        "Preposición"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "a",
+          "lemma": "a",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "nobis",
+          "lemma": "nos",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "aurum",
+          "lemma": "aurum",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "in",
+          "lemma": "in",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "villam",
+          "lemma": "villa",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "portatur",
+          "lemma": "porto",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "llevar"
+        },
+        {
+          "form": "sed",
+          "lemma": "sed",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "argentum",
+          "lemma": "argentum",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "in",
+          "lemma": "in",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "templo",
+          "lemma": "templum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "servatur",
+          "lemma": "servo",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "support-gloss",
+          "glossEs": "guardar"
+        }
+      ]
+    },
+    {
+      "id": "latin1-3.66",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "A",
+      "text": "A barbaris agri vastabantur; incolas autem legatus ad castra ducebat.",
+      "tags": [
+        "Imperfecto pasivo",
+        "Agente",
+        "Coordinación",
+        "Imperfecto activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "a",
+          "lemma": "a",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "barbaris",
+          "lemma": "barbarus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "agri",
+          "lemma": "ager",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "vastabantur",
+          "lemma": "vasto",
+          "requiredFrom": "UD9–10",
+          "generalFrom": "UD9–10",
+          "status": "support-gloss",
+          "glossEs": "devastar"
+        },
+        {
+          "form": "incolas",
+          "lemma": "incola",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "habitante"
+        },
+        {
+          "form": "autem",
+          "lemma": "autem",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "grammatical"
+        },
+        {
+          "form": "legatus",
+          "lemma": "legatus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "ad",
+          "lemma": "ad",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "castra",
+          "lemma": "castra",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "ducebat",
+          "lemma": "duco",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-3.67",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "A",
+      "text": "Boni a malis interdum vituperantur, sed bonis semper favere debemus.",
+      "tags": [
+        "Adjetivo sustantivado",
+        "Presente pasivo",
+        "Agente",
+        "Dativo",
+        "Infinitivo concertado"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "boni",
+          "lemma": "bonus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "a",
+          "lemma": "a",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "malis",
+          "lemma": "malus",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "support-gloss",
+          "glossEs": "malo/a"
+        },
+        {
+          "form": "interdum",
+          "lemma": "interdum",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "a veces"
+        },
+        {
+          "form": "vituperantur",
+          "lemma": "vitupero",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "censurar"
+        },
+        {
+          "form": "sed",
+          "lemma": "sed",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "bonis",
+          "lemma": "bonus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "semper",
+          "lemma": "semper",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "favere",
+          "lemma": "faveo",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "support-gloss",
+          "glossEs": "favorecer"
+        },
+        {
+          "form": "debemus",
+          "lemma": "debeo",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-3.68",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "A",
+      "text": "Nos in vico a vobis videbamur; nunc autem cum amicis Romæ habitamus.",
+      "tags": [
+        "Pronombre personal",
+        "Imperfecto pasivo",
+        "Agente",
+        "Locativo",
+        "Coordinación"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "nos",
+          "lemma": "nos",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "in",
+          "lemma": "in",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "vico",
+          "lemma": "vicus",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "a",
+          "lemma": "a",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "vobis",
+          "lemma": "vos",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "videbamur",
+          "lemma": "video",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "nunc",
+          "lemma": "nunc",
+          "requiredFrom": "UD7",
+          "generalFrom": "UD7",
+          "status": "grammatical"
+        },
+        {
+          "form": "autem",
+          "lemma": "autem",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "grammatical"
+        },
+        {
+          "form": "cum",
+          "lemma": "cum",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "grammatical"
+        },
+        {
+          "form": "amicis",
+          "lemma": "amicus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "romae",
+          "lemma": "roma",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "habitamus",
+          "lemma": "habito",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "habitar"
+        }
+      ]
+    },
+    {
+      "id": "latin1-3.69",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "A",
+      "text": "Multa nobis de bello dicebantur, sed verum audire cupiebamus.",
+      "tags": [
+        "Adjetivo sustantivado",
+        "Pronombre personal",
+        "Imperfecto pasivo",
+        "Infinitivo concertado",
+        "Coordinación"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "multa",
+          "lemma": "multus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "nobis",
+          "lemma": "nos",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "de",
+          "lemma": "de",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "bello",
+          "lemma": "bellum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "dicebantur",
+          "lemma": "dico",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "sed",
+          "lemma": "sed",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "verum",
+          "lemma": "verus",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "audire",
+          "lemma": "audio",
+          "requiredFrom": "UD6",
+          "generalFrom": "UD6",
+          "status": "support-gloss",
+          "glossEs": "oír, escuchar"
+        },
+        {
+          "form": "cupiebamus",
+          "lemma": "cupio",
+          "requiredFrom": "UD11-12",
+          "generalFrom": "UD11-12",
+          "status": "support-gloss",
+          "glossEs": "desear"
+        }
+      ]
+    },
+    {
+      "id": "latin1-3.70",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "A",
+      "text": "Claudia, ad me cras veni; tibi enim librum dare debeo.",
+      "tags": [
+        "Imperativo",
+        "Pronombre personal",
+        "Dativo",
+        "Infinitivo concertado",
+        "Coordinación"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "claudia",
+          "lemma": "claudia",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "ad",
+          "lemma": "ad",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "me",
+          "lemma": "ego",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "cras",
+          "lemma": "cras",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "mañana"
+        },
+        {
+          "form": "veni",
+          "lemma": "venio",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "tibi",
+          "lemma": "tu",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "enim",
+          "lemma": "enim",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "librum",
+          "lemma": "liber",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "dare",
+          "lemma": "do",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "debeo",
+          "lemma": "debeo",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-3.71",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "A",
+      "text": "Adversarii a copiis Romanis superantur; pauci per silvas fugiunt.",
+      "tags": [
+        "Presente pasivo",
+        "Agente",
+        "Adjetivo sustantivado",
+        "Yuxtaposición"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "adversarii",
+          "lemma": "adversarius",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "a",
+          "lemma": "a",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "copiis",
+          "lemma": "copia",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "romanis",
+          "lemma": "romanus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "superantur",
+          "lemma": "supero",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "vencer"
+        },
+        {
+          "form": "pauci",
+          "lemma": "paucus",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "per",
+          "lemma": "per",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "silvas",
+          "lemma": "silva",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "fugiunt",
+          "lemma": "fugio",
+          "requiredFrom": "UD6",
+          "generalFrom": "UD6",
+          "status": "support-gloss",
+          "glossEs": "huir"
+        }
+      ]
+    },
+    {
+      "id": "latin1-3.72",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "A",
+      "text": "Nobis magnas copias mittite, nam oppidum a Græcis oppugnatur.",
+      "tags": [
+        "Imperativo",
+        "Pronombre personal",
+        "Dativo",
+        "Presente pasivo",
+        "Agente"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "nobis",
+          "lemma": "nos",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "magnas",
+          "lemma": "magnus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "copias",
+          "lemma": "copia",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "mittite",
+          "lemma": "mitto",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "nam",
+          "lemma": "nam",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "grammatical"
+        },
+        {
+          "form": "oppidum",
+          "lemma": "oppidum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "a",
+          "lemma": "a",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "graecis",
+          "lemma": "graecus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "oppugnatur",
+          "lemma": "oppugno",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "support-gloss",
+          "glossEs": "atacar"
+        }
+      ]
+    },
+    {
+      "id": "latin1-3.73",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "A",
+      "text": "Romani, agros defendite; multæ enim villæ ab adversariis incenduntur.",
+      "tags": [
+        "Imperativo",
+        "Vocativo",
+        "Presente pasivo",
+        "Agente",
+        "Coordinación"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "romani",
+          "lemma": "romanus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "agros",
+          "lemma": "ager",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "defendite",
+          "lemma": "defendo",
+          "requiredFrom": "UD8",
+          "generalFrom": "UD8",
+          "status": "support-gloss",
+          "glossEs": "defender"
+        },
+        {
+          "form": "multae",
+          "lemma": "multus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "enim",
+          "lemma": "enim",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "villae",
+          "lemma": "villa",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "ab",
+          "lemma": "ab",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "adversariis",
+          "lemma": "adversarius",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "incenduntur",
+          "lemma": "incendo",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "incendiar"
+        }
+      ]
+    },
+    {
+      "id": "latin1-3.74",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "A",
+      "text": "A magistra laudabamur; itaque magna cum lætitia versiculos recitabamus.",
+      "tags": [
+        "Imperfecto pasivo",
+        "Agente",
+        "Ablativo de modo",
+        "Coordinación"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "a",
+          "lemma": "a",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "magistra",
+          "lemma": "magistra",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "laudabamur",
+          "lemma": "laudo",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "support-gloss",
+          "glossEs": "alabar"
+        },
+        {
+          "form": "itaque",
+          "lemma": "itaque",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "grammatical"
+        },
+        {
+          "form": "magna",
+          "lemma": "magnus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "cum",
+          "lemma": "cum",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "grammatical"
+        },
+        {
+          "form": "laetitia",
+          "lemma": "laetitia",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "versiculos",
+          "lemma": "versiculus",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "recitabamus",
+          "lemma": "recito",
+          "requiredFrom": "UD6",
+          "generalFrom": "UD6",
+          "status": "support-gloss",
+          "glossEs": "recitar"
+        }
+      ]
+    },
+    {
+      "id": "latin1-3.75",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "A",
+      "text": "Ducite servos ex agro ad villam; ibi cibus a feminis paratur.",
+      "tags": [
+        "Imperativo",
+        "Preposición",
+        "Presente pasivo",
+        "Agente",
+        "Yuxtaposición"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "ducite",
+          "lemma": "duco",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "servos",
+          "lemma": "servus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "ex",
+          "lemma": "ex",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "agro",
+          "lemma": "ager",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "ad",
+          "lemma": "ad",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "villam",
+          "lemma": "villa",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "ibi",
+          "lemma": "ibi",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "grammatical"
+        },
+        {
+          "form": "cibus",
+          "lemma": "cibus",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "alimento"
+        },
+        {
+          "form": "a",
+          "lemma": "a",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "feminis",
+          "lemma": "femina",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "paratur",
+          "lemma": "paro",
+          "requiredFrom": "UD11-12",
+          "generalFrom": "UD11-12",
+          "status": "support-gloss",
+          "glossEs": "preparar"
+        }
+      ]
+    }
+  ]
+}

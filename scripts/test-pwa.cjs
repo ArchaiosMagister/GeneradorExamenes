@@ -346,7 +346,7 @@ const server=http.createServer(async(req,res)=>{
   })));
   assert.deepEqual(sentenceBanks,[
    {course:'latin4',status:200,count:200,approved:true},
-   {course:'latin1',status:200,count:250,approved:true}
+   {course:'latin1',status:200,count:750,approved:true}
   ],'Los dos bancos aprobados deben permanecer completos al desconectar la PWA');
   await page.locator('#offlineLemmaPanel').waitFor({state:'attached'});
   await page.locator('#academicNav').click();

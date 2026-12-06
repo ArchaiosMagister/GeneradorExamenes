@@ -17,7 +17,7 @@ const server=http.createServer((request,response)=>{
 
 async function ready(page){
  await page.waitForFunction(()=>window.ExaminaTeacherLexBankReady===true&&
-  window.ExaminaScoring?.rows&&approvedSentenceBank.filter(row=>row.course==='latin1').length===250);
+  window.ExaminaScoring?.rows&&approvedSentenceBank.filter(row=>row.course==='latin1').length===750);
 }
 async function sentenceState(page){
  return page.evaluate(()=>{
@@ -199,6 +199,12 @@ async function check(browser,file,language){
   state=await sentenceState(page);
   assert.equal(state.override,null);assert.deepEqual(state.resolved,[]);
   assert.deepEqual(state.lines,explicit.lines,label+': restablecer seguimiento ha perdido textos');
+  // Rotación local persistente, sin incorporar identificadores de repaso.
+  const rotation=await page.evaluate(()=>JSON.parse(localStorage.getItem('examina_latin1_exam_sentence_rotation_v1')||'[]'));
+  assert(rotation.length>=5,label+': no se guarda el historial de rotación');
+  assert(rotation.every(id=>/^latin1-\d+\.\d+$/.test(id)),label+': historial contaminado');
+  await page.reload();await page.waitForFunction(()=>approvedSentenceBank.filter(row=>row.course==='latin1').length===750);
+  assert.deepEqual(await page.evaluate(()=>latin1ExamRotation.slice()),rotation,label+': se pierde el historial al recargar');
   assert.deepEqual(errors,[],label+': errores JavaScript');
   console.log(label+': UD9/UD10 independientes, léxico intacto, selección explícita con UD11–12 y borradores nuevos/anteriores OK');
  }finally{await context.close()}

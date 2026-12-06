@@ -1,0 +1,2754 @@
+{
+  "schema": 1,
+  "course": "latin1",
+  "scope": "exam",
+  "unit": 1,
+  "status": "draft-second-editorial-review",
+  "sources": {
+    "existingExam": "data/latin1-sentences.json",
+    "existingReview": "data/review/latin1-sentences-draft.json",
+    "requiredVocabularyBlob": "1d7af569a0cb2fd5e6c29b75dcc644a2b5ea3f28",
+    "generalVocabularyBlob": "bbb5a0671fb1672c2fd920aa2da5048694338b9e"
+  },
+  "checks": {
+    "total": 50,
+    "counts": {
+      "B": 13,
+      "M": 23,
+      "A": 14
+    },
+    "comparedRows": 1620,
+    "exactOrOneTokenCollisions": [],
+    "exactClauseCollisions": [],
+    "nearTwoTokenReview": [],
+    "missingSupportGlosses": [],
+    "lexicalOccurrences": {
+      "required": 170,
+      "support-gloss": 63,
+      "grammar-support": 6,
+      "grammatical": 22
+    },
+    "ligatureRows": 27
+  },
+  "notes": [
+    "Candidatas redactadas individualmente. No activar antes de revisar morfosintaxis, regímenes, semántica y glosas contextualizadas ES/VA.",
+    "Las listas general y exigible se cotejan por separado. En UD9 se conserva la glosa para el bloque indivisible UD9–10; se considera exigible en UD10.",
+    "La comparación normalizada y las asignaciones léxicas no equivalen a certificación por analizador independiente. No son solucionario.",
+    "Segunda revisión editorial registrada en revisions-20261206.json; cotejo global con las otras nueve UD y los cuatro bancos existentes. Se preservan las glosas contextuales originales de las filas no modificadas."
+  ],
+  "rows": [
+    {
+      "id": "latin1-1.26",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "B",
+      "text": "Reginæ filius ægrotat.",
+      "tags": [
+        "Genitivo",
+        "Presente activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "reginae",
+          "lemma": "regina",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "filius",
+          "lemma": "filius",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "aegrotat",
+          "lemma": "aegroto",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "estar enfermo"
+        }
+      ]
+    },
+    {
+      "id": "latin1-1.27",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "B",
+      "text": "Nauta cælum spectat.",
+      "tags": [
+        "CD",
+        "Presente activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "nauta",
+          "lemma": "nauta",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "caelum",
+          "lemma": "caelum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "spectat",
+          "lemma": "specto",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "mirar, contemplar"
+        }
+      ]
+    },
+    {
+      "id": "latin1-1.28",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "B",
+      "text": "Bellum populo nocet.",
+      "tags": [
+        "Dativo",
+        "Presente activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "bellum",
+          "lemma": "bellum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "populo",
+          "lemma": "populus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "nocet",
+          "lemma": "noceo",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "perjudicar"
+        }
+      ]
+    },
+    {
+      "id": "latin1-1.29",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "B",
+      "text": "Sapientiæ studemus.",
+      "tags": [
+        "Dativo",
+        "Presente activo",
+        "Primera persona plural"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "sapientiae",
+          "lemma": "sapientia",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "studemus",
+          "lemma": "studeo",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-1.30",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "B",
+      "text": "Servæ reginam timent.",
+      "tags": [
+        "Nominativo plural",
+        "CD",
+        "Presente activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "servae",
+          "lemma": "serva",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "reginam",
+          "lemma": "regina",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "timent",
+          "lemma": "timeo",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "support-gloss",
+          "glossEs": "temer"
+        }
+      ]
+    },
+    {
+      "id": "latin1-1.31",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "B",
+      "text": "Diana dea silvarum est.",
+      "tags": [
+        "Atributo",
+        "Genitivo",
+        "Presente de sum"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "diana",
+          "lemma": "diana",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "dea",
+          "lemma": "dea",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "silvarum",
+          "lemma": "silva",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "support-gloss",
+          "glossEs": "bosque"
+        },
+        {
+          "form": "est",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-1.32",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "B",
+      "text": "Marce, nondum studes?",
+      "tags": [
+        "Vocativo",
+        "Interrogación directa",
+        "Presente activo",
+        "Segunda persona singular"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "marce",
+          "lemma": "marcus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "nondum",
+          "lemma": "nondum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "studes",
+          "lemma": "studeo",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-1.33",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "B",
+      "text": "Poeta sapientiam amat.",
+      "tags": [
+        "CD",
+        "Presente activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "poeta",
+          "lemma": "poeta",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "sapientiam",
+          "lemma": "sapientia",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "amat",
+          "lemma": "amo",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-1.34",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "B",
+      "text": "Romanis bellum displicet.",
+      "tags": [
+        "Dativo plural",
+        "Presente activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "romanis",
+          "lemma": "romanus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "bellum",
+          "lemma": "bellum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "displicet",
+          "lemma": "displiceo",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "desagradar"
+        }
+      ]
+    },
+    {
+      "id": "latin1-1.35",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "B",
+      "text": "Dominus servam salutat.",
+      "tags": [
+        "CD",
+        "Presente activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "dominus",
+          "lemma": "dominus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "servam",
+          "lemma": "serva",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "salutat",
+          "lemma": "saluto",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "support-gloss",
+          "glossEs": "saludar"
+        }
+      ]
+    },
+    {
+      "id": "latin1-1.36",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "B",
+      "text": "Cælum obscurum est.",
+      "tags": [
+        "Atributo",
+        "Neutro",
+        "Presente de sum"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "caelum",
+          "lemma": "caelum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "obscurum",
+          "lemma": "obscurus",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "oscuro"
+        },
+        {
+          "form": "est",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-1.37",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "B",
+      "text": "Dea puellas protegit.",
+      "tags": [
+        "Acusativo plural",
+        "Presente activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "dea",
+          "lemma": "dea",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "puellas",
+          "lemma": "puella",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "protegit",
+          "lemma": "protego",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "proteger"
+        }
+      ]
+    },
+    {
+      "id": "latin1-1.38",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "B",
+      "text": "Deorum templa spectamus.",
+      "tags": [
+        "Genitivo plural",
+        "Neutro plural",
+        "Presente activo",
+        "Primera persona plural"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "deorum",
+          "lemma": "deus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "templa",
+          "lemma": "templum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "spectamus",
+          "lemma": "specto",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "contemplar"
+        }
+      ]
+    },
+    {
+      "id": "latin1-1.39",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "M",
+      "text": "Poetæ verba reginam movent.",
+      "tags": [
+        "Genitivo",
+        "Neutro plural",
+        "CD",
+        "Presente activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "poetae",
+          "lemma": "poeta",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "verba",
+          "lemma": "verbum",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "support-gloss",
+          "glossEs": "palabra"
+        },
+        {
+          "form": "reginam",
+          "lemma": "regina",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "movent",
+          "lemma": "moveo",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-1.40",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "M",
+      "text": "Filiæ dominorum Minervam adorant.",
+      "tags": [
+        "Genitivo plural",
+        "CD",
+        "Presente activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "filiae",
+          "lemma": "filia",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "dominorum",
+          "lemma": "dominus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "minervam",
+          "lemma": "minerva",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "adorant",
+          "lemma": "adoro",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "adorar"
+        }
+      ]
+    },
+    {
+      "id": "latin1-1.41",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "M",
+      "text": "Nautæ periculum vitare debent.",
+      "tags": [
+        "Infinitivo concertado",
+        "CD",
+        "Presente activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "nautae",
+          "lemma": "nauta",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "periculum",
+          "lemma": "periculum",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "peligro"
+        },
+        {
+          "form": "vitare",
+          "lemma": "vito",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "support-gloss",
+          "glossEs": "evitar"
+        },
+        {
+          "form": "debent",
+          "lemma": "debeo",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-1.42",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "M",
+      "text": "Marcus puellæ librum commodare potest.",
+      "tags": [
+        "Dativo",
+        "Infinitivo concertado",
+        "CD"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "marcus",
+          "lemma": "marcus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "puellae",
+          "lemma": "puella",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "librum",
+          "lemma": "liber",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "commodare",
+          "lemma": "commodo",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "prestar"
+        },
+        {
+          "form": "potest",
+          "lemma": "possum",
+          "requiredFrom": "UD8",
+          "generalFrom": "UD8",
+          "status": "grammar-support"
+        }
+      ]
+    },
+    {
+      "id": "latin1-1.43",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "M",
+      "text": "Regina filio præmium dat.",
+      "tags": [
+        "Dativo",
+        "Neutro",
+        "CD",
+        "Presente activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "regina",
+          "lemma": "regina",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "filio",
+          "lemma": "filius",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "praemium",
+          "lemma": "praemium",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "premio, recompensa"
+        },
+        {
+          "form": "dat",
+          "lemma": "do",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-1.44",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "M",
+      "text": "Templum deæ populus ornat.",
+      "tags": [
+        "Genitivo",
+        "Neutro",
+        "CD",
+        "Presente activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "templum",
+          "lemma": "templum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "deae",
+          "lemma": "dea",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "populus",
+          "lemma": "populus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "ornat",
+          "lemma": "orno",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "adornar"
+        }
+      ]
+    },
+    {
+      "id": "latin1-1.45",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "M",
+      "text": "Romanorum libros pueris legimus.",
+      "tags": [
+        "Genitivo plural",
+        "Dativo plural",
+        "CD",
+        "Primera persona plural"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "romanorum",
+          "lemma": "romanus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "libros",
+          "lemma": "liber",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "pueris",
+          "lemma": "puer",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "legimus",
+          "lemma": "lego",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-1.46",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "M",
+      "text": "Claudia deæ auxilium petit.",
+      "tags": [
+        "Genitivo",
+        "Neutro",
+        "CD",
+        "Presente activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "claudia",
+          "lemma": "claudia",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "deae",
+          "lemma": "dea",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "auxilium",
+          "lemma": "auxilium",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "ayuda"
+        },
+        {
+          "form": "petit",
+          "lemma": "peto",
+          "requiredFrom": "UD8",
+          "generalFrom": "UD8",
+          "status": "support-gloss",
+          "glossEs": "buscar, pedir, dirigirse a (según contexto)"
+        }
+      ]
+    },
+    {
+      "id": "latin1-1.47",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "M",
+      "text": "Servorum filii dominum salutant.",
+      "tags": [
+        "Genitivo plural",
+        "CD",
+        "Presente activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "servorum",
+          "lemma": "servus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "filii",
+          "lemma": "filius",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "dominum",
+          "lemma": "dominus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "salutant",
+          "lemma": "saluto",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "support-gloss",
+          "glossEs": "saludar"
+        }
+      ]
+    },
+    {
+      "id": "latin1-1.48",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "M",
+      "text": "Iulia rosarum copiam habet.",
+      "tags": [
+        "Genitivo plural",
+        "CD",
+        "Presente activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "iulia",
+          "lemma": "iulia",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "rosarum",
+          "lemma": "rosa",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "copiam",
+          "lemma": "copia",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "support-gloss",
+          "glossEs": "abundancia"
+        },
+        {
+          "form": "habet",
+          "lemma": "habeo",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-1.49",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "M",
+      "text": "Libros poetarum legere bonum est.",
+      "tags": [
+        "Infinitivo como sujeto",
+        "Genitivo plural",
+        "CD",
+        "Atributo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "libros",
+          "lemma": "liber",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "poetarum",
+          "lemma": "poeta",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "legere",
+          "lemma": "lego",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "bonum",
+          "lemma": "bonus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "est",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-1.50",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "M",
+      "text": "Nautas monere non possumus.",
+      "tags": [
+        "Infinitivo concertado",
+        "CD",
+        "Primera persona plural"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "nautas",
+          "lemma": "nauta",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "monere",
+          "lemma": "moneo",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "non",
+          "lemma": "non",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "grammatical"
+        },
+        {
+          "form": "possumus",
+          "lemma": "possum",
+          "requiredFrom": "UD8",
+          "generalFrom": "UD8",
+          "status": "grammar-support"
+        }
+      ]
+    },
+    {
+      "id": "latin1-1.51",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "M",
+      "text": "Nondum Romanorum oppidum videre possum.",
+      "tags": [
+        "Genitivo plural",
+        "Infinitivo concertado",
+        "CD",
+        "Primera persona singular"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "nondum",
+          "lemma": "nondum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "romanorum",
+          "lemma": "romanus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "oppidum",
+          "lemma": "oppidum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "videre",
+          "lemma": "video",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "support-gloss",
+          "glossEs": "ver"
+        },
+        {
+          "form": "possum",
+          "lemma": "possum",
+          "requiredFrom": "UD8",
+          "generalFrom": "UD8",
+          "status": "grammar-support"
+        }
+      ]
+    },
+    {
+      "id": "latin1-1.52",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "M",
+      "text": "Puella domini filio non credit.",
+      "tags": [
+        "Genitivo",
+        "Dativo",
+        "Presente activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "puella",
+          "lemma": "puella",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "domini",
+          "lemma": "dominus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "filio",
+          "lemma": "filius",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "non",
+          "lemma": "non",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "grammatical"
+        },
+        {
+          "form": "credit",
+          "lemma": "credo",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "creer, dar crédito a"
+        }
+      ]
+    },
+    {
+      "id": "latin1-1.53",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "M",
+      "text": "Poeta, cur cælum aspicis?",
+      "tags": [
+        "Vocativo",
+        "Interrogación directa",
+        "CD",
+        "Segunda persona singular"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "poeta",
+          "lemma": "poeta",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "cur",
+          "lemma": "cur",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "caelum",
+          "lemma": "caelum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "aspicis",
+          "lemma": "aspicio",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "mirar"
+        }
+      ]
+    },
+    {
+      "id": "latin1-1.54",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "M",
+      "text": "Marcus filium monere debet.",
+      "tags": [
+        "Infinitivo concertado",
+        "CD",
+        "Presente activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "marcus",
+          "lemma": "marcus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "filium",
+          "lemma": "filius",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "monere",
+          "lemma": "moneo",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "debet",
+          "lemma": "debeo",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-1.55",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "M",
+      "text": "Servus filiæ reginæ viam monstrat.",
+      "tags": [
+        "Dativo",
+        "Genitivo",
+        "CD",
+        "Presente activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "servus",
+          "lemma": "servus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "filiae",
+          "lemma": "filia",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "reginae",
+          "lemma": "regina",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "viam",
+          "lemma": "via",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "support-gloss",
+          "glossEs": "camino"
+        },
+        {
+          "form": "monstrat",
+          "lemma": "monstro",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "support-gloss",
+          "glossEs": "mostrar"
+        }
+      ]
+    },
+    {
+      "id": "latin1-1.56",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "M",
+      "text": "Puella neque librum neque cathedram habet.",
+      "tags": [
+        "Coordinación",
+        "CD",
+        "Presente activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "puella",
+          "lemma": "puella",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "neque",
+          "lemma": "neque",
+          "requiredFrom": "UD7",
+          "generalFrom": "UD7",
+          "status": "grammatical"
+        },
+        {
+          "form": "librum",
+          "lemma": "liber",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "neque",
+          "lemma": "neque",
+          "requiredFrom": "UD7",
+          "generalFrom": "UD7",
+          "status": "grammatical"
+        },
+        {
+          "form": "cathedram",
+          "lemma": "cathedra",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "habet",
+          "lemma": "habeo",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-1.57",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "M",
+      "text": "Dianæ templum nautæ petunt.",
+      "tags": [
+        "Genitivo",
+        "Neutro",
+        "CD",
+        "Presente activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "dianae",
+          "lemma": "diana",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "templum",
+          "lemma": "templum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "nautae",
+          "lemma": "nauta",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "petunt",
+          "lemma": "peto",
+          "requiredFrom": "UD8",
+          "generalFrom": "UD8",
+          "status": "support-gloss",
+          "glossEs": "buscar, pedir, dirigirse a (según contexto)"
+        }
+      ]
+    },
+    {
+      "id": "latin1-1.58",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "M",
+      "text": "Filius Claudiæ puerorum ludos spectat.",
+      "tags": [
+        "Genitivo",
+        "Genitivo plural",
+        "CD",
+        "Presente activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "filius",
+          "lemma": "filius",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "claudiae",
+          "lemma": "claudia",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "puerorum",
+          "lemma": "puer",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "ludos",
+          "lemma": "ludus",
+          "requiredFrom": "UD6",
+          "generalFrom": "UD6",
+          "status": "support-gloss",
+          "glossEs": "juego"
+        },
+        {
+          "form": "spectat",
+          "lemma": "specto",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "mirar, contemplar"
+        }
+      ]
+    },
+    {
+      "id": "latin1-1.59",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "M",
+      "text": "Regina populo mandata dat.",
+      "tags": [
+        "Dativo",
+        "Neutro plural",
+        "CD",
+        "Presente activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "regina",
+          "lemma": "regina",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "populo",
+          "lemma": "populus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "mandata",
+          "lemma": "mandatum",
+          "requiredFrom": "UD9–10",
+          "generalFrom": "UD9–10",
+          "status": "support-gloss",
+          "glossEs": "orden, encargo"
+        },
+        {
+          "form": "dat",
+          "lemma": "do",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-1.60",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "M",
+      "text": "Domini consilium servæ non placet.",
+      "tags": [
+        "Genitivo",
+        "Dativo",
+        "Presente activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "domini",
+          "lemma": "dominus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "consilium",
+          "lemma": "consilium",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "support-gloss",
+          "glossEs": "decisión, plan"
+        },
+        {
+          "form": "servae",
+          "lemma": "serva",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "non",
+          "lemma": "non",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "grammatical"
+        },
+        {
+          "form": "placet",
+          "lemma": "placeo",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "agradar"
+        }
+      ]
+    },
+    {
+      "id": "latin1-1.61",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "M",
+      "text": "Marce, Claudiæ librum nondum legis?",
+      "tags": [
+        "Vocativo",
+        "Genitivo",
+        "CD",
+        "Interrogación directa",
+        "Segunda persona singular"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "marce",
+          "lemma": "marcus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "claudiae",
+          "lemma": "claudia",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "librum",
+          "lemma": "liber",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "nondum",
+          "lemma": "nondum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "legis",
+          "lemma": "lego",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-1.62",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "A",
+      "text": "Regina populum amat, sed filius bellum cupit.",
+      "tags": [
+        "CD",
+        "Coordinación",
+        "Presente activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "regina",
+          "lemma": "regina",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "populum",
+          "lemma": "populus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "amat",
+          "lemma": "amo",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "sed",
+          "lemma": "sed",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "grammatical"
+        },
+        {
+          "form": "filius",
+          "lemma": "filius",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "bellum",
+          "lemma": "bellum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "cupit",
+          "lemma": "cupio",
+          "requiredFrom": "UD11-12",
+          "generalFrom": "UD11-12",
+          "status": "support-gloss",
+          "glossEs": "desear"
+        }
+      ]
+    },
+    {
+      "id": "latin1-1.63",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "A",
+      "text": "Marcus poetæ librum legere cupit, sed nondum litteras cognoscit.",
+      "tags": [
+        "Genitivo",
+        "Infinitivo concertado",
+        "CD",
+        "Coordinación"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "marcus",
+          "lemma": "marcus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "poetae",
+          "lemma": "poeta",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "librum",
+          "lemma": "liber",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "legere",
+          "lemma": "lego",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "cupit",
+          "lemma": "cupio",
+          "requiredFrom": "UD11-12",
+          "generalFrom": "UD11-12",
+          "status": "support-gloss",
+          "glossEs": "desear"
+        },
+        {
+          "form": "sed",
+          "lemma": "sed",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "grammatical"
+        },
+        {
+          "form": "nondum",
+          "lemma": "nondum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "litteras",
+          "lemma": "littera",
+          "requiredFrom": "UD7",
+          "generalFrom": "UD7",
+          "status": "support-gloss",
+          "glossEs": "letra"
+        },
+        {
+          "form": "cognoscit",
+          "lemma": "cognosco",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "support-gloss",
+          "glossEs": "conocer"
+        }
+      ]
+    },
+    {
+      "id": "latin1-1.64",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "A",
+      "text": "Nautæ terram nondum vident; itaque deas invocant.",
+      "tags": [
+        "Coordinación",
+        "CD",
+        "Presente activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "nautae",
+          "lemma": "nauta",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "terram",
+          "lemma": "terra",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "nondum",
+          "lemma": "nondum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "vident",
+          "lemma": "video",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "support-gloss",
+          "glossEs": "ver"
+        },
+        {
+          "form": "itaque",
+          "lemma": "itaque",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "grammatical"
+        },
+        {
+          "form": "deas",
+          "lemma": "dea",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "invocant",
+          "lemma": "invoco",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "invocar"
+        }
+      ]
+    },
+    {
+      "id": "latin1-1.65",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "A",
+      "text": "Servæ pueros excitare debent; pueri enim diu dormiunt.",
+      "tags": [
+        "Infinitivo concertado",
+        "CD",
+        "Coordinación",
+        "Presente activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "servae",
+          "lemma": "serva",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "pueros",
+          "lemma": "puer",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "excitare",
+          "lemma": "excito",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "despertar"
+        },
+        {
+          "form": "debent",
+          "lemma": "debeo",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "pueri",
+          "lemma": "puer",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "enim",
+          "lemma": "enim",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "diu",
+          "lemma": "diu",
+          "requiredFrom": "UD9–10",
+          "generalFrom": "UD9–10",
+          "status": "grammatical"
+        },
+        {
+          "form": "dormiunt",
+          "lemma": "dormio",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "support-gloss",
+          "glossEs": "dormir"
+        }
+      ]
+    },
+    {
+      "id": "latin1-1.66",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "A",
+      "text": "Filiæ reginæ studere debent, nam sapientia reginæ placet.",
+      "tags": [
+        "Genitivo",
+        "Dativo",
+        "Infinitivo concertado",
+        "Coordinación"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "filiae",
+          "lemma": "filia",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "reginae",
+          "lemma": "regina",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "studere",
+          "lemma": "studeo",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "debent",
+          "lemma": "debeo",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "nam",
+          "lemma": "nam",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "grammatical"
+        },
+        {
+          "form": "sapientia",
+          "lemma": "sapientia",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "reginae",
+          "lemma": "regina",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "placet",
+          "lemma": "placeo",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "agradar"
+        }
+      ]
+    },
+    {
+      "id": "latin1-1.67",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "A",
+      "text": "Dianæ sagittas poeta describit; pueri autem poetæ verba legunt.",
+      "tags": [
+        "Genitivo",
+        "CD",
+        "Coordinación",
+        "Presente activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "dianae",
+          "lemma": "diana",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "sagittas",
+          "lemma": "sagitta",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "flecha"
+        },
+        {
+          "form": "poeta",
+          "lemma": "poeta",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "describit",
+          "lemma": "describo",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "describir"
+        },
+        {
+          "form": "pueri",
+          "lemma": "puer",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "autem",
+          "lemma": "autem",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "grammatical"
+        },
+        {
+          "form": "poetae",
+          "lemma": "poeta",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "verba",
+          "lemma": "verbum",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "support-gloss",
+          "glossEs": "palabra"
+        },
+        {
+          "form": "legunt",
+          "lemma": "lego",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-1.68",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "A",
+      "text": "Pueri nondum legere possunt; Iulia pueris fabulas narrat.",
+      "tags": [
+        "Infinitivo concertado",
+        "Dativo plural",
+        "CD",
+        "Yuxtaposición"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "pueri",
+          "lemma": "puer",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "nondum",
+          "lemma": "nondum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "legere",
+          "lemma": "lego",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "possunt",
+          "lemma": "possum",
+          "requiredFrom": "UD8",
+          "generalFrom": "UD8",
+          "status": "grammar-support"
+        },
+        {
+          "form": "iulia",
+          "lemma": "iulia",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "pueris",
+          "lemma": "puer",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "fabulas",
+          "lemma": "fabula",
+          "requiredFrom": "UD9–10",
+          "generalFrom": "UD9–10",
+          "status": "support-gloss",
+          "glossEs": "relato, fábula"
+        },
+        {
+          "form": "narrat",
+          "lemma": "narro",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "support-gloss",
+          "glossEs": "contar"
+        }
+      ]
+    },
+    {
+      "id": "latin1-1.69",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "A",
+      "text": "Regina deorum auxilium petit, nam Romani bellum vitare non possunt.",
+      "tags": [
+        "Genitivo plural",
+        "CD",
+        "Infinitivo concertado",
+        "Coordinación"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "regina",
+          "lemma": "regina",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "deorum",
+          "lemma": "deus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "auxilium",
+          "lemma": "auxilium",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "ayuda"
+        },
+        {
+          "form": "petit",
+          "lemma": "peto",
+          "requiredFrom": "UD8",
+          "generalFrom": "UD8",
+          "status": "support-gloss",
+          "glossEs": "pedir"
+        },
+        {
+          "form": "nam",
+          "lemma": "nam",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "grammatical"
+        },
+        {
+          "form": "romani",
+          "lemma": "romanus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "bellum",
+          "lemma": "bellum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "vitare",
+          "lemma": "vito",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "support-gloss",
+          "glossEs": "evitar"
+        },
+        {
+          "form": "non",
+          "lemma": "non",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "grammatical"
+        },
+        {
+          "form": "possunt",
+          "lemma": "possum",
+          "requiredFrom": "UD8",
+          "generalFrom": "UD8",
+          "status": "grammar-support"
+        }
+      ]
+    },
+    {
+      "id": "latin1-1.70",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "A",
+      "text": "Domini filius librum habet; servæ filius libros legere non potest.",
+      "tags": [
+        "Genitivo",
+        "Infinitivo concertado",
+        "CD",
+        "Yuxtaposición"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "domini",
+          "lemma": "dominus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "filius",
+          "lemma": "filius",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "librum",
+          "lemma": "liber",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "habet",
+          "lemma": "habeo",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "servae",
+          "lemma": "serva",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "filius",
+          "lemma": "filius",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "libros",
+          "lemma": "liber",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "legere",
+          "lemma": "lego",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "non",
+          "lemma": "non",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "grammatical"
+        },
+        {
+          "form": "potest",
+          "lemma": "possum",
+          "requiredFrom": "UD8",
+          "generalFrom": "UD8",
+          "status": "grammar-support"
+        }
+      ]
+    },
+    {
+      "id": "latin1-1.71",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "A",
+      "text": "Poeta deorum sapientiam laudat; puer poetæ librum legere cupit.",
+      "tags": [
+        "Genitivo plural",
+        "CD",
+        "Infinitivo concertado",
+        "Yuxtaposición"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "poeta",
+          "lemma": "poeta",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "deorum",
+          "lemma": "deus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "sapientiam",
+          "lemma": "sapientia",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "laudat",
+          "lemma": "laudo",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "support-gloss",
+          "glossEs": "alabar"
+        },
+        {
+          "form": "puer",
+          "lemma": "puer",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "poetae",
+          "lemma": "poeta",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "librum",
+          "lemma": "liber",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "legere",
+          "lemma": "lego",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "cupit",
+          "lemma": "cupio",
+          "requiredFrom": "UD11-12",
+          "generalFrom": "UD11-12",
+          "status": "support-gloss",
+          "glossEs": "desear"
+        }
+      ]
+    },
+    {
+      "id": "latin1-1.72",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "A",
+      "text": "Reginæ consilium populo placet, sed Marcus reginæ non credit.",
+      "tags": [
+        "Genitivo",
+        "Dativo",
+        "Coordinación",
+        "Presente activo"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "reginae",
+          "lemma": "regina",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "consilium",
+          "lemma": "consilium",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "support-gloss",
+          "glossEs": "decisión, plan"
+        },
+        {
+          "form": "populo",
+          "lemma": "populus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "placet",
+          "lemma": "placeo",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "agradar"
+        },
+        {
+          "form": "sed",
+          "lemma": "sed",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "grammatical"
+        },
+        {
+          "form": "marcus",
+          "lemma": "marcus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "reginae",
+          "lemma": "regina",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "non",
+          "lemma": "non",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "grammatical"
+        },
+        {
+          "form": "credit",
+          "lemma": "credo",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "creer, dar crédito a"
+        }
+      ]
+    },
+    {
+      "id": "latin1-1.73",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "A",
+      "text": "Nautæ neque deorum iram neque belli pericula neglegere debent.",
+      "tags": [
+        "Genitivo plural",
+        "Genitivo",
+        "CD",
+        "Infinitivo concertado",
+        "Coordinación"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "nautae",
+          "lemma": "nauta",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "neque",
+          "lemma": "neque",
+          "requiredFrom": "UD7",
+          "generalFrom": "UD7",
+          "status": "grammatical"
+        },
+        {
+          "form": "deorum",
+          "lemma": "deus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "iram",
+          "lemma": "ira",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "support-gloss",
+          "glossEs": "ira"
+        },
+        {
+          "form": "neque",
+          "lemma": "neque",
+          "requiredFrom": "UD7",
+          "generalFrom": "UD7",
+          "status": "grammatical"
+        },
+        {
+          "form": "belli",
+          "lemma": "bellum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "pericula",
+          "lemma": "periculum",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "peligro"
+        },
+        {
+          "form": "neglegere",
+          "lemma": "neglego",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "descuidar"
+        },
+        {
+          "form": "debent",
+          "lemma": "debeo",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        }
+      ]
+    },
+    {
+      "id": "latin1-1.74",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "A",
+      "text": "Poetarum libros servare debemus; libri enim populi memoriam servant.",
+      "tags": [
+        "Genitivo plural",
+        "Genitivo",
+        "Infinitivo concertado",
+        "Coordinación",
+        "Primera persona plural"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "poetarum",
+          "lemma": "poeta",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "libros",
+          "lemma": "liber",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "servare",
+          "lemma": "servo",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "support-gloss",
+          "glossEs": "conservar"
+        },
+        {
+          "form": "debemus",
+          "lemma": "debeo",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "libri",
+          "lemma": "liber",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "enim",
+          "lemma": "enim",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "populi",
+          "lemma": "populus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "memoriam",
+          "lemma": "memoria",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "memoria, recuerdo"
+        },
+        {
+          "form": "servant",
+          "lemma": "servo",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "support-gloss",
+          "glossEs": "conservar"
+        }
+      ]
+    },
+    {
+      "id": "latin1-1.75",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "A",
+      "text": "Marcus oppidi incolas monere debet, nam barbari appropinquant.",
+      "tags": [
+        "Genitivo",
+        "Infinitivo concertado",
+        "CD",
+        "Coordinación"
+      ],
+      "approved": false,
+      "scope": "exam",
+      "lexicalReview": [
+        {
+          "form": "marcus",
+          "lemma": "marcus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "oppidi",
+          "lemma": "oppidum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "incolas",
+          "lemma": "incola",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "habitante"
+        },
+        {
+          "form": "monere",
+          "lemma": "moneo",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "debet",
+          "lemma": "debeo",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "nam",
+          "lemma": "nam",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "grammatical"
+        },
+        {
+          "form": "barbari",
+          "lemma": "barbarus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "support-gloss",
+          "glossEs": "bárbaro"
+        },
+        {
+          "form": "appropinquant",
+          "lemma": "appropinquo",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "support-gloss",
+          "glossEs": "acercarse"
+        }
+      ]
+    }
+  ]
+}

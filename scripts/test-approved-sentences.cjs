@@ -30,25 +30,26 @@ for(const [unit,index,positive,negative] of topicCases){
  for(const tag of positive)assert(matches(tag),'UD'+unit+': no se reconoce '+tag);
  for(const tag of negative)assert(!matches(tag),'UD'+unit+': falsa cobertura con '+tag);
 }
-assert.equal(bank.length,800);
-assert.equal(new Set(bank.map(row=>row.id)).size,800);
+assert.equal(bank.length,1300);
+assert.equal(new Set(bank.map(row=>row.id)).size,1300);
 for(const [course,corpus,lastUnit] of [['latin4',latin4,8],['latin1',latin1,10],['greek1',greek1,14]]){
- assert.equal(corpus.length,25*lastUnit);
+ const perUnit=course==='latin1'?75:25;
+ assert.equal(corpus.length,perUnit*lastUnit);
  assert.equal(new Set(corpus.map(row=>row.text)).size,corpus.length);
  for(let unit=1;unit<=lastUnit;unit++){
   const rows=corpus.filter(row=>row.unit===unit);
-  assert.equal(rows.length,25,course+'/UD'+unit+': número de oraciones');
+  assert.equal(rows.length,perUnit,course+'/UD'+unit+': número de oraciones');
   rows.forEach((row,index)=>{
    assert.equal(row.id,course+'-'+unit+'.'+String(index+1).padStart(2,'0'));
    assert.equal(row.course,course);
    assert.equal(row.approved,true);
    assert(row.tags.length&&row.tags.every(tag=>typeof tag==='string'&&tag.trim())&&['B','M','A'].includes(row.difficulty));
   });
-  assert.equal(eligibleSentenceRows(bank,course,[unit],'balanced').length,25*unit);
+  assert.equal(eligibleSentenceRows(bank,course,[unit],'balanced').length,perUnit*unit);
   for(const difficulty of ['B','M','A']){
    const eligible=eligibleSentenceRows(bank,course,[unit],difficulty);
    assert(eligible.every(row=>row.course===course&&row.unit<=unit&&row.difficulty===difficulty));
-   if(course!=='latin4')assert.equal(rows.filter(row=>row.difficulty===difficulty).length,{B:7,M:12,A:6}[difficulty]);
+   if(course!=='latin4')assert.equal(rows.filter(row=>row.difficulty===difficulty).length,(course==='latin1'?{B:20,M:35,A:20}:{B:7,M:12,A:6})[difficulty]);
   }
   const picked=selectApprovedSentences({bank,course,units:[unit],difficulty:'balanced',
    lines:['','','','',''],indices:[0,1,2,3,4],random:()=>0});
