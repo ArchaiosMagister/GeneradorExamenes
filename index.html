@@ -8296,16 +8296,48 @@ function restoreLatinTableSelection(){
   $('count-'+kind).value=String(source.length);
   const pool=kind==='decl'?latinCompleteDeclensionItems(chosen):latin4ConjugationPool(chosen);
   const entries=new Map(pool.map(item=>[item.x.entry,item]));
-  const labels=new Map(pool.map(item=>[
-   normLex(kind==='decl'?latinDisplayEnunciation(item.x.entry):latinVerbExamEnunciation(item.x.entry,chosen,item.p)),item
-  ]));
+  // Una normalización léxica elimina información de enunciado: por ejemplo
+  // «sum, fui, – (irr.)» y «sum, fui – (irr.)» se convierten en la misma clave.
+  // Los borradores modernos guardan la ficha original; los antiguos pueden
+  // conservar únicamente el texto y la tabla interna. No resolver colisiones
+  // de forma arbitraria por el orden del banco.
+  const labelKey=value=>String(value||'').normalize('NFC').replace(/\s+/gu,' ').trim();
+  const exactLabels=new Map(),normalizedLabels=new Map(),labelNode=document.createElement('span');
+  const indexLabel=(map,key,item)=>{
+   if(!key)return;
+   if(!map.has(key))map.set(key,new Map());
+   map.get(key).set(item.x.entry,item);
+  };
+  for(const item of pool){
+   const citation=kind==='decl'?latinDisplayEnunciation(item.x.entry):
+    latinVerbExamEnunciation(item.x.entry,chosen,item.p);
+   labelNode.innerHTML=examParadigmHeading(citation,kind==='decl'?'declension':'conjugation');
+   const label=labelKey(labelNode.textContent);
+   indexLabel(exactLabels,label,item);
+   indexLabel(normalizedLabels,normLex(label),item);
+  }
+  const uniqueLabel=(map,key)=>{
+   const matches=map.get(key);
+   return matches?.size===1?matches.values().next().value:null;
+  };
   const solutions=headings(paper.querySelector('#answerkey [data-exam-kind="'+kind+'"]'));
   const rows=source.map((node,index)=>{
-   // Los borradores antiguos guardaban el enunciado solo como texto de la tabla.
-   for(const heading of [node,solutions[index]]){
-    if(!heading)continue;
-    const label=kind==='decl'?heading.textContent.split('+').at(-1):heading.textContent;
-    const item=entries.get(heading.dataset.latinEntry)||labels.get(normLex(label));
+   const candidates=[node,solutions[index]].filter(Boolean);
+   // Buscar TODAS las identidades explícitas antes de recurrir al texto.
+   for(const heading of candidates){
+    const item=entries.get(heading.dataset.latinEntry);
+    if(item)return item;
+   }
+   // El enunciado interno conserva el sorteo original si la vista previa
+   // ha sido editada. Si no existe, la cabecera visible es la evidencia.
+   const labels=candidates.reverse().map(heading=>labelKey(
+    kind==='decl'?heading.textContent.split('+').at(-1):heading.textContent));
+   for(const label of labels){
+    const item=uniqueLabel(exactLabels,label);
+    if(item)return item;
+   }
+   for(const label of labels){
+    const item=uniqueLabel(normalizedLabels,normLex(label));
     if(item)return item;
    }
    return null;
