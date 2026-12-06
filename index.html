@@ -2357,7 +2357,7 @@ async function openExternalGlossLookup(identity){
  const gloss=dialog.querySelector('#externalGlossMeaning'),submit=dialog.querySelector('[type=submit]');
  const close=dialog.querySelector('[type=button]');
  close.onclick=()=>dialog.close();
- dialog.addEventListener('close',()=>dialog.remove(),{once:true});
+ dialog.addEventListener('close',()=>{dialog.remove();queueAutomaticSentenceGloss()},{once:true});
  document.body.append(dialog);dialog.showModal();
  try{
   const results=await queryExamReader(reader,row.form);
@@ -2427,6 +2427,58 @@ async function openExternalGlossLookup(identity){
   if(dialog.open)status.textContent=t('No se pudo cargar '+reader+'. Comprueba la conexión y vuelve a intentarlo.',
    'No s’ha pogut carregar '+reader+'. Comprova la connexió i torna-ho a provar.');
  }
+}
+// Editar una lectura YA aceptada no es una consulta nueva. El glosario
+// impreso sigue siendo texto protegido; se abre un formulario real, con los
+// datos persistidos, incluso sin red y desde el teclado/táctil de Safari.
+function openAcceptedGlossEditor(identity){
+ const row=examGlossCandidates.get(identity),saved=examGlossDecisions[identity];
+ if(!row||!validExternalGloss(saved)||$('examExternalGlossDialog')||$('examContextGlossDialog'))return;
+ const course=currentCourse(),lang=$('lang').value,t=(es,va)=>lang==='va'?va:es;
+ const dialog=document.createElement('dialog');
+ dialog.id='examExternalGlossDialog';dialog.className='no-print';
+ dialog.setAttribute('aria-labelledby','externalGlossTitle');
+ dialog.innerHTML='<h2 id="externalGlossTitle">'+t('Editar vocabulario','Edita el vocabulari')+
+  ' · '+esc(row.form)+'</h2><p role="status">'+
+  t('Modifica el enunciado o el significado sin volver a consultar el diccionario.',
+   'Modifica l’enunciat o el significat sense tornar a consultar el diccionari.')+
+  '</p><form><div class="field"><label for="externalGlossEntry">'+t('Enunciado','Enunciat')+
+  '</label><input id="externalGlossEntry" type="text" maxlength="240" required autofocus>'+
+  '<label for="externalGlossMeaning">'+t('Significado (castellano)','Significat (valencià)')+
+  '</label><input id="externalGlossMeaning" type="text" maxlength="500" autocomplete="off"></div>'+
+  '<div class="buttons"><button type="submit">'+t('Guardar cambios','Guarda els canvis')+
+  '</button><button type="button" class="secondary">'+t('Cancelar','Cancel·la')+'</button></div></form>';
+ const entry=configureExamClassicalField(dialog.querySelector('#externalGlossEntry'));
+ const meaning=dialog.querySelector('#externalGlossMeaning'),status=dialog.querySelector('[role=status]');
+ const submit=dialog.querySelector('[type=submit]');
+ entry.value=saved.entry;meaning.value=lang==='va'?saved.meaning_va:saved.meaning;
+ const check=()=>{submit.disabled=!examKey(entry.value.trim())};
+ entry.addEventListener('input',check);check();
+ dialog.querySelector('[type=button]').onclick=()=>dialog.close();
+ dialog.addEventListener('close',()=>{dialog.remove();queueAutomaticSentenceGloss()},{once:true});
+ dialog.querySelector('form').onsubmit=event=>{
+  event.preventDefault();
+  const citation=entry.value.trim(),translation=meaning.value.trim();
+  const next={...saved,entry:citation,lemma:examKey(citation),automatic:false,teacherEdited:true,
+   [lang==='va'?'meaning_va':'meaning']:translation};
+  // Evitar aplicar una edición a otra oración, curso o idioma.
+  if(course!==currentCourse()||lang!==$('lang').value||
+     !examGlossCandidates.has(identity)||examGlossDecisions[identity]!==saved){
+   status.textContent=t('La lectura ya no pertenece al examen actual. Vuelve a abrirla.',
+    'La lectura ja no pertany a l’examen actual. Torna a obrir-la.');return;
+  }
+  if(!validExternalGloss(next))return;
+  window.ExaminaSavePreviousExam?.();
+  examGlossDecisions[identity]=next;
+  saveExamGlossDecisions();
+  dialog.close();refreshSentenceGlossary();
+  [...$('paper').querySelectorAll('[data-exam-gloss-edit]')]
+   .find(node=>node.dataset.examGlossEdit===identity)?.focus({preventScroll:true});
+ };
+ // Abrir el formulario durante el gesto del usuario. En iOS no delegar
+ // el foco al papel ni esperar una respuesta asíncrona para mostrar inputs.
+ $('paper').blur();document.body.append(dialog);dialog.showModal();
+ entry.focus({preventScroll:true});
 }
 // Las propuestas se conservan durante la sesión, indexadas por contexto y posición.
 const examContextReadings=new Map();
@@ -2550,7 +2602,7 @@ function automaticGlossSignature(context,pending){
 function queueAutomaticSentenceGloss(){
  const panel=$('examSentenceGlossary');
  if(automaticSentenceGlossTimer!==null){clearTimeout(automaticSentenceGlossTimer);automaticSentenceGlossTimer=null}
- if(!panel||!$('autoGloss').checked||sentenceSelection().mode!=='automatic'||automaticSentenceGlossRunning||$('examContextGlossDialog'))return;
+ if(!panel||!$('autoGloss').checked||sentenceSelection().mode!=='automatic'||automaticSentenceGlossRunning||$('examContextGlossDialog')||$('examExternalGlossDialog'))return;
  const pending=automaticGlossPending(currentCourse()==='greek1');
  if(!pending.length)return;
  const signature=automaticGlossSignature(sentenceContext(),pending);
@@ -2568,7 +2620,7 @@ window.addEventListener('online',()=>{
  queueAutomaticSentenceGloss();
 });
 async function completeSentenceGlossInBackground(){
- if(automaticSentenceGlossRunning||$('examContextGlossDialog')||!$('autoGloss').checked||
+ if(automaticSentenceGlossRunning||$('examContextGlossDialog')||$('examExternalGlossDialog')||!$('autoGloss').checked||
     sentenceSelection().mode!=='automatic'||!$('examSentenceGlossary'))return;
  const course=currentCourse(),context=sentenceContext(),greek=course==='greek1',reader=examReader(course);
  const pending=automaticGlossPending(greek);
@@ -2578,7 +2630,7 @@ async function completeSentenceGlossInBackground(){
  if(automaticGlossRetry.signature!==signature)automaticGlossRetry={signature,count:0,at:0};
  if(automaticGlossRetry.count>=3)return;
  automaticSentenceGlossRunning=true;
- const active=()=>sentenceContext()===context&&sentenceSelection().mode==='automatic'&&$('autoGloss').checked&&!$('examContextGlossDialog');
+ const active=()=>sentenceContext()===context&&sentenceSelection().mode==='automatic'&&$('autoGloss').checked&&!$('examContextGlossDialog')&&!$('examExternalGlossDialog');
  let incomplete=false,changed=false;
  try{
   incomplete=await loadExamGlossReadings(reader,greek,pending,true,active);
@@ -2718,6 +2770,8 @@ $('paper').addEventListener('change',event=>{
  refreshSentenceGlossary();
 });
 $('paper').addEventListener('click',event=>{
+ const accepted=event.target.closest('[data-exam-gloss-edit]');
+ if(accepted){event.preventDefault();openAcceptedGlossEditor(accepted.dataset.examGlossEdit);return}
  if(event.target.closest('.exam-reader-auto')){openContextGlossLookup(true);return}
  if(event.target.closest('.exam-reader-context')){openContextGlossLookup();return}
  const lookup=event.target.closest('.exam-reader-lookup');
@@ -2756,6 +2810,10 @@ $('paper').addEventListener('input',event=>{
  scheduleSentenceGlossaryRefresh();
 });
 $('paper').addEventListener('keydown',event=>{
+ const accepted=event.target.closest('[data-exam-gloss-edit]');
+ if(accepted&&accepted.tagName!=='BUTTON'&&['Enter',' '].includes(event.key)){
+  event.preventDefault();openAcceptedGlossEditor(accepted.dataset.examGlossEdit);return;
+ }
  if(event.key==='Enter'&&event.target.closest('[data-sentence-slot]'))event.preventDefault();
 });
 $('paper').addEventListener('paste',event=>{
@@ -2840,7 +2898,7 @@ function analyzeExamVocabulary(text,course,bank,phraseChoices=[]){
   const selected=examGlossDecisions[examGlossIdentity(course,row.identity||row.form)];
   if(!selected)return row;
   if(selected.source===examReader(course).toLowerCase()&&validExternalGloss(selected))return {
-   ...row,source:selected.source,automatic:selected.automatic===true,entry:selected.entry,lemma:examKey(selected.entry),
+   ...row,source:selected.source,automatic:selected.automatic===true,teacherEdited:selected.teacherEdited===true,entry:selected.entry,lemma:examKey(selected.entry),
    meaning:selected.meaning,meaning_va:selected.meaning_va,status:'manual'
   };
   const sameLemma=row.candidates?.filter(c=>c.lemma===selected.lemma)||[];
@@ -2955,7 +3013,10 @@ function buildFinalLexicon(chosen,sentences){
  const add=row=>{
   const head=examKey(row.entry);
   const identity=head+(greek?'':'|'+glossType(row.entry));
-  if(head&&(!found.has(identity)||validExternalGloss(row)))found.set(identity,row);
+  const previous=found.get(identity);
+  // Una lectura retocada por el docente prevalece sobre otra aparición
+  // del mismo lema completada automáticamente.
+  if(head&&(!previous||validExternalGloss(row)&&(!previous.teacherEdited||row.teacherEdited)))found.set(identity,row);
  };
  for(const raw of $('examExtra').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean)){
   const hit=bank.find(x=>examKey(x.entry)===examKey(raw));
@@ -2983,7 +3044,12 @@ function buildFinalLexicon(chosen,sentences){
   const gloss=!verified||(isRequired(entry,chosen)&&hideRequired)?'':': '+esc(window.ExaminaVocabulary.quoteVocabularyGloss(localized.value,entry,greek?'gr1':'lat1'));
   const visible=x.source==='collatinus'?externalCitationForExam(entry,course,chosen):
    greek&&x.source==='eulexis'?greekEulexisCitation(entry):latinExamGlossEntry(entry,course,chosen);
-  return '<div class="gloss-item">'+(greek?esc(visible):latinGlossCitation(visible))+gloss+'</div>';
+  const identity=examGlossIdentity(course,x.identity||x.form);
+  const editable=validExternalGloss(examGlossDecisions[identity]);
+  const editLabel=$('lang').value==='va'?'Edita el vocabulari':'Editar vocabulario';
+  const attrs=editable?' contenteditable="false" role="button" tabindex="0" data-exam-gloss-edit="'+
+   esc(identity)+'" title="'+esc(editLabel)+'" aria-label="'+esc(editLabel+': '+visible)+'"':'';
+  return '<div class="gloss-item"'+attrs+'>'+(greek?esc(visible):latinGlossCitation(visible))+gloss+'</div>';
  }).join('')+'</div>':'';
  const needsReview=!!(pending.length||passiveChoices.length||pendingChoices.size||selectedChoices.length||unresolved.size);
  if(needsReview)out+='<section class="exam-gloss-review-workspace no-print" aria-label="'+
@@ -3049,6 +3115,9 @@ function buildFinalLexicon(chosen,sentences){
    ($('lang').value==='va'?'Lectures triades:':'Lecturas elegidas:')+'</strong>'+
    selectedChoices.map(row=>'<div class="exam-review-line"><span><i>'+esc(row.form)+'</i> → '+esc(row.entry)+'</span>'+
     (row.automatic?' · '+examReader(course)+($('lang').value==='va'?' (automàtic)':' (automático)'):'')+
+    (validExternalGloss(examGlossDecisions[examGlossIdentity(course,row.identity||row.form)])?
+     ' <button type="button" class="secondary exam-gloss-edit" data-exam-gloss-edit="'+
+     esc(examGlossIdentity(course,row.identity||row.form))+'">'+($('lang').value==='va'?'Edita':'Editar')+'</button>':'')+
     ' <button type="button" class="secondary exam-gloss-reset" data-identity="'+
     esc(examGlossIdentity(course,row.identity||row.form))+'">'+($('lang').value==='va'?'Canviar':'Cambiar')+
     '</button></div>').join('')+'</div>';
@@ -5985,7 +6054,7 @@ function restoreDraftCore(d){
   if(d.externalGloss&&typeof d.externalGloss==='object'){
    for(const [identity,choice] of Object.entries(d.externalGloss)){
     if(identity.startsWith(d.course+'|')&&identity.length<=2200&&validExternalGloss(choice))
-     examGlossDecisions[identity]={source:choice.source,entry:choice.entry,meaning:choice.meaning,meaning_va:choice.meaning_va,automatic:choice.automatic===true};
+     examGlossDecisions[identity]={source:choice.source,entry:choice.entry,meaning:choice.meaning,meaning_va:choice.meaning_va,automatic:choice.automatic===true,teacherEdited:choice.teacherEdited===true};
    }
    saveExamGlossDecisions();
   }
@@ -11427,10 +11496,12 @@ html[data-appearance="oled"] body.exam-redesign #exam-ui-shell :is(#exam-ui-core
  #examExternalGlossDialog form {padding:15px 17px}
  #examExternalGlossDialog .field:not([hidden]) {display:grid;gap:7px;margin:0 0 12px}
  #examExternalGlossDialog .field label {margin:4px 0 0;color:var(--muted);font-weight:650}
+ #examSentenceGlossary .gloss-item[data-exam-gloss-edit]{cursor:pointer;touch-action:manipulation}
+ #examSentenceGlossary .gloss-item[data-exam-gloss-edit]:focus-visible{outline:2px solid var(--review-focus,#527d91);outline-offset:2px}
  #examExternalGlossDialog .field :is(input,select) {
   box-sizing:border-box;width:100%;max-width:100%;min-height:44px;
   padding:8px 10px;border:1px solid var(--secondary-border);border-radius:7px;
-  background:var(--field-bg);color:var(--field-text);font:inherit;
+  background:var(--field-bg);color:var(--field-text);font:inherit;font-size:16px;
  }
  #examExternalGlossDialog :is(input,select,button):focus-visible {
   outline:2px solid var(--focus-course);outline-offset:2px;
