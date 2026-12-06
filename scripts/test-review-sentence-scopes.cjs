@@ -28,7 +28,7 @@ async function verify(page,url){
   }
  });
  await page.goto(url);
- await page.waitForFunction(()=>approvedSentenceBank.length===800&&approvedReviewSentenceBank.length===1280);
+ await page.waitForFunction(()=>approvedSentenceBank.length===1300&&approvedReviewSentenceBank.length===1280);
  const result=await page.evaluate(()=>{
   const change=(node,value)=>{
    node.value=value;

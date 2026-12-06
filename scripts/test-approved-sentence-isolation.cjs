@@ -52,7 +52,7 @@ async function check(browser,file,selected,courseId){
  try{
   await page.goto('http://127.0.0.1:'+server.address().port+'/'+file,{waitUntil:'load'});
   await page.waitForFunction(()=>window.ExaminaTeacherLexBankReady===true&&
-   window.ExaminaScoring?.rows&&approvedSentenceBank.length===800);
+   window.ExaminaScoring?.rows&&approvedSentenceBank.length===1300);
   await page.evaluate(({selected,courseId})=>{
    const course=$('course');course.value=courseId;course.dispatchEvent(new Event('change',{bubbles:true}));
    const model=$('model');model.value='tablas';model.dispatchEvent(new Event('change',{bubbles:true}));

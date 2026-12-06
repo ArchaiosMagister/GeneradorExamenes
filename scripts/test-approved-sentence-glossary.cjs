@@ -36,7 +36,7 @@ async function run(browser,file,courseId){
  page.on('pageerror',error=>errors.push(error.message));
  try{
   await page.goto('http://127.0.0.1:'+server.address().port+'/'+file);
-  await page.waitForFunction(()=>approvedSentenceBank.length===800&&!!window.ExaminaOfflineLemmatizer.currentData());
+  await page.waitForFunction(()=>approvedSentenceBank.length===1300&&!!window.ExaminaOfflineLemmatizer.currentData());
   const generated=await page.evaluate(courseId=>{
    for(const[id,value]of[['course',courseId],['model','tablas'],['lang','es']]){
     const control=$(id);control.value=value;control.dispatchEvent(new Event('change',{bubbles:true}));
@@ -129,6 +129,32 @@ async function run(browser,file,courseId){
    .some(([identity,choice])=>identity.toLowerCase().includes(',"testovam",')&&choice.automatic)));
   assert((await snapshot(page)).selected.some(line=>line.includes('Galli')),
    label+': la consulta de fondo sustituyó la decisión docente');
+  if(courseId==='latin1'){
+   // Una glosa propia de una frase revisada se ofrece incluso sin lector.
+   await page.evaluate(()=>{
+    $('glossHideRequired').checked=false;$('glossVerbs').checked=true;$('glossScope').value='all';
+    const field=$('approvedSentenceControls').querySelectorAll('[data-rows] [data-sentence-editor]')[1];
+    field.value='Reginæ filius ægrotat.';field.dispatchEvent(new InputEvent('input',{bubbles:true}));
+    window.ExaminaFlushSentenceGlossary();
+   });
+   const witness=page.locator('#examSentenceGlossary [data-exam-gloss-edit]').filter({hasText:/ægroto/i});
+   await witness.waitFor();
+   assert.match(await witness.textContent(),/estar enfermo/i,label+': glosa contextual española ausente');
+   assert(await page.evaluate(()=>[...reviewGlossRows.values()].some(x=>x.source==='exam-bank'&&x.meaning_va==='estar malalt')),label+': glosa valenciana ausente');
+   await witness.click();
+   await page.locator('#externalGlossMeaning').fill('padecer una enfermedad');
+   await page.locator('#examExternalGlossDialog [type=submit]').click();
+   await page.waitForFunction(()=>document.querySelector('#examSentenceGlossary').textContent.includes('padecer una enfermedad'));
+   await page.evaluate(()=>$('saveDraft').click());
+   await page.evaluate(()=>{
+    const field=$('approvedSentenceControls').querySelectorAll('[data-rows] [data-sentence-editor]')[1];
+    field.value='Reginæ servus ægrotat.';field.dispatchEvent(new InputEvent('input',{bubbles:true}));
+    window.ExaminaFlushSentenceGlossary();
+   });
+   assert(await page.evaluate(()=>![...reviewGlossRows.values()].some(x=>x.source==='exam-bank')),label+': la glosa se ha propagado a texto modificado');
+   await page.evaluate(()=>$('restoreDraft').click());
+   await page.waitForFunction(()=>document.querySelector('#examSentenceGlossary').textContent.includes('padecer una enfermedad'));
+  }
   assert.deepEqual(errors,[],label+': errores JavaScript');
   console.log(label+': vocabulario actualizado al editar y sustituir, elección docente y añadido manual conservados, borrador OK');
  }finally{await context.close()}

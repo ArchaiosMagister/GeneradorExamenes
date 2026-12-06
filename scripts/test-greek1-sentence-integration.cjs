@@ -33,7 +33,7 @@ async function test(browser,file,lang){
  page.on('pageerror',error=>errors.push(error.message));
  try{
   await page.goto('http://127.0.0.1:'+server.address().port+'/'+file);
-  await page.waitForFunction(()=>approvedSentenceBank.length===800&&window.ExaminaScoring?.rows);
+  await page.waitForFunction(()=>approvedSentenceBank.length===1300&&window.ExaminaScoring?.rows);
   const loaded=await page.evaluate(lang=>{
    $('course').value='greek1';$('course').dispatchEvent(new Event('change',{bubbles:true}));
    $('model').value='complete';$('model').dispatchEvent(new Event('change',{bubbles:true}));
@@ -98,7 +98,7 @@ async function test(browser,file,lang){
   assert.deepEqual(replaced.points,first.points,label+': cambian puntuaciones');
   await page.evaluate(()=>$('saveDraft').click());
   await page.reload();
-  await page.waitForFunction(()=>approvedSentenceBank.length===800);
+  await page.waitForFunction(()=>approvedSentenceBank.length===1300);
   await page.evaluate(()=>$('restoreDraft').click());
   const restored=await snapshot(page);
   assert.deepEqual(restored.lines,replaced.lines,label+': borrador no restaura frases');

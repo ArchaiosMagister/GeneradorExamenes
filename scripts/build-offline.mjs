@@ -91,7 +91,7 @@ export async function renderOffline(root=projectRoot){
  if(erroresFon.length)throw new Error('Criterios docentes fonéticos: '+erroresFon.slice(0,12).join('; '));
  const sentenceAssets={};
  for(const [course,scope,count] of [
-  ['latin4','exam',200],['latin1','exam',250],['greek1','exam',350],
+  ['latin4','exam',200],['latin1','exam',750],['greek1','exam',350],
   ['latin4','review',320],['latin1','review',400],['greek1','review',560]
  ]){
   const path=scope==='review'?'data/review/'+course+'-sentences-draft.json':'data/'+course+'-sentences.json';
