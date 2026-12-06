@@ -37,12 +37,12 @@ jobs:
           node scripts/test-regeneration-fail-closed.cjs
       - name: Instalar Playwright
         run: npm install --no-save --ignore-scripts playwright@1.56.1
-      - name: Regresiones de edición consecutiva y glosario táctil
+      - name: Regresiones de edición bidireccional, glosario táctil y lemas repetidos
         run: |
           status=0
           node scripts/test-phase-five-editing.cjs || status=1
           EXAM_TEST_BROWSER=webkit node scripts/test-phase-five-editing.cjs || status=1
-          for test in test-bidirectional-editors.cjs test-exam-external-gloss.cjs test-approved-sentence-glossary.cjs test-phase-four-locks.cjs test-export-workspace.cjs; do
+          for test in test-preview.cjs test-correcciones-latin.cjs test-bidirectional-editors.cjs test-exam-external-gloss.cjs test-approved-sentence-glossary.cjs test-phase-four-locks.cjs test-export-workspace.cjs; do
             node "scripts/$test" || status=1
           done
           EXAM_TEST_BROWSER=webkit node scripts/test-exam-external-gloss.cjs || status=1
