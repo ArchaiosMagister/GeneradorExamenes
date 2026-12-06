@@ -1,0 +1,661 @@
+{
+  "base": "91682f1d4b9fb87b54bd681acb95910d340df00d",
+  "changes": [
+    {
+      "id": "review-latin4-1.12",
+      "before": "Dominæ epistulas filiæ servant.",
+      "after": "Dominarum epistulas filiæ servant.",
+      "previousTags": [
+        "Genitivo singular",
+        "Nominativo plural",
+        "CD antepuesto"
+      ],
+      "tags": [
+        "Genitivo plural",
+        "Nominativo plural",
+        "CD antepuesto"
+      ],
+      "reason": "Eliminar doble homografía."
+    },
+    {
+      "id": "review-latin4-1.20",
+      "before": "Ancilla, cenam paras.",
+      "after": "Agricola tabulam filiæ monstrat.",
+      "previousTags": [
+        "Vocativo singular",
+        "Segunda persona singular"
+      ],
+      "tags": [
+        "Dativo singular",
+        "CI",
+        "CD"
+      ],
+      "reason": "Reservar vocativo para UD3."
+    },
+    {
+      "id": "review-latin4-1.21",
+      "before": "Discipulæ, fabulas recitatis.",
+      "after": "Discipulæ fabulas poetarum recitant.",
+      "previousTags": [
+        "Vocativo plural",
+        "Segunda persona plural"
+      ],
+      "tags": [
+        "Genitivo plural",
+        "CN",
+        "Acusativo plural"
+      ],
+      "reason": "Reservar vocativo."
+    },
+    {
+      "id": "review-latin4-1.22",
+      "before": "Poeta, famam optas.",
+      "after": "Poeta puellis gloriam promittit.",
+      "previousTags": [
+        "Vocativo singular",
+        "Masculino de primera declinación"
+      ],
+      "tags": [
+        "Dativo plural",
+        "CI",
+        "Masculino de primera declinación"
+      ],
+      "reason": "Reservar vocativo."
+    },
+    {
+      "id": "review-latin4-1.27",
+      "before": "Nauta, fabulam aviarum narras.",
+      "after": "Agricolarum filiæ nautis gemmas monstrant.",
+      "previousTags": [
+        "Vocativo singular",
+        "Genitivo plural",
+        "Segunda persona singular"
+      ],
+      "tags": [
+        "Genitivo plural",
+        "Dativo plural",
+        "CD"
+      ],
+      "reason": "Reservar vocativo."
+    },
+    {
+      "id": "review-latin4-2.16",
+      "before": "Puer, cur taces?",
+      "after": "Oppidani muros ædificare debent.",
+      "previousTags": [
+        "Vocativo en -er",
+        "Presente de segunda conjugación",
+        "Segunda persona singular"
+      ],
+      "tags": [
+        "Infinitivo concertado",
+        "Presente de segunda conjugación",
+        "Segunda declinación"
+      ],
+      "reason": "Incluir infinitivo, documentado en cuaderno."
+    },
+    {
+      "id": "review-latin4-2.17",
+      "before": "Domine, servos exspecto.",
+      "after": "Servos et dominos exspecto.",
+      "previousTags": [
+        "Vocativo en -e",
+        "Primera persona singular"
+      ],
+      "tags": [
+        "CD coordinados",
+        "Primera persona singular",
+        "Presente activo"
+      ],
+      "reason": "Reservar vocativo."
+    },
+    {
+      "id": "review-latin4-2.18",
+      "before": "Fili, clavum tenes.",
+      "after": "Filii litteras scribere discunt.",
+      "previousTags": [
+        "Vocativo en -i",
+        "Presente de segunda conjugación"
+      ],
+      "tags": [
+        "Infinitivo concertado",
+        "Presente de tercera conjugación",
+        "Acusativo plural"
+      ],
+      "reason": "Incluir infinitivo."
+    },
+    {
+      "id": "review-latin4-2.19",
+      "before": "Galli, cur fugitis?",
+      "after": "Litteras legere et scribere discimus.",
+      "previousTags": [
+        "Vocativo plural",
+        "Presente de conjugación mixta"
+      ],
+      "tags": [
+        "Infinitivos concertados",
+        "Primera persona plural",
+        "Coordinación"
+      ],
+      "reason": "Incluir infinitivo."
+    },
+    {
+      "id": "review-latin4-2.23",
+      "before": "Domina pecunia anulum emit.",
+      "after": "Pecunia domina anulos comparat.",
+      "previousTags": [
+        "Ablativo de medio",
+        "Presente de tercera conjugación"
+      ],
+      "tags": [
+        "Ablativo de medio",
+        "Presente de primera conjugación",
+        "CD antepuesto"
+      ],
+      "reason": "Evitar homografía emit."
+    },
+    {
+      "id": "review-latin4-2.24",
+      "before": "Discipula diligentia magistram delectat.",
+      "after": "Puer diligentia litteras discit.",
+      "previousTags": [
+        "Ablativo de modo sin preposición"
+      ],
+      "tags": [
+        "Ablativo de modo sin preposición",
+        "Presente de tercera conjugación"
+      ],
+      "reason": "Diferenciar modo de causa."
+    },
+    {
+      "id": "review-latin4-2.29",
+      "before": "Amicus filiis dona distribuit.",
+      "after": "Amicus filiis dona præbet.",
+      "previousTags": [
+        "Dativo plural",
+        "Neutro plural",
+        "Presente de tercera conjugación"
+      ],
+      "tags": [
+        "Dativo plural",
+        "Neutro plural",
+        "Presente de segunda conjugación"
+      ],
+      "reason": "Evitar homografía distribuit."
+    },
+    {
+      "id": "review-latin4-3.05",
+      "before": "Agricola trans fluvium ambulat.",
+      "after": "Puer, trans fluvium ambula.",
+      "previousTags": [
+        "Trans con acusativo"
+      ],
+      "tags": [
+        "Imperativo singular regular",
+        "Vocativo",
+        "Trans con acusativo"
+      ],
+      "reason": "Incluir imperativo de primera."
+    },
+    {
+      "id": "review-latin4-3.07",
+      "before": "Puellæ ante theatrum sedent.",
+      "after": "Fili, ante templum sede.",
+      "previousTags": [
+        "Ante con acusativo",
+        "Presente de segunda conjugación"
+      ],
+      "tags": [
+        "Imperativo singular regular",
+        "Vocativo en -i",
+        "Ante con acusativo"
+      ],
+      "reason": "Incluir imperativo de segunda."
+    },
+    {
+      "id": "review-latin4-3.09",
+      "before": "Strenuus vir gladium habet.",
+      "after": "Marce, fabulam discipulis dic.",
+      "previousTags": [
+        "Concordancia masculina singular",
+        "Segunda declinación en -ir"
+      ],
+      "tags": [
+        "Imperativo singular irregular",
+        "Vocativo en -e",
+        "Dativo plural"
+      ],
+      "reason": "Incluir dic."
+    },
+    {
+      "id": "review-latin4-3.15",
+      "before": "Post longam viam pueri quiescunt.",
+      "after": "Magistri, pueros per longam viam ducite.",
+      "previousTags": [
+        "Post con acusativo",
+        "Concordancia femenina singular"
+      ],
+      "tags": [
+        "Imperativo plural regular",
+        "Vocativo plural",
+        "Per con acusativo",
+        "Concordancia"
+      ],
+      "reason": "Incluir imperativo de tercera."
+    },
+    {
+      "id": "review-latin4-3.16",
+      "before": "Ante sacram aram poeta stat.",
+      "after": "Fili, pueros ad ludum duc.",
+      "previousTags": [
+        "Ante con acusativo",
+        "Adjetivo en -er"
+      ],
+      "tags": [
+        "Imperativo singular irregular",
+        "Ad con acusativo",
+        "Vocativo en -i"
+      ],
+      "reason": "Incluir duc."
+    },
+    {
+      "id": "review-latin4-3.23",
+      "before": "Pulchrarum villarum horti patent.",
+      "after": "Puellæ, rosas e parvo horto portate.",
+      "previousTags": [
+        "Genitivo plural con concordancia",
+        "Adjetivo en -er"
+      ],
+      "tags": [
+        "Imperativo plural regular",
+        "Ex con ablativo",
+        "Vocativo plural"
+      ],
+      "reason": "Incluir imperativo de primera plural."
+    },
+    {
+      "id": "review-latin4-3.30",
+      "before": "Ager agricolarum pulcher est.",
+      "after": "Amici, bonum consilium capite.",
+      "previousTags": [
+        "Adjetivo en -er",
+        "Genitivo plural",
+        "Atributo adjetivo"
+      ],
+      "tags": [
+        "Imperativo plural regular",
+        "Conjugación mixta",
+        "Vocativo plural",
+        "Concordancia neutra"
+      ],
+      "reason": "Incluir imperativo de mixta."
+    },
+    {
+      "id": "review-latin4-3.38",
+      "before": "Fessus magister ab oppido ambulat ac in pulchro horto quiescit.",
+      "after": "Pueri, amicos audite atque in magno horto manete.",
+      "previousTags": [
+        "A con ablativo",
+        "In con ablativo",
+        "Adjetivo en -er"
+      ],
+      "tags": [
+        "Imperativo plural regular",
+        "Cuarta y segunda conjugación",
+        "atque",
+        "Vocativo plural"
+      ],
+      "reason": "Incluir imperativo de cuarta y segunda."
+    },
+    {
+      "id": "review-latin4-4.06",
+      "before": "Magnæ copiæ in agro erant.",
+      "after": "Romæ incolæ magnam concordiam servabant.",
+      "previousTags": [
+        "Imperfecto de sum",
+        "Concordancia femenina plural",
+        "In con ablativo"
+      ],
+      "tags": [
+        "Locativo singular",
+        "Imperfecto activo",
+        "Concordancia femenina singular"
+      ],
+      "reason": "Incluir locativo regular de primera declinación."
+    },
+    {
+      "id": "review-latin4-4.09",
+      "before": "Ventus magnum periculum nautis parabat.",
+      "after": "Ventus magnum periculum nautis parabat.",
+      "previousTags": [
+        "Imperfecto activo",
+        "Dativo singular"
+      ],
+      "tags": [
+        "Imperfecto activo",
+        "Dativo plural"
+      ],
+      "reason": "Corrección de etiquetas."
+    },
+    {
+      "id": "review-latin4-4.17",
+      "before": "Claudia, olim in Italia habitabas.",
+      "after": "Claudia, olim Tarenti habitabas.",
+      "previousTags": [
+        "Imperfecto activo",
+        "Segunda persona singular",
+        "Vocativo"
+      ],
+      "tags": [
+        "Locativo singular",
+        "Imperfecto activo",
+        "Segunda persona singular",
+        "Vocativo"
+      ],
+      "reason": "Incluir locativo de segunda."
+    },
+    {
+      "id": "review-latin4-4.18",
+      "before": "Saxa in profundo fluvio erant.",
+      "after": "Athenis Græci de philosophia disputabant.",
+      "previousTags": [
+        "Imperfecto de sum",
+        "Neutro plural",
+        "Lugar donde"
+      ],
+      "tags": [
+        "Locativo plural",
+        "Imperfecto activo",
+        "De con ablativo"
+      ],
+      "reason": "Incluir locativo plural."
+    },
+    {
+      "id": "review-latin4-4.28",
+      "before": "Pueri sub alto tecto latebant.",
+      "after": "Pueri domi libros legebant.",
+      "previousTags": [
+        "Imperfecto activo",
+        "Segunda conjugación",
+        "Lugar donde"
+      ],
+      "tags": [
+        "Locativo irregular",
+        "Imperfecto activo",
+        "CD"
+      ],
+      "reason": "Incluir domi."
+    },
+    {
+      "id": "review-latin4-5.01",
+      "before": "Cives legem laudant.",
+      "after": "Cives legem laudant.",
+      "previousTags": [
+        "Tercera declinación",
+        "Tema en velar",
+        "CD"
+      ],
+      "tags": [
+        "Tercera declinación",
+        "Temas en -i y en velar",
+        "CD"
+      ],
+      "reason": "Precisar etiqueta."
+    },
+    {
+      "id": "review-latin4-5.15",
+      "before": "Mercator nautis salem vendit.",
+      "after": "Mercator nautis salem vendit.",
+      "previousTags": [
+        "Tercera declinación",
+        "Tema en líquida",
+        "Dativo plural"
+      ],
+      "tags": [
+        "Tercera declinación",
+        "Temas en líquida",
+        "Dativo plural"
+      ],
+      "reason": "Corrección de etiquetas."
+    },
+    {
+      "id": "review-latin4-5.27",
+      "before": "Milites pontibus flumina superabant.",
+      "after": "Cives saxis pontem ædificabant.",
+      "previousTags": [
+        "Tercera declinación",
+        "Ablativo de medio",
+        "Neutro plural",
+        "Imperfecto activo"
+      ],
+      "tags": [
+        "Tercera declinación",
+        "Ablativo de medio",
+        "Acusativo singular",
+        "Imperfecto activo"
+      ],
+      "reason": "Expresión concreta."
+    },
+    {
+      "id": "review-latin4-5.39",
+      "before": "Nautæ longum iter faciebant, sed magnæ nubes nautis viam obscurabant.",
+      "after": "In itinere dux de bello narrabat, milites autem magno studio audiebant.",
+      "previousTags": [
+        "Tercera declinación",
+        "Paradigma de iter",
+        "sed",
+        "Imperfecto activo"
+      ],
+      "tags": [
+        "Tercera declinación",
+        "Paradigma de iter",
+        "Ablativo singular",
+        "autem",
+        "Imperfecto activo"
+      ],
+      "reason": "Ampliar paradigma de iter."
+    },
+    {
+      "id": "review-latin4-6.19",
+      "before": "Heri magnam copiam auri reperimus.",
+      "after": "Heri a nautis multa dona accepimus.",
+      "previousTags": [
+        "Perfecto activo",
+        "Primera persona plural",
+        "Cuarta conjugación",
+        "Adverbio temporal"
+      ],
+      "tags": [
+        "Perfecto activo",
+        "Primera persona plural",
+        "Conjugación mixta",
+        "Adverbio temporal"
+      ],
+      "reason": "Evitar homografía reperimus."
+    },
+    {
+      "id": "review-latin4-6.29",
+      "before": "In agro a domino monebar.",
+      "after": "In agro a domino monebar.",
+      "previousTags": [
+        "Imperfecto pasivo",
+        "Primera persona singular",
+        "Complemento agente"
+      ],
+      "tags": [
+        "Imperfecto pasivo",
+        "Primera persona singular",
+        "Complemento agente",
+        "Segunda conjugación"
+      ],
+      "reason": "Corrección de etiquetas."
+    },
+    {
+      "id": "review-latin4-7.03",
+      "before": "Vetus pons flumen superat.",
+      "after": "Sub vetere ponte aqua fluit.",
+      "previousTags": [
+        "Paradigma de vetus",
+        "Una terminación"
+      ],
+      "tags": [
+        "Paradigma de vetus",
+        "Ablativo singular",
+        "Sub con ablativo"
+      ],
+      "reason": "Mejorar naturalidad."
+    },
+    {
+      "id": "review-latin4-7.22",
+      "before": "Nix alta montes celabat.",
+      "after": "Nix gravis montes tegebat.",
+      "previousTags": [
+        "Tercera declinación",
+        "Paradigma de nix",
+        "Imperfecto activo"
+      ],
+      "tags": [
+        "Tercera declinación",
+        "Paradigma de nix",
+        "Adjetivo de dos terminaciones",
+        "Imperfecto activo"
+      ],
+      "reason": "Dar foco a adjetivos de tercera."
+    },
+    {
+      "id": "review-latin4-7.25",
+      "before": "Heri in horto multa animalia videram.",
+      "after": "Ante cenam in horto multa animalia videram.",
+      "previousTags": [
+        "Pluscuamperfecto activo",
+        "Primera persona singular",
+        "Segunda conjugación"
+      ],
+      "tags": [
+        "Pluscuamperfecto activo",
+        "Primera persona singular",
+        "Segunda conjugación"
+      ],
+      "reason": "Marco de anterioridad."
+    },
+    {
+      "id": "review-latin4-7.33",
+      "before": "Nautæ in mari omnes remos fregerant; nunc in insula manent.",
+      "after": "Nautæ in mari omnes remos fregerant; itaque in insula manebant.",
+      "previousTags": [
+        "Adjetivo de dos terminaciones",
+        "Pluscuamperfecto activo",
+        "Contraste pluscuamperfecto/presente"
+      ],
+      "tags": [
+        "Adjetivo de dos terminaciones",
+        "Pluscuamperfecto activo",
+        "Imperfecto activo",
+        "itaque"
+      ],
+      "reason": "Coherencia de anterioridad."
+    },
+    {
+      "id": "review-latin4-7.38",
+      "before": "Dux celeribus equis ad urbem properavit; hostes enim muros deleverant.",
+      "after": "Dux celeri equo ad urbem properavit; hostes enim muros deleverant.",
+      "previousTags": [
+        "Adjetivo de tres terminaciones",
+        "Pluscuamperfecto activo",
+        "enim"
+      ],
+      "tags": [
+        "Adjetivo de tres terminaciones",
+        "Pluscuamperfecto activo",
+        "enim"
+      ],
+      "reason": "Evitar plural equis con un jinete."
+    },
+    {
+      "id": "review-latin4-8.17",
+      "before": "Manuum labor agricolis pecuniam parat.",
+      "after": "Propter dolorem manuum faber non laborabat.",
+      "previousTags": [
+        "Cuarta declinación femenina",
+        "Genitivo plural",
+        "Dativo plural"
+      ],
+      "tags": [
+        "Cuarta declinación femenina",
+        "Genitivo plural",
+        "Propter con acusativo",
+        "Imperfecto activo"
+      ],
+      "reason": "Evitar calco semántico."
+    },
+    {
+      "id": "review-latin4-8.19",
+      "before": "Rex sibi templa ædificavit.",
+      "after": "Rex sibi pulchram domum ædificavit.",
+      "previousTags": [
+        "Pronombre reflexivo",
+        "Dativo singular",
+        "Perfecto activo"
+      ],
+      "tags": [
+        "Pronombre reflexivo",
+        "Dativo singular",
+        "Cuarta declinación",
+        "Perfecto activo"
+      ],
+      "reason": "Contexto más natural."
+    },
+    {
+      "id": "review-latin4-8.30",
+      "before": "Servus de se tacuit.",
+      "after": "Puer de se multa narrat.",
+      "previousTags": [
+        "Pronombre reflexivo",
+        "Ablativo singular",
+        "Perfecto activo"
+      ],
+      "tags": [
+        "Pronombre reflexivo",
+        "Ablativo singular",
+        "De con ablativo",
+        "Sustantivación del adjetivo"
+      ],
+      "reason": "Mejorar expresión."
+    },
+    {
+      "id": "review-latin4-8.38",
+      "before": "In acie multa corpora cadebant, exercitus tamen contra hostes pugnabat.",
+      "after": "In acie multi milites cadebant; exercitus tamen contra hostes pugnabat.",
+      "previousTags": [
+        "Quinta declinación",
+        "Cuarta declinación",
+        "tamen"
+      ],
+      "tags": [
+        "Quinta declinación",
+        "Cuarta declinación",
+        "tamen",
+        "Imperfecto activo"
+      ],
+      "reason": "Mejorar naturalidad."
+    },
+    {
+      "id": "review-latin4-8.40",
+      "before": "Memoria tui semper amicos delectat; nos itaque tibi epistulam scripsimus.",
+      "after": "Memoria tui nos delectabat; itaque tibi epistulam scripsimus.",
+      "previousTags": [
+        "Pronombres personales",
+        "Genitivo del pronombre personal",
+        "Perfecto activo",
+        "itaque"
+      ],
+      "tags": [
+        "Pronombres personales",
+        "Genitivo del pronombre personal",
+        "Perfecto e imperfecto activos",
+        "itaque"
+      ],
+      "reason": "Coherencia temporal."
+    }
+  ]
+}
