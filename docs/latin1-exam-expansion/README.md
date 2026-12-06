@@ -17,3 +17,18 @@ Fecha: 6 de diciembre de 2026. Base de trabajo: main ea3ff4fdf5e6c89253297b6e123
 - Primera variante rechazada: la rotación simple daba 25 avisos de cobertura en 30 regeneraciones de UD8. Variante ajustada: 30 regeneraciones, 78 oraciones distintas, 22 exámenes con ligaduras, sin avisos de cobertura ni desequilibrio. Regresiones del parche ejecutadas sobre el bloque real de selección en memoria: satisfactorias.
 - 10 generaciones sucesivas de 5 filas por UD, azar fijo: distintas oraciones UD1–10: 25,43,40,38,38,43,33,38,38,39. Distintas combinaciones: 7 en UD1 y 10 en cada una de las otras. En las 100 pruebas: sin duplicados internos, sin insuficiencia, sin avisos de cobertura ni de dificultad. No equivale a CI completa.
 - No se ha modificado main ni publicado. Antes de activar: aplicar el parche, reconstruir offline.html con el constructor oficial, ajustar pruebas de tamaño al ampliar el corpus, revisar integración/edición, realizar CI, comprobar ligaduras en web, autónomo, Word, PDF y PWA.
+
+## Segunda fase: las diez unidades completas
+Estado: 500 candidatas inéditas, 50 por UD, en ud1-draft.json … ud10-draft.json. La segunda revisión editorial se registra en revisions-20261206.json (33 cambios). Los bancos activos de examen y repaso no se han modificado. La sección anterior documenta el estado inicial de UD1, no el estado actual.
+
+- Distribución adicional por UD: 13 B, 23 M, 14 A; total previsto de examen: 75/UD, 750 en conjunto.
+- 3.323 apariciones anotadas: 2.169 exigibles, 482 con glosa española de apoyo, 406 gramaticales, 266 de apoyo gramatical. Entre los elementos léxicos exigibles o glosados, 81,8 % exigibles. La proporción no es una tasa de exactitud lingüística.
+- 136 nuevas oraciones con æ/œ. Cero colisiones según overlaps del validador del repositorio y cero coincidencias exactas de bolsas de lemas (longitud ≥3) entre las nuevas o con el banco de repaso de Latín I. No equivale a garantía de corrección filológica.
+- Las frases con al menos la mitad de sus apariciones léxicas no exigibles se redujeron de 43 a 27 mediante revisión editorial.
+- Se cotejaron 1.170 registros latinos de examen y repaso de Latín I y 4.º ESO, y las 500 nuevas entre sí.
+- No se añaden respuestas ni solucionarios; las anotaciones son material editorial.
+
+### Prueba reproducible del corpus ampliado
+Ejecutar desde la raíz: `node docs/latin1-exam-expansion/audit-expansion.cjs`. Usa los datos actuales y el selector real con el parche aplicado exclusivamente en memoria. Las 500 candidatas se consideran elegibles únicamente en las copias temporales de la prueba; el atributo approved sigue siendo false en los archivos editoriales.
+Resultado observado con semilla fija: 200 generaciones de cinco oraciones, 20 por UD; cero duplicados internos, insuficiencias, faltas de cobertura o desequilibrios. Distintas oraciones por UD1–10: 75, 92, 94, 87, 93, 97, 82, 87, 95, 95. De los 200 exámenes, 170 contienen al menos una ligadura. Se verificó la acumulatividad y la presencia de la UD seleccionada. Ejecución del núcleo de la auditoría en memoria; no se ha ejecutado la CLI ni la CI de navegador.
+Pendiente: última revisión filológica y glosas ES/VA, lematizador en el contexto de la aplicación, activación del corpus, aplicación del parche, ajuste de aserciones de tamaño, reconstrucción offline y validación de interfaz, exportaciones y caché PWA. No se ha publicado ni fusionado.
