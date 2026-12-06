@@ -48,13 +48,19 @@ assert(!html.includes('pwa.js')&&!html.includes('manifest.webmanifest'),
  'El HTML autónomo no debe depender de recursos PWA');
 assert(html.includes("if(location.protocol==='file:')return"),'No consultar archivos al abrir file://');
 assert(html.includes('r.length>=4'),'Se admiten filas de cuatro campos UniMorph');
-const localSentenceFetch="await fetch(sentenceBankPath)";
-assert(html.includes("examinaEmbeddedAsset(sentenceBankPath)||"));
+const localSentenceFetch="await fetch(path).then(response=>response.ok?response.json():null)";
 assert(html.includes('"data/latin4-sentences.json":['));
 assert(html.includes('"data/latin1-sentences.json":['));
 assert(html.includes('"data/greek1-sentences.json":['),'Falta Griego I en HTML autónomo');
 assert.equal(payload['data/greek1-sentences.json'].length,350);
 assert(payload['data/greek1-sentences.json'].every(x=>x.course==='greek1'&&x.approved===true));
+for(const [course,count] of [['latin4',320],['latin1',400],['greek1',560]]){
+ const bank=payload['data/review/'+course+'-sentences-draft.json'];
+ assert.equal(bank.length,count);
+ assert(bank.every(row=>row.course===course&&row.scope==='review'&&row.approved===true));
+ const glosses=payload['data/review/sentence-glosses.json'][course];
+ assert(glosses.entries.every(([,entry,es,va])=>entry&&es&&va));
+}
 const network=[...html.replace(localSentenceFetch,'').matchAll(/\bfetch\(/g)];
 assert.equal(network.length,6,'El acceso opcional a los lectores comparte una función de descarga');
 assert(html.includes('Instalar Eulexis (un clic)'),

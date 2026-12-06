@@ -1,0 +1,937 @@
+{
+  "base": "54c75734519908036b994afac58bfbfbd16cc68c",
+  "changes": [
+    {
+      "id": "review-latin1-2.02",
+      "before": "Aqua frigida e puteo fluebat.",
+      "after": "Aqua frigida per campos fluebat.",
+      "previousTags": [
+        "Concordancia femenina",
+        "Ex con ablativo",
+        "Imperfecto activo"
+      ],
+      "tags": [
+        "Concordancia femenina",
+        "Per con acusativo",
+        "Imperfecto activo"
+      ],
+      "reason": "Contexto más natural."
+    },
+    {
+      "id": "review-latin1-2.34",
+      "before": "Domina bona erat atque magno cum studio liberos docebat.",
+      "after": "Domina bona erat atque magno cum studio pueros docebat.",
+      "previousTags": [
+        "Imperfecto de sum",
+        "Ablativo de modo",
+        "atque"
+      ],
+      "tags": [
+        "Imperfecto de sum",
+        "Ablativo de modo",
+        "atque"
+      ],
+      "reason": "Evitar liberi sustantivado antes de UD3."
+    },
+    {
+      "id": "review-latin1-3.11",
+      "before": "Nautis nobiscum navigare placet.",
+      "after": "Nautis nobiscum navigare placet.",
+      "previousTags": [
+        "Pronombre personal con cum",
+        "Infinitivo",
+        "Dativo de régimen"
+      ],
+      "tags": [
+        "Pronombre personal con cum",
+        "Infinitivo sujeto",
+        "Dativo de régimen"
+      ],
+      "reason": "Infinitivo sujeto."
+    },
+    {
+      "id": "review-latin1-3.31",
+      "before": "Pueri, vobiscum libros ad scholam portate atque magistro exempla scribite.",
+      "after": "Pueri, libros ad scholam portate atque magistro exempla scribite.",
+      "previousTags": [
+        "Imperativos plurales",
+        "Pronombre personal con cum",
+        "atque"
+      ],
+      "tags": [
+        "Imperativos plurales",
+        "Ad con acusativo",
+        "atque"
+      ],
+      "reason": "Evitar cum reflexivo enfático redundante."
+    },
+    {
+      "id": "review-latin1-3.33",
+      "before": "Me non audis, nam bonum consilium tibi dare non possum.",
+      "after": "Me non audis; ego tamen tibi auxilium dare cupio.",
+      "previousTags": [
+        "Pronombres personales",
+        "Infinitivo concertado",
+        "nam"
+      ],
+      "tags": [
+        "Pronombres personales",
+        "Infinitivo concertado",
+        "tamen"
+      ],
+      "reason": "Mejorar coherencia."
+    },
+    {
+      "id": "review-latin1-4.15",
+      "before": "Civibus regis legatus pacem promiserat.",
+      "after": "Legatus civibus novam pacem promiserat.",
+      "previousTags": [
+        "Dativo plural",
+        "Genitivo singular",
+        "Pluscuamperfecto activo"
+      ],
+      "tags": [
+        "Dativo plural",
+        "Pluscuamperfecto activo",
+        "Concordancia"
+      ],
+      "reason": "Evitar genitivo de doble adscripción."
+    },
+    {
+      "id": "review-latin1-4.32",
+      "before": "Prope pontem magnas hostium copias videramus; igitur ad montes fugimus.",
+      "after": "Prope pontem magnas hostium copias videramus; igitur ad montes confugimus.",
+      "previousTags": [
+        "Pluscuamperfecto y perfecto",
+        "igitur",
+        "Temas en consonante y en -i"
+      ],
+      "tags": [
+        "Pluscuamperfecto y perfecto",
+        "igitur",
+        "Temas en consonante y en -i"
+      ],
+      "reason": "Contexto anterioridad; sentido de refugio."
+    },
+    {
+      "id": "review-latin1-5.05",
+      "before": "Agricola se defendit.",
+      "after": "Agricola se armis defendit.",
+      "previousTags": [
+        "Pronombre reflexivo",
+        "Acusativo singular"
+      ],
+      "tags": [
+        "Pronombre reflexivo",
+        "Acusativo singular",
+        "Ablativo de medio"
+      ],
+      "reason": "Contexto concreto."
+    },
+    {
+      "id": "review-latin1-5.06",
+      "before": "Ea pueros monet.",
+      "after": "Mulier in foro est; ea pueros monet.",
+      "previousTags": [
+        "Pronombre fórico",
+        "Nominativo singular"
+      ],
+      "tags": [
+        "Pronombre fórico",
+        "Nominativo singular",
+        "Yuxtaposición"
+      ],
+      "reason": "Introducir antecedente explícito."
+    },
+    {
+      "id": "review-latin1-5.23",
+      "before": "Mercator eos libros vendidit; emptores pretium eorum numeraverunt.",
+      "after": "Mercator libros pueris monstravit; postea eos in arca posuit.",
+      "previousTags": [
+        "Fórico adjetival",
+        "Genitivo plural",
+        "Perfecto activo"
+      ],
+      "tags": [
+        "Fórico acusativo masculino plural",
+        "Perfecto activo"
+      ],
+      "reason": "Fórico con antecedente explícito."
+    },
+    {
+      "id": "review-latin1-5.26",
+      "before": "Pauperes incolæ ab eo auxilium acceperunt.",
+      "after": "Rex pacem fecit; pauperes incolæ ab eo auxilium acceperunt.",
+      "previousTags": [
+        "Adjetivo de una terminación",
+        "Fórico en ablativo singular"
+      ],
+      "tags": [
+        "Adjetivo de una terminación",
+        "Fórico en ablativo singular",
+        "Perfecto"
+      ],
+      "reason": "Antecedente del fórico."
+    },
+    {
+      "id": "review-latin1-5.34",
+      "before": "Milites ducem suum servaverunt, is autem eos amplis præmiis remuneravit.",
+      "after": "Milites ducem suum servaverunt; is autem eis magna præmia dedit.",
+      "previousTags": [
+        "Fórico",
+        "Posesivo reflexivo",
+        "autem"
+      ],
+      "tags": [
+        "Fórico",
+        "Posesivo reflexivo",
+        "autem"
+      ],
+      "reason": "Evitar remuneravit."
+    },
+    {
+      "id": "review-latin1-6.31",
+      "before": "Hic nauta navem amisit; ille autem navem, quam in portu invenerat, reparavit.",
+      "after": "Hic nauta navem amisit; ille autem navem, quam in litore invenerat, reparavit.",
+      "previousTags": [
+        "Demostrativos contrastivos",
+        "Relativo en acusativo",
+        "Pluscuamperfecto"
+      ],
+      "tags": [
+        "Demostrativos contrastivos",
+        "Relativo en acusativo",
+        "Pluscuamperfecto"
+      ],
+      "reason": "Evitar cuarta declinación antes de UD7."
+    },
+    {
+      "id": "review-latin1-7.02",
+      "before": "Cornua in agris sonant.",
+      "after": "Cornua in castris sonant.",
+      "previousTags": [
+        "Cuarta declinación neutra",
+        "Nominativo plural"
+      ],
+      "tags": [
+        "Cuarta declinación neutra",
+        "Nominativo plural"
+      ],
+      "reason": "Contexto militar."
+    },
+    {
+      "id": "review-latin1-7.30",
+      "before": "In silva, amice, te sequar.",
+      "after": "Cras, amice, te per silvam sequar.",
+      "previousTags": [
+        "Deponente futuro",
+        "Primera persona singular",
+        "Pronombre personal"
+      ],
+      "tags": [
+        "Deponente futuro",
+        "Primera persona singular",
+        "Pronombre personal"
+      ],
+      "reason": "Cras desambigua futuro/subjuntivo."
+    },
+    {
+      "id": "review-latin1-8.12",
+      "before": "In iisdem castris adversarii manebant.",
+      "after": "In eisdem castris adversarii manebant.",
+      "previousTags": [
+        "Pronombre de identidad",
+        "Ablativo plural",
+        "Imperfecto"
+      ],
+      "tags": [
+        "Pronombre de identidad",
+        "Ablativo plural",
+        "Imperfecto"
+      ],
+      "reason": "Grafía uniforme eisdem."
+    },
+    {
+      "id": "review-latin1-8.14",
+      "before": "Dux iisdem militibus nova arma dedit.",
+      "after": "Dux eisdem militibus nova arma dedit.",
+      "previousTags": [
+        "Pronombre de identidad",
+        "Dativo plural",
+        "Perfecto"
+      ],
+      "tags": [
+        "Pronombre de identidad",
+        "Dativo plural",
+        "Perfecto"
+      ],
+      "reason": "Grafía uniforme eisdem."
+    },
+    {
+      "id": "review-latin1-8.29",
+      "before": "Frater putat sororem libros suos legisse.",
+      "after": "Frater putat sororem libros patris legisse.",
+      "previousTags": [
+        "Acusativo con infinitivo",
+        "Perfecto activo",
+        "Posesivo reflexivo"
+      ],
+      "tags": [
+        "Acusativo con infinitivo",
+        "Perfecto activo",
+        "Genitivo singular"
+      ],
+      "reason": "Evitar ambigüedad reflexiva de suos."
+    },
+    {
+      "id": "review-latin1-9.14",
+      "before": "Hoc consilium utilius quam illud est.",
+      "after": "Consilia legatorum utiliora erant quam consilia regis.",
+      "previousTags": [
+        "Comparativo neutro",
+        "Quam",
+        "Demostrativos"
+      ],
+      "tags": [
+        "Comparativo neutro plural",
+        "Quam",
+        "Genitivos"
+      ],
+      "reason": "Evitar plantilla casi idéntica a UD9.13."
+    },
+    {
+      "id": "review-latin1-9.30",
+      "before": "Civis consuli confisus est.",
+      "after": "Civis ducis virtuti confisus est.",
+      "previousTags": [
+        "Perfecto semideponente",
+        "Dativo de régimen"
+      ],
+      "tags": [
+        "Perfecto semideponente",
+        "Dativo de régimen"
+      ],
+      "reason": "Contexto concreto."
+    },
+    {
+      "id": "review-latin1-10.19",
+      "before": "Legati, consulis verba secuti, regi pacem obtulerunt.",
+      "after": "Legati, consulis consilia secuti, regi pacem obtulerunt.",
+      "previousTags": [
+        "Participio deponente concertado",
+        "Perfecto irregular"
+      ],
+      "tags": [
+        "Participio de perfecto deponente concertado",
+        "Perfecto irregular"
+      ],
+      "reason": "Seguir consejo en lugar de palabras."
+    },
+    {
+      "id": "review-latin1-10.33",
+      "before": "Nautæ, qui pericula maris timebant, ventis adversis navem in portu retinebant.",
+      "after": "Ventis adversis flantibus, nautæ, qui pericula maris timebant, in portu manebant.",
+      "previousTags": [
+        "Ablativo absoluto nominal",
+        "Relativo",
+        "Imperfecto"
+      ],
+      "tags": [
+        "Ablativo absoluto de presente",
+        "Relativo",
+        "Imperfecto"
+      ],
+      "reason": "Ablativo absoluto inequívoco."
+    },
+    {
+      "id": "review-latin1-10.37",
+      "before": "Hostes oppidum tribus diebus ceperunt et per decem milia passuum agros vastaverunt.",
+      "after": "Hostes oppidum tribus diebus ceperunt et decem milia passuum ab urbe processerunt.",
+      "previousTags": [
+        "Ablativo de tiempo",
+        "Extensión con per",
+        "Perfecto"
+      ],
+      "tags": [
+        "Ablativo de tiempo",
+        "Acusativo de extensión",
+        "Perfecto"
+      ],
+      "reason": "Practicar extensión sin per."
+    },
+    {
+      "id": "review-latin1-10.39",
+      "before": "Hostibus armis utentibus, cives auxilium consulis petiverunt et legibus paruerunt.",
+      "after": "Hostibus ad muros properantibus, cives armis suis utebantur atque duci parebant.",
+      "previousTags": [
+        "Ablativo absoluto de presente deponente",
+        "Régimen con ablativo y dativo"
+      ],
+      "tags": [
+        "Ablativo absoluto de presente",
+        "Régimen con ablativo y dativo"
+      ],
+      "reason": "Construcción coherente y régimen doble."
+    }
+  ],
+  "proposalsExcluded": [],
+  "lexicalRevision": {
+    "base": "2e400fbd5b3eb2639683b59bc5c22432e215b62a",
+    "changes": [
+      {
+        "id": "review-latin1-1.02",
+        "before": "Faber ferrum tractat.",
+        "after": "Servi cathedras movent.",
+        "previousTags": [
+          "Segunda declinación en -er",
+          "Neutro",
+          "CD",
+          "Presente activo"
+        ],
+        "tags": [
+          "Segunda declinación",
+          "Acusativo plural",
+          "Presente activo"
+        ],
+        "reason": "Reducir carga léxica de UD1; priorizar lista exigible."
+      },
+      {
+        "id": "review-latin1-1.03",
+        "before": "Musici tibias inflant.",
+        "after": "Minerva sapientiam docet.",
+        "previousTags": [
+          "Segunda declinación",
+          "Acusativo plural",
+          "Presente activo"
+        ],
+        "tags": [
+          "Primera declinación",
+          "CD",
+          "Presente de segunda conjugación"
+        ],
+        "reason": "Reducir carga léxica de UD1; priorizar lista exigible."
+      },
+      {
+        "id": "review-latin1-1.05",
+        "before": "Lupus agnum videt.",
+        "after": "Diana deam amat.",
+        "previousTags": [
+          "Segunda declinación",
+          "CD",
+          "Presente activo"
+        ],
+        "tags": [
+          "Primera declinación",
+          "CD",
+          "Presente activo"
+        ],
+        "reason": "Reducir carga léxica de UD1; priorizar lista exigible."
+      },
+      {
+        "id": "review-latin1-1.06",
+        "before": "Fluvii agros irrigant.",
+        "after": "Dominus populum monet.",
+        "previousTags": [
+          "Segunda declinación",
+          "Acusativo plural",
+          "Presente activo"
+        ],
+        "tags": [
+          "Segunda declinación",
+          "CD",
+          "Presente de segunda conjugación"
+        ],
+        "reason": "Reducir carga léxica de UD1; priorizar lista exigible."
+      },
+      {
+        "id": "review-latin1-1.10",
+        "before": "Vir gladium tenet.",
+        "after": "Dominus templum intrat.",
+        "previousTags": [
+          "Segunda declinación en -ir",
+          "CD",
+          "Presente activo"
+        ],
+        "tags": [
+          "Neutro singular",
+          "CD",
+          "Presente activo"
+        ],
+        "reason": "Reducir carga léxica de UD1; priorizar lista exigible."
+      },
+      {
+        "id": "review-latin1-1.11",
+        "before": "Aulæ tectum servi reparant.",
+        "after": "Templi portas pueri spectant.",
+        "previousTags": [
+          "Genitivo singular",
+          "CD antepuesto",
+          "Presente activo"
+        ],
+        "tags": [
+          "Genitivo singular",
+          "CD antepuesto",
+          "Presente activo"
+        ],
+        "reason": "Reducir carga léxica de UD1; priorizar lista exigible."
+      },
+      {
+        "id": "review-latin1-1.13",
+        "before": "Avi agros filius arat.",
+        "after": "Poetæ librum Marcus legit.",
+        "previousTags": [
+          "Genitivo singular",
+          "Acusativo plural",
+          "Presente activo"
+        ],
+        "tags": [
+          "Genitivo singular",
+          "CD antepuesto",
+          "Presente activo"
+        ],
+        "reason": "Reducir carga léxica de UD1; priorizar lista exigible."
+      },
+      {
+        "id": "review-latin1-1.14",
+        "before": "Puellæ medicorum verba audiunt.",
+        "after": "Puellæ domini verba audiunt.",
+        "previousTags": [
+          "Genitivo plural",
+          "Neutro plural",
+          "Presente activo"
+        ],
+        "tags": [
+          "Genitivo singular",
+          "Neutro plural",
+          "Presente activo"
+        ],
+        "reason": "Reducir carga léxica de UD1; priorizar lista exigible."
+      },
+      {
+        "id": "review-latin1-1.15",
+        "before": "Faber agricolis aratra vendit.",
+        "after": "Minerva populo sapientiam dat.",
+        "previousTags": [
+          "Dativo plural",
+          "Neutro plural",
+          "Presente activo"
+        ],
+        "tags": [
+          "Dativo singular",
+          "CI",
+          "Presente activo"
+        ],
+        "reason": "Reducir carga léxica de UD1; priorizar lista exigible."
+      },
+      {
+        "id": "review-latin1-1.16",
+        "before": "Serva dominis pocula præbet.",
+        "after": "Serva dominis dona parat.",
+        "previousTags": [
+          "Dativo plural",
+          "Neutro plural",
+          "Presente activo"
+        ],
+        "tags": [
+          "Dativo plural",
+          "Neutro plural",
+          "Presente activo"
+        ],
+        "reason": "Reducir carga léxica de UD1; priorizar lista exigible."
+      },
+      {
+        "id": "review-latin1-1.18",
+        "before": "Agrorum pretium dominus numerat.",
+        "after": "Populi auxilium agricola sperat.",
+        "previousTags": [
+          "Genitivo plural",
+          "CD antepuesto",
+          "Presente activo"
+        ],
+        "tags": [
+          "Genitivo singular",
+          "CD antepuesto",
+          "Presente activo"
+        ],
+        "reason": "Reducir carga léxica de UD1; priorizar lista exigible."
+      },
+      {
+        "id": "review-latin1-1.19",
+        "before": "Puer, tunicam et pallium portas.",
+        "after": "Puer, librum et tabulam portas.",
+        "previousTags": [
+          "Vocativo singular",
+          "CD coordinados",
+          "Presente activo"
+        ],
+        "tags": [
+          "Vocativo singular",
+          "CD coordinados",
+          "Presente activo"
+        ],
+        "reason": "Reducir carga léxica de UD1; priorizar lista exigible."
+      },
+      {
+        "id": "review-latin1-1.20",
+        "before": "Marce, cur pecuniam celas?",
+        "after": "Marce, cur discipulos mones?",
+        "previousTags": [
+          "Vocativo singular",
+          "Interrogación directa",
+          "Presente activo"
+        ],
+        "tags": [
+          "Vocativo singular",
+          "Interrogación directa",
+          "Presente activo"
+        ],
+        "reason": "Reducir carga léxica de UD1; priorizar lista exigible."
+      },
+      {
+        "id": "review-latin1-1.21",
+        "before": "Oppidanus deorum statuas ornat.",
+        "after": "Claudia deæ rosam donat.",
+        "previousTags": [
+          "Genitivo plural",
+          "CD",
+          "Presente activo"
+        ],
+        "tags": [
+          "Dativo singular",
+          "CD",
+          "Presente activo"
+        ],
+        "reason": "Reducir carga léxica de UD1; priorizar lista exigible."
+      },
+      {
+        "id": "review-latin1-1.22",
+        "before": "Puellæ fila trahere debent.",
+        "after": "Servi cathedram movere debent.",
+        "previousTags": [
+          "Infinitivo concertado",
+          "Neutro plural",
+          "Presente activo"
+        ],
+        "tags": [
+          "Infinitivo concertado",
+          "Acusativo singular",
+          "Presente activo"
+        ],
+        "reason": "Reducir carga léxica de UD1; priorizar lista exigible."
+      },
+      {
+        "id": "review-latin1-1.26",
+        "before": "Pueri vitrum tangere non debent.",
+        "after": "Romani templum ædificare debent.",
+        "previousTags": [
+          "Infinitivo concertado",
+          "Neutro",
+          "Negación"
+        ],
+        "tags": [
+          "Infinitivo concertado",
+          "Neutro",
+          "Presente activo"
+        ],
+        "reason": "Reducir carga léxica de UD1; priorizar lista exigible."
+      },
+      {
+        "id": "review-latin1-1.27",
+        "before": "Nautæ remos servare debent.",
+        "after": "Pueri litteras legere possunt.",
+        "previousTags": [
+          "Infinitivo concertado",
+          "Acusativo plural",
+          "Presente activo"
+        ],
+        "tags": [
+          "Infinitivo concertado",
+          "Acusativo plural",
+          "Presente activo"
+        ],
+        "reason": "Reducir carga léxica de UD1; priorizar lista exigible."
+      },
+      {
+        "id": "review-latin1-1.28",
+        "before": "Cibum coquus parat ac ministri portant.",
+        "after": "Marcus tabulas parat ac servus libros portat.",
+        "previousTags": [
+          "Coordinación copulativa",
+          "Presente activo",
+          "CD antepuesto"
+        ],
+        "tags": [
+          "Coordinación copulativa",
+          "Presente activo",
+          "CD"
+        ],
+        "reason": "Reducir carga léxica de UD1; priorizar lista exigible."
+      },
+      {
+        "id": "review-latin1-1.30",
+        "before": "Mala pirumque avia puero donat.",
+        "after": "Rosam tabulamque serva puero dat.",
+        "previousTags": [
+          "Neutro plural",
+          "Dativo singular",
+          "Enclítica -que"
+        ],
+        "tags": [
+          "Dativo singular",
+          "Enclítica -que",
+          "CD coordinados"
+        ],
+        "reason": "Reducir carga léxica de UD1; priorizar lista exigible."
+      },
+      {
+        "id": "review-latin1-1.31",
+        "before": "Faber lignum secat atque scamna facit; servi scamna portant.",
+        "after": "Iulia cathedram movet atque Claudiam vocat; Claudia libros portat.",
+        "previousTags": [
+          "Coordinación",
+          "Neutro plural",
+          "Yuxtaposición"
+        ],
+        "tags": [
+          "Coordinación",
+          "Acusativos",
+          "Yuxtaposición"
+        ],
+        "reason": "Reducir carga léxica de UD1; priorizar lista exigible."
+      },
+      {
+        "id": "review-latin1-1.33",
+        "before": "Deorum simulacra populus ornat, sed tyrannus aurum templorum desiderat.",
+        "after": "Romanorum deos populus colit, sed poetæ bellum timent.",
+        "previousTags": [
+          "Genitivo plural",
+          "Neutro plural",
+          "Coordinación adversativa"
+        ],
+        "tags": [
+          "Genitivo plural",
+          "Coordinación adversativa",
+          "Presente activo"
+        ],
+        "reason": "Reducir carga léxica de UD1; priorizar lista exigible."
+      },
+      {
+        "id": "review-latin1-1.34",
+        "before": "Oppidani non solum muros sed etiam portas reficiunt.",
+        "after": "Pueri non solum libros sed etiam tabulas parant.",
+        "previousTags": [
+          "CD coordinados",
+          "Coordinación correlativa",
+          "Presente activo"
+        ],
+        "tags": [
+          "CD coordinados",
+          "Coordinación correlativa",
+          "Presente activo"
+        ],
+        "reason": "Reducir carga léxica de UD1; priorizar lista exigible."
+      },
+      {
+        "id": "review-latin1-1.37",
+        "before": "Aut poma colligitis aut agros aratis; agricola auxilium exspectat.",
+        "after": "Aut filium vocatis aut puellam monetis; domina auxilium sperat.",
+        "previousTags": [
+          "Coordinación disyuntiva",
+          "Neutro plural",
+          "Segunda persona plural"
+        ],
+        "tags": [
+          "Coordinación disyuntiva",
+          "Segunda persona plural"
+        ],
+        "reason": "Reducir carga léxica de UD1; priorizar lista exigible."
+      },
+      {
+        "id": "review-latin1-1.38",
+        "before": "Filius librum aperit, filia autem litteras magistræ describit.",
+        "after": "Filius librum aperit, filia autem verba poetæ scribit.",
+        "previousTags": [
+          "Genitivo singular",
+          "autem",
+          "Presente activo"
+        ],
+        "tags": [
+          "Genitivo singular",
+          "autem",
+          "Presente activo"
+        ],
+        "reason": "Reducir carga léxica de UD1; priorizar lista exigible."
+      },
+      {
+        "id": "review-latin1-1.39",
+        "before": "Amici dona accipiunt, sed pecuniam amicis dare non possunt.",
+        "after": "Romani deos colere cupiunt, nam deorum auxilium sperant.",
+        "previousTags": [
+          "Dativo plural",
+          "Infinitivo concertado",
+          "Coordinación adversativa"
+        ],
+        "tags": [
+          "Infinitivo concertado",
+          "Genitivo plural",
+          "nam"
+        ],
+        "reason": "Reducir carga léxica de UD1; priorizar lista exigible."
+      },
+      {
+        "id": "review-latin1-1.40",
+        "before": "Servus cenam coquere potest et ancilla pocula purgare debet.",
+        "after": "Marcus templum intrare potest; servus autem dominum exspectare debet.",
+        "previousTags": [
+          "Infinitivo concertado",
+          "Neutro plural",
+          "Coordinación"
+        ],
+        "tags": [
+          "Infinitivo concertado",
+          "Coordinación adversativa",
+          "autem"
+        ],
+        "reason": "Reducir carga léxica de UD1; priorizar lista exigible."
+      }
+    ],
+    "proposalsExcluded": [
+      {
+        "id": "1.07",
+        "text": "Claudia puerum vocat.",
+        "with": "Claudia puellas vocat."
+      }
+    ]
+  },
+  "finalRevision": {
+    "base": "2a31de638c3afc7b7e77d2acfe87e3083454d590",
+    "changes": [
+      {
+        "id": "review-latin1-1.05",
+        "before": "Diana deam amat.",
+        "after": "Diana sagittas habet.",
+        "previousTags": [
+          "Primera declinación",
+          "CD",
+          "Presente activo"
+        ],
+        "tags": [
+          "Primera declinación",
+          "Acusativo plural",
+          "Presente activo"
+        ],
+        "reason": "Contexto mitológico natural."
+      },
+      {
+        "id": "review-latin1-1.07",
+        "before": "Tullia poma vendit.",
+        "after": "Claudia puero aquam dat.",
+        "previousTags": [
+          "Neutro plural",
+          "CD",
+          "Presente activo"
+        ],
+        "tags": [
+          "Dativo singular",
+          "CI",
+          "Primera y segunda declinaciones"
+        ],
+        "reason": "Reforzar léxico exigible."
+      },
+      {
+        "id": "review-latin1-1.08",
+        "before": "Mancipia dominum salutant.",
+        "after": "Filius Minervam colit.",
+        "previousTags": [
+          "Neutro plural",
+          "CD",
+          "Presente activo"
+        ],
+        "tags": [
+          "Primera y segunda declinaciones",
+          "CD",
+          "Presente activo"
+        ],
+        "reason": "Vocabulario más accesible."
+      },
+      {
+        "id": "review-latin1-3.19",
+        "before": "Vinum e magnis amphoris funditur.",
+        "after": "Pecunia in arca a domina servatur.",
+        "previousTags": [
+          "Presente pasivo",
+          "Ex con ablativo"
+        ],
+        "tags": [
+          "Presente pasivo",
+          "Complemento agente",
+          "In con ablativo"
+        ],
+        "reason": "Separación adicional de las fichas de 4.º."
+      },
+      {
+        "id": "review-latin1-4.13",
+        "before": "In mari magnam vim ventorum senseratis.",
+        "after": "In mari multas naves conspexeratis.",
+        "previousTags": [
+          "Pluscuamperfecto segunda persona plural",
+          "Neutro en -i",
+          "Vis"
+        ],
+        "tags": [
+          "Pluscuamperfecto segunda persona plural",
+          "Neutro en -i",
+          "Acusativo plural"
+        ],
+        "reason": "Evitar paradigma de vis en UD4 sin acreditación específica."
+      },
+      {
+        "id": "review-latin1-7.22",
+        "before": "De diebus longis poeta carmen scribet.",
+        "after": "Poeta de diebus festis carmen scribet.",
+        "previousTags": [
+          "Quinta declinación",
+          "Ablativo plural",
+          "Futuro activo"
+        ],
+        "tags": [
+          "Quinta declinación",
+          "Ablativo plural",
+          "Futuro activo"
+        ],
+        "reason": "Contexto de festividades."
+      },
+      {
+        "id": "review-latin1-9.37",
+        "before": "Puella verum dicere ausa est; magister itaque eam præ ceteris laudavit.",
+        "after": "Puella de bello rogare ausa est; magister itaque eam præ ceteris laudavit.",
+        "previousTags": [
+          "Perfecto semideponente",
+          "Fórico",
+          "itaque"
+        ],
+        "tags": [
+          "Perfecto semideponente",
+          "Fórico",
+          "itaque"
+        ],
+        "reason": "Evitar variante del examen verum dicere ausus est."
+      },
+      {
+        "id": "review-latin1-10.02",
+        "before": "Nauta ventos spirantes sentit.",
+        "after": "Nauta aves volantes spectat.",
+        "previousTags": [
+          "Participio de presente concertado",
+          "Acusativo plural"
+        ],
+        "tags": [
+          "Participio de presente concertado",
+          "Acusativo plural"
+        ],
+        "reason": "Contexto más concreto."
+      }
+    ],
+    "proposalsExcluded": []
+  }
+}

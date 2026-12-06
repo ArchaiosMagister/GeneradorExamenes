@@ -49,16 +49,18 @@ const bundle=(entries,extra={})=>({schema,version:1,created:'2026-11-13T00:00:00
    {course:'latin1',unit:'UD1',entry:'puella, -ae',meaning:'alterada'},
    {course:'latin1',unit:'UD2',entry:'rosa, -ae'}
   ],
-  'examina_exam_sentences_v1':{'latin1/morf':['Roma in Italia est.']}
+  'examina_exam_sentences_v1':{'latin1/morf':['Roma in Italia est.']},
+  'examina_sentence_selection_v1':{'latin1/mixto/review':{mode:'automatic',difficulty:'B',locked:[0],units:[1],count:4}}
  },{liveDraft:validDraft('<p>Sin guardar del otro equipo</p>')});
  const plan=local.api.prepareImport(importFile);
- assert.equal(plan.stats.newKeys,1);
+ assert.equal(plan.stats.newKeys,2);
  assert.equal(plan.stats.newItems,3);
  assert.ok(plan.stats.conflicts>=4);
  assert.deepEqual(Object.keys(plan.changes).sort(),
-  ['examina-morph-review-v1','examina-greek-discrepancy-v1','examina_required_v9','examina_exam_sentences_v1','examina_unified_archive_v1'].sort());
+  ['examina-morph-review-v1','examina-greek-discrepancy-v1','examina_required_v9','examina_exam_sentences_v1','examina_sentence_selection_v1','examina_unified_archive_v1'].sort());
  const result=local.api.applyImport(importFile);
  assert.equal(result.newItems,3);
+ assert.deepEqual(JSON.parse(local.storage.getItem('examina_sentence_selection_v1')),importFile.entries['examina_sentence_selection_v1']);
  assert.equal(JSON.parse(local.storage.getItem('examina_draft_v14')).html,'<p>Mi examen actual</p>');
  assert.equal(JSON.parse(local.storage.getItem('examina-morph-review-v1')).a.decision,'excluir');
  assert.equal(JSON.parse(local.storage.getItem('examina-morph-review-v1')).b.decision,'corregir');

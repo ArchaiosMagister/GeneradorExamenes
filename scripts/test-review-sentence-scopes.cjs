@@ -1,0 +1,208 @@
+'use strict';
+
+const assert=require('node:assert/strict');
+const fs=require('node:fs/promises');
+const http=require('node:http');
+const path=require('node:path');
+const {pathToFileURL}=require('node:url');
+const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
+const root=path.resolve(__dirname,'..');
+const server=http.createServer(async(req,res)=>{
+ const file=path.resolve(root,'.'+new URL(req.url,'http://localhost').pathname);
+ if(!file.startsWith(root+path.sep))return res.writeHead(404).end();
+ const types={'.html':'text/html','.js':'text/javascript','.json':'application/json'};
+ try{
+  const bytes=await fs.readFile(file);
+  res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream'}).end(bytes);
+ }catch{res.writeHead(404).end()}
+});
+
+async function verify(page,url){
+ const errors=[];
+ page.on('pageerror',error=>errors.push(error.message));
+ // El almacén anterior no incluía tipo de documento.
+ await page.addInitScript(()=>{
+  if(!localStorage.getItem('scope-test-initialized')){
+   localStorage.setItem('scope-test-initialized','yes');
+   localStorage.setItem('examina_exam_sentences_v1',JSON.stringify({'latin1/tablas':['LEGADO DOCENTE']}));
+  }
+ });
+ await page.goto(url);
+ await page.waitForFunction(()=>approvedSentenceBank.length===800&&approvedReviewSentenceBank.length===1280);
+ const result=await page.evaluate(()=>{
+  const change=(node,value)=>{
+   node.value=value;
+   node.dispatchEvent(new Event('change',{bubbles:true}));
+  };
+  const panel=$('approvedSentenceControls'),select=selector=>panel.querySelector(selector);
+  const lines=()=>[...$('paper').querySelectorAll('[data-sentence-slot]')].map(node=>node.textContent);
+  const font=()=>[...$('paper').querySelectorAll('[data-sentence-slot]')].map(node=>node.tagName);
+  const unit=document.querySelector('#unitChoices .unit-choice');
+  document.querySelectorAll('#unitChoices .unit-choice').forEach(box=>box.checked=units[Number(box.value)]==='UD2');
+  if(!document.querySelector('#unitChoices .unit-choice:checked'))unit.checked=true;
+  generate();
+  const otherQuestion=$('paper').querySelector('.exam-question[data-exam-kind="decl"]');
+  otherQuestion.append(' EDICIÓN CONSERVADA');
+  const unitsBefore=selectedUnits(false);
+  const before=lines();
+  change($('sheetType'),'review');
+  const reviewInitiallyEmpty=lines().every(x=>!x);
+  change($('count-sent'),'4');
+  change(select('[data-difficulty]'),'B');
+  panel.querySelectorAll('[data-sentence-unit]').forEach(box=>{if(box.checked!==['2','3'].includes(box.value))box.click()});
+  change(select('[data-mode]'),'automatic');
+  const sample=lines();
+  const latinTags=font();
+  const members=sample.map(text=>approvedReviewSentenceBank.find(row=>
+   row.course==='latin1'&&row.text===text));
+  select('[data-rows] input[type=checkbox]').click();
+  const slot=$('paper').querySelector('[data-sentence-slot="1"]');
+  slot.textContent='Ædificium magistri.';
+  slot.dispatchEvent(new InputEvent('input',{bubbles:true}));
+  const field=select('[data-sentence-editor="1"]');
+  const back=field.value;
+  select('[data-rows] button[aria-label$=" b"]').click();
+  const substitution=lines();
+  const otherPreserved=otherQuestion.isConnected&&otherQuestion.textContent.includes('EDICIÓN CONSERVADA');
+  const remainingUnits=selectedUnits(false);
+  const saved=ExaminaUnifiedCurrentExam();
+  change($('sheetType'),'exam');
+  const after=lines();
+  const examMode=select('[data-mode]').value;
+  const examCount=$('count-sent').value;
+  const legacy=ExaminaUnifiedCurrentExam();
+  delete legacy.sentenceState;
+  delete legacy.sheetType;
+  change($('sheetType'),'review');
+  const recovered=lines();
+  ExaminaUnifiedRestoreDraft(legacy);
+  const legacyRecovered=lines();
+  change($('sheetType'),'review');
+  const afterLegacy=lines();
+  // Un banco mezclado o ausente no debe suministrar alternativas de otro ámbito.
+  const available=[...approvedSentenceBank,...approvedReviewSentenceBank];
+  const failure=['exam','review'].map(scope=>selectApprovedSentences({
+   bank:available.filter(row=>scope==='exam'?row.scope==='review':row.scope!=='review'),
+   course:'latin1',units:[3],difficulty:'B',indices:[0],lines:[''],scope
+  }));
+  approvedReviewSentenceBank=[];
+  replaceApprovedSentences([1]);
+  const warning=$('approvedSentenceStatus').textContent;
+  const exhausted=lines();
+  ExaminaUnifiedRestoreDraft(saved);
+  return {before,reviewInitiallyEmpty,sample,latinTags,members,back,substitution,otherPreserved,
+   unitsBefore,remainingUnits,after,examMode,examCount,recovered,legacyRecovered,afterLegacy,exhausted,warning,failure};
+ });
+ assert.equal(result.before[0],'LEGADO DOCENTE');
+ assert(result.reviewInitiallyEmpty);
+ assert.equal(result.sample.length,4);
+ assert(result.members.every(row=>row?.difficulty==='B'&&row.unit<=3));
+ assert.deepEqual([...new Set(result.members.map(row=>row.unit))].sort(),[2,3]);
+ assert(result.latinTags.every(tag=>tag==='I'));
+ assert.equal(result.back,'Ædificium magistri.');
+ assert(result.substitution[1]&&result.substitution[1]!==result.back);
+ assert.equal(result.substitution[0],result.sample[0]);
+ assert.deepEqual(result.substitution.slice(2),result.sample.slice(2));
+ assert(result.otherPreserved);
+ assert.deepEqual(result.unitsBefore,result.remainingUnits);
+ assert.deepEqual(result.after,result.before);
+ assert.equal(result.examMode,'manual');
+ assert.equal(result.examCount,'5');
+ for(const key of ['recovered','afterLegacy','exhausted'])assert.deepEqual(result[key],result.substitution);
+ assert.deepEqual(result.legacyRecovered,result.before);
+ assert.match(result.warning,/No hay alternativa compatible/);
+ assert(result.failure.every(value=>value.lines[0]===''&&value.shortage[0]===0));
+
+ await page.reload();
+ await page.waitForFunction(()=>approvedReviewSentenceBank.length===1280);
+ const restored=await page.evaluate(()=>{
+  const change=(id,value)=>{
+   const node=$(id);node.value=value;node.dispatchEvent(new Event('change',{bubbles:true}));
+  };
+  change('sheetType','review');
+  const state=sentenceSelection();
+  const persisted={lines:sentenceLines().slice(),count:state.count,locked:[...state.locked],units:state.units,
+   difficulty:state.difficulty,mode:state.mode};
+  change('model','mixto');
+  const separateModel=sentenceLines().length===0;
+  change('model','tablas');
+  const fromOtherModel=sentenceLines().slice();
+  change('course','greek1');
+  document.querySelectorAll('#unitChoices .unit-choice').forEach(box=>box.checked=units[Number(box.value)]==='UD7');
+  generate();
+  const separateCourse=sentenceLines().length===0;
+  const demo=approvedReviewSentenceBank.find(row=>row.id==='review-greek1-14.06');
+  const bulk=$('newSentences');
+  bulk.value=demo.text;
+  bulk.dispatchEvent(new InputEvent('input',{bubbles:true}));
+  change('lang','va');
+  ExaminaFlushSentenceGlossary();
+  const greek=$('paper').querySelector('[data-sentence-slot]');
+  const gloss=$('examSentenceGlossary').textContent;
+  const greekView={text:greek.textContent,tag:greek.tagName,lang:greek.lang,expected:demo.text,gloss};
+  const edition=[...$('examSentenceGlossary').querySelectorAll('[data-exam-gloss-edit]')]
+   .find(node=>node.textContent.includes('témer'));
+  edition.click();
+  $('externalGlossMeaning').value='tindre por, glossa del professor';
+  $('examExternalGlossDialog').querySelector('form').requestSubmit();
+  const savedGloss=ExaminaUnifiedCurrentExam();
+  const editedGloss=$('examSentenceGlossary').textContent;
+  change('greekSentenceTask','translate');
+  change('sheetType','exam');
+  const examTask=$('greekSentenceTask').value;
+  const examGloss=$('examSentenceGlossary').textContent;
+  change('sheetType','review');
+  const reviewTask=$('greekSentenceTask').value;
+  const switchedGloss=$('examSentenceGlossary').textContent;
+  for(const key of Object.keys(savedGloss.externalGloss))delete examGlossDecisions[key];
+  ExaminaUnifiedRestoreDraft(savedGloss);
+  ExaminaFlushSentenceGlossary();
+  const restoredGloss=$('examSentenceGlossary').textContent;
+  change('course','latin4');
+  document.querySelectorAll('#unitChoices .unit-choice').forEach(box=>box.checked=units[Number(box.value)]==='UD3');
+  generate();
+  const compound=approvedReviewSentenceBank.find(row=>row.id==='review-latin4-3.40');
+  $('newSentences').value=compound.text;
+  $('newSentences').dispatchEvent(new InputEvent('input',{bubbles:true}));
+  const compoundGloss=$('examSentenceGlossary').textContent;
+  return {persisted,separateModel,fromOtherModel,separateCourse,greekView,examTask,reviewTask,
+   editedGloss,examGloss,switchedGloss,restoredGloss,compoundGloss};
+ });
+ assert.deepEqual(restored.persisted,{
+  lines:result.substitution,count:4,locked:[0],units:[2,3],difficulty:'B',mode:'automatic'
+ });
+ assert(restored.separateModel&&restored.separateCourse);
+ assert.deepEqual(restored.fromOtherModel,result.substitution);
+ assert.equal(restored.greekView.tag,'SPAN');
+ assert.equal(restored.greekView.lang,'grc');
+ assert.equal(restored.greekView.text,restored.greekView.expected);
+ assert.match(restored.greekView.gloss,/témer/u);
+ assert.equal(restored.examTask,'analyze');
+ assert.equal(restored.reviewTask,'translate');
+ assert.doesNotMatch(restored.examGloss,/glossa del professor/u);
+ for(const field of ['editedGloss','switchedGloss','restoredGloss'])assert.match(restored[field],/glossa del professor/u);
+ assert.match(restored.compoundGloss,/interés[^\p{L}]+afany/u);
+ assert.doesNotMatch(restored.compoundGloss,/prep\. \+ ac\./u);
+ assert.match(restored.compoundGloss,/contrari[^\p{L}]+advers/u);
+ assert.deepEqual(errors,[]);
+ console.log('Ámbitos, borradores antiguos, recarga, sustitución y glosas ES/VA correctos en '+url);
+}
+
+(async()=>{
+ let browser;
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ try{
+  browser=await chromium.launch();
+  for(const url of [
+   'http://127.0.0.1:'+server.address().port+'/index.html',
+   pathToFileURL(path.join(root,'offline.html')).href
+  ]){
+   const context=await browser.newContext();
+   if(url.startsWith('file:'))await context.setOffline(true);
+   try{await verify(await context.newPage(),url)}finally{await context.close()}
+  }
+ }finally{
+  if(browser)await browser.close();
+  await new Promise(resolve=>server.close(resolve));
+ }
+})().catch(error=>{console.error(error);process.exitCode=1});

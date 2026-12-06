@@ -10,6 +10,7 @@ for asset in index.html offline.html greek-choice-{number,retroversion,etymology
   cp -- "$asset" "$site/"
 done
 cp -R icons data vendor THIRD_PARTY_LICENSES "$site/"
+rm -- "$site"/data/review/*-audit-changes.json "$site"/data/review/*-lexical-audit.json
 mkdir "$site/docs"
 cp docs/lematizacion-lectores.md "$site/docs/"
 sed "s/__PWA_BUILD_VERSION__/$revision/g" sw.js > "$site/sw.js"

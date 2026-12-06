@@ -167,6 +167,7 @@ async function check(browser,file,language){
   await chooseSentenceUnits(page,[9]);
   await page.evaluate(()=>{
    const draft=window.ExaminaUnifiedCurrentExam();
+   delete draft.sentenceState;
    const holder=document.createElement('div');holder.innerHTML=draft.html;
    holder.querySelectorAll('[data-sentence-units]').forEach(node=>node.removeAttribute('data-sentence-units'));
    draft.html=holder.innerHTML;window.ExaminaUnifiedRestoreDraft(draft);

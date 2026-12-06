@@ -161,7 +161,6 @@ async function main(){
     const oldReview=review?.evidenceMayExport,oldScore=score?.canExport;
     let result=null;
     try{
-     document.getElementById('sheetType').value='review';
      if(review)review.evidenceMayExport=()=>true;
      if(score)score.canExport=()=>true;
      downloadBlob=(name,blob)=>{result={name,blob}};

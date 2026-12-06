@@ -256,6 +256,8 @@ const server=http.createServer(async(req,res)=>{
    const storage=await caches.open(keys.find(k=>k.startsWith('examina-pwa-')));
    const paths=['index.html','offline.html','pwa.js','exam-selection-summary.js','exam-scoring.js','unified-backup.js','offline-lemmas.js','verification-review.js',
     'data/latin4-sentences.json','data/latin1-sentences.json','data/greek1-sentences.json','data/unimorph/lat-v.json','data/lemmas/teacher-forms.json',
+    'data/review/latin4-sentences-draft.json','data/review/latin1-sentences-draft.json','data/review/greek1-sentences-draft.json',
+    'data/review/sentence-glosses.json',
     'data/latinismos-docente.json','data/prefijos-docente.json','data/modificacion-preverbial-docente.json',
     'data/modificacion-preverbial-unidades-lat1.json','data/lat4-progresion-lexico.json',
     'data/fonetica/banco_examenes.json','data/fonetica/lat1-programacion.json',
@@ -384,6 +386,18 @@ const server=http.createServer(async(req,res)=>{
    const type=document.getElementById('sheetType');
    type.value='review';type.dispatchEvent(new Event('change',{bubbles:true}));
   });
+  await page.waitForFunction(()=>approvedReviewSentenceBank.length===1280);
+  const review=await page.evaluate(()=>{
+   $('course').value='latin1';$('course').dispatchEvent(new Event('change',{bubbles:true}));
+   document.querySelectorAll('#unitChoices .unit-choice').forEach(box=>box.checked=units[Number(box.value)]==='UD7');
+   generate();
+   const mode=$('approvedSentenceControls').querySelector('[data-mode]');
+   mode.value='automatic';mode.dispatchEvent(new Event('change',{bubbles:true}));
+   const lines=[...$('paper').querySelectorAll('[data-sentence-slot]')].map(node=>node.textContent);
+   return lines.length===5&&lines.every(line=>approvedReviewSentenceBank.some(row=>
+    row.course==='latin1'&&row.text===line)&&!approvedSentenceBank.some(row=>row.text===line));
+  });
+  assert(review,'El sorteo de repaso sin conexión ha mezclado los bancos o dejado huecos');
   // En el perfil escritorio de esta prueba las pestañas móviles están ocultas.
   const pdfWait=page.waitForEvent('download',{timeout:120000});
   await page.locator('#pdfDownload').click();
@@ -437,7 +451,7 @@ const server=http.createServer(async(req,res)=>{
   await page.reload();
   assert(await page.locator('#paper .exam-sheet').count()>0,'La nueva versión no funciona offline');
   assert.deepEqual(errors,[],'Errores JavaScript en la PWA');
-  console.log('OK PWA: instalación, 9 recursos precargados, latín/griego sin Internet, borradores y actualización voluntaria.');
+  console.log('OK PWA: instalación, bancos aislados precargados, latín/griego sin Internet, borradores y actualización voluntaria.');
   await context.close();
  }finally{await browser.close()}
 })().finally(async()=>{

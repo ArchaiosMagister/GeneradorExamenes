@@ -36,28 +36,29 @@ function storedEntry(bytes,wanted){
  throw Error('Falta el documento Word: '+wanted);
 }
 
-async function run(browser,file,courseId){
- const label=file+'/'+courseId;
+async function run(browser,file,courseId,scope){
+ const label=file+'/'+courseId+'/'+scope;
  const context=await browser.newContext({viewport:{width:1440,height:1000},acceptDownloads:true});
  if(file==='offline.html')await context.route('**/*',route=>
   new URL(route.request().url()).pathname==='/offline.html'?route.continue():route.abort());
  const page=await context.newPage(),errors=[];
  page.on('pageerror',error=>errors.push(error.message));
  await page.goto('http://127.0.0.1:'+server.address().port+'/'+file,{waitUntil:'load'});
- await page.waitForFunction(()=>approvedSentenceBank.length===800&&!!window.ExaminaPdfExport);
- const initial=await page.evaluate(courseId=>{
+ await page.waitForFunction(()=>approvedSentenceBank.length===800&&approvedReviewSentenceBank.length===1280&&!!window.ExaminaPdfExport);
+ const initial=await page.evaluate(({courseId,scope})=>{
   for(const [id,value] of [['course',courseId],['model',courseId==='greek1'?'complete':'tablas'],['lang','es']]){
    const field=$(id);field.value=value;field.dispatchEvent(new Event('change',{bubbles:true}));
   }
   document.querySelectorAll('#unitChoices .unit-choice').forEach(box=>box.checked=units[Number(box.value)]==='UD6');
+  $('sheetType').value=scope;$('sheetType').dispatchEvent(new Event('change',{bubbles:true}));
   $('count-sent').value='5';
   examSelectionCache.clear();generate();
   const panel=$('approvedSentenceControls');
   const mode=panel.querySelector('[data-mode]');
   mode.value='automatic';mode.dispatchEvent(new Event('change',{bubbles:true}));
   const sentences=[...$('paper').querySelectorAll('[data-sentence-slot]')].map(slot=>slot.textContent);
-  return {sentences,approved:sentences.every(text=>approvedSentenceBank.some(row=>row.course===courseId&&row.text===text&&row.unit<=6))};
- },courseId);
+  return {sentences,approved:sentences.every(text=>activeSentenceBank().some(row=>row.course===courseId&&row.text===text&&row.unit<=6))};
+ },{courseId,scope});
  assert.equal(initial.sentences.length,5,label+': cantidad de oraciones');
  assert(initial.approved&&initial.sentences.every(Boolean),label+': generación automática incompleta');
 
@@ -84,10 +85,11 @@ async function run(browser,file,courseId){
  assert.notEqual(prepared.sentences[2],prepared.oldThird,label+': «Otra» no sustituye la tercera oración');
  assert(prepared.locked&&prepared.mayExport,label+': borrador o exportación no disponibles');
 
+ const prefix=scope==='review'?'ficha repaso':'ex';
  const wordWait=page.waitForEvent('download',{timeout:30000});
  await page.locator('#docx').click();
  const wordDownload=await wordWait;
- assert.equal(wordDownload.suggestedFilename(),'ex ud6 '+({latin1:'lat1',latin4:'lat4',greek1:'gr1'}[courseId])+'.docx');
+ assert.equal(wordDownload.suggestedFilename(),prefix+' ud6 '+({latin1:'lat1',latin4:'lat4',greek1:'gr1'}[courseId])+'.docx');
  const wordBytes=fs.readFileSync(await wordDownload.path());
  const wordXml=storedEntry(wordBytes,'word/document.xml');
  const wordText=await page.evaluate(xml=>{
@@ -102,7 +104,7 @@ async function run(browser,file,courseId){
   if(!prepared.sentences.includes(removed))assert(!wordText.includes(removed),label+': el Word conserva texto sustituido');
  for(const controlLabel of ['Selección automática','Regenerar las no bloqueadas','Bloquear a','Bloquear b','Otra oración'])
   assert(!wordText.includes(controlLabel),label+': el Word incluye el control docente '+controlLabel);
- fs.writeFileSync(path.join(artifacts,engineName+'-'+courseId+'-'+file+'.docx'),wordBytes);
+ fs.writeFileSync(path.join(artifacts,engineName+'-'+scope+'-'+courseId+'-'+file+'.docx'),wordBytes);
 
  // Se observa la entrada del motor real sin sustituir el renderizador:
  // html2pdf rasteriza el documento, por lo que su PDF no ofrece una capa de
@@ -122,7 +124,7 @@ async function run(browser,file,courseId){
  const pdfWait=page.waitForEvent('download',{timeout:120000});
  await page.locator('#pdfDownload').click();
  const pdfDownload=await pdfWait;
- assert.equal(pdfDownload.suggestedFilename(),'ex ud6 '+({latin1:'lat1',latin4:'lat4',greek1:'gr1'}[courseId])+'.pdf');
+ assert.equal(pdfDownload.suggestedFilename(),prefix+' ud6 '+({latin1:'lat1',latin4:'lat4',greek1:'gr1'}[courseId])+'.pdf');
  const pdfBytes=fs.readFileSync(await pdfDownload.path());
  assert.equal(pdfBytes.subarray(0,5).toString('ascii'),'%PDF-',label+': descarga PDF inválida');
  assert(pdfBytes.length>10000,label+': PDF vacío o truncado');
@@ -147,7 +149,7 @@ async function run(browser,file,courseId){
  assert.equal(after.score,prepared.score,label+': exportar modifica la puntuación');
  assert(after.locked,label+': exportar elimina el bloqueo');
  assert.deepEqual(errors,[],label+': errores JavaScript');
- fs.writeFileSync(path.join(artifacts,engineName+'-'+courseId+'-'+file+'.pdf'),pdfBytes);
+ fs.writeFileSync(path.join(artifacts,engineName+'-'+scope+'-'+courseId+'-'+file+'.pdf'),pdfBytes);
  console.log(label+': cinco oraciones automáticas, edición, bloqueo, «Otra», borrador y DOCX/PDF reales OK');
  await context.close();
 }
@@ -159,7 +161,7 @@ async function run(browser,file,courseId){
  try{
   browser=await (engineName==='webkit'?webkit:chromium).launch({headless:true});
   for(const file of ['index.html','offline.html'])for(const course of ['latin4','latin1','greek1'])
-   await run(browser,file,course);
+   for(const scope of ['exam','review'])await run(browser,file,course,scope);
  }finally{
   if(browser)await browser.close();
   await new Promise(resolve=>server.close(resolve));

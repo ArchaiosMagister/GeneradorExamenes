@@ -604,12 +604,19 @@
    el.dataset.scoringCaption=item.caption;
    el.dataset.scoringKey=key;
    if(!el.querySelector('.exam-question-points')){
-    const strong=document.createElement('strong');
-    const num=el.textContent.match(/^\s*(\d+)\.\s*/);
-    const count=document.createElement('span');count.className='exam-q-number';
-    count.textContent=(num?num[1]:String(i+1))+'.';
-    const caption=document.createElement('span');caption.className='exam-question-caption';
-    caption.textContent=' '+item.caption+' ';
+    // La ficha oculta los puntos. Cuando ya hay un enunciado anotado,
+    // reutilizarlo para conservar cualquier edición del profesor.
+    let strong=el.querySelector('.exam-question-caption')?.closest('strong');
+    if(!strong){
+     strong=document.createElement('strong');
+     const num=el.textContent.match(/^\s*(\d+)\.\s*/);
+     const count=document.createElement('span');count.className='exam-q-number';
+     count.textContent=(num?num[1]:String(i+1))+'.';
+     const caption=document.createElement('span');caption.className='exam-question-caption';
+     caption.textContent=' '+item.caption+' ';
+     strong.append(count,caption);
+     el.replaceChildren(strong);
+    }
     const pts=document.createElement('span');pts.className='exam-question-points';
     pts.contentEditable='false';pts.tabIndex=0;pts.dataset.scoringKey=key;
     pts.setAttribute('role','button');
@@ -620,9 +627,7 @@
      pts.tabIndex=-1;
      pts.title=base==='sent'?'1 p. por oración':'Léxico: 2p. fijos';
     }
-    strong.append(count,caption);
     if(!review())strong.append(pts);
-    el.replaceChildren(strong);
    }else{
     const span=el.querySelector('.exam-question-points');
     span.dataset.scoringKey=key;
