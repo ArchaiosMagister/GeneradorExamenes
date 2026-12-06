@@ -242,7 +242,7 @@ async function checkFile(browser,filename){
      lemmaItalic:wordInline(terms[1]).includes('<w:i/>'),
      conjugationItalic:wordInline(terms[1].nextSibling).includes('<w:i/>')};
    });
-   const fields=[...document.querySelectorAll('[data-editor-for="verb"] .exam-word-editor input')];
+   const fields=[...document.querySelectorAll('[data-editor-for="verb"] .exam-word-editor input[type="text"][data-exam-editor-key]')];
    const editorValues=fields.map(input=>input.value);
    const first=tbl.querySelector('tbody td:first-child > i:first-child');
    const lemma=first?.nextElementSibling;
