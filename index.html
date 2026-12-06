@@ -1103,13 +1103,47 @@ function examEditorPreviewValue(target,mode='plain'){
 function linkExamWordEditor(target,input,mode='plain',slotKey='title'){
  if(!target||!input)return;
  if(input.id!=='name'){configureExamClassicalField(input);configureExamClassicalField(target)}
- if(manualMorphAnalysisKind(target))
+ // Un <i> editable dentro de un papel editable no constituye por sí
+ // solo un editor independiente. WebKit/Chromium pueden borrar el nodo
+ // al sustituir toda su forma y dejar el campo enlazado a un nodo muerto.
+ // Aislar las formas de análisis (incluidas las verbales) del texto que
+ // las rodea, sin tocar las demás celdas, preguntas ni enunciados.
+ if(manualMorphAnalysisKind(target)||target.matches('.morph-syntagm-item > i')){
+  target.parentElement.setAttribute('contenteditable','false');
   target.setAttribute('contenteditable','plaintext-only');
+  target.tabIndex=0;
+ }
  const id='exam-word-link-'+(++examEditorLinkSerial);
  target.dataset.examEditorLink=id;input.dataset.examEditorLink=id;
  const key=currentCourse()+'/'+$('model').value+'/'+slotKey;
  target.dataset.examEditorKey=key;input.dataset.examEditorKey=key;
  examEditorLinks.set(target,{input,mode});
+ target.dataset.examEditorMode=mode;
+}
+// Resolver siempre contra el DOM vivo: un editor o nodo puede haber sido
+// repuesto al recuperar un borrador o al reconstruir solo otra pregunta.
+// La clave estable incluye curso, modelo, apartado y posición. Nunca
+// buscar por texto (dos formas homógrafas pueden ocupar distintas plazas).
+function findLiveExamEditor(scope,selector,node){
+ const id=node.dataset.examEditorLink,key=node.dataset.examEditorKey;
+ if(!scope||!key)return null;
+ const matches=[...scope.querySelectorAll(selector)].filter(el=>el.dataset.examEditorKey===key);
+ const exact=matches.filter(el=>el.dataset.examEditorLink===id);
+ return exact.length===1?exact[0]:exact.length===0&&matches.length===1?matches[0]:null;
+}
+function liveExamEditorLink(target){
+ if(!target?.isConnected||!$('paper').contains(target)||!target.dataset.examEditorKey)return null;
+ const saved=examEditorLinks.get(target);
+ if(saved?.input?.isConnected&&saved.input.dataset.examEditorLink===target.dataset.examEditorLink)return saved;
+ const input=findLiveExamEditor($('examEditorPanel'),'input[data-exam-editor-key]',target);
+ if(!input)return null;
+ const link={input,mode:target.dataset.examEditorMode||saved?.mode||'plain'};
+ examEditorLinks.set(target,link);
+ return link;
+}
+function liveExamEditorTarget(input){
+ if(!input?.isConnected)return null;
+ return findLiveExamEditor($('paper'),'[data-exam-editor-key]',input);
 }
 // Resolver la entrada léxica de las formas manuales sin volver a sortear el examen.
 let manualMorphLookup=new Map();
@@ -1211,7 +1245,9 @@ function syncManualMorphEnunciation(target){
   }
   target.after(span);
  }
- span.innerHTML=html;
+ // No sustituir los hijos del enunciado si la lectura no ha cambiado.
+ // La selección/caret de la forma debe sobrevivir a todas las pulsaciones.
+ if(span.innerHTML!==html)span.innerHTML=html;
 }
 // El texto del editor pertenece a un curso, modelo y selección curricular concretos.
 function morphSyntagmScope(){
@@ -1226,7 +1262,7 @@ $('paper').addEventListener('input',event=>{
  const locate=(node)=>{
   if(node?.nodeType===3)node=node.parentElement;
   for(;node&&node!==paper;node=node.parentElement){
-   const link=examEditorLinks.get(node);
+   const link=liveExamEditorLink(node);
    if(link)return {target:node,...link};
   }
   return null;
@@ -1334,6 +1370,8 @@ function refreshManualMorphWordsCore(forceGreekDraft=false){
   input.setAttribute('aria-label',captionName+' '+(i+1));
   linkExamWordEditor(el,input,mode,(editorKind||kind)+':'+i);
   input.addEventListener('input',()=>{
+   const el=liveExamEditorTarget(input);
+   if(!el)return;
    if(el.matches('.exam-nouns thead tr:first-child th[colspan], .exam-verbs thead tr:first-child th[colspan]')){
     el.innerHTML=examParadigmHeading(input.value,kind==='Conjugación'?'conjugation':'declension');
    }else if(mode==='etymology'){
@@ -7214,6 +7252,7 @@ function greekExamControls(){
    input.setAttribute('aria-label','Editar '+label+' '+id);
    linkExamWordEditor(target,input,mode,row.dataset.editorKind+':'+index);
    input.addEventListener('input',()=>{
+    const target=liveExamEditorTarget(input);
     if(!target)return;
     const value=input.value.trim();
     if(kind==='declension')target.innerHTML=examParadigmHeading(value,'declension');
@@ -10146,7 +10185,7 @@ window.ExaminaMorphology={lookup,stats,importText};
    const value=lines[i].trim();
    if(currentCourse()==='greek1')node.textContent=value;
    else node.innerHTML=latinGenderMarkup(value);
-   const link=examEditorLinks.get(node);
+   const link=liveExamEditorLink(node);
    if(link)link.input.value=node.textContent;
   });
   });
