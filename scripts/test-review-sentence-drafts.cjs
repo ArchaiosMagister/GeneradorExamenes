@@ -46,6 +46,15 @@ function validate(rows,exam){
   lot.forEach((row,i)=>assert.equal(row.id,'review-latin4-'+unit+'.'+String(i+1).padStart(2,'0')));
  }
 
+ // Latín I: se ha completado el corpus de las diez unidades del cuaderno.
+ const lat1=rows.filter(row=>row.course==='latin1');
+ assert.equal(lat1.length,400);
+ for(let unit=1;unit<=10;unit++){
+  const lot=lat1.filter(row=>row.unit===unit);
+  assert.equal(lot.length,40,'Latín I UD'+unit);
+  for(const [d,n] of Object.entries({B:10,M:20,A:10}))assert.equal(lot.filter(row=>row.difficulty===d).length,n,'Latín I UD'+unit+' '+d);
+  lot.forEach((row,i)=>assert.equal(row.id,'review-latin1-'+unit+'.'+String(i+1).padStart(2,'0')));
+ }
  const issues=overlaps(rows,exam);
  assert.equal(issues.length,0,JSON.stringify(issues,null,2));
  return Object.fromEntries(units);

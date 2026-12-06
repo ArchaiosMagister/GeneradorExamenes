@@ -74,3 +74,49 @@ Cotejo de las 320 oraciones contra los 450 textos latinos de examen, las 40 cand
 El script `node scripts/test-latin4-review-lexical-audit.cjs` protege la vinculación exacta del informe, la cobertura de apariciones y las glosas, las cuotas y las principales incorporaciones curriculares. Las comprobaciones equivalentes se han hecho sobre los datos mediante ejecución de JavaScript en esta auditoría. El script se incorpora para futuras ejecuciones locales/CI; todavía no se ha ejecutado el proceso de navegador ni validado la exportación de las fichas.
 
 **Estado:** auditoría editorial terminada, corpus todavía no seleccionable. Pendiente integración de ámbitos, glosas en ES/VA y pruebas de la interfaz, Word/PDF, glosario y modo autónomo; no se publica esta rama.
+
+## Latín I — 400 oraciones de repaso y auditoría editorial (6-12-2026)
+
+Se han completado las diez unidades del cuaderno docente (no se cuenta la introducción), 40 por unidad, 10 B / 20 M / 10 A. El corpus permanece no habilitado, con identificadores de ámbito review. Se ha leído el cuadro de contenidos de las diez UD del cuaderno y contrastado con docs/banco-oraciones-latin1.md.
+
+| UD | Foco |
+| --- | --- |
+| 1 | Primera y segunda declinaciones, presente e infinitivo concertado. |
+| 2 | Concordancia adjetival, locativo, ablativo sin preposición, preposiciones e imperfecto. |
+| 3 | Personales, sustantivación, pasiva de infectum y agente, imperativo. |
+| 4 | Tercera declinación, perfecto y pluscuamperfecto activos, aposición y dativo de aproximación. |
+| 5 | Adjetivos de tercera, reflexivo, fórico, predicativo del sujeto y del CD. |
+| 6 | Demostrativos, adverbios demostrativos, relativo en los distintos casos y sin antecedente expreso. |
+| 7 | Cuarta y quinta declinaciones, futuro activo y pasivo, deponentes de infectum, dativo posesivo. |
+| 8 | Idem, ipse, acusativo con infinitivo de presente activo/pasivo y perfecto activo, causal de indicativo con quod. |
+| 9 | Comparativos y superlativos adjetivales/adverbiales, perfectum pasivo, perfecto deponente y semideponente. |
+| 10 | Participios de presente y perfecto concertados, ablativo absoluto participial y nominal, acusativo de duración/distancia, régimen verbal. |
+
+Se han corregido durante la elaboración las formas y construcciones anticipadas y las variantes demasiado cercanas. Tras el primer corpus completo se han modificado 57 identificadores distintos; el historial está en data/review/latin1-audit-changes.json. No se ha modificado ninguna oración de Latín 4.º ni de examen.
+
+### Revisión léxica
+
+data/review/latin1-lexical-audit.json registra 2570 apariciones (1153 formas), con glosas en castellano para 307 lemas que necesitan apoyo en al menos una UD. 0 pendientes de glosa y de asignación editorial; 1677 coincidencias lema-forma en el índice docente, 5 adicionales en UniMorph y 888 asignaciones editoriales sin coincidencia exacta. La coincidencia no demuestra el análisis contextual; no se presenta como certificación externa. Se han reutilizado glosas del vocabulario docente y del informe de Latín 4.º y completado/corregido acepciones cuando era necesario.
+
+Los bloques léxicos UD9–10 y UD11–12 del programa no son las diez UD gramaticales: no se inventa una división por unidad. Se mantiene la glosa de apoyo para el bloque UD9–10 durante UD9 y se considera completado en UD10. El bloque UD11–12 no se adelanta.
+
+| UD | Exigible | Exigible bloque final | Glosa | Elementos gramaticales | Pronombres | Numerales |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 103 | 0 | 83 | 17 | 0 | 0 |
+| 2 | 102 | 0 | 111 | 55 | 0 | 0 |
+| 3 | 93 | 0 | 69 | 52 | 27 | 0 |
+| 4 | 105 | 0 | 99 | 39 | 0 | 0 |
+| 5 | 157 | 0 | 58 | 31 | 26 | 0 |
+| 6 | 137 | 0 | 65 | 33 | 54 | 0 |
+| 7 | 152 | 0 | 50 | 40 | 14 | 0 |
+| 8 | 170 | 0 | 39 | 25 | 30 | 0 |
+| 9 | 169 | 0 | 48 | 42 | 17 | 0 |
+| 10 | 157 | 12 | 43 | 31 | 3 | 12 |
+
+### Pruebas y alcance
+
+0 coincidencias detectadas con las 450 oraciones latinas de examen, las 320 de repaso de 4.º y el propio banco de Latín I con normalización, reordenación, distancia de un token y cláusula repetida. 0 alertas adicionales de dos ediciones de token con casi todos los vocablos compartidos frente a los otros bancos latinos. Esto no demuestra ausencia de toda proximidad semántica. Los tres blobs de examen y el blob de repaso de 4.º se han cotejado contra sus versiones anteriores y son idénticos.
+
+Se consultó el cuadro de contenidos de las diez unidades del cuaderno original, pero falló el acceso a la copia de biblioteca al intentar extraer exhaustivamente sus oraciones para el cotejo adicional. **No se declara completado ese cotejo de duplicidades con todos los ejemplos del cuaderno.** No hay que reconstruir el corpus; completar esa comprobación si se dispone de la copia.
+
+Se incorporan scripts/test-latin1-review-lexical-audit.cjs y la ampliación de scripts/test-review-sentence-drafts.cjs. Se han ejecutado controles equivalentes sobre los datos mediante JavaScript; no se ha ejecutado Node/CI ni navegador para esta fase. Pendiente completar Griego I y luego integrar y probar la webapp, las glosas ES/VA, selección y almacenamiento de ámbitos independientes y exportaciones. No publicar ni exponer el registro editorial como solucionario.
