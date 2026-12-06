@@ -3,7 +3,7 @@
   "course": "latin1",
   "scope": "exam",
   "unit": 8,
-  "status": "draft-not-activated",
+  "status": "draft-second-editorial-review",
   "sources": {
     "requiredVocabularyBlob": "1d7af569a0cb2fd5e6c29b75dcc644a2b5ea3f28",
     "generalVocabularyBlob": "bbb5a0671fb1672c2fd920aa2da5048694338b9e",
@@ -16,23 +16,24 @@
       "M": 23,
       "A": 14
     },
-    "comparedRows": 1520,
+    "comparedRows": 1620,
     "exactOrOneTokenCollisions": [],
     "exactClauseCollisions": [],
     "nearTwoTokenReview": [],
     "missingSupportGlosses": [],
     "lexicalOccurrences": {
-      "required": 238,
+      "required": 240,
       "grammar-support": 42,
-      "support-gloss": 35,
+      "support-gloss": 33,
       "grammatical": 28
     },
-    "ligatureRows": 10
+    "ligatureRows": 11
   },
   "notes": [
     "Candidatas redactadas individualmente. No activar antes de revisar morfosintaxis, regímenes, semántica y glosas contextualizadas ES/VA.",
     "Las listas general y exigible se cotejan por separado. En UD9 se conserva la glosa para el bloque indivisible UD9–10; se considera exigible en UD10.",
-    "La comparación normalizada y las asignaciones léxicas no equivalen a certificación por analizador independiente. No son solucionario."
+    "La comparación normalizada y las asignaciones léxicas no equivalen a certificación por analizador independiente. No son solucionario.",
+    "Segunda revisión editorial registrada en revisions-20261206.json; cotejo global con las otras nueve UD y los cuatro bancos existentes. Se preservan las glosas contextuales originales de las filas no modificadas."
   ],
   "rows": [
     {
@@ -977,44 +978,22 @@
       "course": "latin1",
       "unit": 8,
       "difficulty": "M",
-      "text": "Oppidani deos orabant, quod de salute liberorum timebant.",
+      "text": "Cives de pace lætabantur, quod exercitus hostium discesserat.",
       "tags": [
         "Quod causal",
-        "Genitivo plural",
-        "Imperfecto activo"
+        "Imperfecto deponente",
+        "Pluscuamperfecto activo",
+        "Cuarta declinación"
       ],
       "approved": false,
       "scope": "exam",
       "lexicalReview": [
         {
-          "form": "oppidani",
-          "lemma": "oppidanus",
-          "requiredFrom": null,
-          "generalFrom": null,
-          "status": "support-gloss",
-          "glossEs": "habitante de la ciudad"
-        },
-        {
-          "form": "deos",
-          "lemma": "deus",
-          "requiredFrom": "UD1",
-          "generalFrom": "UD1",
+          "form": "cives",
+          "lemma": "civis",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
           "status": "required"
-        },
-        {
-          "form": "orabant",
-          "lemma": "oro",
-          "requiredFrom": null,
-          "generalFrom": null,
-          "status": "support-gloss",
-          "glossEs": "suplicar"
-        },
-        {
-          "form": "quod",
-          "lemma": "quod",
-          "requiredFrom": null,
-          "generalFrom": null,
-          "status": "grammar-support"
         },
         {
           "form": "de",
@@ -1024,27 +1003,47 @@
           "status": "grammatical"
         },
         {
-          "form": "salute",
-          "lemma": "salus",
-          "requiredFrom": null,
-          "generalFrom": null,
-          "status": "support-gloss",
-          "glossEs": "salvación, seguridad"
-        },
-        {
-          "form": "liberorum",
-          "lemma": "liberi",
-          "requiredFrom": null,
-          "generalFrom": null,
-          "status": "support-gloss",
-          "glossEs": "hijos"
-        },
-        {
-          "form": "timebant",
-          "lemma": "timeo",
+          "form": "pace",
+          "lemma": "pax",
           "requiredFrom": "UD5",
           "generalFrom": "UD5",
           "status": "required"
+        },
+        {
+          "form": "laetabantur",
+          "lemma": "laetor",
+          "requiredFrom": "UD7",
+          "generalFrom": "UD7",
+          "status": "required"
+        },
+        {
+          "form": "quod",
+          "lemma": "quod",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "exercitus",
+          "lemma": "exercitus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "hostium",
+          "lemma": "hostis",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "discesserat",
+          "lemma": "discedo",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "marcharse"
         }
       ]
     },
@@ -2894,7 +2893,7 @@
       "course": "latin1",
       "unit": 8,
       "difficulty": "A",
-      "text": "Legatus dixit se ipsum consulem salutavisse; consul enim eo die ad castra venerat.",
+      "text": "Legatus dixit se consulem ipsum salutavisse; consul enim eo die ad castra venerat.",
       "tags": [
         "Acusativo con infinitivo: perfecto activo",
         "Ipse: énfasis",
@@ -2926,18 +2925,18 @@
           "status": "grammar-support"
         },
         {
-          "form": "ipsum",
-          "lemma": "ipse",
-          "requiredFrom": null,
-          "generalFrom": null,
-          "status": "grammar-support"
-        },
-        {
           "form": "consulem",
           "lemma": "consul",
           "requiredFrom": "UD4",
           "generalFrom": "UD4",
           "status": "required"
+        },
+        {
+          "form": "ipsum",
+          "lemma": "ipse",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
         },
         {
           "form": "salutavisse",
@@ -3185,12 +3184,12 @@
       "course": "latin1",
       "unit": 8,
       "difficulty": "A",
-      "text": "Nauta dixit navem ad portum contendere; ventus enim nautis favebat.",
+      "text": "Nauta dixit navem ad portum navigare; ventus enim secundus erat.",
       "tags": [
         "Acusativo con infinitivo: presente activo",
-        "Dativo",
         "Cuarta declinación",
-        "Imperfecto activo"
+        "Imperfecto de sum",
+        "Atributo"
       ],
       "approved": false,
       "scope": "exam",
@@ -3231,10 +3230,10 @@
           "status": "required"
         },
         {
-          "form": "contendere",
-          "lemma": "contendo",
-          "requiredFrom": "UD6",
-          "generalFrom": "UD6",
+          "form": "navigare",
+          "lemma": "navigo",
+          "requiredFrom": "UD8",
+          "generalFrom": "UD8",
           "status": "required"
         },
         {
@@ -3253,17 +3252,18 @@
           "status": "grammatical"
         },
         {
-          "form": "nautis",
-          "lemma": "nauta",
-          "requiredFrom": "UD1",
-          "generalFrom": "UD1",
-          "status": "required"
+          "form": "secundus",
+          "lemma": "secundus",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "favorable"
         },
         {
-          "form": "favebat",
-          "lemma": "faveo",
-          "requiredFrom": "UD5",
-          "generalFrom": "UD5",
+          "form": "erat",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
           "status": "required"
         }
       ]

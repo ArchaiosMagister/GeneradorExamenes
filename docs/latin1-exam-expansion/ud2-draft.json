@@ -3,7 +3,7 @@
   "course": "latin1",
   "scope": "exam",
   "unit": 2,
-  "status": "draft-not-activated",
+  "status": "draft-second-editorial-review",
   "sources": {
     "requiredVocabularyBlob": "1d7af569a0cb2fd5e6c29b75dcc644a2b5ea3f28",
     "generalVocabularyBlob": "bbb5a0671fb1672c2fd920aa2da5048694338b9e",
@@ -16,23 +16,24 @@
       "M": 23,
       "A": 14
     },
-    "comparedRows": 1220,
+    "comparedRows": 1620,
     "exactOrOneTokenCollisions": [],
     "exactClauseCollisions": [],
     "nearTwoTokenReview": [],
     "missingSupportGlosses": [],
     "lexicalOccurrences": {
-      "required": 208,
-      "grammatical": 66,
-      "support-gloss": 49,
+      "required": 210,
+      "grammatical": 65,
+      "support-gloss": 47,
       "grammar-support": 2
     },
-    "ligatureRows": 16
+    "ligatureRows": 17
   },
   "notes": [
     "Candidatas redactadas individualmente. No activar antes de revisar morfosintaxis, regímenes, semántica y glosas contextualizadas ES/VA.",
     "Las listas general y exigible se cotejan por separado. En UD9 se conserva la glosa para el bloque indivisible UD9–10; se considera exigible en UD10.",
-    "La comparación normalizada y las asignaciones léxicas no equivalen a certificación por analizador independiente. No son solucionario."
+    "La comparación normalizada y las asignaciones léxicas no equivalen a certificación por analizador independiente. No son solucionario.",
+    "Segunda revisión editorial registrada en revisions-20261206.json; cotejo global con las otras nueve UD y los cuatro bancos existentes. Se preservan las glosas contextuales originales de las filas no modificadas."
   ],
   "rows": [
     {
@@ -350,9 +351,9 @@
       "difficulty": "B",
       "text": "Græci in Italia habitabant.",
       "tags": [
+        "Gentilicio",
         "Preposición",
-        "Imperfecto activo",
-        "Adjetivo sustantivado"
+        "Imperfecto activo"
       ],
       "approved": false,
       "scope": "exam",
@@ -1635,9 +1636,10 @@
       "course": "latin1",
       "unit": 2,
       "difficulty": "M",
-      "text": "Sub alto muro parva rosa crescebat.",
+      "text": "Sub muro villæ multæ rosæ crescebant.",
       "tags": [
         "Preposición",
+        "Genitivo",
         "Concordancia",
         "Imperfecto activo"
       ],
@@ -1652,14 +1654,6 @@
           "status": "grammatical"
         },
         {
-          "form": "alto",
-          "lemma": "altus",
-          "requiredFrom": null,
-          "generalFrom": null,
-          "status": "support-gloss",
-          "glossEs": "alto"
-        },
-        {
           "form": "muro",
           "lemma": "murus",
           "requiredFrom": "UD2",
@@ -1667,22 +1661,28 @@
           "status": "required"
         },
         {
-          "form": "parva",
-          "lemma": "parvus",
-          "requiredFrom": null,
-          "generalFrom": null,
-          "status": "support-gloss",
-          "glossEs": "pequeño"
+          "form": "villae",
+          "lemma": "villa",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
         },
         {
-          "form": "rosa",
+          "form": "multae",
+          "lemma": "multus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "rosae",
           "lemma": "rosa",
           "requiredFrom": "UD1",
           "generalFrom": "UD1",
           "status": "required"
         },
         {
-          "form": "crescebat",
+          "form": "crescebant",
           "lemma": "cresco",
           "requiredFrom": null,
           "generalFrom": null,
@@ -1871,12 +1871,12 @@
       "course": "latin1",
       "unit": 2,
       "difficulty": "M",
-      "text": "Romæ magnus populus in foro erat.",
+      "text": "Romæ multi servi cloacas purgabant.",
       "tags": [
         "Locativo",
         "Concordancia",
-        "Preposición",
-        "Imperfecto de sum"
+        "CD",
+        "Imperfecto activo"
       ],
       "approved": false,
       "scope": "exam",
@@ -1889,40 +1889,33 @@
           "status": "required"
         },
         {
-          "form": "magnus",
-          "lemma": "magnus",
+          "form": "multi",
+          "lemma": "multus",
           "requiredFrom": "UD1",
           "generalFrom": "UD1",
           "status": "required"
         },
         {
-          "form": "populus",
-          "lemma": "populus",
+          "form": "servi",
+          "lemma": "servus",
           "requiredFrom": "UD1",
           "generalFrom": "UD1",
           "status": "required"
         },
         {
-          "form": "in",
-          "lemma": "in",
+          "form": "cloacas",
+          "lemma": "cloaca",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "purgabant",
+          "lemma": "purgo",
           "requiredFrom": null,
           "generalFrom": null,
-          "status": "grammatical"
-        },
-        {
-          "form": "foro",
-          "lemma": "forum",
-          "requiredFrom": "UD5",
-          "generalFrom": "UD5",
           "status": "support-gloss",
-          "glossEs": "foro"
-        },
-        {
-          "form": "erat",
-          "lemma": "sum",
-          "requiredFrom": "UD1",
-          "generalFrom": "UD1",
-          "status": "required"
+          "glossEs": "limpiar"
         }
       ]
     },

@@ -3,7 +3,7 @@
   "course": "latin1",
   "scope": "exam",
   "unit": 5,
-  "status": "draft-not-activated",
+  "status": "draft-second-editorial-review",
   "sources": {
     "requiredVocabularyBlob": "1d7af569a0cb2fd5e6c29b75dcc644a2b5ea3f28",
     "generalVocabularyBlob": "bbb5a0671fb1672c2fd920aa2da5048694338b9e",
@@ -16,14 +16,14 @@
       "M": 23,
       "A": 14
     },
-    "comparedRows": 1370,
+    "comparedRows": 1620,
     "exactOrOneTokenCollisions": [],
     "exactClauseCollisions": [],
     "nearTwoTokenReview": [],
     "missingSupportGlosses": [],
     "lexicalOccurrences": {
-      "required": 212,
-      "support-gloss": 51,
+      "required": 215,
+      "support-gloss": 48,
       "grammatical": 32,
       "grammar-support": 30
     },
@@ -32,7 +32,8 @@
   "notes": [
     "Candidatas redactadas individualmente. No activar antes de revisar morfosintaxis, regímenes, semántica y glosas contextualizadas ES/VA.",
     "Las listas general y exigible se cotejan por separado. En UD9 se conserva la glosa para el bloque indivisible UD9–10; se considera exigible en UD10.",
-    "La comparación normalizada y las asignaciones léxicas no equivalen a certificación por analizador independiente. No son solucionario."
+    "La comparación normalizada y las asignaciones léxicas no equivalen a certificación por analizador independiente. No son solucionario.",
+    "Segunda revisión editorial registrada en revisions-20261206.json; cotejo global con las otras nueve UD y los cuatro bancos existentes. Se preservan las glosas contextuales originales de las filas no modificadas."
   ],
   "rows": [
     {
@@ -563,7 +564,7 @@
       "course": "latin1",
       "unit": 5,
       "difficulty": "B",
-      "text": "Romani Catonem consulem creaverunt.",
+      "text": "Romani Ciceronem consulem creaverunt.",
       "tags": [
         "Predicativo nominal del CD",
         "Perfecto activo"
@@ -579,12 +580,11 @@
           "status": "required"
         },
         {
-          "form": "catonem",
-          "lemma": "cato",
-          "requiredFrom": "UD9–10",
-          "generalFrom": "UD9–10",
-          "status": "support-gloss",
-          "glossEs": "Catón"
+          "form": "ciceronem",
+          "lemma": "cicero",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "required"
         },
         {
           "form": "consulem",
@@ -1223,7 +1223,7 @@
       "course": "latin1",
       "unit": 5,
       "difficulty": "M",
-      "text": "Mercator aurum portabat; servi id custodiebant.",
+      "text": "Legatus aurum habebat; milites id custodiebant.",
       "tags": [
         "Fórico con antecedente",
         "Neutro singular",
@@ -1234,12 +1234,11 @@
       "scope": "exam",
       "lexicalReview": [
         {
-          "form": "mercator",
-          "lemma": "mercator",
-          "requiredFrom": null,
-          "generalFrom": null,
-          "status": "support-gloss",
-          "glossEs": "mercader"
+          "form": "legatus",
+          "lemma": "legatus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
         },
         {
           "form": "aurum",
@@ -1249,18 +1248,17 @@
           "status": "required"
         },
         {
-          "form": "portabat",
-          "lemma": "porto",
-          "requiredFrom": null,
-          "generalFrom": null,
-          "status": "support-gloss",
-          "glossEs": "llevar"
-        },
-        {
-          "form": "servi",
-          "lemma": "servus",
+          "form": "habebat",
+          "lemma": "habeo",
           "requiredFrom": "UD1",
           "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "milites",
+          "lemma": "miles",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
           "status": "required"
         },
         {

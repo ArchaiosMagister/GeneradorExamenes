@@ -3,7 +3,7 @@
   "course": "latin1",
   "scope": "exam",
   "unit": 6,
-  "status": "draft-not-activated",
+  "status": "draft-second-editorial-review",
   "sources": {
     "requiredVocabularyBlob": "1d7af569a0cb2fd5e6c29b75dcc644a2b5ea3f28",
     "generalVocabularyBlob": "bbb5a0671fb1672c2fd920aa2da5048694338b9e",
@@ -16,23 +16,24 @@
       "M": 23,
       "A": 14
     },
-    "comparedRows": 1420,
+    "comparedRows": 1620,
     "exactOrOneTokenCollisions": [],
     "exactClauseCollisions": [],
     "nearTwoTokenReview": [],
     "missingSupportGlosses": [],
     "lexicalOccurrences": {
       "grammar-support": 88,
-      "required": 225,
+      "required": 227,
       "grammatical": 42,
-      "support-gloss": 36
+      "support-gloss": 34
     },
     "ligatureRows": 18
   },
   "notes": [
     "Candidatas redactadas individualmente. No activar antes de revisar morfosintaxis, regímenes, semántica y glosas contextualizadas ES/VA.",
     "Las listas general y exigible se cotejan por separado. En UD9 se conserva la glosa para el bloque indivisible UD9–10; se considera exigible en UD10.",
-    "La comparación normalizada y las asignaciones léxicas no equivalen a certificación por analizador independiente. No son solucionario."
+    "La comparación normalizada y las asignaciones léxicas no equivalen a certificación por analizador independiente. No son solucionario.",
+    "Segunda revisión editorial registrada en revisions-20261206.json; cotejo global con las otras nueve UD y los cuatro bancos existentes. Se preservan las glosas contextuales originales de las filas no modificadas."
   ],
   "rows": [
     {
@@ -136,7 +137,7 @@
       "course": "latin1",
       "unit": 6,
       "difficulty": "B",
-      "text": "Illæ arbores altæ erant.",
+      "text": "Illæ civitates finitimæ erant.",
       "tags": [
         "Demostrativo adjetivo",
         "Concordancia",
@@ -153,20 +154,18 @@
           "status": "grammar-support"
         },
         {
-          "form": "arbores",
-          "lemma": "arbor",
-          "requiredFrom": null,
-          "generalFrom": null,
-          "status": "support-gloss",
-          "glossEs": "árbol"
+          "form": "civitates",
+          "lemma": "civitas",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "required"
         },
         {
-          "form": "altae",
-          "lemma": "altus",
-          "requiredFrom": null,
-          "generalFrom": null,
-          "status": "support-gloss",
-          "glossEs": "alto"
+          "form": "finitimae",
+          "lemma": "finitimus",
+          "requiredFrom": "UD6",
+          "generalFrom": "UD6",
+          "status": "required"
         },
         {
           "form": "erant",
@@ -1153,7 +1152,7 @@
       "course": "latin1",
       "unit": 6,
       "difficulty": "M",
-      "text": "Filius cuius patrem vides amicus meus est.",
+      "text": "Vir, cuius filium doces, vicinus meus est.",
       "tags": [
         "Relativo en genitivo",
         "Antecedente",
@@ -1163,10 +1162,10 @@
       "scope": "exam",
       "lexicalReview": [
         {
-          "form": "filius",
-          "lemma": "filius",
-          "requiredFrom": "UD1",
-          "generalFrom": "UD1",
+          "form": "vir",
+          "lemma": "vir",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
           "status": "required"
         },
         {
@@ -1177,24 +1176,24 @@
           "status": "grammar-support"
         },
         {
-          "form": "patrem",
-          "lemma": "pater",
+          "form": "filium",
+          "lemma": "filius",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "doces",
+          "lemma": "doceo",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
+        },
+        {
+          "form": "vicinus",
+          "lemma": "vicinus",
           "requiredFrom": "UD4",
           "generalFrom": "UD4",
-          "status": "required"
-        },
-        {
-          "form": "vides",
-          "lemma": "video",
-          "requiredFrom": "UD2",
-          "generalFrom": "UD2",
-          "status": "required"
-        },
-        {
-          "form": "amicus",
-          "lemma": "amicus",
-          "requiredFrom": "UD2",
-          "generalFrom": "UD2",
           "status": "required"
         },
         {
@@ -1734,7 +1733,7 @@
       "difficulty": "M",
       "text": "Is cuius canis in agro errat pastor est.",
       "tags": [
-        "Fórico con antecedente",
+        "Fórico como antecedente",
         "Relativo en genitivo",
         "Atributo"
       ],
@@ -1782,7 +1781,7 @@
           "requiredFrom": "UD9–10",
           "generalFrom": "UD9–10",
           "status": "support-gloss",
-          "glossEs": "errar, andar sin rumbo"
+          "glossEs": "andar sin rumbo"
         },
         {
           "form": "pastor",
@@ -1875,7 +1874,7 @@
       "text": "Clarus poeta, a quo carmen audivimus, ad templum venit.",
       "tags": [
         "Relativo con preposición",
-        "Aposición",
+        "Complemento de procedencia",
         "Perfecto activo"
       ],
       "approved": false,

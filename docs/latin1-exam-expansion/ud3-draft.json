@@ -3,7 +3,7 @@
   "course": "latin1",
   "scope": "exam",
   "unit": 3,
-  "status": "draft-not-activated",
+  "status": "draft-second-editorial-review",
   "sources": {
     "requiredVocabularyBlob": "1d7af569a0cb2fd5e6c29b75dcc644a2b5ea3f28",
     "generalVocabularyBlob": "bbb5a0671fb1672c2fd920aa2da5048694338b9e",
@@ -16,15 +16,15 @@
       "M": 23,
       "A": 14
     },
-    "comparedRows": 1270,
+    "comparedRows": 1620,
     "exactOrOneTokenCollisions": [],
     "exactClauseCollisions": [],
     "nearTwoTokenReview": [],
     "missingSupportGlosses": [],
     "lexicalOccurrences": {
-      "grammar-support": 34,
-      "required": 163,
-      "support-gloss": 56,
+      "grammar-support": 31,
+      "required": 167,
+      "support-gloss": 52,
       "grammatical": 59
     },
     "ligatureRows": 13
@@ -32,7 +32,8 @@
   "notes": [
     "Candidatas redactadas individualmente. No activar antes de revisar morfosintaxis, regímenes, semántica y glosas contextualizadas ES/VA.",
     "Las listas general y exigible se cotejan por separado. En UD9 se conserva la glosa para el bloque indivisible UD9–10; se considera exigible en UD10.",
-    "La comparación normalizada y las asignaciones léxicas no equivalen a certificación por analizador independiente. No son solucionario."
+    "La comparación normalizada y las asignaciones léxicas no equivalen a certificación por analizador independiente. No son solucionario.",
+    "Segunda revisión editorial registrada en revisions-20261206.json; cotejo global con las otras nueve UD y los cuatro bancos existentes. Se preservan las glosas contextuales originales de las filas no modificadas."
   ],
   "rows": [
     {
@@ -640,7 +641,7 @@
       "course": "latin1",
       "unit": 3,
       "difficulty": "M",
-      "text": "Ab adversariis arma Romanorum rapiuntur.",
+      "text": "Ab adversariis aurum Romanorum eripitur.",
       "tags": [
         "Presente pasivo",
         "Agente",
@@ -664,12 +665,11 @@
           "status": "required"
         },
         {
-          "form": "arma",
-          "lemma": "arma",
-          "requiredFrom": "UD5",
-          "generalFrom": "UD5",
-          "status": "support-gloss",
-          "glossEs": "armas"
+          "form": "aurum",
+          "lemma": "aurum",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
         },
         {
           "form": "romanorum",
@@ -679,12 +679,11 @@
           "status": "required"
         },
         {
-          "form": "rapiuntur",
-          "lemma": "rapio",
-          "requiredFrom": "UD4",
-          "generalFrom": "UD4",
-          "status": "support-gloss",
-          "glossEs": "arrebatar"
+          "form": "eripitur",
+          "lemma": "eripio",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
         }
       ]
     },
@@ -1051,12 +1050,12 @@
       "course": "latin1",
       "unit": 3,
       "difficulty": "M",
-      "text": "Marce, a me consilium pete.",
+      "text": "Marce, mihi epistulam scribe.",
       "tags": [
         "Imperativo",
         "Pronombre personal",
-        "Preposición",
-        "CD"
+        "Dativo",
+        "Vocativo"
       ],
       "approved": false,
       "scope": "exam",
@@ -1069,34 +1068,25 @@
           "status": "required"
         },
         {
-          "form": "a",
-          "lemma": "a",
-          "requiredFrom": null,
-          "generalFrom": null,
-          "status": "grammatical"
-        },
-        {
-          "form": "me",
+          "form": "mihi",
           "lemma": "ego",
           "requiredFrom": null,
           "generalFrom": null,
           "status": "grammar-support"
         },
         {
-          "form": "consilium",
-          "lemma": "consilium",
-          "requiredFrom": "UD5",
-          "generalFrom": "UD5",
-          "status": "support-gloss",
-          "glossEs": "consejo"
+          "form": "epistulam",
+          "lemma": "epistula",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
         },
         {
-          "form": "pete",
-          "lemma": "peto",
-          "requiredFrom": "UD8",
-          "generalFrom": "UD8",
-          "status": "support-gloss",
-          "glossEs": "pedir, buscar"
+          "form": "scribe",
+          "lemma": "scribo",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
         }
       ]
     },
@@ -1105,7 +1095,7 @@
       "course": "latin1",
       "unit": 3,
       "difficulty": "M",
-      "text": "Nos a vobis auxilium sperabamus.",
+      "text": "Nos a vobis argentum emebamus.",
       "tags": [
         "Pronombre personal",
         "Preposición",
@@ -1136,20 +1126,19 @@
           "status": "grammar-support"
         },
         {
-          "form": "auxilium",
-          "lemma": "auxilium",
+          "form": "argentum",
+          "lemma": "argentum",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
+          "status": "required"
+        },
+        {
+          "form": "emebamus",
+          "lemma": "emo",
           "requiredFrom": null,
           "generalFrom": null,
           "status": "support-gloss",
-          "glossEs": "ayuda"
-        },
-        {
-          "form": "sperabamus",
-          "lemma": "spero",
-          "requiredFrom": "UD11-12",
-          "generalFrom": "UD11-12",
-          "status": "support-gloss",
-          "glossEs": "esperar"
+          "glossEs": "comprar"
         }
       ]
     },
@@ -2923,30 +2912,16 @@
       "course": "latin1",
       "unit": 3,
       "difficulty": "A",
-      "text": "Lætitia puellarum a nobis videbatur; nobis enim amicitiam vestram monstrare cupiebant.",
+      "text": "A magistra laudabamur; itaque magna cum lætitia versiculos recitabamus.",
       "tags": [
         "Imperfecto pasivo",
         "Agente",
-        "Pronombre personal",
-        "Infinitivo concertado"
+        "Ablativo de modo",
+        "Coordinación"
       ],
       "approved": false,
       "scope": "exam",
       "lexicalReview": [
-        {
-          "form": "laetitia",
-          "lemma": "laetitia",
-          "requiredFrom": "UD3",
-          "generalFrom": "UD3",
-          "status": "required"
-        },
-        {
-          "form": "puellarum",
-          "lemma": "puella",
-          "requiredFrom": "UD1",
-          "generalFrom": "UD1",
-          "status": "required"
-        },
         {
           "form": "a",
           "lemma": "a",
@@ -2955,61 +2930,62 @@
           "status": "grammatical"
         },
         {
-          "form": "nobis",
-          "lemma": "nos",
-          "requiredFrom": null,
-          "generalFrom": null,
-          "status": "grammar-support"
-        },
-        {
-          "form": "videbatur",
-          "lemma": "video",
-          "requiredFrom": "UD2",
-          "generalFrom": "UD2",
+          "form": "magistra",
+          "lemma": "magistra",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
           "status": "required"
         },
         {
-          "form": "nobis",
-          "lemma": "nos",
-          "requiredFrom": null,
-          "generalFrom": null,
-          "status": "grammar-support"
+          "form": "laudabamur",
+          "lemma": "laudo",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "support-gloss",
+          "glossEs": "alabar"
         },
         {
-          "form": "enim",
-          "lemma": "enim",
-          "requiredFrom": null,
-          "generalFrom": null,
+          "form": "itaque",
+          "lemma": "itaque",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
           "status": "grammatical"
         },
         {
-          "form": "amicitiam",
-          "lemma": "amicitia",
+          "form": "magna",
+          "lemma": "magnus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "cum",
+          "lemma": "cum",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "grammatical"
+        },
+        {
+          "form": "laetitia",
+          "lemma": "laetitia",
           "requiredFrom": "UD3",
           "generalFrom": "UD3",
           "status": "required"
         },
         {
-          "form": "vestram",
-          "lemma": "vester",
-          "requiredFrom": null,
-          "generalFrom": null,
-          "status": "grammar-support"
-        },
-        {
-          "form": "monstrare",
-          "lemma": "monstro",
+          "form": "versiculos",
+          "lemma": "versiculus",
           "requiredFrom": "UD3",
           "generalFrom": "UD3",
           "status": "required"
         },
         {
-          "form": "cupiebant",
-          "lemma": "cupio",
-          "requiredFrom": "UD11-12",
-          "generalFrom": "UD11-12",
+          "form": "recitabamus",
+          "lemma": "recito",
+          "requiredFrom": "UD6",
+          "generalFrom": "UD6",
           "status": "support-gloss",
-          "glossEs": "desear"
+          "glossEs": "recitar"
         }
       ]
     },

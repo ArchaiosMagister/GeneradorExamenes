@@ -3,7 +3,7 @@
   "course": "latin1",
   "scope": "exam",
   "unit": 9,
-  "status": "draft-not-activated",
+  "status": "draft-second-editorial-review",
   "sources": {
     "requiredVocabularyBlob": "1d7af569a0cb2fd5e6c29b75dcc644a2b5ea3f28",
     "generalVocabularyBlob": "bbb5a0671fb1672c2fd920aa2da5048694338b9e",
@@ -16,15 +16,15 @@
       "M": 23,
       "A": 14
     },
-    "comparedRows": 1570,
+    "comparedRows": 1620,
     "exactOrOneTokenCollisions": [],
     "exactClauseCollisions": [],
     "nearTwoTokenReview": [],
     "missingSupportGlosses": [],
     "lexicalOccurrences": {
-      "grammar-support": 28,
-      "support-gloss": 49,
-      "required": 252,
+      "grammar-support": 30,
+      "support-gloss": 52,
+      "required": 249,
       "grammatical": 33
     },
     "ligatureRows": 12
@@ -32,7 +32,8 @@
   "notes": [
     "Candidatas redactadas individualmente. No activar antes de revisar morfosintaxis, regímenes, semántica y glosas contextualizadas ES/VA.",
     "Las listas general y exigible se cotejan por separado. En UD9 se conserva la glosa para el bloque indivisible UD9–10; se considera exigible en UD10.",
-    "La comparación normalizada y las asignaciones léxicas no equivalen a certificación por analizador independiente. No son solucionario."
+    "La comparación normalizada y las asignaciones léxicas no equivalen a certificación por analizador independiente. No son solucionario.",
+    "Segunda revisión editorial registrada en revisions-20261206.json; cotejo global con las otras nueve UD y los cuatro bancos existentes. Se preservan las glosas contextuales originales de las filas no modificadas."
   ],
   "rows": [
     {
@@ -92,35 +93,43 @@
       "course": "latin1",
       "unit": 9,
       "difficulty": "B",
-      "text": "Pax bello melior est.",
+      "text": "Hic ager illo minor est.",
       "tags": [
         "Comparativo irregular",
         "Comparativo con ablativo",
-        "Atributo"
+        "Demostrativo"
       ],
       "approved": false,
       "scope": "exam",
       "lexicalReview": [
         {
-          "form": "pax",
-          "lemma": "pax",
-          "requiredFrom": "UD5",
-          "generalFrom": "UD5",
+          "form": "hic",
+          "lemma": "hic",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "ager",
+          "lemma": "ager",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
           "status": "required"
         },
         {
-          "form": "bello",
-          "lemma": "bellum",
-          "requiredFrom": "UD1",
-          "generalFrom": "UD1",
-          "status": "required"
+          "form": "illo",
+          "lemma": "ille",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
         },
         {
-          "form": "melior",
-          "lemma": "bonus",
-          "requiredFrom": "UD1",
-          "generalFrom": "UD1",
-          "status": "required"
+          "form": "minor",
+          "lemma": "parvus",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "pequeño"
         },
         {
           "form": "est",
@@ -181,7 +190,7 @@
       "course": "latin1",
       "unit": 9,
       "difficulty": "B",
-      "text": "Marcus quam Titus diligentius laborat.",
+      "text": "Marcus diligentius quam Titus laborat.",
       "tags": [
         "Adverbio comparativo",
         "Comparación con quam"
@@ -197,6 +206,14 @@
           "status": "required"
         },
         {
+          "form": "diligentius",
+          "lemma": "diligenter",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "con diligencia"
+        },
+        {
           "form": "quam",
           "lemma": "quam",
           "requiredFrom": "UD9–10",
@@ -209,14 +226,6 @@
           "requiredFrom": "UD2",
           "generalFrom": "UD2",
           "status": "required"
-        },
-        {
-          "form": "diligentius",
-          "lemma": "diligenter",
-          "requiredFrom": null,
-          "generalFrom": null,
-          "status": "support-gloss",
-          "glossEs": "con diligencia"
         },
         {
           "form": "laborat",
@@ -594,9 +603,10 @@
       "course": "latin1",
       "unit": 9,
       "difficulty": "B",
-      "text": "Nautæ de salute gavisi sunt.",
+      "text": "Nautæ de salute amicorum gavisi sunt.",
       "tags": [
         "Perfecto semideponente",
+        "Genitivo plural",
         "Preposición"
       ],
       "approved": false,
@@ -623,6 +633,13 @@
           "generalFrom": null,
           "status": "support-gloss",
           "glossEs": "salvación, seguridad"
+        },
+        {
+          "form": "amicorum",
+          "lemma": "amicus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
         },
         {
           "form": "gavisi",
@@ -1026,55 +1043,57 @@
       "course": "latin1",
       "unit": 9,
       "difficulty": "M",
-      "text": "Ex omnibus militibus legatus fortissime pugnaverat.",
+      "text": "In schola Iulia diligentissime litteras scribebat.",
       "tags": [
         "Adverbio superlativo",
-        "Partitivo con ex",
-        "Pluscuamperfecto activo"
+        "Imperfecto activo",
+        "Preposición"
       ],
       "approved": false,
       "scope": "exam",
       "lexicalReview": [
         {
-          "form": "ex",
-          "lemma": "ex",
+          "form": "in",
+          "lemma": "in",
           "requiredFrom": null,
           "generalFrom": null,
           "status": "grammatical"
         },
         {
-          "form": "omnibus",
-          "lemma": "omnis",
-          "requiredFrom": "UD5",
-          "generalFrom": "UD5",
+          "form": "schola",
+          "lemma": "schola",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "escuela"
+        },
+        {
+          "form": "iulia",
+          "lemma": "iulia",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
           "status": "required"
         },
         {
-          "form": "militibus",
-          "lemma": "miles",
-          "requiredFrom": "UD4",
-          "generalFrom": "UD4",
+          "form": "diligentissime",
+          "lemma": "diligenter",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "con diligencia"
+        },
+        {
+          "form": "litteras",
+          "lemma": "littera",
+          "requiredFrom": "UD7",
+          "generalFrom": "UD7",
           "status": "required"
         },
         {
-          "form": "legatus",
-          "lemma": "legatus",
-          "requiredFrom": "UD2",
-          "generalFrom": "UD2",
-          "status": "required"
-        },
-        {
-          "form": "fortissime",
-          "lemma": "fortiter",
-          "requiredFrom": "UD4",
-          "generalFrom": "UD4",
-          "status": "required"
-        },
-        {
-          "form": "pugnaverat",
-          "lemma": "pugno",
-          "requiredFrom": "UD5",
-          "generalFrom": "UD5",
+          "form": "scribebat",
+          "lemma": "scribo",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
           "status": "required"
         }
       ]

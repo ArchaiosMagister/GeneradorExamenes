@@ -3,7 +3,7 @@
   "course": "latin1",
   "scope": "exam",
   "unit": 7,
-  "status": "draft-not-activated",
+  "status": "draft-second-editorial-review",
   "sources": {
     "requiredVocabularyBlob": "1d7af569a0cb2fd5e6c29b75dcc644a2b5ea3f28",
     "generalVocabularyBlob": "bbb5a0671fb1672c2fd920aa2da5048694338b9e",
@@ -16,23 +16,24 @@
       "M": 23,
       "A": 14
     },
-    "comparedRows": 1470,
+    "comparedRows": 1620,
     "exactOrOneTokenCollisions": [],
     "exactClauseCollisions": [],
     "nearTwoTokenReview": [],
     "missingSupportGlosses": [],
     "lexicalOccurrences": {
-      "required": 211,
-      "grammatical": 33,
-      "support-gloss": 55,
+      "required": 214,
+      "grammatical": 35,
+      "support-gloss": 51,
       "grammar-support": 17
     },
-    "ligatureRows": 11
+    "ligatureRows": 13
   },
   "notes": [
     "Candidatas redactadas individualmente. No activar antes de revisar morfosintaxis, regímenes, semántica y glosas contextualizadas ES/VA.",
     "Las listas general y exigible se cotejan por separado. En UD9 se conserva la glosa para el bloque indivisible UD9–10; se considera exigible en UD10.",
-    "La comparación normalizada y las asignaciones léxicas no equivalen a certificación por analizador independiente. No son solucionario."
+    "La comparación normalizada y las asignaciones léxicas no equivalen a certificación por analizador independiente. No son solucionario.",
+    "Segunda revisión editorial registrada en revisions-20261206.json; cotejo global con las otras nueve UD y los cuatro bancos existentes. Se preservan las glosas contextuales originales de las filas no modificadas."
   ],
   "rows": [
     {
@@ -528,36 +529,42 @@
       "course": "latin1",
       "unit": 7,
       "difficulty": "B",
-      "text": "Consul cras loquetur.",
+      "text": "Agricola de fructibus lætabitur.",
       "tags": [
         "Futuro deponente",
-        "Complemento de tiempo"
+        "Cuarta declinación",
+        "Preposición"
       ],
       "approved": false,
       "scope": "exam",
       "lexicalReview": [
         {
-          "form": "consul",
-          "lemma": "consul",
-          "requiredFrom": "UD4",
-          "generalFrom": "UD4",
+          "form": "agricola",
+          "lemma": "agricola",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
           "status": "required"
         },
         {
-          "form": "cras",
-          "lemma": "cras",
+          "form": "de",
+          "lemma": "de",
           "requiredFrom": null,
           "generalFrom": null,
-          "status": "support-gloss",
-          "glossEs": "mañana"
+          "status": "grammatical"
         },
         {
-          "form": "loquetur",
-          "lemma": "loquor",
-          "requiredFrom": "UD9–10",
-          "generalFrom": "UD9–10",
-          "status": "support-gloss",
-          "glossEs": "hablar"
+          "form": "fructibus",
+          "lemma": "fructus",
+          "requiredFrom": "UD7",
+          "generalFrom": "UD7",
+          "status": "required"
+        },
+        {
+          "form": "laetabitur",
+          "lemma": "laetor",
+          "requiredFrom": "UD7",
+          "generalFrom": "UD7",
+          "status": "required"
         }
       ]
     },
@@ -1082,48 +1089,57 @@
       "course": "latin1",
       "unit": 7,
       "difficulty": "M",
-      "text": "Dux magnum hostium impetum veretur.",
+      "text": "Magister libros e manibus puerorum cepit.",
       "tags": [
-        "Presente deponente",
         "Cuarta declinación",
-        "Genitivo plural"
+        "Genitivo plural",
+        "Perfecto activo",
+        "Preposición"
       ],
       "approved": false,
       "scope": "exam",
       "lexicalReview": [
         {
-          "form": "dux",
-          "lemma": "dux",
-          "requiredFrom": "UD4",
-          "generalFrom": "UD4",
+          "form": "magister",
+          "lemma": "magister",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
           "status": "required"
         },
         {
-          "form": "magnum",
-          "lemma": "magnus",
+          "form": "libros",
+          "lemma": "liber",
           "requiredFrom": "UD1",
           "generalFrom": "UD1",
           "status": "required"
         },
         {
-          "form": "hostium",
-          "lemma": "hostis",
-          "requiredFrom": "UD3",
-          "generalFrom": "UD3",
+          "form": "e",
+          "lemma": "e",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammatical"
+        },
+        {
+          "form": "manibus",
+          "lemma": "manus",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "mano"
+        },
+        {
+          "form": "puerorum",
+          "lemma": "puer",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
           "status": "required"
         },
         {
-          "form": "impetum",
-          "lemma": "impetus",
-          "requiredFrom": "UD7",
-          "generalFrom": "UD7",
-          "status": "required"
-        },
-        {
-          "form": "veretur",
-          "lemma": "vereor",
-          "requiredFrom": "UD7",
-          "generalFrom": "UD7",
+          "form": "cepit",
+          "lemma": "capio",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
           "status": "required"
         }
       ]
@@ -1761,7 +1777,7 @@
       "course": "latin1",
       "unit": 7,
       "difficulty": "M",
-      "text": "Nuntius nobis de rebus novis loquebatur.",
+      "text": "Legatus nobis de rebus militaribus loquebatur.",
       "tags": [
         "Quinta declinación",
         "Imperfecto deponente",
@@ -1771,12 +1787,11 @@
       "scope": "exam",
       "lexicalReview": [
         {
-          "form": "nuntius",
-          "lemma": "nuntius",
-          "requiredFrom": null,
-          "generalFrom": null,
-          "status": "support-gloss",
-          "glossEs": "mensajero"
+          "form": "legatus",
+          "lemma": "legatus",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
+          "status": "required"
         },
         {
           "form": "nobis",
@@ -1800,12 +1815,11 @@
           "status": "required"
         },
         {
-          "form": "novis",
-          "lemma": "novus",
-          "requiredFrom": null,
-          "generalFrom": null,
-          "status": "support-gloss",
-          "glossEs": "nuevo"
+          "form": "militaribus",
+          "lemma": "militaris",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "required"
         },
         {
           "form": "loquebatur",
@@ -1822,43 +1836,16 @@
       "course": "latin1",
       "unit": 7,
       "difficulty": "A",
-      "text": "Exercitus hostium impetum sustinebit; senatus enim novas copias mittet.",
+      "text": "Senatus de victoria lætabitur; magistratus pacem populo nuntiabit.",
       "tags": [
         "Cuarta declinación",
+        "Futuro deponente",
         "Futuro activo",
         "Coordinación"
       ],
       "approved": false,
       "scope": "exam",
       "lexicalReview": [
-        {
-          "form": "exercitus",
-          "lemma": "exercitus",
-          "requiredFrom": "UD2",
-          "generalFrom": "UD2",
-          "status": "required"
-        },
-        {
-          "form": "hostium",
-          "lemma": "hostis",
-          "requiredFrom": "UD3",
-          "generalFrom": "UD3",
-          "status": "required"
-        },
-        {
-          "form": "impetum",
-          "lemma": "impetus",
-          "requiredFrom": "UD7",
-          "generalFrom": "UD7",
-          "status": "required"
-        },
-        {
-          "form": "sustinebit",
-          "lemma": "sustineo",
-          "requiredFrom": "UD7",
-          "generalFrom": "UD7",
-          "status": "required"
-        },
         {
           "form": "senatus",
           "lemma": "senatus",
@@ -1867,32 +1854,52 @@
           "status": "required"
         },
         {
-          "form": "enim",
-          "lemma": "enim",
+          "form": "de",
+          "lemma": "de",
           "requiredFrom": null,
           "generalFrom": null,
           "status": "grammatical"
         },
         {
-          "form": "novas",
-          "lemma": "novus",
-          "requiredFrom": null,
-          "generalFrom": null,
-          "status": "support-gloss",
-          "glossEs": "nuevo"
-        },
-        {
-          "form": "copias",
-          "lemma": "copia",
-          "requiredFrom": "UD2",
-          "generalFrom": "UD2",
+          "form": "victoria",
+          "lemma": "victoria",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
           "status": "required"
         },
         {
-          "form": "mittet",
-          "lemma": "mitto",
-          "requiredFrom": "UD3",
-          "generalFrom": "UD3",
+          "form": "laetabitur",
+          "lemma": "laetor",
+          "requiredFrom": "UD7",
+          "generalFrom": "UD7",
+          "status": "required"
+        },
+        {
+          "form": "magistratus",
+          "lemma": "magistratus",
+          "requiredFrom": "UD7",
+          "generalFrom": "UD7",
+          "status": "required"
+        },
+        {
+          "form": "pacem",
+          "lemma": "pax",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
+          "status": "required"
+        },
+        {
+          "form": "populo",
+          "lemma": "populus",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "nuntiabit",
+          "lemma": "nuntio",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
           "status": "required"
         }
       ]

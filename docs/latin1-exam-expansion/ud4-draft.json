@@ -3,7 +3,7 @@
   "course": "latin1",
   "scope": "exam",
   "unit": 4,
-  "status": "draft-not-activated",
+  "status": "draft-second-editorial-review",
   "sources": {
     "requiredVocabularyBlob": "1d7af569a0cb2fd5e6c29b75dcc644a2b5ea3f28",
     "generalVocabularyBlob": "bbb5a0671fb1672c2fd920aa2da5048694338b9e",
@@ -16,15 +16,15 @@
       "M": 23,
       "A": 14
     },
-    "comparedRows": 1320,
+    "comparedRows": 1620,
     "exactOrOneTokenCollisions": [],
     "exactClauseCollisions": [],
     "nearTwoTokenReview": [],
     "missingSupportGlosses": [],
     "lexicalOccurrences": {
-      "required": 217,
+      "required": 219,
       "grammatical": 55,
-      "support-gloss": 55,
+      "support-gloss": 53,
       "grammar-support": 4
     },
     "ligatureRows": 8
@@ -32,7 +32,8 @@
   "notes": [
     "Candidatas redactadas individualmente. No activar antes de revisar morfosintaxis, regímenes, semántica y glosas contextualizadas ES/VA.",
     "Las listas general y exigible se cotejan por separado. En UD9 se conserva la glosa para el bloque indivisible UD9–10; se considera exigible en UD10.",
-    "La comparación normalizada y las asignaciones léxicas no equivalen a certificación por analizador independiente. No son solucionario."
+    "La comparación normalizada y las asignaciones léxicas no equivalen a certificación por analizador independiente. No son solucionario.",
+    "Segunda revisión editorial registrada en revisions-20261206.json; cotejo global con las otras nueve UD y los cuatro bancos existentes. Se preservan las glosas contextuales originales de las filas no modificadas."
   ],
   "rows": [
     {
@@ -311,11 +312,11 @@
       "course": "latin1",
       "unit": 4,
       "difficulty": "B",
-      "text": "Sabini pacem petiverunt.",
+      "text": "Sabini ducem delegerunt.",
       "tags": [
         "Tercera declinación",
-        "Perfecto activo",
-        "CD"
+        "CD",
+        "Perfecto activo"
       ],
       "approved": false,
       "scope": "exam",
@@ -328,20 +329,18 @@
           "status": "required"
         },
         {
-          "form": "pacem",
-          "lemma": "pax",
-          "requiredFrom": "UD5",
-          "generalFrom": "UD5",
-          "status": "support-gloss",
-          "glossEs": "paz"
+          "form": "ducem",
+          "lemma": "dux",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "required"
         },
         {
-          "form": "petiverunt",
-          "lemma": "peto",
-          "requiredFrom": "UD8",
-          "generalFrom": "UD8",
-          "status": "support-gloss",
-          "glossEs": "buscar, pedir, dirigirse a (según contexto)"
+          "form": "delegerunt",
+          "lemma": "deligo",
+          "requiredFrom": "UD4",
+          "generalFrom": "UD4",
+          "status": "required"
         }
       ]
     },

@@ -3,7 +3,7 @@
   "course": "latin1",
   "scope": "exam",
   "unit": 10,
-  "status": "draft-not-activated",
+  "status": "draft-second-editorial-review",
   "sources": {
     "requiredVocabularyBlob": "1d7af569a0cb2fd5e6c29b75dcc644a2b5ea3f28",
     "generalVocabularyBlob": "bbb5a0671fb1672c2fd920aa2da5048694338b9e",
@@ -22,17 +22,18 @@
     "nearTwoTokenReview": [],
     "missingSupportGlosses": [],
     "lexicalOccurrences": {
-      "required": 260,
-      "support-gloss": 46,
-      "grammatical": 37,
-      "grammar-support": 14
+      "required": 258,
+      "support-gloss": 49,
+      "grammatical": 35,
+      "grammar-support": 16
     },
     "ligatureRows": 11
   },
   "notes": [
     "Candidatas redactadas individualmente. No activar antes de revisar morfosintaxis, regímenes, semántica y glosas contextualizadas ES/VA.",
     "Las listas general y exigible se cotejan por separado. En UD9 se conserva la glosa para el bloque indivisible UD9–10; se considera exigible en UD10.",
-    "La comparación normalizada y las asignaciones léxicas no equivalen a certificación por analizador independiente. No son solucionario."
+    "La comparación normalizada y las asignaciones léxicas no equivalen a certificación por analizador independiente. No son solucionario.",
+    "Segunda revisión editorial registrada en revisions-20261206.json; cotejo global con las otras nueve UD y los cuatro bancos existentes. Se preservan las glosas contextuales originales de las filas no modificadas."
   ],
   "rows": [
     {
@@ -421,42 +422,51 @@
       "course": "latin1",
       "unit": 10,
       "difficulty": "B",
-      "text": "Navis sexcentos passus processit.",
+      "text": "Fossa sex pedes lata erat.",
       "tags": [
         "Acusativo de extensión espacial",
-        "Perfecto activo"
+        "Atributo",
+        "Imperfecto de sum"
       ],
       "approved": false,
       "scope": "exam",
       "lexicalReview": [
         {
-          "form": "navis",
-          "lemma": "navis",
-          "requiredFrom": "UD7",
-          "generalFrom": "UD7",
-          "status": "required"
-        },
-        {
-          "form": "sexcentos",
-          "lemma": "sexcenti",
-          "requiredFrom": "UD9–10",
-          "generalFrom": "UD9–10",
-          "status": "required"
-        },
-        {
-          "form": "passus",
-          "lemma": "passus",
-          "requiredFrom": "UD9–10",
-          "generalFrom": "UD9–10",
-          "status": "required"
-        },
-        {
-          "form": "processit",
-          "lemma": "procedo",
+          "form": "fossa",
+          "lemma": "fossa",
           "requiredFrom": null,
           "generalFrom": null,
           "status": "support-gloss",
-          "glossEs": "avanzar"
+          "glossEs": "foso"
+        },
+        {
+          "form": "sex",
+          "lemma": "sex",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "grammar-support"
+        },
+        {
+          "form": "pedes",
+          "lemma": "pes",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "pie (unidad de longitud)"
+        },
+        {
+          "form": "lata",
+          "lemma": "latus",
+          "requiredFrom": "UD9–10",
+          "generalFrom": "UD9–10",
+          "status": "required"
+        },
+        {
+          "form": "erat",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
         }
       ]
     },
@@ -2683,105 +2693,107 @@
       "course": "latin1",
       "unit": 10,
       "difficulty": "A",
-      "text": "Oppidum, a quo portus tria milia passuum distabat, a militibus nostris expugnatum est.",
+      "text": "Flumen, quod hostes nocte transierant, centum pedes latum erat; milites nostri ponte utebantur.",
       "tags": [
         "Acusativo de extensión espacial",
-        "Relativo con preposición",
-        "Perfecto pasivo",
-        "Agente"
+        "Relativo CD",
+        "Pluscuamperfecto activo",
+        "Régimen con ablativo"
       ],
       "approved": false,
       "scope": "exam",
       "lexicalReview": [
         {
-          "form": "oppidum",
-          "lemma": "oppidum",
-          "requiredFrom": "UD1",
-          "generalFrom": "UD1",
+          "form": "flumen",
+          "lemma": "flumen",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
           "status": "required"
         },
         {
-          "form": "a",
-          "lemma": "a",
-          "requiredFrom": null,
-          "generalFrom": null,
-          "status": "grammatical"
-        },
-        {
-          "form": "quo",
+          "form": "quod",
           "lemma": "qui",
           "requiredFrom": null,
           "generalFrom": null,
           "status": "grammar-support"
         },
         {
-          "form": "portus",
-          "lemma": "portus",
-          "requiredFrom": "UD7",
-          "generalFrom": "UD7",
+          "form": "hostes",
+          "lemma": "hostis",
+          "requiredFrom": "UD3",
+          "generalFrom": "UD3",
           "status": "required"
         },
         {
-          "form": "tria",
-          "lemma": "tres",
-          "requiredFrom": "UD9–10",
-          "generalFrom": "UD9–10",
+          "form": "nocte",
+          "lemma": "nocte",
+          "requiredFrom": "UD2",
+          "generalFrom": "UD2",
           "status": "required"
         },
         {
-          "form": "milia",
-          "lemma": "milia",
-          "requiredFrom": "UD9–10",
-          "generalFrom": "UD9–10",
+          "form": "transierant",
+          "lemma": "transeo",
+          "requiredFrom": "UD5",
+          "generalFrom": "UD5",
           "status": "required"
         },
         {
-          "form": "passuum",
-          "lemma": "passus",
-          "requiredFrom": "UD9–10",
-          "generalFrom": "UD9–10",
-          "status": "required"
-        },
-        {
-          "form": "distabat",
-          "lemma": "disto",
-          "requiredFrom": "UD9–10",
-          "generalFrom": "UD9–10",
-          "status": "required"
-        },
-        {
-          "form": "a",
-          "lemma": "a",
+          "form": "centum",
+          "lemma": "centum",
           "requiredFrom": null,
           "generalFrom": null,
-          "status": "grammatical"
+          "status": "grammar-support"
         },
         {
-          "form": "militibus",
+          "form": "pedes",
+          "lemma": "pes",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "pie (unidad de longitud)"
+        },
+        {
+          "form": "latum",
+          "lemma": "latus",
+          "requiredFrom": "UD9–10",
+          "generalFrom": "UD9–10",
+          "status": "required"
+        },
+        {
+          "form": "erat",
+          "lemma": "sum",
+          "requiredFrom": "UD1",
+          "generalFrom": "UD1",
+          "status": "required"
+        },
+        {
+          "form": "milites",
           "lemma": "miles",
           "requiredFrom": "UD4",
           "generalFrom": "UD4",
           "status": "required"
         },
         {
-          "form": "nostris",
+          "form": "nostri",
           "lemma": "noster",
           "requiredFrom": "UD4",
           "generalFrom": "UD4",
           "status": "required"
         },
         {
-          "form": "expugnatum",
-          "lemma": "expugno",
-          "requiredFrom": "UD3",
-          "generalFrom": "UD3",
-          "status": "required"
+          "form": "ponte",
+          "lemma": "pons",
+          "requiredFrom": null,
+          "generalFrom": null,
+          "status": "support-gloss",
+          "glossEs": "puente"
         },
         {
-          "form": "est",
-          "lemma": "sum",
-          "requiredFrom": "UD1",
-          "generalFrom": "UD1",
+          "form": "utebantur",
+          "lemma": "utor",
+          "requiredFrom": "UD9–10",
+          "generalFrom": "UD9–10",
           "status": "required"
         }
       ]
