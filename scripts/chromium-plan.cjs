@@ -62,6 +62,7 @@ const browserTimings=[
  ['test-nominal-agreement.cjs',2],
  ['test-per-question-visual-format.cjs',94],
  ['test-phase-five.cjs',7],
+ ['test-phase-five-editing.cjs',40],
  ['test-phase-four-review-browser.cjs',3],
  ['test-phase-four-locks.cjs',35],
  ['test-phase-one.cjs',1],
