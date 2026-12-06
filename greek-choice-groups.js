@@ -342,6 +342,11 @@
   if(!['declension','forms','conjugation','etymology'].includes(kind))return false;
   const ids=greekExamState?.ids?.[kind],oldSheet=$('paper').querySelector('.exam-sheet');
   if(!ids?.length||!oldSheet)return false;
+  // El regenerador de alternativas reemplaza al original: debe aplicar
+  // la misma protección de estímulos antes de reconstruir una alternativa.
+  const base={declension:'decl',forms:'forms',conjugation:'verb',etymology:'etymology'}[kind];
+  const partial=rerollUnlockedExamItems(base,index=>regenerateExamWord(base,index));
+  if(partial!==null)return partial;
   const pool=greekChoicePool(kind),candidates=pool.filter(x=>!ids.includes(x.id));
   // Esta presentación por alternativas sustituye al regenerador principal:
   // debe mantener también las cuatro cuotas docentes de análisis morfológico.
