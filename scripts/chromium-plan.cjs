@@ -63,6 +63,7 @@ const browserTimings=[
  ['test-per-question-visual-format.cjs',94],
  ['test-phase-five.cjs',7],
  ['test-phase-four-review-browser.cjs',3],
+ ['test-phase-four-locks.cjs',35],
  ['test-phase-one.cjs',1],
  ['test-phase-six.cjs',7],
  ['test-phase-three-integration.cjs',11],

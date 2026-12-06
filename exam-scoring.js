@@ -487,11 +487,11 @@
    const control=document.createElement('input');
    control.type='text';control.inputMode='decimal';control.autocomplete='off';
    control.dataset.scoringKey=item.key;
-   control.setAttribute('aria-label','Puntos de la pregunta '+(i+1)+': '+item.caption);
+   control.setAttribute('aria-label',(state().language==='va'?'Punts de la pregunta ':'Puntos de la pregunta ')+(i+1)+': '+item.caption);
    control.value=value(scores[item.key]||0);
    if((item.base==='sent'&&!greekGrouped())||(state().course!=='greek1'&&item.base==='lex')){
     control.disabled=true;
-    control.title=item.base==='sent'?'Un punto por oración. Cambia el número de oraciones para variar el total.':'El léxico tiene puntuación fija de 2p.';
+    control.title=item.base==='sent'?(state().language==='va'?'Un punt per oració. Canvia el nombre d’oracions per a variar el total.':'Un punto por oración. Cambia el número de oraciones para variar el total.'):(state().language==='va'?'El lèxic té una puntuació fixa de 2 p.':'El léxico tiene puntuación fija de 2 p.');
    }
    control.addEventListener('input',()=>{
     const n=number(control.value);
@@ -517,6 +517,7 @@
    'Edita cada valor ací o la xifra del mateix enunciat en la vista prèvia. El Word conserva la puntuació.':
    'Edita cada valor aquí o la cifra del propio enunciado en la vista previa. El Word conserva la puntuación.';
   heading.textContent=state().language==='va'?'Puntuació per pregunta':'Puntuación por pregunta';
+  header.setAttribute('aria-label',state().language==='va'?'Puntuació de les preguntes':'Puntuación de las preguntas');
   showStatus();
  }
 
@@ -537,10 +538,10 @@
    caption.textContent=state().language==='va'?'Puntuació (p.)':'Puntuación (p.)';
    const input=document.createElement('input');input.type='text';input.inputMode='decimal';
    input.autocomplete='off';input.dataset.scoringKey=item.key;
-   input.setAttribute('aria-label','Puntuación de '+item.caption);
+   input.setAttribute('aria-label',(state().language==='va'?'Puntuació de ':'Puntuación de ')+item.caption);
    input.value=value(scores[item.key]||0);
    if((target==='sent'&&!greekGrouped())||(state().course!=='greek1'&&target==='lex')){
-    input.disabled=true;input.title=target==='sent'?'1 p. por oración':'Léxico: 2p. fijos';
+    input.disabled=true;input.title=target==='sent'?(state().language==='va'?'1 p. per oració':'1 p. por oración'):(state().language==='va'?'Lèxic: 2 p. fixos':'Léxico: 2 p. fijos');
    }
    input.addEventListener('input',()=>{
     const parsed=number(input.value);
@@ -613,7 +614,7 @@
     pts.contentEditable='false';pts.tabIndex=0;pts.dataset.scoringKey=key;
     pts.setAttribute('role','button');
     pts.setAttribute('title','Modificar puntuación');
-    pts.setAttribute('aria-label','Modificar puntuación de la pregunta '+(i+1));
+    pts.setAttribute('aria-label',(state().language==='va'?'Modificar la puntuació de la pregunta ':'Modificar puntuación de la pregunta ')+(i+1));
     pts.textContent=label(scores[key]);
     if((base==='sent'&&!greekGrouped())||(state().course!=='greek1'&&base==='lex')){
      pts.tabIndex=-1;
@@ -657,7 +658,7 @@
   const key=span.dataset.scoringKey,editor=document.createElement('input');
   editor.type='text';editor.inputMode='decimal';editor.autocomplete='off';
   editor.className='exam-score-inline-editor';editor.value=value(scores[key]||0);
-  editor.setAttribute('aria-label','Puntos de esta pregunta');
+  editor.setAttribute('aria-label',state().language==='va'?'Punts d’esta pregunta':'Puntos de esta pregunta');
   span.hidden=true;span.after(editor);
   let cancelled=false;
   editor.addEventListener('keydown',event=>{

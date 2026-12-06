@@ -15,7 +15,7 @@ for(const filename of ['index.html','offline.html']){
   const calls={global:0,isolated:0,greek:0};
   const field={value:'sintagma editado',dataset:{examSyntagmEmpty:'1',examSyntagmScope:'contexto original'}};
   const sandbox={
-   examQuestionEnabled:()=>enabled,latin4NominalKinds:[],
+   examQuestionEnabled:()=>enabled,latin4NominalKinds:[],rerollUnlockedExamItems:()=>null,
    currentCourse:()=>course,$:id=>id==='model'?{value:model}:field,
    examCacheSignature:k=>k,examSelectionCache:cache,latinThirdDeclensionAvailable:()=>third,
    greekExamState:greekState,greekRegenerate:()=>{calls.greek++;return success},
