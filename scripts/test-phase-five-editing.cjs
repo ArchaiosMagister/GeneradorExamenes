@@ -52,7 +52,13 @@ async function checkTyping(page,kind,word,other){
  }
  assert(await target.evaluate(node=>node===window.phaseFiveTarget&&$('paper').querySelector('.exam-sheet')===window.phaseFiveSheet),
   kind+': escribir no debe sustituir nodos');
- await input.fill(other);
+ await input.fill('');await input.focus();
+ let reverse='';
+ for(const letter of Array.from(other)){
+  reverse+=letter;await page.keyboard.insertText(letter);
+  assert.equal(await input.inputValue(),reverse,kind+': campo tras pulsación inversa '+reverse);
+  assert.equal(await target.textContent(),reverse,kind+': vista tras pulsación inversa '+reverse);
+ }
  assert.equal(await target.textContent(),other,kind+': edición inversa tras pulsaciones');
  assert.deepEqual(await target.evaluate(node=>[...$('paper').querySelectorAll('[data-exam-editor-key]')]
   .filter(el=>el!==node).map(el=>[el.dataset.examEditorKey,el.textContent])),before,kind+': otro estímulo alterado');
@@ -73,6 +79,53 @@ async function checkTyping(page,kind,word,other){
  assert.equal(await target.textContent(),other);
  await input.fill(word);
  assert.equal(await target.textContent(),word,kind+': edición tras recuperación');
+}
+async function checkRepeatedGloss(page){
+ await configure(page,'latin1','mixto','UD7');
+ const identities=await page.evaluate(()=>{
+  examQuestionChoiceState['latin1/mixto/sent']=true;
+  $('autoGloss').checked=true;$('glossHideRequired').checked=false;
+  sentenceSelection().mode='manual';
+  $('count-sent').value='2';
+  $('newSentences').value='lupum videt.\nlupum timet.';
+  $('newSentences').dispatchEvent(new Event('input',{bubbles:true}));
+  generate();
+  $('lang').value='va';$('lang').dispatchEvent(new Event('change',{bubbles:true}));
+  refreshSentenceGlossary();
+  const ids=[...examGlossCandidates].filter(([,row])=>row.form==='lupum').map(([identity])=>identity);
+  if(ids.length!==2)throw Error('Faltan dos apariciones de lupum: '+ids.length);
+  for(const id of ids)delete examGlossDecisions[id];
+  examGlossDecisions[ids[1]]={source:'collatinus',automatic:true,entry:'lupus, –i',meaning:'lobo',meaning_va:'llop'};
+  refreshSentenceGlossary();
+  return ids;
+ });
+ await page.setViewportSize({width:390,height:844});
+ await page.locator('#examPreviewTab').click();
+ const glossary=page.locator('#examSentenceGlossary');
+ const dialog=page.locator('#examExternalGlossDialog');
+ const item=glossary.locator('.gloss-item[data-exam-gloss-edit]').filter({hasText:'llop'});
+ assert.equal(await item.count(),1,'El lema debe aparecer una sola vez');
+ assert.equal(await item.getAttribute('data-exam-gloss-edit'),identities[1]);
+ await item.tap();
+ await dialog.locator('#externalGlossMeaning').fill('llop ferotge');
+ await dialog.getByRole('button',{name:'Guarda els canvis',exact:true}).click();
+ await dialog.waitFor({state:'detached'});
+ // Completar posteriormente la primera aparición con una decisión automática.
+ // Su lema, enunciado y castellano son iguales: no puede eliminar la
+ // traducción valenciana corregida en la segunda aparición.
+ await page.evaluate(ids=>{
+  examGlossDecisions[ids[0]]={source:'collatinus',automatic:true,entry:'lupus, –i',meaning:'lobo',meaning_va:'llop'};
+  refreshSentenceGlossary();
+ },identities);
+ assert.equal(await glossary.locator('.gloss-item').filter({hasText:/^lupus/}).count(),1,'Lema duplicado');
+ assert.equal(await glossary.locator('.gloss-item').filter({hasText:'llop ferotge'}).count(),1,
+  'Una aparición automática ocultó la corrección docente valenciana');
+ const snapshot=await page.evaluate(()=>window.ExaminaUnifiedCurrentExam());
+ assert.equal(snapshot.externalGloss[identities[1]].meaning_va,'llop ferotge');
+ await page.evaluate(d=>{examGlossDecisions={};window.ExaminaUnifiedRestoreDraft(d);refreshSentenceGlossary()},snapshot);
+ assert.equal(await glossary.locator('.gloss-item').filter({hasText:'llop ferotge'}).count(),1,
+  'Restaurar el borrador perdió una edición de lema repetido');
+ await page.setViewportSize({width:1180,height:900});
 }
 async function checkGloss(page,course,model,unit,form,citation,meaning,changed,translationVa){
  await configure(page,course,model,unit);
@@ -167,6 +220,7 @@ async function checkGloss(page,course,model,unit,form,citation,meaning,changed,t
     await checkTyping(page,'forms','λόγου','λύει');
     await checkGloss(page,'latin1','mixto','UD7','lupum','lupus, –i','lobo','lobo feroz','llop ferotge');
     await checkGloss(page,'greek1','complete','UD8','κροκόδειλον','κροκόδειλος, -ου (ὁ)','cocodrilo','cocodrilo grande','cocodril gran');
+    await checkRepeatedGloss(page);
     assert.deepEqual(errors,[],file+': errores JS');
     console.log(engine+' '+file+': pulsaciones sucesivas, edición inversa, recuperación, glosario táctil sin red y exportaciones OK');
    }finally{await context.close()}
