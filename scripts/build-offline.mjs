@@ -26,8 +26,8 @@ export async function renderOffline(root=projectRoot){
  const noHead=metadata.reduce((html,tag)=>html.replace(tag,''),sourceHtml);
  const noPanel=noHead.slice(0,noHead.indexOf(begin))+noHead.slice(noHead.indexOf(end)+end.length);
  let html=noPanel.replace('<script src="pwa.js" defer></script>','');
- for(const file of ['sentence-bank.js','sentence-bank-ui.js','suite.js']){
-  const loading=file==='sentence-bank.js'?'':' defer';
+ for(const file of ['sentence-bank.js','latin-gloss-quantities.js','data/lemmas/latin-gloss-quantity-data.js','sentence-bank-ui.js','suite.js']){
+  const loading=['sentence-bank-ui.js','suite.js'].includes(file)?' defer':'';
   const tag='<script src="'+file+'"'+loading+'></script>';
   if(!html.includes(tag))throw new Error('Falta el módulo: '+file);
   const code=await readFile(resolve(root,file),'utf8');

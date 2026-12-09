@@ -8,6 +8,7 @@ const CORE_FILES=[
  './culture-lat4.js','./lexicon-valenciano.js','./required-latin-units.js','./vocabulary-quality.js','./vocabulary-generator.js','./greek-choice-number.js','./greek-choice-retroversion.js','./greek-choice-etymology.js','./greek-choice-groups.js','./exam-scoring.js','./unified-backup.js','./exam-selection-summary.js','./pwa.js',
  './vendor/html2pdf.bundle.min.js','./pdf-export.js','./export-workspace.js','./manifest.webmanifest',
  './suite.css','./fonts.css','./sentence-bank.js','./sentence-bank-ui.js','./suite.js',
+ './latin-gloss-quantities.js','./data/lemmas/latin-gloss-quantity-data.js',
  ...['latin','latin-ext'].flatMap(subset=>[400,700].flatMap(weight=>['normal','italic'].map(style=>
   './fonts/gentium-book-plus-'+subset+'-'+weight+'-'+style+'.woff2'))),
  ...['greek','greek-ext'].flatMap(subset=>[400,700].map(weight=>

@@ -1,7 +1,21 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const root=path.resolve(__dirname,'..'),ctx={window:{},document:{readyState:'loading',addEventListener(){}}};
-for(const file of ['offline-lemmas.js','vocabulary-generator.js'])vm.runInNewContext(fs.readFileSync(path.join(root,file),'utf8'),ctx);
+for(const file of ['offline-lemmas.js','vocabulary-generator.js','latin-gloss-quantities.js','data/lemmas/latin-gloss-quantity-data.js'])
+ vm.runInNewContext(fs.readFileSync(path.join(root,file),'utf8'),ctx);
 const api=ctx.window.ExaminaVocabulary,data=JSON.parse(fs.readFileSync(path.join(root,'data/lemmas/teacher-forms.json')));
+const quantities=ctx.window.ExaminaLatinGlossQuantity;
+const quantity=(entry,mode,category='nouns')=>quantities.format(entry,{
+ mode,category,evidence:ctx.window.ExaminaLatinGlossQuantityData,
+ ligate:text=>text.replace(/ae/gu,'æ').replace(/oe/gu,'œ')
+});
+assert.equal(quantity('poeta, –æ (m.)','todas'),'pŏēta, –æ (m.)');
+assert.equal(quantity('pŏēta, –æ (m.)','ninguna'),'poeta, –æ (m.)');
+assert.equal(quantity('prœlium, –i','todas'),'prœlĭŭm, –ī');
+assert.equal(quantity('pūella, –æ','todas'),'pūella, –æ','Una marca docente en desacuerdo debe conservarse');
+assert.equal(quantity('aqua, –æ','modelo'),'ăqua, –æ','La u de qu no forma una sílaba');
+assert.equal(quantity('cōllēctŭm','modelo','verbs'),'collectum','No se marcan vocales de sílabas trabadas');
+assert.equal(quantity('xima, –i (m.)','todas'),'xima, –i (m.)','Sin evidencia no se añaden cantidades');
+assert.equal(quantity('cū̆stōs','largas'),'custōs','Una cantidad variable no se ofrece como larga segura');
  // Filtro del glosario: todas las preposiciones de la UD4 deben quedar
  // clasificadas en su categoría propia; εἷς no debe confundirse con εἰς.
  for(const lemma of ['ἀμφί','ἀνά','ἀντί','ἀπό','διά','εἰς','ἐκ','ἐξ',

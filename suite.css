@@ -215,6 +215,7 @@
   margin:0;padding:4px 9px;white-space:normal;
  }
  #examPreviewActions :is(#draftStatus,#examinaPdfStatus,#exportValidationStatus) {margin:0;line-height:1.2}
+ :root[data-course="greek1"] #glossQuantityField {display:none}
  #examRefinementReview {display:inline-flex;align-items:center;justify-content:center;gap:5px}
  .exam-gloss-warning-icon {
   display:inline-grid;place-items:center;flex:none;width:1em;height:1em;padding-top:.12em;

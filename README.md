@@ -47,6 +47,8 @@ Abre **Lecturas** desde la barra del generador. En **Pendientes**, puedes elegir
 
 **Completar con Collatinus / Eulexis** aplica las lecturas que puede identificar, incluidas palabras ajenas al banco. En **Elegidas**, puedes seleccionar directamente otra interpretación del banco o dejarla pendiente. Para las glosas aceptadas de un lector, **Editar** abre su enunciado y traducción, y **Cambiar** devuelve la lectura a pendientes. Las oraciones conservan su texto.
 
+En **Preguntas → Oraciones → Glosario del examen**, el selector **Cantidades vocálicas** aplica al latín los modos de Examinator y Cuadernos. Puedes mostrar las cantidades de sílaba abierta, todas las documentadas, solo las largas o ninguna. **Según el banco** conserva la grafía anterior. La elección se guarda con el borrador y se aplica en Word y PDF, también sin conexión.
+
 La consulta reutiliza los análisis durante la sesión. Los lectores se ejecutan en el navegador. Collatinus descarga el léxico y sus tablas de etiquetas al solicitarlos por primera vez. En griego se usa el índice personal de Eulexis si está instalado. En su ausencia, se cargan los fragmentos léxicos pertinentes del lector. El texto completo de las oraciones permanece en el navegador.
 
 **Cultura de Latín 4.º de ESO:** 73 preguntas docentes en ocho unidades, con enunciados en castellano y valenciano. El sorteo respeta las unidades elegidas y el modelo completo adapta la puntuación cuando no corresponde incluir Cultura. El apartado de oraciones empieza con huecos numerados. Escribe una oración por línea en el campo de texto o edita su hueco en la vista previa. Los pronombres de Latín I usan una selección de formas explícitas, limitada al temario de cada unidad. Los bancos Morpheus y AGLDT todavía no están integrados.

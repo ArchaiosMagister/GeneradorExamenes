@@ -56,7 +56,7 @@ async function verify(browser,file,label){
  const errors=[];
  page.on('pageerror',err=>errors.push(err.message));
  await page.goto(pathToFileURL(file).href);
- await page.waitForSelector('#examRefinementReview',{state:'attached',timeout:30000});
+ await page.waitForSelector('#examPreviewActions > #examRefinementReview',{state:'attached',timeout:30000});
  const nav=page.locator('#examPanelShortcuts [data-target="examQuestionSettings"]');
  if(await nav.count())await nav.click();
  const menu=page.locator('#examQuestionMenus details[data-question="decl"]');
