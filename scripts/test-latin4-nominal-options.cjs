@@ -152,7 +152,11 @@ async function check(browser,file){
    const read=async id=>{
     const previous=downloadBlob;
     let blob;
-    try{downloadBlob=(_name,file)=>{blob=file};$(id).click()}
+    try{
+     downloadBlob=(_name,file)=>{blob=file};
+     $(id).click();
+     document.querySelector('#examGlossExportWarning[open] [data-confirm-export]')?.click();
+    }
     finally{downloadBlob=previous}
     return blob.text();
    };

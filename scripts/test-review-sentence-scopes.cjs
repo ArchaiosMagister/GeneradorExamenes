@@ -17,6 +17,41 @@ const server=http.createServer(async(req,res)=>{
  }catch{res.writeHead(404).end()}
 });
 
+async function verifyReviewCitations(page){
+ for(const [course,unit,lang,ids] of [
+  ['latin1',4,'es',['review-latin1-4.32','review-latin1-4.34']],
+  ['latin4',7,'va',['review-latin4-7.31','review-latin4-7.28']]
+ ]){
+  const result=await page.evaluate(({course,unit,lang,ids})=>{
+   for(const [id,value] of [['course',course],['model','tablas'],['sheetType','review'],['lang',lang]]){
+    const field=$(id);field.value=value;field.dispatchEvent(new Event('change',{bubbles:true}));
+   }
+   document.querySelectorAll('#unitChoices .unit-choice').forEach(field=>field.checked=units[Number(field.value)]==='UD'+unit);
+   $('autoGloss').checked=true;$('glossHideRequired').checked=false;
+   $('glossGrouped').checked=true;$('glossScope').value='all';
+   generate();
+   $('newSentences').value=ids.map(id=>approvedReviewSentenceBank.find(row=>row.id===id).text).join('\n');
+   $('newSentences').dispatchEvent(new InputEvent('input',{bubbles:true}));
+   const gloss=$('examSentenceGlossary');
+   return {rows:[...gloss.querySelectorAll('.gloss-item[data-gloss-category]')].map(row=>({
+    category:row.dataset.glossCategory,citation:row.querySelector('i')?.textContent.trim(),text:row.textContent
+   })),headings:[...gloss.querySelectorAll('.gloss-category-heading')].map(row=>row.textContent),word:wordBlock(gloss)};
+  },{course,unit,lang,ids});
+  const pons=result.rows.find(row=>/^pons\b/u.test(row.citation||''));
+  const colligo=result.rows.find(row=>/^colligo\b/u.test(row.citation||''));
+  assert.equal(pons?.category,'nouns',course+': pontem debe figurar como sustantivo');
+  assert.equal(pons.citation,'pons, pontis');
+  assert.match(pons.text,lang==='va'?/\(m\.\).*‘pont’/u:/\(m\.\).*‘puente’/u);
+  assert.equal(colligo?.category,'verbs',course+': collegerat debe figurar como verbo');
+  assert.equal(colligo.citation,'colligo, collegi, collectum');
+  assert.match(colligo.text,lang==='va'?/\(3ª\).*‘arreplegar’.*‘reunir’/u:/\(3ª\).*‘recoger’.*‘reunir’/u);
+  assert(result.headings.includes(lang==='va'?'Substantius':'Sustantivos'));
+  assert(result.headings.includes(lang==='va'?'Verbs':'Verbos'));
+  assert.match(result.word,/pons, pontis/u);
+  assert.match(result.word,/colligo, collegi, collectum/u);
+ }
+}
+
 async function verify(page,url){
  const errors=[];
  page.on('pageerror',error=>errors.push(error.message));
@@ -184,6 +219,7 @@ async function verify(page,url){
  assert.match(restored.compoundGloss,/interés[^\p{L}]+afany/u);
  assert.doesNotMatch(restored.compoundGloss,/prep\. \+ ac\./u);
  assert.match(restored.compoundGloss,/contrari[^\p{L}]+advers/u);
+ await verifyReviewCitations(page);
  assert.deepEqual(errors,[]);
  console.log('Ámbitos, borradores antiguos, recarga, sustitución y glosas ES/VA correctos en '+url);
 }
