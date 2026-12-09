@@ -2,6 +2,8 @@
 // La gramática de las oraciones sigue UD1–10 sin desdoblar los bloques léxicos.
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),http=require('node:http'),path=require('node:path');
+const os=require('node:os');
+const {pathToFileURL}=require('node:url');
 const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
 const root=path.resolve(__dirname,'..');
 const server=http.createServer((request,response)=>{
@@ -79,6 +81,63 @@ function assertGenerated(state,ceiling,label){
  assert(state.records.some(row=>row.unit===ceiling),label+': no se representa la unidad seleccionada');
 }
 
+async function checkUnitFour(page,{missing=false}={}){
+ await page.waitForFunction(()=>sentenceBanksLoaded&&window.ExaminaTeacherLexBankReady!==undefined);
+ await page.locator('#course').selectOption('latin1');
+ await page.locator('#model').selectOption('tablas');
+ const unit=await page.evaluate(()=>units.indexOf('UD4'));
+ assert(unit>=0);
+ await page.locator('#unitChoices input[value="'+unit+'"]').check();
+ assert.deepEqual(await page.evaluate(()=>selectedUnits(false)),['UD4']);
+ assert.deepEqual((await sentenceState(page)).resolved,[4]);
+ const notice=page.locator('#examDataNotice');
+ await page.locator('#examPanelShortcuts button[data-target="examQuestionSettings"]').click();
+ if(missing){
+  assert.match(await notice.textContent(),/No se han podido cargar todos los bancos de léxico/);
+  assert(await notice.isVisible());
+  assert(await page.locator('#sentenceReroll').isDisabled());
+  assert.equal(await page.locator('#approvedSentenceControls [data-available]').textContent(),
+   'No se ha podido cargar el banco de oraciones.');
+  return;
+ }
+ assert(!(await notice.isVisible()));
+ assert.equal(await page.locator('#approvedSentenceControls [data-available]').textContent(),'300 oraciones disponibles');
+ const words=await page.locator('#paper [data-lex-slot]').allTextContents();
+ assert(words.length>0&&words.every(word=>word.trim()),'UD4: la pregunta de léxico debe contener términos');
+ await page.locator('#sentenceReroll').click();
+ assertGenerated(await sentenceState(page),4,'Latín I/UD4');
+ assert.deepEqual(await page.locator('#paper [data-lex-slot]').allTextContents(),words);
+}
+
+async function checkDistributions(browser,base){
+ const newPage=()=>browser.newPage({viewport:{width:1440,height:1000},serviceWorkers:'block'});
+ const pages=[];
+ const directory=fs.mkdtempSync(path.join(os.tmpdir(),'examina-ud4-'));
+ try{
+  const web=await newPage();pages.push(web);
+  await web.goto(base+'/index.html');
+  await checkUnitFour(web);
+
+  const incomplete=await newPage();pages.push(incomplete);
+  await incomplete.route(url=>['/data/latin1-sentences.json','/data/latinismos-docente.json'].includes(url.pathname),
+   route=>route.fulfill({status:404}));
+  await incomplete.goto(base+'/index.html');
+  await checkUnitFour(incomplete,{missing:true});
+  for(const name of ['index.html','offline.html'])fs.copyFileSync(path.join(root,name),path.join(directory,name));
+  const local=await newPage();pages.push(local);
+  await local.goto(pathToFileURL(path.join(directory,'index.html')).href);
+  const standalone=local.locator('#examDataNotice a');
+  assert(await standalone.isVisible(),'index.html desde el disco debe indicar qué archivo abrir');
+  await standalone.click();
+  await local.waitForURL(pathToFileURL(path.join(directory,'offline.html')).href);
+  await checkUnitFour(local);
+  console.log('UD4: oraciones y léxico en la web y el HTML autónomo, aviso con archivos ausentes.');
+ }finally{
+  await Promise.all(pages.map(page=>page.close()));
+  fs.rmSync(directory,{recursive:true,force:true});
+ }
+}
+
 async function check(browser,file,language){
  const label=file+'/'+language;
  const context=await browser.newContext({viewport:{width:1440,height:1000}});
@@ -133,6 +192,7 @@ async function check(browser,file,language){
  let browser;
  try{
   browser=await chromium.launch({headless:true});
+  await checkDistributions(browser,'http://127.0.0.1:'+server.address().port);
   for(const file of ['index.html','offline.html'])for(const language of ['es','va'])
    await check(browser,file,language);
  }finally{

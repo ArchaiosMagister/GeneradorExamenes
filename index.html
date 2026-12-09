@@ -649,6 +649,8 @@ html[data-appearance="oled"] #examScoring .exam-subscore-row input{background:va
  color:var(--appearance-text);border-color:var(--appearance-border)}
 @media print{#paper [data-exam-subscore],#paper .exam-subscore-inline{display:none!important}}
 </style><style id="examina-2026-navigation">
+ #examDataNotice{margin:8px 12px;padding:8px 12px;border:1px solid var(--line,#d5dfed);color:var(--ink,#17243b);font-size:.95rem}
+ #examDataNotice a{color:inherit;text-decoration:underline}
 /* Jerarquía: título, tres acciones principales, asignatura y modelo. */
 .vocab-tabbar{justify-content:center;align-items:center;gap:12px;padding:18px 20px}
 .vocab-tabbar>button{flex:1 1 210px;max-width:315px;min-height:58px;padding:12px 18px;font-size:15px;font-weight:750;text-wrap:balance}
@@ -719,6 +721,21 @@ body:has(.vocab-manager.active) .exam-coursebar{display:none}
  if(meta)meta.content=select.value==='oled'?'#000000':select.value==='dark'?'#171d28':'#16355d';
 })();
 </script><div class="quick-actions no-print" aria-label="Acciones rápidas"><span class="quick-label">Examen</span><button type="button" id="quickGenerate">Generar</button><button type="button" id="quickWord" class="secondary">Descargar Word</button><span class="quick-tip">La vista previa se puede editar antes de exportar.</span></div>
+<p id="examDataNotice" class="no-print" role="status" hidden><span></span> <a href="./offline.html">offline.html</a></p>
+<script>
+function updateExamDataNotice(){
+ const notice=document.getElementById('examDataNotice');
+ const va=document.getElementById('lang')?.value==='va';
+ const localWebFile=location.protocol==='file:'&&!document.getElementById('examina-offline-assets');
+ const missingLexicon=window.ExaminaTeacherLexBankReady===false&&document.getElementById('course')?.value!=='greek1';
+ notice.hidden=!localWebFile&&!missingLexicon;
+ if(notice.hidden)return;
+ notice.querySelector('span').textContent=localWebFile?
+  (va?'Per a obrir el generador des del disc amb els bancs d’oracions i de lèxic, utilitza':'Para abrir el generador desde el disco con los bancos de oraciones y léxico, usa'):
+  (va?'No s’han pogut carregar tots els bancs de lèxic. Recarrega la pàgina o obri':'No se han podido cargar todos los bancos de léxico. Recarga la página o abre');
+}
+updateExamDataNotice();
+</script>
 <section class="vocab-manager" id="vocabularyGenerator" aria-label="Generador de vocabulario independiente">
 <h2>Vocabulario de tus unidades</h2><p>Pega textos completos. Se usan únicamente los recursos locales disponibles; las formas desconocidas, ambiguas y candidatas requieren revisión. No se inventan traducciones. Las repeticiones se eliminan dentro de cada unidad.</p>
 <div class="vg-workspace"><div class="vg-editor"><div class="vm-grid vg-project-fields"><label>Banco docente<select id="vgCourse"><option value="lat1">Latín I</option><option value="lat4">Latín 4.º ESO</option><option value="gr1">Griego I</option></select></label><label>Número de unidades (1–100)<input id="vgCount" type="number" min="1" max="100"></label><label for="vgLang">Idioma del vocabulario <select id="vgLang"><option value="es">Castellano</option><option value="va">Valencià</option></select></label></div><div class="vg-unit-picker"><strong>Unidad</strong><p class="vm-help">Azul: seleccionada · Punto verde: contiene texto · Gris: sin texto</p><div id="vgUnitButtons" class="vg-unit-buttons" role="group" aria-label="Elegir unidad de vocabulario"></div><select id="vgUnit" hidden aria-label="Unidad (selección interna)"></select></div>
@@ -1732,6 +1749,12 @@ const sentenceBank=window.ExaminaSentenceBank.create({
  getItem:key=>localStorage.getItem(key),setItem:(key,value)=>localStorage.setItem(key,value)
 },()=>[...approvedSentenceBank,...approvedReviewSentenceBank]);
 let sentenceBanksLoaded=false;
+function sentenceBankIssue(course=currentCourse(),scope=sentenceDocumentType()){
+ const text=sentenceControlText();
+ if(!sentenceBanksLoaded)return text.loading;
+ const source=scope==='review'?approvedReviewSentenceBank:approvedSentenceBank;
+ return source.some(row=>row.course===course)?'':text.unavailable;
+}
 function activeSentenceBank(){
  try{return sentenceBank.rows().filter(row=>row.scope===sentenceDocumentType()&&!row.archived)}
  catch{return []}
@@ -1961,6 +1984,8 @@ function sentenceControlText(){
   lock:va?'Bloquejar':'Bloquear',unlock:va?'Desbloquejar':'Desbloquear',another:va?'Una altra':'Otra',
   sentence:va?'Oració':'Oración',choose:va?'Tria del banc':'Elegir del banco',save:va?'Guarda al banc':'Guardar en el banco',
   eligible:va?'oracions disponibles':'oraciones disponibles',
+  loading:va?'Carregant el banc d’oracions…':'Cargando el banco de oraciones…',
+  unavailable:va?'No s’ha pogut carregar el banc d’oracions.':'No se ha podido cargar el banco de oraciones.',
   allLocked:va?'Totes les oracions estan bloquejades.':'Todas las oraciones están bloqueadas.',
   chooseUnits:va?'Selecciona una unitat gramatical en la configuració general.':'Selecciona una unidad gramatical en la configuración general.',
   shortage:va?'No hi ha alternativa compatible per a ':'No hay alternativa compatible para '
@@ -1985,7 +2010,10 @@ function updateApprovedSentenceControls(){
  const reroll=$('sentenceReroll');
  reroll.title=text.reroll;reroll.setAttribute('aria-label',text.reroll);
  const available=currentSentenceCandidates().length;
- panel.querySelector('[data-available]').textContent=available+' '+text.eligible;
+ const issue=sentenceBankIssue();
+ const availableText=available+' '+text.eligible;
+ panel.querySelector('[data-available]').textContent=issue?(available?availableText+' · '+issue:issue):availableText;
+ reroll.disabled=Boolean(issue&&!available);
  list.dataset.sentenceMode=state.mode;
  list.dataset.sentenceDifficulty=state.difficulty;
  delete list.dataset.sentenceUnits;
@@ -2062,6 +2090,7 @@ function replaceApprovedSentences(indices){
  const slots=[...$('paper').querySelectorAll('[data-sentence-slot]')];
  const state=sentenceSelection(),status=$('approvedSentenceStatus'),text=sentenceControlText();
  if(!slots.length)return;
+ if(sentenceBankIssue()&&!currentSentenceCandidates().length)return;
  if(!sentenceExamUnits().length){status.textContent=text.chooseUnits;return}
  const targets=(indices||slots.map((_,index)=>index)).filter(index=>slots[index]&&!state.locked.has(index));
  if(!targets.length){status.textContent=text.allLocked;return}
@@ -2435,6 +2464,12 @@ function validExternalGloss(choice){
 function validGlossReading(choice){
  return choice&&typeof choice.lemma==='string'&&choice.lemma.length<=160&&choice.lemma&&
   typeof choice.entry==='string'&&choice.entry.length<=240&&examKey(choice.entry);
+}
+function storedGlossReading(choice){
+ const reading={lemma:choice.lemma,entry:choice.entry};
+ for(const field of ['meaning','meaning_va'])
+  if(typeof choice[field]==='string'&&choice[field].length<=500)reading[field]=choice[field];
+ return reading;
 }
 function saveExamGlossDecisions(){
  try{localStorage.setItem(examGlossDecisionsKey,JSON.stringify(examGlossDecisions))}catch{}
@@ -6118,7 +6153,7 @@ function snapshotExam(){
   .map(identity=>[identity,examGlossDecisions[identity]])),
  glossReadings:Object.fromEntries([...examGlossCandidates.keys()].flatMap(identity=>{
   const choice=examGlossDecisions[identity];
-  return validGlossReading(choice)&&!validExternalGloss(choice)?[[identity,{lemma:choice.lemma,entry:choice.entry}]]:[];
+  return validGlossReading(choice)&&!validExternalGloss(choice)?[[identity,storedGlossReading(choice)]]:[];
  })),
  passiveReadings:Object.fromEntries([...examPassiveChoicesShown.keys()].filter(identity=>examPassiveChoices[identity])
   .map(identity=>[identity,examPassiveChoices[identity]])),
@@ -6279,7 +6314,7 @@ function restoreDraftCore(d,{template=false,exact=false}={}){
   if(d.glossReadings&&typeof d.glossReadings==='object')
    for(const [identity,choice] of Object.entries(d.glossReadings))
     if(identity.startsWith(prefix)&&identity.length<=2200&&validGlossReading(choice))
-     examGlossDecisions[identity]={lemma:choice.lemma,entry:choice.entry};
+     examGlossDecisions[identity]=storedGlossReading(choice);
   if(d.externalGloss&&typeof d.externalGloss==='object'){
    for(const [identity,choice] of Object.entries(d.externalGloss)){
     const legacyPrefix=d.course+'|';
@@ -8011,12 +8046,14 @@ refreshCourse=function(){
  }
  legacyRefreshCourse();
  syncExamModelControls();
+ updateExamDataNotice();
 };
 $('model').onchange=()=>{if(currentCourse()==='greek1')greekApplyMode();else latinApplyMode()};
 $('course').onchange=()=>{document.querySelectorAll('.unit-choice').forEach(e=>e.checked=false);refreshCourse()};
 const legacyTranslateUI=translateUI;
 translateUI=function(){
  legacyTranslateUI();
+ updateExamDataNotice();
  const modes=currentCourse()==='greek1'?greekModes:latinModes;
  for(const option of $('model').options)if(modes[option.value])option.textContent=modes[option.value][$('lang').value];
  const va=$('lang').value==='va';
@@ -8136,6 +8173,7 @@ async function loadTeacherLatinLexBanks(){
   loaded++;
  }
  window.ExaminaTeacherLexBankReady=loaded===sources.length;
+ updateExamDataNotice();
  window.ExaminaTeacherLexBankCount={
   latinisms:latinLexBanks.latin1.latinisms.length,
   prefixes:latinLexBanks.latin1.prefixes.length,

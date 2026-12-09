@@ -6,7 +6,7 @@ Generador de exámenes para **Latín de 4.º de ESO, Latín I y Griego I**, con 
 
 La aplicación está disponible en [GitHub Pages](https://archaiosmagister.github.io/GeneradorExamenes/).
 La publicación requiere una ejecución satisfactoria de la CI obligatoria para el commit autorizado de `main`.
-El archivo `offline.html` ofrece una distribución de un solo fichero.
+Para probar esta rama desde el disco, descarga [`offline.html`](./offline.html) con **Download raw file** y ábrelo en el navegador. El archivo incluye los bancos de oraciones y léxico. `index.html` requiere el sitio completo servido por HTTP.
 
 ## Webapp instalable y uso sin conexión (PWA)
 

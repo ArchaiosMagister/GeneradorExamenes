@@ -142,7 +142,8 @@
  }
  function render(){
   if(!workspace)return;
-  if(!sentenceBanksLoaded){summary.textContent=tr('Cargando el banco…','Carregant el banc…');return}
+  const issue=sentenceBankIssue(current.course,current.scope);
+  if(!sentenceBanksLoaded){summary.textContent=issue;return}
   options(course,el('lang').value==='va'?namesVa:names,current.course);
   options(scope,scopes(),current.scope);
   options(unit,unitOptions(current.course,true),current.unit);
@@ -157,7 +158,8 @@
   }catch(error){status.textContent=errorText(error);return}
   const pages=Math.max(1,Math.ceil(rows.length/pageSize));
   current.page=Math.min(current.page,pages-1);
-  summary.textContent=rows.length+' '+tr(rows.length===1?'oración':'oraciones',rows.length===1?'oració':'oracions');
+  const count=rows.length+' '+tr(rows.length===1?'oración':'oraciones',rows.length===1?'oració':'oracions');
+  summary.textContent=issue?(rows.length?count+' · '+issue:issue):count;
   const start=current.page*pageSize;
   list.replaceChildren(...rows.slice(start,start+pageSize).map(renderRow));
   const previous=button(tr('Anterior','Anterior'),()=>{current.page--;render()});

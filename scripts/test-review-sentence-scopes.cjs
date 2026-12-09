@@ -85,8 +85,9 @@ async function verify(page,url){
    course:'latin1',units:[3],difficulty:'B',indices:[0],lines:[''],scope
   }));
   approvedReviewSentenceBank=[];
+  updateApprovedSentenceControls();
   replaceApprovedSentences([1]);
-  const warning=$('approvedSentenceStatus').textContent;
+  const warning=select('[data-available]').textContent;
   const exhausted=lines();
   ExaminaUnifiedRestoreDraft(saved);
   return {before,reviewInitiallyEmpty,sample,latinTags,members,back,substitution,otherPreserved,
@@ -109,7 +110,7 @@ async function verify(page,url){
  assert.equal(result.examCount,'5');
  for(const key of ['recovered','afterLegacy','exhausted'])assert.deepEqual(result[key],result.substitution);
  assert.deepEqual(result.legacyRecovered,result.before);
- assert.match(result.warning,/No hay alternativa compatible/);
+ assert.match(result.warning,/No se ha podido cargar el banco de oraciones/);
  assert(result.failure.every(value=>value.lines[0]===''&&value.shortage[0]===0));
 
  await page.reload();
