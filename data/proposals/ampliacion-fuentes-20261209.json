@@ -6,7 +6,8 @@
     "Los registros no se cargan en el generador ni se marcan aprobados. Faltan ampliar cobertura de unidades escasas, cotejo léxico por unidad, revisar formas y acentos y comprobar variantes semánticas. El cotejo automático no certifica por sí solo la filología.",
     "Se ha conservado la distribución vigente de 8, 10 y 14 unidades. B/M/A es relativa a la unidad. Las referencias PDF indican página física, no la numeración impresa.",
     "El cotejo independiente tras guardar confirmó los 141 registros, sin coincidencias exactas normalizadas y con los mismos blobs de bancos. Los dos registros descartados por proximidad conservan ahora el texto de la candidata y el texto confrontado.",
-    "Segunda tanda centrada en Griego I, a partir de lectura visual de Hélade y de la transcripción del texto codificado de inma.pdf. Se repitió el filtro de cuadernos antes de cotejar bancos y nuevas candidatas. Se añadió una cópula explícita en un ejemplo elíptico, debidamente identificada; no se construyeron frases nuevas."
+    "Segunda tanda centrada en Griego I, a partir de lectura visual de Hélade y de la transcripción del texto codificado de inma.pdf. Se repitió el filtro de cuadernos antes de cotejar bancos y nuevas candidatas. Se añadió una cópula explícita en un ejemplo elíptico, debidamente identificada; no se construyeron frases nuevas.",
+    "El profesor ratifica las tres correcciones filológicas. Se añaden al borrador, sin activar, con la clasificación y la decisión conservadas. No se han reabierto los ZIP por indisponibilidad del entorno de archivos. Se ha solicitado una reserva docente en tres DOCX por curso y unidad, con todas las oraciones aprovechables de las fuentes no seleccionadas, sin solapamientos con las nuevas adiciones; se elaborará al cerrar la extracción y el cotejo. No se declara cerrado el corpus."
   ],
   "bankAudit": {
     "files": [
@@ -91,6 +92,12 @@
       "invalidRecords": 0,
       "bankBlobsMatch": true,
       "note": "Comprobación antes de guardar segunda tanda; la primera fue reabierta y verificada."
+    },
+    "ratifiedCorrections": {
+      "count": 3,
+      "comparedGreekRecordsIncludingDraftAndCandidates": 1320,
+      "normalizedExactAndNearCollisions": 0,
+      "sourceAndWorkbookRecheckPending": true
     }
   },
   "summary": {
@@ -189,8 +196,8 @@
       }
     },
     "greek1": {
-      "exam": 28,
-      "review": 32,
+      "exam": 29,
+      "review": 34,
       "units": {
         "1": {
           "exam": 0,
@@ -201,8 +208,8 @@
           "review": 3
         },
         "3": {
-          "exam": 2,
-          "review": 2
+          "exam": 3,
+          "review": 3
         },
         "4": {
           "exam": 1,
@@ -234,7 +241,7 @@
         },
         "11": {
           "exam": 5,
-          "review": 5
+          "review": 6
         },
         "12": {
           "exam": 2,
@@ -251,31 +258,12 @@
       },
       "difficulty": {
         "B": 8,
-        "M": 40,
-        "A": 12
+        "M": 42,
+        "A": 13
       }
     }
   },
-  "philologicalQuestions": [
-    {
-      "source": "CUADERNO-DE-GRIEGO-I-copia-2.pdf",
-      "pdfPage": 31,
-      "text": "Τὴν θύραν τῇ βακτηρίᾳ κρύομεν.",
-      "question": "¿Errata por κρούομεν (golpear la puerta con el bastón)? No incorporar hasta decidir."
-    },
-    {
-      "source": "Cuadernillogriego I MUY BUENO.pdf",
-      "pdfPage": 37,
-      "text": "Οἱ φιλόσοφοι οὖκ αεὶ τοὺς τῆς ἀληθείας ἀναγκαίους λόγους ηὑρίσκοντο.",
-      "question": "¿Corregir οὖκ y αεὶ a οὐκ y ἀεὶ, y sustituir la voz media ηὑρίσκοντο por activa ηὕρισκον si el sentido es hallar? No incorporar."
-    },
-    {
-      "source": "CUADERNO-DE-GRIEGO-I-copia-2.pdf",
-      "pdfPage": 31,
-      "text": "Ἡ δημοκρατία καὶ ἡ μοναρχία πολιτείαι εἰσίν.",
-      "question": "Acentuación de πολιτεῖαι (nominativo plural) frente a πολιτείαι de la fuente. Reservada para ratificación."
-    }
-  ],
+  "philologicalQuestions": [],
   "sentences": [
     {
       "id": "source-20261209-001",
@@ -3529,6 +3517,104 @@
         "originalEncodedText": "Ta\\ zw=a ta\\ cu/la fe/rei.",
         "adaptation": "Transcripción de la codificación original a griego politónico."
       }
+    },
+    {
+      "id": "source-20261209-ratified-1",
+      "course": "greek1",
+      "unit": 3,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Τὴν θύραν τῇ βακτηρίᾳ κρούομεν.",
+      "tags": [
+        "Primera declinación",
+        "Dativo instrumental",
+        "Presente activo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "CUADERNO-DE-GRIEGO-I-copia-2.pdf",
+        "pdfPage": 31,
+        "originalText": "Τὴν θύραν τῇ βακτηρίᾳ κρύομεν.",
+        "adaptation": "Corrección κρύομεν → κρούομεν, ratificada por el profesor."
+      },
+      "teacherCorrectionAccepted": true,
+      "sourceRecheck": "Pendiente de reabrir el ZIP original en esta sesión; cotejo exhaustivo con cuadernos pendiente."
+    },
+    {
+      "id": "source-20261209-ratified-2",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Οἱ φιλόσοφοι οὐκ ἀεὶ τοὺς τῆς ἀληθείας ἀναγκαίους λόγους ηὕρισκον.",
+      "tags": [
+        "Imperfecto activo",
+        "Adjetivo",
+        "Genitivo atributivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "Cuadernillogriego I MUY BUENO.pdf",
+        "pdfPage": 37,
+        "originalText": "Οἱ φιλόσοφοι οὖκ αεὶ τοὺς τῆς ἀληθείας ἀναγκαίους λόγους ηὑρίσκοντο.",
+        "adaptation": "Corrección οὖκ αεὶ → οὐκ ἀεὶ; ηὑρίσκοντο → ηὕρισκον, ratificada por el profesor."
+      },
+      "teacherCorrectionAccepted": true,
+      "sourceRecheck": "Pendiente de reabrir el ZIP original en esta sesión; cotejo exhaustivo con cuadernos pendiente."
+    },
+    {
+      "id": "source-20261209-ratified-3",
+      "course": "greek1",
+      "unit": 3,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Ἡ δημοκρατία καὶ ἡ μοναρχία πολιτεῖαι εἰσίν.",
+      "tags": [
+        "Primera declinación",
+        "Copulativa",
+        "Sujeto coordinado"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "CUADERNO-DE-GRIEGO-I-copia-2.pdf",
+        "pdfPage": 31,
+        "originalText": "Ἡ δημοκρατία καὶ ἡ μοναρχία πολιτείαι εἰσίν.",
+        "adaptation": "Corrección πολιτείαι → πολιτεῖαι, ratificada por el profesor."
+      },
+      "teacherCorrectionAccepted": true,
+      "sourceRecheck": "Pendiente de reabrir el ZIP original en esta sesión; cotejo exhaustivo con cuadernos pendiente."
+    }
+  ],
+  "teacherDecisions": [
+    {
+      "source": "CUADERNO-DE-GRIEGO-I-copia-2.pdf",
+      "pdfPage": 31,
+      "text": "Τὴν θύραν τῇ βακτηρίᾳ κρύομεν.",
+      "question": "¿Errata por κρούομεν (golpear la puerta con el bastón)? No incorporar hasta decidir.",
+      "status": "correction-accepted",
+      "correctedText": "Τὴν θύραν τῇ βακτηρίᾳ κρούομεν.",
+      "recordId": "source-20261209-ratified-1"
+    },
+    {
+      "source": "Cuadernillogriego I MUY BUENO.pdf",
+      "pdfPage": 37,
+      "text": "Οἱ φιλόσοφοι οὖκ αεὶ τοὺς τῆς ἀληθείας ἀναγκαίους λόγους ηὑρίσκοντο.",
+      "question": "¿Corregir οὖκ y αεὶ a οὐκ y ἀεὶ, y sustituir la voz media ηὑρίσκοντο por activa ηὕρισκον si el sentido es hallar? No incorporar.",
+      "status": "correction-accepted",
+      "correctedText": "Οἱ φιλόσοφοι οὐκ ἀεὶ τοὺς τῆς ἀληθείας ἀναγκαίους λόγους ηὕρισκον.",
+      "recordId": "source-20261209-ratified-2"
+    },
+    {
+      "source": "CUADERNO-DE-GRIEGO-I-copia-2.pdf",
+      "pdfPage": 31,
+      "text": "Ἡ δημοκρατία καὶ ἡ μοναρχία πολιτείαι εἰσίν.",
+      "question": "Acentuación de πολιτεῖαι (nominativo plural) frente a πολιτείαι de la fuente. Reservada para ratificación.",
+      "status": "correction-accepted",
+      "correctedText": "Ἡ δημοκρατία καὶ ἡ μοναρχία πολιτεῖαι εἰσίν.",
+      "recordId": "source-20261209-ratified-3"
     }
   ]
 }
