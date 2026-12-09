@@ -16,7 +16,8 @@
     "Cuarta tanda: nueva lectura de fuentes latinas de 2021–2022, Segura Munguía y Hélade. Se conservan 398 candidatas anteriores sin modificar. El cotejo local comprende 27 documentos docentes/repertorios y 51.239 segmentos; el remoto comprende los siete bancos de referencia y el borrador anterior. Se mantiene la exclusión prudente de frases poco autónomas o con fenómenos no confirmados.",
     "El cotejo complementario por cláusulas de la cuarta tanda retiró r4-048 por combinar dos predicaciones de Diana ya presentes. La cuarta tanda queda cerrada provisionalmente con 59 incorporaciones y 457 candidatas acumuladas.",
     "Quinta tanda: lectura directa de Anaya, Santillana y Hélade, y extracción de Método de latín I de Segura Munguía. Se conservan las 457 candidatas anteriores sin modificar. El cotejo local comprende 27 documentos docentes/repertorios y 54.497 segmentos, incluyendo división de cláusulas; el remoto comprende los siete bancos de referencia y el borrador anterior. Se han excluido tres coincidencias temáticas/semánticas y retenido dos casos adicionales.",
-    "Sexta tanda: dosier de Latín I del IES Santa Pola y Anaya, especialmente participios y genitivo absoluto. El registro individual de procedencia queda en data/proposals/procedencia-oraciones-20261209.json, con origen histórico de bancos y localizador de cada candidata, sin activar."
+    "Sexta tanda: dosier de Latín I del IES Santa Pola y Anaya, especialmente participios y genitivo absoluto. El registro individual de procedencia queda en data/proposals/procedencia-oraciones-20261209.json, con origen histórico de bancos y localizador de cada candidata, sin activar.",
+    "Séptima tanda: 48 candidatas documentales a partir de cinco PDF; 87 pasajes preseleccionados, 14 coincidencias con cuadernos, 18 retenciones editoriales locales, tres exclusiones del cotejo remoto y cuatro retenciones adicionales. Cotejo léxico preliminar de lemas seleccionados contra listas exigibles, pendiente certificación completa. No se activan los bancos."
   ],
   "bankAudit": {
     "files": [
@@ -582,17 +583,17 @@
       "excludedCorpus": "Solo cuadernos vigentes abiertos de nuevo en esta sesión; ZIP ratificado del próximo curso no reabierto en contenido por fallo del entorno de ejecución."
     },
     "latestVerification": {
-      "before": 557,
-      "after": 598,
+      "before": 598,
+      "after": 646,
       "comparedOldRecords": 2930,
       "exactDuplicateCount": 0,
-      "invalidRecords": 0,
-      "poetaFalseLigatureCount": 0,
-      "bankBlobsMatch": true,
+      "distinctIds": 646,
+      "unchangedFirst598": true,
       "noActivation": true,
+      "semanticCertification": false,
       "priorRound": {
-        "before": 457,
-        "after": 557,
+        "before": 557,
+        "after": 598,
         "comparedOldRecords": 2930,
         "exactDuplicateCount": 0,
         "invalidRecords": 0,
@@ -600,8 +601,8 @@
         "bankBlobsMatch": true,
         "noActivation": true,
         "priorRound": {
-          "before": 398,
-          "after": 457,
+          "before": 457,
+          "after": 557,
           "comparedOldRecords": 2930,
           "exactDuplicateCount": 0,
           "invalidRecords": 0,
@@ -609,8 +610,8 @@
           "bankBlobsMatch": true,
           "noActivation": true,
           "priorRound": {
-            "before": 344,
-            "after": 398,
+            "before": 398,
+            "after": 457,
             "comparedOldRecords": 2930,
             "exactDuplicateCount": 0,
             "invalidRecords": 0,
@@ -618,8 +619,8 @@
             "bankBlobsMatch": true,
             "noActivation": true,
             "priorRound": {
-              "before": 293,
-              "after": 344,
+              "before": 344,
+              "after": 398,
               "comparedOldRecords": 2930,
               "exactDuplicateCount": 0,
               "invalidRecords": 0,
@@ -627,59 +628,69 @@
               "bankBlobsMatch": true,
               "noActivation": true,
               "priorRound": {
-                "before": 299,
-                "after": 293,
+                "before": 293,
+                "after": 344,
                 "comparedOldRecords": 2930,
                 "exactDuplicateCount": 0,
                 "invalidRecords": 0,
                 "poetaFalseLigatureCount": 0,
                 "bankBlobsMatch": true,
-                "noActivation": true
+                "noActivation": true,
+                "priorRound": {
+                  "before": 299,
+                  "after": 293,
+                  "comparedOldRecords": 2930,
+                  "exactDuplicateCount": 0,
+                  "invalidRecords": 0,
+                  "poetaFalseLigatureCount": 0,
+                  "bankBlobsMatch": true,
+                  "noActivation": true
+                },
+                "checkedNewRecords": 51,
+                "semanticCertification": false,
+                "checkedRecords": 344,
+                "nearMatchesNewRecords": 0,
+                "distinctIds": 344,
+                "unchangedFirst293": true
               },
-              "checkedNewRecords": 51,
+              "checkedNewRecords": 54,
               "semanticCertification": false,
-              "checkedRecords": 344,
+              "checkedRecords": 398,
               "nearMatchesNewRecords": 0,
-              "distinctIds": 344,
-              "unchangedFirst293": true
+              "distinctIds": 398,
+              "unchangedFirst293": true,
+              "unchangedFirst344": true
             },
-            "checkedNewRecords": 54,
+            "checkedNewRecords": 59,
             "semanticCertification": false,
-            "checkedRecords": 398,
+            "checkedRecords": 457,
             "nearMatchesNewRecords": 0,
-            "distinctIds": 398,
+            "distinctIds": 457,
             "unchangedFirst293": true,
-            "unchangedFirst344": true
+            "unchangedFirst344": true,
+            "unchangedFirst398": true
           },
-          "checkedNewRecords": 59,
+          "checkedNewRecords": 100,
           "semanticCertification": false,
-          "checkedRecords": 457,
+          "checkedRecords": 557,
           "nearMatchesNewRecords": 0,
-          "distinctIds": 457,
+          "distinctIds": 557,
           "unchangedFirst293": true,
           "unchangedFirst344": true,
-          "unchangedFirst398": true
+          "unchangedFirst398": true,
+          "unchangedFirst457": true
         },
-        "checkedNewRecords": 100,
+        "checkedNewRecords": 41,
         "semanticCertification": false,
-        "checkedRecords": 557,
+        "checkedRecords": 598,
         "nearMatchesNewRecords": 0,
-        "distinctIds": 557,
+        "distinctIds": 598,
         "unchangedFirst293": true,
         "unchangedFirst344": true,
         "unchangedFirst398": true,
-        "unchangedFirst457": true
-      },
-      "checkedNewRecords": 41,
-      "semanticCertification": false,
-      "checkedRecords": 598,
-      "nearMatchesNewRecords": 0,
-      "distinctIds": 598,
-      "unchangedFirst293": true,
-      "unchangedFirst344": true,
-      "unchangedFirst398": true,
-      "unchangedFirst457": true,
-      "unchangedFirst557": true
+        "unchangedFirst457": true,
+        "unchangedFirst557": true
+      }
     },
     "continuationRound2": {
       "status": "partial-not-certified",
@@ -2859,40 +2870,155 @@
       "generalVocabularyBlob": "62d6823bf5305bcb49f6b1f6f58b101ce6b5dcb7",
       "additionalSourceScreening": "Lectura directa de inma.pdf, pp. 40-43 y 78-82, cotejada con los párrafos 1063-1139 y 1881-1922 del cuaderno vigente de Griego I. Coincidencias extensas; no se incorporó material de esas secciones. No incluido en el recuento de 75, que corresponde solo a las candidatas individualizadas de D y A.",
       "remaining": "Extracción íntegra, auditoría filológica, léxica, semántica y reserva final pendientes. Griego UD6 sigue deficitario."
+    },
+    "continuationRound7": {
+      "status": "partial-not-certified",
+      "before": 598,
+      "after": 646,
+      "added": 48,
+      "sourceItemsExamined": 87,
+      "workbookDocumentsAndRepertories": 27,
+      "workbookUniqueSegments": 21601,
+      "workbookMatches": 14,
+      "localEditorialHolds": 18,
+      "remoteExclusions": [
+        {
+          "row": 6,
+          "against": "source-20261209-docx-P-5",
+          "reason": "exact"
+        },
+        {
+          "row": 31,
+          "against": "source-20261209-072",
+          "reason": "edit"
+        },
+        {
+          "row": 59,
+          "against": "latin1-1.28",
+          "reason": "edit"
+        }
+      ],
+      "additionalEditorialHolds": [
+        {
+          "row": 2,
+          "reason": "Contexto demostrativo insuficiente"
+        },
+        {
+          "row": 39,
+          "reason": "Referentes deícticos ambiguos"
+        },
+        {
+          "row": 53,
+          "reason": "Variante activa de 54"
+        },
+        {
+          "row": 46,
+          "reason": "Verificar final recortado de página"
+        }
+      ],
+      "sources": {
+        "P": {
+          "file": "frases PRONOMBRES.pdf",
+          "folder": "01_Fuentes_latin"
+        },
+        "Q": {
+          "file": "frases pronombres2.pdf",
+          "folder": "01_Fuentes_latin"
+        },
+        "S": {
+          "file": "método latín 1 2023-03-12 16_00_22.pdf",
+          "folder": "01_Fuentes_latin"
+        },
+        "G": {
+          "file": "frases griego/libros y cuadernillos/Cuadernillogriego I MUY BUENO.pdf",
+          "folder": "02_Fuentes_griego"
+        },
+        "R": {
+          "file": "frases griego/Pragma 1.pdf",
+          "folder": "02_Fuentes_griego"
+        }
+      },
+      "sourcePagesRead": {
+        "P": [
+          1,
+          2
+        ],
+        "Q": [
+          1
+        ],
+        "S": [
+          19,
+          22,
+          25,
+          26,
+          28,
+          53,
+          56
+        ],
+        "G": [
+          93,
+          94,
+          96
+        ],
+        "R": [
+          1
+        ]
+      },
+      "summaryAdded": {
+        "latin4": {
+          "exam": 7,
+          "review": 7,
+          "total": 14
+        },
+        "latin1": {
+          "exam": 15,
+          "review": 15,
+          "total": 30
+        },
+        "greek1": {
+          "exam": 2,
+          "review": 2,
+          "total": 4
+        }
+      },
+      "requiredLatinBlob": "1d7af569a0cb2fd5e6c29b75dcc644a2b5ea3f28",
+      "requiredGreekBlob": "6b6330c8311b6b29e8d3981c2f1cef5491502a2e",
+      "remoteReferenceRecords": 3178,
+      "remaining": "Registro privado completo de reserva y exclusiones; extracción y auditoría léxica, semántica y curricular final pendientes."
     }
   },
   "summary": {
     "latin4": {
-      "exam": 79,
-      "review": 102,
+      "exam": 86,
+      "review": 109,
       "units": {
         "1": {
           "exam": 4,
           "review": 8
         },
         "2": {
-          "exam": 4,
-          "review": 8
+          "exam": 5,
+          "review": 9
         },
         "3": {
           "exam": 10,
-          "review": 11
+          "review": 13
         },
         "4": {
-          "exam": 7,
+          "exam": 8,
           "review": 7
         },
         "5": {
-          "exam": 17,
+          "exam": 19,
           "review": 25
         },
         "6": {
-          "exam": 15,
-          "review": 18
+          "exam": 18,
+          "review": 20
         },
         "7": {
           "exam": 8,
-          "review": 8
+          "review": 10
         },
         "8": {
           "exam": 14,
@@ -2900,21 +3026,21 @@
         }
       },
       "difficulty": {
-        "B": 52,
-        "M": 106,
-        "A": 23
+        "B": 61,
+        "M": 110,
+        "A": 24
       }
     },
     "latin1": {
-      "exam": 110,
-      "review": 130,
+      "exam": 125,
+      "review": 145,
       "units": {
         "1": {
           "exam": 7,
-          "review": 6
+          "review": 7
         },
         "2": {
-          "exam": 8,
+          "exam": 9,
           "review": 13
         },
         "3": {
@@ -2926,39 +3052,39 @@
           "review": 8
         },
         "5": {
-          "exam": 8,
+          "exam": 10,
           "review": 11
         },
         "6": {
-          "exam": 13,
-          "review": 10
+          "exam": 17,
+          "review": 17
         },
         "7": {
-          "exam": 14,
-          "review": 15
+          "exam": 16,
+          "review": 16
         },
         "8": {
-          "exam": 13,
-          "review": 13
+          "exam": 16,
+          "review": 17
         },
         "9": {
-          "exam": 15,
-          "review": 23
+          "exam": 17,
+          "review": 24
         },
         "10": {
-          "exam": 20,
-          "review": 22
+          "exam": 21,
+          "review": 23
         }
       },
       "difficulty": {
-        "B": 44,
-        "M": 157,
-        "A": 39
+        "B": 51,
+        "M": 177,
+        "A": 42
       }
     },
     "greek1": {
-      "exam": 86,
-      "review": 91,
+      "exam": 88,
+      "review": 93,
       "units": {
         "1": {
           "exam": 3,
@@ -2969,20 +3095,20 @@
           "review": 4
         },
         "3": {
-          "exam": 7,
-          "review": 7
+          "exam": 8,
+          "review": 8
         },
         "4": {
           "exam": 4,
           "review": 5
         },
         "5": {
-          "exam": 16,
+          "exam": 17,
           "review": 23
         },
         "6": {
           "exam": 1,
-          "review": 1
+          "review": 2
         },
         "7": {
           "exam": 10,
@@ -3018,8 +3144,8 @@
         }
       },
       "difficulty": {
-        "B": 35,
-        "M": 114,
+        "B": 38,
+        "M": 115,
         "A": 28
       }
     }
@@ -25364,6 +25490,2588 @@
         ],
         "requiredLemmas": []
       }
+    },
+    {
+      "id": "source-20261209-r7-001",
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Hic me dolor frangit, hæc cura sollicitat.",
+      "tags": [
+        "Demostrativos",
+        "Pronombre personal",
+        "Coordinación asindética"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "frases PRONOMBRES.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 1,
+        "exercise": "1",
+        "originalText": "Hic me dolor frangit, haec cura sollicitat.",
+        "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección de lemas de contenido contrastada con listas exigibles actuales; glosas contextuales preliminares. Pendiente cotejo integral de lemas, acepciones, índice docente de formas y vocabulario general.",
+        "supportGlosses": [
+          {
+            "lemma": "dolor",
+            "glossEs": "dolor",
+            "requiredBlock": "UD5",
+            "status": "present-in-required-list"
+          },
+          {
+            "lemma": "frango",
+            "glossEs": "quebrar",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "cura",
+            "glossEs": "preocupación",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "sollicito",
+            "glossEs": "inquietar",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "dolor"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r7-004",
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Iste homo ceteris hominibus sæpe mera mendacia narrat.",
+      "tags": [
+        "Demostrativo",
+        "Dativo",
+        "Adjetivos"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "frases PRONOMBRES.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 1,
+        "exercise": "6",
+        "originalText": "Iste homo ceteris hominibus saepe mera mendacia narrat.",
+        "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección de lemas de contenido contrastada con listas exigibles actuales; glosas contextuales preliminares. Pendiente cotejo integral de lemas, acepciones, índice docente de formas y vocabulario general.",
+        "supportGlosses": [
+          {
+            "lemma": "iste",
+            "glossEs": "ese",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ceteri",
+            "glossEs": "los demás",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "merus",
+            "glossEs": "puro",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "mendacium",
+            "glossEs": "mentira",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r7-007",
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Non egeo medicina: me ipse consolor.",
+      "tags": [
+        "Complemento de régimen verbal",
+        "Deponente",
+        "Enfático"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "frases PRONOMBRES.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 1,
+        "exercise": "12",
+        "originalText": "Non egeo medicina: me ipse consolor.",
+        "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección de lemas de contenido contrastada con listas exigibles actuales; glosas contextuales preliminares. Pendiente cotejo integral de lemas, acepciones, índice docente de formas y vocabulario general.",
+        "supportGlosses": [
+          {
+            "lemma": "egeo",
+            "glossEs": "necesitar",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "medicina",
+            "glossEs": "remedio",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "consolor",
+            "glossEs": "consolar",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r7-008",
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Inimici mei mea mihi, non me ipsum ademerunt.",
+      "tags": [
+        "Adjetivo sustantivado",
+        "Enfático",
+        "Perfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "frases PRONOMBRES.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 1,
+        "exercise": "14",
+        "originalText": "Inimici mei mea mihi, non me ipsum ademerunt.",
+        "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección de lemas de contenido contrastada con listas exigibles actuales; glosas contextuales preliminares. Pendiente cotejo integral de lemas, acepciones, índice docente de formas y vocabulario general.",
+        "supportGlosses": [
+          {
+            "lemma": "inimicus",
+            "glossEs": "enemigo",
+            "requiredBlock": "UD5",
+            "status": "present-in-required-list"
+          },
+          {
+            "lemma": "adimo",
+            "glossEs": "arrebatar",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "inimicus"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r7-009",
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Pythagoras fuit in Italia iisdem temporibus, quibus Lucius Brutus Italiam liberavit.",
+      "tags": [
+        "Identidad",
+        "Relativo",
+        "Perfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "frases PRONOMBRES.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 1,
+        "exercise": "15",
+        "originalText": "Pythagoras fuit in Italia iisdem temporibus, quibus Lucius Brutus Italiam liberavit.",
+        "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección de lemas de contenido contrastada con listas exigibles actuales; glosas contextuales preliminares. Pendiente cotejo integral de lemas, acepciones, índice docente de formas y vocabulario general.",
+        "supportGlosses": [
+          {
+            "lemma": "Pythagoras",
+            "glossEs": "Pitágoras",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "Brutus",
+            "glossEs": "Bruto",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "tempus",
+            "glossEs": "tiempo",
+            "requiredBlock": "UD4",
+            "status": "present-in-required-list"
+          },
+          {
+            "lemma": "libero",
+            "glossEs": "liberar",
+            "requiredBlock": "UD2",
+            "status": "present-in-required-list"
+          }
+        ],
+        "requiredLemmas": [
+          "tempus",
+          "libero"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r7-013",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Urbs, quam videtis, pulcherrima Italiæ est.",
+      "tags": [
+        "Relativo",
+        "Superlativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "frases PRONOMBRES.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 2,
+        "exercise": "1",
+        "originalText": "Urbs, quam videtis, pulcherrima Italiae est.",
+        "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección de lemas de contenido contrastada con listas exigibles actuales; glosas contextuales preliminares. Pendiente cotejo integral de lemas, acepciones, índice docente de formas y vocabulario general.",
+        "supportGlosses": [
+          {
+            "lemma": "urbs",
+            "glossEs": "ciudad",
+            "requiredBlock": "UD4",
+            "status": "present-in-required-list"
+          },
+          {
+            "lemma": "pulcher",
+            "glossEs": "hermoso",
+            "requiredBlock": "UD3",
+            "status": "present-in-required-list"
+          }
+        ],
+        "requiredLemmas": [
+          "urbs",
+          "pulcher"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r7-014",
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Bis miser est ille, qui ante felix fuit.",
+      "tags": [
+        "Demostrativo",
+        "Relativo",
+        "Perfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "frases PRONOMBRES.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 2,
+        "exercise": "4",
+        "originalText": "Bis miser est ille, qui ante felix fuit.",
+        "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección de lemas de contenido contrastada con listas exigibles actuales; glosas contextuales preliminares. Pendiente cotejo integral de lemas, acepciones, índice docente de formas y vocabulario general.",
+        "supportGlosses": [
+          {
+            "lemma": "bis",
+            "glossEs": "dos veces",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "miser",
+            "glossEs": "desgraciado",
+            "requiredBlock": "UD8",
+            "status": "present-in-required-list"
+          },
+          {
+            "lemma": "felix",
+            "glossEs": "feliz",
+            "requiredBlock": "UD5",
+            "status": "present-in-required-list"
+          }
+        ],
+        "requiredLemmas": [
+          "miser",
+          "felix"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r7-016",
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Civitas popularis est illa, in qua omnia in populo sunt.",
+      "tags": [
+        "Relativo",
+        "Demostrativo",
+        "Adjetivo sustantivado"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "frases PRONOMBRES.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 2,
+        "exercise": "6",
+        "originalText": "Civitas popularis est illa, in qua omnia in populo sunt.",
+        "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección de lemas de contenido contrastada con listas exigibles actuales; glosas contextuales preliminares. Pendiente cotejo integral de lemas, acepciones, índice docente de formas y vocabulario general.",
+        "supportGlosses": [
+          {
+            "lemma": "civitas",
+            "glossEs": "Estado",
+            "requiredBlock": "UD5",
+            "status": "present-in-required-list"
+          },
+          {
+            "lemma": "popularis",
+            "glossEs": "popular",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "omnis",
+            "glossEs": "todo",
+            "requiredBlock": "UD5",
+            "status": "present-in-required-list"
+          }
+        ],
+        "requiredLemmas": [
+          "civitas",
+          "omnis"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r7-018",
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Hic puer idem est, de quo tibi dixi.",
+      "tags": [
+        "Demostrativo",
+        "Identidad",
+        "Relativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "frases PRONOMBRES.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 2,
+        "exercise": "11",
+        "originalText": "Hic puer idem est, de quo tibi dixi.",
+        "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección de lemas de contenido contrastada con listas exigibles actuales; glosas contextuales preliminares. Pendiente cotejo integral de lemas, acepciones, índice docente de formas y vocabulario general.",
+        "supportGlosses": [
+          {
+            "lemma": "idem",
+            "glossEs": "el mismo",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "dico",
+            "glossEs": "decir",
+            "requiredBlock": "UD3",
+            "status": "present-in-required-list"
+          }
+        ],
+        "requiredLemmas": [
+          "dico"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r7-020",
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Multos timere debet, quem multi timent.",
+      "tags": [
+        "Relativo sustantivado",
+        "Infinitivo concertado"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "frases PRONOMBRES.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 2,
+        "exercise": "14",
+        "originalText": "Multos timere debet, quem multi timent.",
+        "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección de lemas de contenido contrastada con listas exigibles actuales; glosas contextuales preliminares. Pendiente cotejo integral de lemas, acepciones, índice docente de formas y vocabulario general.",
+        "supportGlosses": [
+          {
+            "lemma": "timeo",
+            "glossEs": "temer",
+            "requiredBlock": "UD5",
+            "status": "present-in-required-list"
+          },
+          {
+            "lemma": "debeo",
+            "glossEs": "deber",
+            "requiredBlock": "UD1",
+            "status": "present-in-required-list"
+          }
+        ],
+        "requiredLemmas": [
+          "timeo",
+          "debeo"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r7-021",
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Levis est Fortuna, cito reposcit quod dedit.",
+      "tags": [
+        "Relativo sustantivado",
+        "Perfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "frases PRONOMBRES.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 2,
+        "exercise": "16",
+        "originalText": "Levis est Fortuna, cito reposcit quod dedit.",
+        "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección de lemas de contenido contrastada con listas exigibles actuales; glosas contextuales preliminares. Pendiente cotejo integral de lemas, acepciones, índice docente de formas y vocabulario general.",
+        "supportGlosses": [
+          {
+            "lemma": "levis",
+            "glossEs": "inconstante",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "fortuna",
+            "glossEs": "fortuna",
+            "requiredBlock": "UD3",
+            "status": "present-in-required-list"
+          },
+          {
+            "lemma": "cito",
+            "glossEs": "rápidamente",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "reposco",
+            "glossEs": "reclamar",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "fortuna"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r7-022",
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Bis vincit, qui se vincit in victoria.",
+      "tags": [
+        "Relativo sustantivado",
+        "Reflexivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "frases PRONOMBRES.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 2,
+        "exercise": "17",
+        "originalText": "Bis vincit, qui se vincit in victoria.",
+        "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección de lemas de contenido contrastada con listas exigibles actuales; glosas contextuales preliminares. Pendiente cotejo integral de lemas, acepciones, índice docente de formas y vocabulario general.",
+        "supportGlosses": [
+          {
+            "lemma": "bis",
+            "glossEs": "dos veces",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "vinco",
+            "glossEs": "vencer",
+            "requiredBlock": "UD3",
+            "status": "present-in-required-list"
+          },
+          {
+            "lemma": "victoria",
+            "glossEs": "victoria",
+            "requiredBlock": "UD4",
+            "status": "present-in-required-list"
+          }
+        ],
+        "requiredLemmas": [
+          "vinco",
+          "victoria"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r7-024",
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Peccatum extenuat, qui celeriter corrigit.",
+      "tags": [
+        "Relativo sustantivado",
+        "Presente"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "frases PRONOMBRES.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 2,
+        "exercise": "19",
+        "originalText": "Peccatum extenuat, qui celeriter corrigit.",
+        "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección de lemas de contenido contrastada con listas exigibles actuales; glosas contextuales preliminares. Pendiente cotejo integral de lemas, acepciones, índice docente de formas y vocabulario general.",
+        "supportGlosses": [
+          {
+            "lemma": "peccatum",
+            "glossEs": "falta",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "extenuo",
+            "glossEs": "atenuar",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "celeriter",
+            "glossEs": "rápidamente",
+            "requiredBlock": "UD4",
+            "status": "present-in-required-list"
+          },
+          {
+            "lemma": "corrigo",
+            "glossEs": "corregir",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "celeriter"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r7-026",
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Homo, cuius filius sum, meus pater est.",
+      "tags": [
+        "Relativo",
+        "Genitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "frases PRONOMBRES.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 2,
+        "exercise": "25",
+        "originalText": "Homo, cuius filius sum, meus pater est.",
+        "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección de lemas de contenido contrastada con listas exigibles actuales; glosas contextuales preliminares. Pendiente cotejo integral de lemas, acepciones, índice docente de formas y vocabulario general.",
+        "supportGlosses": [
+          {
+            "lemma": "homo",
+            "glossEs": "hombre",
+            "requiredBlock": "UD4",
+            "status": "present-in-required-list"
+          },
+          {
+            "lemma": "filius",
+            "glossEs": "hijo",
+            "requiredBlock": "UD1",
+            "status": "present-in-required-list"
+          },
+          {
+            "lemma": "pater",
+            "glossEs": "padre",
+            "requiredBlock": "UD4",
+            "status": "present-in-required-list"
+          }
+        ],
+        "requiredLemmas": [
+          "homo",
+          "filius",
+          "pater"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r7-027",
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Phidias Minervæ simulacrum fecit, quo ornavit templum, quod Athenienses illi deæ sacraverant.",
+      "tags": [
+        "Relativos",
+        "Demostrativo",
+        "Pluscuamperfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "frases PRONOMBRES.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 2,
+        "exercise": "26",
+        "originalText": "Phidias Minervae simulacrum fecit, quo ornavit templum, quod Athenienses illi deae sacraverant.",
+        "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección de lemas de contenido contrastada con listas exigibles actuales; glosas contextuales preliminares. Pendiente cotejo integral de lemas, acepciones, índice docente de formas y vocabulario general.",
+        "supportGlosses": [
+          {
+            "lemma": "Phidias",
+            "glossEs": "Fidias",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "simulacrum",
+            "glossEs": "estatua",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "orno",
+            "glossEs": "adornar",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "Atheniensis",
+            "glossEs": "ateniense",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "sacro",
+            "glossEs": "consagrar",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r7-029",
+      "course": "latin1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Regulus Carthaginiensibus se reddidit neque eum caritas patriæ retinuit.",
+      "tags": [
+        "Reflexivo",
+        "Fórico",
+        "Perfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "frases pronombres2.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 1,
+        "exercise": "2",
+        "originalText": "Regulus Carthaginiensibus se reddidit neque eum caritas patriae retinuit.",
+        "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "printedPage": 166
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección de lemas de contenido contrastada con listas exigibles actuales; glosas contextuales preliminares. Pendiente cotejo integral de lemas, acepciones, índice docente de formas y vocabulario general.",
+        "supportGlosses": [
+          {
+            "lemma": "Regulus",
+            "glossEs": "Régulo",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "Carthaginiensis",
+            "glossEs": "cartaginés",
+            "requiredBlock": "UD5",
+            "status": "present-in-required-list"
+          },
+          {
+            "lemma": "reddo",
+            "glossEs": "entregar",
+            "requiredBlock": "UD11-12",
+            "status": "present-in-required-list"
+          },
+          {
+            "lemma": "caritas",
+            "glossEs": "amor",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "retineo",
+            "glossEs": "retener",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "Carthaginiensis",
+          "reddo"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r7-033",
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Se ipsum lavat.",
+      "tags": [
+        "Reflexivo",
+        "Enfático"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "frases pronombres2.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 1,
+        "exercise": "7",
+        "originalText": "Se ipsum lavat.",
+        "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "printedPage": 166
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección de lemas de contenido contrastada con listas exigibles actuales; glosas contextuales preliminares. Pendiente cotejo integral de lemas, acepciones, índice docente de formas y vocabulario general.",
+        "supportGlosses": [
+          {
+            "lemma": "lavo",
+            "glossEs": "lavar",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ipse",
+            "glossEs": "mismo",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r7-036",
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Idem semper sum.",
+      "tags": [
+        "Identidad",
+        "Sum"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "frases pronombres2.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 1,
+        "exercise": "10",
+        "originalText": "Idem semper sum.",
+        "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "printedPage": 166
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección de lemas de contenido contrastada con listas exigibles actuales; glosas contextuales preliminares. Pendiente cotejo integral de lemas, acepciones, índice docente de formas y vocabulario general.",
+        "supportGlosses": [
+          {
+            "lemma": "idem",
+            "glossEs": "el mismo",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "semper",
+            "glossEs": "siempre",
+            "requiredBlock": "UD3",
+            "status": "present-in-required-list"
+          }
+        ],
+        "requiredLemmas": [
+          "semper"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r7-038",
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Nosce te ipsum.",
+      "tags": [
+        "Imperativo",
+        "Enfático"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "frases pronombres2.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 1,
+        "exercise": "12",
+        "originalText": "Nosce te ipsum.",
+        "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "printedPage": 166
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección de lemas de contenido contrastada con listas exigibles actuales; glosas contextuales preliminares. Pendiente cotejo integral de lemas, acepciones, índice docente de formas y vocabulario general.",
+        "supportGlosses": [
+          {
+            "lemma": "nosco",
+            "glossEs": "conocer",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ipse",
+            "glossEs": "mismo",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r7-041",
+      "course": "latin1",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Planities erat magna et in ea tumulus terrenus satis grandis.",
+      "tags": [
+        "Quinta declinación",
+        "Fórico",
+        "Imperfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "frases pronombres2.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 1,
+        "exercise": "16",
+        "originalText": "Planities erat magna et in ea tumulus terrenus satis grandis.",
+        "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "printedPage": 166
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección de lemas de contenido contrastada con listas exigibles actuales; glosas contextuales preliminares. Pendiente cotejo integral de lemas, acepciones, índice docente de formas y vocabulario general.",
+        "supportGlosses": [
+          {
+            "lemma": "planities",
+            "glossEs": "llanura",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "tumulus",
+            "glossEs": "colina",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "terrenus",
+            "glossEs": "de tierra",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "satis",
+            "glossEs": "bastante",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "grandis",
+            "glossEs": "grande",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r7-043",
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Cenanti mihi liber legitur.",
+      "tags": [
+        "Participio concertado",
+        "Presente pasivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "frases pronombres2.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 1,
+        "exercise": "18",
+        "originalText": "Cenanti mihi liber legitur.",
+        "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "printedPage": 166
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección de lemas de contenido contrastada con listas exigibles actuales; glosas contextuales preliminares. Pendiente cotejo integral de lemas, acepciones, índice docente de formas y vocabulario general.",
+        "supportGlosses": [
+          {
+            "lemma": "ceno",
+            "glossEs": "cenar",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "liber",
+            "glossEs": "libro",
+            "requiredBlock": "UD1",
+            "status": "present-in-required-list"
+          },
+          {
+            "lemma": "lego",
+            "glossEs": "leer",
+            "requiredBlock": "UD1",
+            "status": "present-in-required-list"
+          }
+        ],
+        "requiredLemmas": [
+          "liber",
+          "lego"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r7-047",
+      "course": "latin1",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Atticus Ciceroni in omnibus rebus singularem fidem præbuit.",
+      "tags": [
+        "Quinta declinación",
+        "Perfecto",
+        "Dativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "frases pronombres2.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 1,
+        "exercise": "27",
+        "originalText": "Atticus Ciceroni in omnibus rebus singularem fidem praebuit.",
+        "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "printedPage": 166
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección de lemas de contenido contrastada con listas exigibles actuales; glosas contextuales preliminares. Pendiente cotejo integral de lemas, acepciones, índice docente de formas y vocabulario general.",
+        "supportGlosses": [
+          {
+            "lemma": "Atticus",
+            "glossEs": "Ático",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "Cicero",
+            "glossEs": "Cicerón",
+            "requiredBlock": "UD4",
+            "status": "present-in-required-list"
+          },
+          {
+            "lemma": "singularis",
+            "glossEs": "extraordinario",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "fides",
+            "glossEs": "lealtad",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "praebeo",
+            "glossEs": "mostrar",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "Cicero"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r7-048",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Terentia tibi agit gratias; id est mihi gratissimum.",
+      "tags": [
+        "Superlativo",
+        "Fórico",
+        "Dativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "frases pronombres2.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 1,
+        "exercise": "31",
+        "originalText": "Terentia tibi agit gratias; id est mihi gratissimum.",
+        "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "printedPage": 166
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección de lemas de contenido contrastada con listas exigibles actuales; glosas contextuales preliminares. Pendiente cotejo integral de lemas, acepciones, índice docente de formas y vocabulario general.",
+        "supportGlosses": [
+          {
+            "lemma": "Terentia",
+            "glossEs": "Terencia",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "gratia",
+            "glossEs": "gracias",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ago",
+            "glossEs": "hacer",
+            "requiredBlock": "UD3",
+            "status": "present-in-required-list"
+          },
+          {
+            "lemma": "gratus",
+            "glossEs": "grato",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "ago"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r7-049",
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Tu ipse istius audaciam defendis!",
+      "tags": [
+        "Enfático",
+        "Demostrativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "frases pronombres2.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 1,
+        "exercise": "32",
+        "originalText": "Tu ipse istius audaciam defendis!",
+        "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "printedPage": 166
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección de lemas de contenido contrastada con listas exigibles actuales; glosas contextuales preliminares. Pendiente cotejo integral de lemas, acepciones, índice docente de formas y vocabulario general.",
+        "supportGlosses": [
+          {
+            "lemma": "iste",
+            "glossEs": "ese",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "audacia",
+            "glossEs": "osadía",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "defendo",
+            "glossEs": "defender",
+            "requiredBlock": "UD8",
+            "status": "present-in-required-list"
+          }
+        ],
+        "requiredLemmas": [
+          "defendo"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r7-050",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Cæsar hibernis legatum præposuit; ipse in citeriorem Galliam contendit.",
+      "tags": [
+        "Comparativo",
+        "Enfático",
+        "Perfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "frases pronombres2.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 1,
+        "exercise": "34",
+        "originalText": "Caesar hibernis legatum praeposuit; ipse in citeriorem Galliam contendit.",
+        "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "printedPage": 166
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección de lemas de contenido contrastada con listas exigibles actuales; glosas contextuales preliminares. Pendiente cotejo integral de lemas, acepciones, índice docente de formas y vocabulario general.",
+        "supportGlosses": [
+          {
+            "lemma": "hiberna",
+            "glossEs": "cuarteles de invierno",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "praepono",
+            "glossEs": "poner al frente",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "citerior",
+            "glossEs": "citerior",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "contendo",
+            "glossEs": "dirigirse",
+            "requiredBlock": "UD6",
+            "status": "present-in-required-list"
+          }
+        ],
+        "requiredLemmas": [
+          "contendo"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r7-051",
+      "course": "latin4",
+      "unit": 2,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Puellæ magistram salutant.",
+      "tags": [
+        "Presente",
+        "Primera declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 19,
+        "exercise": "ejemplo 1",
+        "originalText": "Puellae magistram salutant.",
+        "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "printedPage": 18
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección de lemas de contenido contrastada con listas exigibles actuales; glosas contextuales preliminares. Pendiente cotejo integral de lemas, acepciones, índice docente de formas y vocabulario general.",
+        "supportGlosses": [
+          {
+            "lemma": "puella",
+            "glossEs": "niña",
+            "requiredBlock": "UD1",
+            "status": "present-in-required-list"
+          },
+          {
+            "lemma": "magistra",
+            "glossEs": "maestra",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "saluto",
+            "glossEs": "saludar",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "puella"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r7-054",
+      "course": "latin4",
+      "unit": 6,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "A domino bonus servus amatur.",
+      "tags": [
+        "Presente pasivo",
+        "Agente",
+        "Adjetivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 19,
+        "exercise": "ejemplo 4",
+        "originalText": "A domino bonus servus amatur.",
+        "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "printedPage": 18
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección de lemas de contenido contrastada con listas exigibles actuales; glosas contextuales preliminares. Pendiente cotejo integral de lemas, acepciones, índice docente de formas y vocabulario general.",
+        "supportGlosses": [
+          {
+            "lemma": "dominus",
+            "glossEs": "señor",
+            "requiredBlock": "UD2",
+            "status": "present-in-required-list"
+          },
+          {
+            "lemma": "servus",
+            "glossEs": "esclavo",
+            "requiredBlock": "UD4",
+            "status": "present-in-required-list"
+          },
+          {
+            "lemma": "amo",
+            "glossEs": "amar",
+            "requiredBlock": "UD1",
+            "status": "present-in-required-list"
+          }
+        ],
+        "requiredLemmas": [
+          "dominus",
+          "servus",
+          "amo"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r7-055",
+      "course": "latin4",
+      "unit": 3,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Ancilla ad ianuam stat.",
+      "tags": [
+        "Preposición",
+        "Presente"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 22,
+        "exercise": "ad 2",
+        "originalText": "Ancilla ad ianuam stat.",
+        "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "printedPage": 21
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección de lemas de contenido contrastada con listas exigibles actuales; glosas contextuales preliminares. Pendiente cotejo integral de lemas, acepciones, índice docente de formas y vocabulario general.",
+        "supportGlosses": [
+          {
+            "lemma": "ancilla",
+            "glossEs": "esclava",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ianua",
+            "glossEs": "puerta",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "sto",
+            "glossEs": "estar de pie",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r7-056",
+      "course": "latin4",
+      "unit": 2,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Puella plorat.",
+      "tags": [
+        "Presente",
+        "Primera declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 25,
+        "exercise": "intransitivo 1",
+        "originalText": "Puella plorat.",
+        "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "printedPage": 24
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección de lemas de contenido contrastada con listas exigibles actuales; glosas contextuales preliminares. Pendiente cotejo integral de lemas, acepciones, índice docente de formas y vocabulario general.",
+        "supportGlosses": [
+          {
+            "lemma": "puella",
+            "glossEs": "niña",
+            "requiredBlock": "UD1",
+            "status": "present-in-required-list"
+          },
+          {
+            "lemma": "ploro",
+            "glossEs": "llorar",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "puella"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r7-057",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Puer currit.",
+      "tags": [
+        "Presente",
+        "Segunda declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 25,
+        "exercise": "intransitivo 2",
+        "originalText": "Puer currit.",
+        "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "printedPage": 24
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección de lemas de contenido contrastada con listas exigibles actuales; glosas contextuales preliminares. Pendiente cotejo integral de lemas, acepciones, índice docente de formas y vocabulario general.",
+        "supportGlosses": [
+          {
+            "lemma": "puer",
+            "glossEs": "niño",
+            "requiredBlock": "UD1",
+            "status": "present-in-required-list"
+          },
+          {
+            "lemma": "curro",
+            "glossEs": "correr",
+            "requiredBlock": "UD1",
+            "status": "present-in-required-list"
+          }
+        ],
+        "requiredLemmas": [
+          "puer",
+          "curro"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r7-058",
+      "course": "latin4",
+      "unit": 4,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Dominus dabat dona servis.",
+      "tags": [
+        "Imperfecto",
+        "Dativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 26,
+        "exercise": "ejemplo 1",
+        "originalText": "Dominus dabat dona servis.",
+        "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "printedPage": 25
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección de lemas de contenido contrastada con listas exigibles actuales; glosas contextuales preliminares. Pendiente cotejo integral de lemas, acepciones, índice docente de formas y vocabulario general.",
+        "supportGlosses": [
+          {
+            "lemma": "dominus",
+            "glossEs": "señor",
+            "requiredBlock": "UD2",
+            "status": "present-in-required-list"
+          },
+          {
+            "lemma": "do",
+            "glossEs": "dar",
+            "requiredBlock": "UD1",
+            "status": "present-in-required-list"
+          },
+          {
+            "lemma": "donum",
+            "glossEs": "regalo",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "servus",
+            "glossEs": "esclavo",
+            "requiredBlock": "UD4",
+            "status": "present-in-required-list"
+          }
+        ],
+        "requiredLemmas": [
+          "dominus",
+          "do",
+          "servus"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r7-060",
+      "course": "latin4",
+      "unit": 3,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Rosa alba est pulchra.",
+      "tags": [
+        "Atributo",
+        "Adjetivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 28,
+        "exercise": "concordancia 1",
+        "originalText": "Rosa alba est pulchra.",
+        "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "printedPage": 27
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección de lemas de contenido contrastada con listas exigibles actuales; glosas contextuales preliminares. Pendiente cotejo integral de lemas, acepciones, índice docente de formas y vocabulario general.",
+        "supportGlosses": [
+          {
+            "lemma": "rosa",
+            "glossEs": "rosa",
+            "requiredBlock": "UD3",
+            "status": "present-in-required-list"
+          },
+          {
+            "lemma": "albus",
+            "glossEs": "blanco",
+            "requiredBlock": "UD2",
+            "status": "present-in-required-list"
+          },
+          {
+            "lemma": "pulcher",
+            "glossEs": "hermoso",
+            "requiredBlock": "UD1",
+            "status": "present-in-required-list"
+          }
+        ],
+        "requiredLemmas": [
+          "rosa",
+          "albus",
+          "pulcher"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r7-061",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Vir improbus non est beatus.",
+      "tags": [
+        "Atributo",
+        "Adjetivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 28,
+        "exercise": "concordancia 2",
+        "originalText": "Vir improbus non est beatus.",
+        "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "printedPage": 27
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección de lemas de contenido contrastada con listas exigibles actuales; glosas contextuales preliminares. Pendiente cotejo integral de lemas, acepciones, índice docente de formas y vocabulario general.",
+        "supportGlosses": [
+          {
+            "lemma": "vir",
+            "glossEs": "hombre",
+            "requiredBlock": "UD2",
+            "status": "present-in-required-list"
+          },
+          {
+            "lemma": "improbus",
+            "glossEs": "deshonesto",
+            "requiredBlock": "UD5",
+            "status": "present-in-required-list"
+          },
+          {
+            "lemma": "beatus",
+            "glossEs": "feliz",
+            "requiredBlock": "UD2",
+            "status": "present-in-required-list"
+          }
+        ],
+        "requiredLemmas": [
+          "vir",
+          "improbus",
+          "beatus"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r7-063",
+      "course": "latin4",
+      "unit": 6,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Multas fabulas a Græcis accepimus.",
+      "tags": [
+        "Perfecto",
+        "Preposición"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 53,
+        "exercise": "lectura inicio",
+        "originalText": "Multas fabulas a Graecis accepimus.",
+        "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "printedPage": 52
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección de lemas de contenido contrastada con listas exigibles actuales; glosas contextuales preliminares. Pendiente cotejo integral de lemas, acepciones, índice docente de formas y vocabulario general.",
+        "supportGlosses": [
+          {
+            "lemma": "fabula",
+            "glossEs": "relato",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "Graecus",
+            "glossEs": "griego",
+            "requiredBlock": "UD6",
+            "status": "present-in-required-list"
+          },
+          {
+            "lemma": "accipio",
+            "glossEs": "recibir",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "Graecus"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r7-064",
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Nobilis est fabula, quæ miram Iasonis Argonautarumque navigationem narrat.",
+      "tags": [
+        "Relativo",
+        "Adjetivo de tercera"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 53,
+        "exercise": "lectura 2",
+        "originalText": "Nobilis est fabula, quae miram Iasonis Argonautarumque navigationem narrat.",
+        "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "printedPage": 52
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección de lemas de contenido contrastada con listas exigibles actuales; glosas contextuales preliminares. Pendiente cotejo integral de lemas, acepciones, índice docente de formas y vocabulario general.",
+        "supportGlosses": [
+          {
+            "lemma": "nobilis",
+            "glossEs": "famoso",
+            "requiredBlock": "UD9–10",
+            "status": "present-in-required-list"
+          },
+          {
+            "lemma": "mirus",
+            "glossEs": "admirable",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "Iason",
+            "glossEs": "Jasón",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "Argonauta",
+            "glossEs": "argonauta",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "navigatio",
+            "glossEs": "viaje por mar",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "nobilis"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r7-065",
+      "course": "latin4",
+      "unit": 5,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Vir patriciæ gentis erat.",
+      "tags": [
+        "Tercera declinación",
+        "Imperfecto",
+        "Genitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 56,
+        "exercise": "22",
+        "originalText": "Vir patriciae gentis erat.",
+        "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "printedPage": 55
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección de lemas de contenido contrastada con listas exigibles actuales; glosas contextuales preliminares. Pendiente cotejo integral de lemas, acepciones, índice docente de formas y vocabulario general.",
+        "supportGlosses": [
+          {
+            "lemma": "vir",
+            "glossEs": "hombre",
+            "requiredBlock": "UD2",
+            "status": "present-in-required-list"
+          },
+          {
+            "lemma": "patricius",
+            "glossEs": "patricio",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "gens",
+            "glossEs": "linaje",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "vir"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r7-066",
+      "course": "latin1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Nationis suæ nomen sciebat, sed suæ gentis nomen nesciebat.",
+      "tags": [
+        "Tercera declinación",
+        "Imperfecto",
+        "Coordinación adversativa"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 56,
+        "exercise": "23",
+        "originalText": "Nationis suae nomen sciebat, sed suae gentis nomen nesciebat.",
+        "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "printedPage": 55
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección de lemas de contenido contrastada con listas exigibles actuales; glosas contextuales preliminares. Pendiente cotejo integral de lemas, acepciones, índice docente de formas y vocabulario general.",
+        "supportGlosses": [
+          {
+            "lemma": "natio",
+            "glossEs": "nación",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "gens",
+            "glossEs": "linaje",
+            "requiredBlock": "UD4",
+            "status": "present-in-required-list"
+          },
+          {
+            "lemma": "nomen",
+            "glossEs": "nombre",
+            "requiredBlock": "UD5",
+            "status": "present-in-required-list"
+          },
+          {
+            "lemma": "scio",
+            "glossEs": "saber",
+            "requiredBlock": "UD7",
+            "status": "present-in-required-list"
+          },
+          {
+            "lemma": "nescio",
+            "glossEs": "ignorar",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "gens",
+          "nomen",
+          "scio"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r7-067",
+      "course": "latin4",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Urbium magnam partem hostes deleverunt.",
+      "tags": [
+        "Perfecto",
+        "Tercera declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 56,
+        "exercise": "24",
+        "originalText": "Urbium magnam partem hostes deleverunt.",
+        "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "printedPage": 55
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección de lemas de contenido contrastada con listas exigibles actuales; glosas contextuales preliminares. Pendiente cotejo integral de lemas, acepciones, índice docente de formas y vocabulario general.",
+        "supportGlosses": [
+          {
+            "lemma": "urbs",
+            "glossEs": "ciudad",
+            "requiredBlock": "UD5",
+            "status": "present-in-required-list"
+          },
+          {
+            "lemma": "pars",
+            "glossEs": "parte",
+            "requiredBlock": "UD7",
+            "status": "present-in-required-list"
+          },
+          {
+            "lemma": "hostis",
+            "glossEs": "enemigo",
+            "requiredBlock": "UD5",
+            "status": "present-in-required-list"
+          },
+          {
+            "lemma": "deleo",
+            "glossEs": "destruir",
+            "requiredBlock": "UD7",
+            "status": "present-in-required-list"
+          }
+        ],
+        "requiredLemmas": [
+          "urbs",
+          "pars",
+          "hostis",
+          "deleo"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r7-068",
+      "course": "latin1",
+      "unit": 7,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Exempla sapientium civium omnium gentium omnibus gentibus utilia semper erunt.",
+      "tags": [
+        "Futuro",
+        "Adjetivos de tercera",
+        "Dativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 56,
+        "exercise": "25",
+        "originalText": "Exempla sapientium civium omnium gentium omnibus gentibus utilia semper erunt.",
+        "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "printedPage": 55
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección de lemas de contenido contrastada con listas exigibles actuales; glosas contextuales preliminares. Pendiente cotejo integral de lemas, acepciones, índice docente de formas y vocabulario general.",
+        "supportGlosses": [
+          {
+            "lemma": "exemplum",
+            "glossEs": "ejemplo",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "sapiens",
+            "glossEs": "sabio",
+            "requiredBlock": "UD5",
+            "status": "present-in-required-list"
+          },
+          {
+            "lemma": "civis",
+            "glossEs": "ciudadano",
+            "requiredBlock": "UD4",
+            "status": "present-in-required-list"
+          },
+          {
+            "lemma": "gens",
+            "glossEs": "pueblo",
+            "requiredBlock": "UD4",
+            "status": "present-in-required-list"
+          },
+          {
+            "lemma": "utilis",
+            "glossEs": "útil",
+            "requiredBlock": "UD5",
+            "status": "present-in-required-list"
+          }
+        ],
+        "requiredLemmas": [
+          "sapiens",
+          "civis",
+          "gens",
+          "utilis"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r7-069",
+      "course": "latin4",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Galli partem Italiæ diu tenuerunt.",
+      "tags": [
+        "Perfecto",
+        "Tercera declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 56,
+        "exercise": "26",
+        "originalText": "Galli partem Italiae diu tenuerunt.",
+        "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "printedPage": 55
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección de lemas de contenido contrastada con listas exigibles actuales; glosas contextuales preliminares. Pendiente cotejo integral de lemas, acepciones, índice docente de formas y vocabulario general.",
+        "supportGlosses": [
+          {
+            "lemma": "Gallus",
+            "glossEs": "galo",
+            "requiredBlock": "UD9",
+            "status": "present-in-required-list"
+          },
+          {
+            "lemma": "pars",
+            "glossEs": "parte",
+            "requiredBlock": "UD7",
+            "status": "present-in-required-list"
+          },
+          {
+            "lemma": "diu",
+            "glossEs": "durante mucho tiempo",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "teneo",
+            "glossEs": "ocupar",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "Gallus",
+          "pars"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r7-070",
+      "course": "latin4",
+      "unit": 6,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Sub monte urbs magna fuit.",
+      "tags": [
+        "Perfecto",
+        "Tercera declinación",
+        "Preposición"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 56,
+        "exercise": "27",
+        "originalText": "Sub monte urbs magna fuit.",
+        "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "printedPage": 55
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección de lemas de contenido contrastada con listas exigibles actuales; glosas contextuales preliminares. Pendiente cotejo integral de lemas, acepciones, índice docente de formas y vocabulario general.",
+        "supportGlosses": [
+          {
+            "lemma": "mons",
+            "glossEs": "monte",
+            "requiredBlock": "UD5",
+            "status": "present-in-required-list"
+          },
+          {
+            "lemma": "urbs",
+            "glossEs": "ciudad",
+            "requiredBlock": "UD5",
+            "status": "present-in-required-list"
+          }
+        ],
+        "requiredLemmas": [
+          "mons",
+          "urbs"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r7-071",
+      "course": "latin4",
+      "unit": 7,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Gentes græcæ magnam Italiæ partem coluerunt ibique magnas urbes condiderunt atque ingentibus templis ornaverunt.",
+      "tags": [
+        "Perfecto",
+        "Adjetivo de tercera",
+        "Coordinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 56,
+        "exercise": "28",
+        "originalText": "Gentes graecae magnam Italiae partem coluerunt ibique magnas urbes condiderunt atque ingentibus templis ornaverunt.",
+        "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "printedPage": 55
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección de lemas de contenido contrastada con listas exigibles actuales; glosas contextuales preliminares. Pendiente cotejo integral de lemas, acepciones, índice docente de formas y vocabulario general.",
+        "supportGlosses": [
+          {
+            "lemma": "gens",
+            "glossEs": "pueblo",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "colo",
+            "glossEs": "habitar",
+            "requiredBlock": "UD4",
+            "status": "present-in-required-list"
+          },
+          {
+            "lemma": "ibi",
+            "glossEs": "allí",
+            "requiredBlock": "UD3",
+            "status": "present-in-required-list"
+          },
+          {
+            "lemma": "condo",
+            "glossEs": "fundar",
+            "requiredBlock": "UD9",
+            "status": "present-in-required-list"
+          },
+          {
+            "lemma": "ingens",
+            "glossEs": "enorme",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "orno",
+            "glossEs": "adornar",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "colo",
+          "ibi",
+          "condo"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r7-072",
+      "course": "latin4",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Romani omnes gentes vicerunt, omnibusque gentibus iura dederunt.",
+      "tags": [
+        "Perfecto",
+        "Adjetivo de tercera"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 56,
+        "exercise": "29",
+        "originalText": "Romani omnes gentes vicerunt, omnibusque gentibus iura dederunt.",
+        "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "printedPage": 55
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección de lemas de contenido contrastada con listas exigibles actuales; glosas contextuales preliminares. Pendiente cotejo integral de lemas, acepciones, índice docente de formas y vocabulario general.",
+        "supportGlosses": [
+          {
+            "lemma": "gens",
+            "glossEs": "pueblo",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "vinco",
+            "glossEs": "vencer",
+            "requiredBlock": "UD4",
+            "status": "present-in-required-list"
+          },
+          {
+            "lemma": "ius",
+            "glossEs": "derecho",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "do",
+            "glossEs": "dar",
+            "requiredBlock": "UD1",
+            "status": "present-in-required-list"
+          }
+        ],
+        "requiredLemmas": [
+          "vinco",
+          "do"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r7-073",
+      "course": "latin4",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Multæ gentes diversas mentes habent.",
+      "tags": [
+        "Tercera declinación",
+        "Presente"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 56,
+        "exercise": "30",
+        "originalText": "Multae gentes diversas mentes habent.",
+        "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "printedPage": 55
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección de lemas de contenido contrastada con listas exigibles actuales; glosas contextuales preliminares. Pendiente cotejo integral de lemas, acepciones, índice docente de formas y vocabulario general.",
+        "supportGlosses": [
+          {
+            "lemma": "gens",
+            "glossEs": "pueblo",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "diversus",
+            "glossEs": "diverso",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "mens",
+            "glossEs": "mentalidad",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "habeo",
+            "glossEs": "tener",
+            "requiredBlock": "UD1",
+            "status": "present-in-required-list"
+          }
+        ],
+        "requiredLemmas": [
+          "habeo"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r7-076",
+      "course": "greek1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Τὸ λέγειν οὐ πράττειν ἐστίν.",
+      "tags": [
+        "Infinitivo sustantivado",
+        "Cópula"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/Cuadernillogriego I MUY BUENO.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 93,
+        "exercise": "ejemplo 3",
+        "originalText": "Τὸ λέγειν οὐ πράττειν ἐστίν",
+        "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección de lemas de contenido contrastada con listas exigibles actuales; glosas contextuales preliminares. Pendiente cotejo integral de lemas, acepciones, índice docente de formas y vocabulario general.",
+        "supportGlosses": [
+          {
+            "lemma": "λέγω",
+            "glossEs": "decir",
+            "requiredBlock": "UD5",
+            "status": "present-in-required-list"
+          },
+          {
+            "lemma": "πράττω",
+            "glossEs": "hacer",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "εἰμί",
+            "glossEs": "ser",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "λέγω"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r7-080",
+      "course": "greek1",
+      "unit": 3,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Ἡ Ἀφροδίτη ἐστὶ θεός.",
+      "tags": [
+        "Primera declinación",
+        "Cópula"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/Pragma 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 1,
+        "exercise": "2",
+        "originalText": "Ἡ Ἀφροδίτη ἐστὶ θεός.",
+        "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección de lemas de contenido contrastada con listas exigibles actuales; glosas contextuales preliminares. Pendiente cotejo integral de lemas, acepciones, índice docente de formas y vocabulario general.",
+        "supportGlosses": [
+          {
+            "lemma": "Ἀφροδίτη",
+            "glossEs": "Afrodita",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "θεός",
+            "glossEs": "dios o diosa",
+            "requiredBlock": "UDs 1–4",
+            "status": "present-in-required-list"
+          },
+          {
+            "lemma": "εἰμί",
+            "glossEs": "ser",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "θεός"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r7-082",
+      "course": "greek1",
+      "unit": 3,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Ἡ Ἑλένη ἄνθρωπός ἐστιν.",
+      "tags": [
+        "Primera declinación",
+        "Cópula"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/Pragma 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 1,
+        "exercise": "4",
+        "originalText": "Ἡ Ἑλένη ἄνθρωπός ἐστιν.",
+        "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección de lemas de contenido contrastada con listas exigibles actuales; glosas contextuales preliminares. Pendiente cotejo integral de lemas, acepciones, índice docente de formas y vocabulario general.",
+        "supportGlosses": [
+          {
+            "lemma": "Ἑλένη",
+            "glossEs": "Helena",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ἄνθρωπος",
+            "glossEs": "ser humano",
+            "requiredBlock": "UDs 1–4",
+            "status": "present-in-required-list"
+          },
+          {
+            "lemma": "εἰμί",
+            "glossEs": "ser",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "ἄνθρωπος"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r7-083",
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Ὁ θεὸς ἀθάνατός ἐστιν.",
+      "tags": [
+        "Adjetivo",
+        "Cópula"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/Pragma 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 1,
+        "exercise": "5",
+        "originalText": "Ὁ θεὸς ἀθάνατός ἐστιν.",
+        "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección de lemas de contenido contrastada con listas exigibles actuales; glosas contextuales preliminares. Pendiente cotejo integral de lemas, acepciones, índice docente de formas y vocabulario general.",
+        "supportGlosses": [
+          {
+            "lemma": "θεός",
+            "glossEs": "dios",
+            "requiredBlock": "UDs 1–4",
+            "status": "present-in-required-list"
+          },
+          {
+            "lemma": "ἀθάνατος",
+            "glossEs": "inmortal",
+            "requiredBlock": "UD8",
+            "status": "present-in-required-list"
+          },
+          {
+            "lemma": "εἰμί",
+            "glossEs": "ser",
+            "requiredBlock": null,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "θεός",
+          "ἀθάνατος"
+        ]
+      }
     }
   ],
   "teacherDecisions": [
@@ -25441,6 +28149,12 @@
       "workbookMatches": 5,
       "bankOrCandidateMatches": 11,
       "editorialHolds": 18,
+      "notInMainReserve": true
+    },
+    "round7AnnexCandidates": {
+      "workbookMatches": 14,
+      "bankOrCandidateMatches": 3,
+      "editorialHolds": 22,
       "notInMainReserve": true
     }
   }
