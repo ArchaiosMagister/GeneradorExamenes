@@ -7,11 +7,11 @@
     "fuente_aportada": "Extraída de un material aportado, con localizador y texto original registrados; no se presenta como elaboración propia, aunque se normalice o corrija.",
     "origen_no_acreditado": "No se atribuye autoría por ausencia de evidencia.",
     "transformation": "Distingue identidad literal, normalización, corrección ortográfica, corrección ratificada, adaptación textual y extracto autónomo.",
-    "coverage": "2580 oraciones históricas distintas y 646 candidatas documentales. Se conserva la evidencia histórica y los localizadores de cada candidata, incluida la tanda 7."
+    "coverage": "2580 oraciones históricas distintas y 731 candidatas documentales. Se conserva la evidencia histórica y los localizadores de cada candidata, incluida la tanda 8."
   },
   "snapshot": {
     "proposalPath": "data/proposals/ampliacion-fuentes-20261209.json",
-    "proposalBlob": "529dda1240fe8f8a678a9655218dda2b17ad1127",
+    "proposalBlob": "630e6ea2337be198b75a2d74cac08ff4cb81c1be",
     "banks": [
       {
         "path": "data/latin4-sentences.json",
@@ -396,75 +396,84 @@
       "archives": [
         "GeneradorExamenes_continuidad_01_de_06.zip"
       ]
+    },
+    "f029": {
+      "file": "método latín 2 2023-03-12 16_00_27.pdf",
+      "paths": [
+        "método latín 2 2023-03-12 16_00_27.pdf"
+      ],
+      "archives": [
+        "GeneradorExamenes_continuidad_01_de_06.zip"
+      ]
     }
   },
   "summary": {
-    "total": 3226,
+    "total": 3311,
     "byOrigin": {
       "elaboracion_propia": 2580,
-      "fuente_aportada": 646
+      "fuente_aportada": 731
     },
     "byState": {
       "bank": 2580,
-      "proposal": 646
+      "proposal": 731
     },
     "byCourse": {
       "latin4": {
-        "total": 715,
+        "total": 719,
         "origins": {
           "elaboracion_propia": 520,
-          "fuente_aportada": 195
+          "fuente_aportada": 199
         },
         "scopes": {
-          "exam": 286,
-          "review": 429
+          "exam": 287,
+          "review": 432
         },
         "sourceTransformations": {
-          "transcripcion_o_normalizacion": 135,
-          "literal": 58,
+          "transcripcion_o_normalizacion": 137,
+          "literal": 60,
           "correccion_ortografica": 2
         }
       },
       "latin1": {
-        "total": 1420,
+        "total": 1489,
         "origins": {
           "elaboracion_propia": 1150,
-          "fuente_aportada": 270
+          "fuente_aportada": 339
         },
         "scopes": {
-          "exam": 875,
-          "review": 545
+          "exam": 904,
+          "review": 585
         },
         "sourceTransformations": {
           "correccion_ortografica": 4,
-          "transcripcion_o_normalizacion": 180,
-          "literal": 85,
+          "transcripcion_o_normalizacion": 199,
+          "literal": 135,
           "extracto_de_oracion_autonoma": 1
         }
       },
       "greek1": {
-        "total": 1091,
+        "total": 1103,
         "origins": {
           "elaboracion_propia": 910,
-          "fuente_aportada": 181
+          "fuente_aportada": 193
         },
         "scopes": {
-          "exam": 438,
-          "review": 653
+          "exam": 444,
+          "review": 659
         },
         "sourceTransformations": {
-          "transcripcion_o_normalizacion": 174,
+          "transcripcion_o_normalizacion": 183,
           "literal": 1,
           "adaptacion_textual": 1,
           "correccion_ratificada": 3,
-          "correccion_ortografica": 2
+          "correccion_ortografica": 5
         }
       }
     },
     "sourceTransformations": {
-      "transcripcion_o_normalizacion": 489,
-      "literal": 144,
-      "correccion_ortografica": 8,
+      "transcripcion_o_normalizacion": 519,
+      "literal": 196,
+      "correccion_ortografica": 11,
       "adaptacion_textual": 1,
       "correccion_ratificada": 3,
       "extracto_de_oracion_autonoma": 1
@@ -41056,6 +41065,1706 @@
       "originalText": "Ὁ θεὸς ἀθάνατός ἐστιν.",
       "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
       "referenceStatus": "transcripcion_fuente_tanda7"
+    },
+    "source-20261209-r8-l-031-001": {
+      "course": "latin4",
+      "unit": 3,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Iulius vir Romanus est.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f002",
+      "locator": {
+        "pdfPage": 31,
+        "exercise": "a",
+        "sourceSegmentId": "L:31:1"
+      },
+      "originalText": "Iulius uir Romanus est.",
+      "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-l-031-002": {
+      "course": "latin4",
+      "unit": 3,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Marcus puer Romanus non est.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f002",
+      "locator": {
+        "pdfPage": 31,
+        "exercise": "b",
+        "sourceSegmentId": "L:31:2"
+      },
+      "originalText": "Marcus puer Romanus non est.",
+      "adaptation": "Transcripción literal de la fuente aportada.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-l-077-001": {
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Hanc civitatem ego per multos annos defendi.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f002",
+      "locator": {
+        "pdfPage": 77,
+        "exercise": "a",
+        "sourceSegmentId": "L:77:1"
+      },
+      "originalText": "Hanc civitatem ego per multos annos defendi.",
+      "adaptation": "Transcripción literal de la fuente aportada.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-l-077-002": {
+      "course": "latin1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Dux Romanorum secum magnas maritimas copias duxit.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f002",
+      "locator": {
+        "pdfPage": 77,
+        "exercise": "b",
+        "sourceSegmentId": "L:77:2"
+      },
+      "originalText": "Dux Romanorum secum magnas maritimas copias duxit.",
+      "adaptation": "Transcripción literal de la fuente aportada.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-l-077-004": {
+      "course": "latin1",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Hoc tibi et rei publicæ grave est.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f002",
+      "locator": {
+        "pdfPage": 77,
+        "exercise": "d",
+        "sourceSegmentId": "L:77:4"
+      },
+      "originalText": "Hoc tibi et rei publicae graue est.",
+      "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-l-083-004": {
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Toga est vestimentum album, quod viri et pueri Romani gerunt.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f002",
+      "locator": {
+        "pdfPage": 83,
+        "exercise": "i",
+        "sourceSegmentId": "L:83:4"
+      },
+      "originalText": "Toga est vestimentum album, quod viri et pueri Romani gerunt.",
+      "adaptation": "Transcripción literal de la fuente aportada.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-l-083-006": {
+      "course": "latin1",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Domus illa, in qua habitatis, ingens est.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f002",
+      "locator": {
+        "pdfPage": 83,
+        "exercise": "k",
+        "sourceSegmentId": "L:83:6"
+      },
+      "originalText": "Domus illa, in qua habitatis, ingens est.",
+      "adaptation": "Transcripción literal de la fuente aportada.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-l-089-005": {
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Videmus aves nidos suos mirabili arte ædificare.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f002",
+      "locator": {
+        "pdfPage": 89,
+        "exercise": "h",
+        "sourceSegmentId": "L:89:5"
+      },
+      "originalText": "Videmus aves nidos suos mirabili arte aedificare.",
+      "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-l-090-005": {
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Rex eum pauperem esse putavit.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f002",
+      "locator": {
+        "pdfPage": 90,
+        "exercise": "n",
+        "sourceSegmentId": "L:90:5"
+      },
+      "originalText": "Rex eum pauperem esse putauit.",
+      "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-l-104-001": {
+      "course": "latin4",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Quintus eam ad villam invitavit.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f002",
+      "locator": {
+        "pdfPage": 104,
+        "exercise": "h",
+        "sourceSegmentId": "L:104:1"
+      },
+      "originalText": "Quintus eam ad uillam inuitauit.",
+      "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s1-043-007": {
+      "course": "latin1",
+      "unit": 4,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Amor et felle et melle est fecundus.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 43,
+        "exercise": "10",
+        "sourceSegmentId": "S1:43:7"
+      },
+      "originalText": "Amor et felle et melle est fecundus.",
+      "adaptation": "Transcripción literal de la fuente aportada.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s1-043-008": {
+      "course": "latin1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Fratres pares in amore esse debent.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 43,
+        "exercise": "11",
+        "sourceSegmentId": "S1:43:8"
+      },
+      "originalText": "Fratres pares in amore esse debent.",
+      "adaptation": "Transcripción literal de la fuente aportada.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s1-043-009": {
+      "course": "latin1",
+      "unit": 4,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Patrum nostrorum ætas paupertatis timore non terrebatur.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 43,
+        "exercise": "12",
+        "sourceSegmentId": "S1:43:9"
+      },
+      "originalText": "Patrum nostrorum aetas paupertatis timore non terrebatur.",
+      "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s1-043-013": {
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "B",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Longa hæc itinera fuerant.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 43,
+        "exercise": "16",
+        "sourceSegmentId": "S1:43:13"
+      },
+      "originalText": "Longa haec itinera fuerant.",
+      "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s1-070-009": {
+      "course": "latin4",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Manus manum lavat.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 70,
+        "exercise": "28",
+        "sourceSegmentId": "S1:70:9"
+      },
+      "originalText": "Manus manum lavat.",
+      "adaptation": "Transcripción literal de la fuente aportada.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s1-070-016": {
+      "course": "latin1",
+      "unit": 7,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Cornibus tauri se defendunt.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 70,
+        "exercise": "35",
+        "sourceSegmentId": "S1:70:16"
+      },
+      "originalText": "Cornibus tauri se defendunt.",
+      "adaptation": "Transcripción literal de la fuente aportada.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s1-074-025": {
+      "course": "latin1",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "In ducis facie magna fides eminebat.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 74,
+        "exercise": "36",
+        "sourceSegmentId": "S1:74:25"
+      },
+      "originalText": "In ducis facie magna fides eminebat.",
+      "adaptation": "Transcripción literal de la fuente aportada.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s1-081-013": {
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "B",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Sæpe remedium malo peius est.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 81,
+        "exercise": "13",
+        "sourceSegmentId": "S1:81:13"
+      },
+      "originalText": "Saepe remedium malo peius est.",
+      "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s1-081-014": {
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Vergilius poeta tam clarus est quam Homerus.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 81,
+        "exercise": "14",
+        "sourceSegmentId": "S1:81:14"
+      },
+      "originalText": "Vergilius poeta tam clarus est quam Homerus.",
+      "adaptation": "Transcripción literal de la fuente aportada.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s1-081-016": {
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Curatio vulneris gravior vulnere sæpe est.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 81,
+        "exercise": "16",
+        "sourceSegmentId": "S1:81:16"
+      },
+      "originalText": "Curatio vulneris gravior vulnere saepe est.",
+      "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s1-081-019": {
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Platonis oratio melle dulcior erat.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 81,
+        "exercise": "19",
+        "sourceSegmentId": "S1:81:19"
+      },
+      "originalText": "Platonis oratio melle dulcior erat.",
+      "adaptation": "Transcripción literal de la fuente aportada.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s1-081-026": {
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Velocior testudine lepus est.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 81,
+        "exercise": "26",
+        "sourceSegmentId": "S1:81:26"
+      },
+      "originalText": "Velocior testudine lepus est.",
+      "adaptation": "Transcripción literal de la fuente aportada.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s1-081-028": {
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "B",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Terra est gravior quam aqua.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 81,
+        "exercise": "28",
+        "sourceSegmentId": "S1:81:28"
+      },
+      "originalText": "Terra est gravior quam aqua.",
+      "adaptation": "Transcripción literal de la fuente aportada.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s1-081-029": {
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Filius clarior fuit patre, sed pater callidior erat filio.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 81,
+        "exercise": "29",
+        "sourceSegmentId": "S1:81:29"
+      },
+      "originalText": "Filius clarior fuit patre, sed pater callidior erat filio.",
+      "adaptation": "Transcripción literal de la fuente aportada.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s1-084-002": {
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Hieme dies brevissimi sunt, æstate longissimi.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 84,
+        "exercise": "2",
+        "sourceSegmentId": "S1:84:2"
+      },
+      "originalText": "Hieme dies brevissimi sunt, aestate longissimi.",
+      "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s1-084-005": {
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Hercules ab infantia firmissimus fortissimusque fuit.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 84,
+        "exercise": "5",
+        "sourceSegmentId": "S1:84:5"
+      },
+      "originalText": "Hercules ab infantia firmissimus fortissimusque fuit.",
+      "adaptation": "Transcripción literal de la fuente aportada.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s1-084-009": {
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "B",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Iuppiter erat deorum potentissimus.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 84,
+        "exercise": "9",
+        "sourceSegmentId": "S1:84:9"
+      },
+      "originalText": "Iuppiter erat deorum potentissimus.",
+      "adaptation": "Transcripción literal de la fuente aportada.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s1-084-010": {
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ver est anni temporum iucundissimum.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 84,
+        "exercise": "10",
+        "sourceSegmentId": "S1:84:10"
+      },
+      "originalText": "Ver est anni temporum iucundissimum.",
+      "adaptation": "Transcripción literal de la fuente aportada.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s1-101-002": {
+      "course": "latin1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Pater filios amat, sed eorum vitia vituperat.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 101,
+        "exercise": "2",
+        "sourceSegmentId": "S1:101:2"
+      },
+      "originalText": "Pater filios amat, sed eorum vitia vituperat.",
+      "adaptation": "Transcripción literal de la fuente aportada.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s1-101-003": {
+      "course": "latin1",
+      "unit": 5,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Bonos amamus, eisque favemus.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 101,
+        "exercise": "3",
+        "sourceSegmentId": "S1:101:3"
+      },
+      "originalText": "Bonos amamus, eisque favemus.",
+      "adaptation": "Transcripción literal de la fuente aportada.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s1-101-007": {
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Consul ipse agmen ducebat.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 101,
+        "exercise": "7",
+        "sourceSegmentId": "S1:101:7"
+      },
+      "originalText": "Consul ipse agmen ducebat.",
+      "adaptation": "Transcripción literal de la fuente aportada.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s1-101-008": {
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Senectus ipsa morbus est.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 101,
+        "exercise": "8",
+        "sourceSegmentId": "S1:101:8"
+      },
+      "originalText": "Senectus ipsa morbus est.",
+      "adaptation": "Transcripción literal de la fuente aportada.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s1-102-001": {
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Non semper eodem modo de iisdem rebus iudicamus.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 102,
+        "exercise": "11",
+        "sourceSegmentId": "S1:102:1"
+      },
+      "originalText": "Non semper eodem modo de iisdem rebus iudicamus.",
+      "adaptation": "Transcripción literal de la fuente aportada.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s1-102-003": {
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Omne animal se ipsum diligit.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 102,
+        "exercise": "13",
+        "sourceSegmentId": "S1:102:3"
+      },
+      "originalText": "Omne animal se ipsum diligit.",
+      "adaptation": "Transcripción literal de la fuente aportada.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s1-102-012": {
+      "course": "latin1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Virtus conciliat amicitias easque conservat.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 102,
+        "exercise": "22",
+        "sourceSegmentId": "S1:102:12"
+      },
+      "originalText": "Virtus conciliat amicitias easque conservat.",
+      "adaptation": "Transcripción literal de la fuente aportada.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s1-102-013": {
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ducis ipsius exemplo militum virtus augebatur.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 102,
+        "exercise": "23",
+        "sourceSegmentId": "S1:102:13"
+      },
+      "originalText": "Ducis ipsius exemplo militum virtus augebatur.",
+      "adaptation": "Transcripción literal de la fuente aportada.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s1-102-014": {
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Non famulo tuam epistulam reddidi, sed domino ipsi.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 102,
+        "exercise": "24",
+        "sourceSegmentId": "S1:102:14"
+      },
+      "originalText": "Non famulo tuam epistulam reddidi, sed domino ipsi.",
+      "adaptation": "Transcripción literal de la fuente aportada.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s1-102-017": {
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "A",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "His fratribus est idem vultus, sed non eadem indoles.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 102,
+        "exercise": "26",
+        "sourceSegmentId": "S1:102:17"
+      },
+      "originalText": "His fratribus est idem vultus, sed non eadem indoles.",
+      "adaptation": "Transcripción literal de la fuente aportada.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s1-102-018": {
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Non omnes eadem sentimus.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 102,
+        "exercise": "27",
+        "sourceSegmentId": "S1:102:18"
+      },
+      "originalText": "Non omnes eadem sentimus.",
+      "adaptation": "Transcripción literal de la fuente aportada.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s1-102-019": {
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Eadem via in Italiam pervenimus.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 102,
+        "exercise": "28",
+        "sourceSegmentId": "S1:102:19"
+      },
+      "originalText": "Eadem via in Italiam pervenimus.",
+      "adaptation": "Transcripción literal de la fuente aportada.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s1-102-020": {
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "A",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Eisdem morbis non eadem remedia adhibentur ab omnibus medicis.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 102,
+        "exercise": "29",
+        "sourceSegmentId": "S1:102:20"
+      },
+      "originalText": "Eisdem morbis non eadem remedia adhibentur ab omnibus medicis.",
+      "adaptation": "Transcripción literal de la fuente aportada.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s1-105-001": {
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Urbs, quæ a Romulo condita est, Roma appellatur.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 105,
+        "exercise": "1",
+        "sourceSegmentId": "S1:105:1"
+      },
+      "originalText": "Urbs, quae a Romulo condita est, Roma appellatur.",
+      "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s1-105-002": {
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "A",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Herodotus bellum, quod a Græcis cum Persis gestum erat, narravit.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 105,
+        "exercise": "2",
+        "sourceSegmentId": "S1:105:2"
+      },
+      "originalText": "Herodotus bellum, quod a Graecis cum Persis gestum erat, narravit.",
+      "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s1-105-003": {
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Iuppiter, qui deorum rex est, fulmina iacit.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 105,
+        "exercise": "3",
+        "sourceSegmentId": "S1:105:3"
+      },
+      "originalText": "Iuppiter, qui deorum rex est, fulmina iacit.",
+      "adaptation": "Transcripción literal de la fuente aportada.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s1-105-007": {
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Socrates, cuius summa erat virtus, a civibus suis damnatus est.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 105,
+        "exercise": "7",
+        "sourceSegmentId": "S1:105:7"
+      },
+      "originalText": "Socrates, cuius summa erat virtus, a civibus suis damnatus est.",
+      "adaptation": "Transcripción literal de la fuente aportada.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s1-105-008": {
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Romani, quorum imperium erat immensum, vestigia sui ubique reliquerunt.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 105,
+        "exercise": "8",
+        "sourceSegmentId": "S1:105:8"
+      },
+      "originalText": "Romani, quorum imperium erat immensum, vestigia sui ubique reliquerunt.",
+      "adaptation": "Transcripción literal de la fuente aportada.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s1-105-012": {
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Stilus, quo scribo, fratris mei donum est.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 105,
+        "exercise": "12",
+        "sourceSegmentId": "S1:105:12"
+      },
+      "originalText": "Stilus, quo scribo, fratris mei donum est.",
+      "adaptation": "Transcripción literal de la fuente aportada.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s1-105-014": {
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "A",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Clementes esse debemus erga eos, a quibus iniurias accepimus.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 105,
+        "exercise": "14",
+        "sourceSegmentId": "S1:105:14"
+      },
+      "originalText": "Clementes esse debemus erga eos, a quibus iniurias accepimus.",
+      "adaptation": "Transcripción literal de la fuente aportada.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s1-105-019": {
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Bis dat qui cito dat.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 105,
+        "exercise": "19",
+        "sourceSegmentId": "S1:105:19"
+      },
+      "originalText": "Bis dat qui cito dat.",
+      "adaptation": "Transcripción literal de la fuente aportada.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s1-105-029": {
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Is dives est, cui id satis est, quod habet.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 105,
+        "exercise": "29",
+        "sourceSegmentId": "S1:105:29"
+      },
+      "originalText": "Is dives est, cui id satis est, quod habet.",
+      "adaptation": "Transcripción literal de la fuente aportada.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s2-014-001": {
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "A",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Apud Gallos de maioribus rebus principes consultant, de minoribus omnes.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f029",
+      "locator": {
+        "pdfPage": 14,
+        "exercise": "1",
+        "sourceSegmentId": "S2:14:1"
+      },
+      "originalText": "Apud Gallos de maioribus rebus principes consultant, de minoribus omnes.",
+      "adaptation": "Transcripción literal de la fuente aportada.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s2-014-009": {
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Cato litteras græcas iam senior didicit.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f029",
+      "locator": {
+        "pdfPage": 14,
+        "exercise": "9",
+        "sourceSegmentId": "S2:14:9"
+      },
+      "originalText": "Cato litteras graecas iam senior didicit.",
+      "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s2-014-015": {
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Potior est dignitas sine vita, quam vita sine dignitate.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f029",
+      "locator": {
+        "pdfPage": 14,
+        "exercise": "15",
+        "sourceSegmentId": "S2:14:15"
+      },
+      "originalText": "Potior est dignitas sine vita, quam vita sine dignitate.",
+      "adaptation": "Transcripción literal de la fuente aportada.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s2-015-005": {
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Vergilius et Horatius poetarum latinorum nobilissimi, eodem tempore vixerunt.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f029",
+      "locator": {
+        "pdfPage": 15,
+        "exercise": "6",
+        "sourceSegmentId": "S2:15:5"
+      },
+      "originalText": "Vergilius et Horatius poetarum latinorum nobilissimi, eodem tempore vixerunt.",
+      "adaptation": "Transcripción literal de la fuente aportada.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s2-015-014": {
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "B",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Nero fuit Caligulæ simillimus.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f029",
+      "locator": {
+        "pdfPage": 15,
+        "exercise": "15",
+        "sourceSegmentId": "S2:15:14"
+      },
+      "originalText": "Nero fuit Caligulae simillimus.",
+      "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s2-015-015": {
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Italia Galliæ proxima est.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f029",
+      "locator": {
+        "pdfPage": 15,
+        "exercise": "16",
+        "sourceSegmentId": "S2:15:15"
+      },
+      "originalText": "Italia Galliae proxima est.",
+      "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s2-015-017": {
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Scipio adulescens summæ virtutis erat.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f029",
+      "locator": {
+        "pdfPage": 15,
+        "exercise": "18",
+        "sourceSegmentId": "S2:15:17"
+      },
+      "originalText": "Scipio adulescens summae virtutis erat.",
+      "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s2-016-010": {
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Servus a te missus tuam epistulam mihi reddidit.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f029",
+      "locator": {
+        "pdfPage": 16,
+        "exercise": "10",
+        "sourceSegmentId": "S2:16:10"
+      },
+      "originalText": "Servus a te missus tuam epistulam mihi reddidit.",
+      "adaptation": "Transcripción literal de la fuente aportada.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s2-016-013": {
+      "course": "latin1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Consul urbem cepit eiusque divitias diripuit.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f029",
+      "locator": {
+        "pdfPage": 16,
+        "exercise": "13",
+        "sourceSegmentId": "S2:16:13"
+      },
+      "originalText": "Consul urbem cepit eiusque divitias diripuit.",
+      "adaptation": "Transcripción literal de la fuente aportada.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s2-016-014": {
+      "course": "latin1",
+      "unit": 4,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Athenienses in suas naves confugerunt.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f029",
+      "locator": {
+        "pdfPage": 16,
+        "exercise": "14",
+        "sourceSegmentId": "S2:16:14"
+      },
+      "originalText": "Athenienses in suas naves confugerunt.",
+      "adaptation": "Transcripción literal de la fuente aportada.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s2-016-016": {
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Huic epistulæ omnia mea consilia commissi.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f029",
+      "locator": {
+        "pdfPage": 16,
+        "exercise": "2",
+        "sourceSegmentId": "S2:16:16"
+      },
+      "originalText": "Huic epistulae omnia mea consilia commissi.",
+      "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s2-016-019": {
+      "course": "latin1",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Catilinæ, istius rei publicæ pestis, nefaria scelera patent.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f029",
+      "locator": {
+        "pdfPage": 16,
+        "exercise": "2",
+        "sourceSegmentId": "S2:16:19"
+      },
+      "originalText": "Catilinae, istius rei publicae pestis, nefaria scelera patent.",
+      "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s2-016-022": {
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Hæc sunt facilia, illa difficillima.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f029",
+      "locator": {
+        "pdfPage": 16,
+        "exercise": "2",
+        "sourceSegmentId": "S2:16:22"
+      },
+      "originalText": "Haec sunt facilia, illa difficillima.",
+      "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s2-017-001": {
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Eis, qui nobis iniuriam fecerunt, ignoscere debemus.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f029",
+      "locator": {
+        "pdfPage": 17,
+        "exercise": "1",
+        "sourceSegmentId": "S2:17:1"
+      },
+      "originalText": "Eis, qui nobis iniuriam fecerunt, ignoscere debemus.",
+      "adaptation": "Transcripción literal de la fuente aportada.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s2-017-002": {
+      "course": "latin1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Romani Albam expugnaverunt eiusque incolas Romam transportaverunt.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f029",
+      "locator": {
+        "pdfPage": 17,
+        "exercise": "2",
+        "sourceSegmentId": "S2:17:2"
+      },
+      "originalText": "Romani Albam expugnaverunt eiusque incolas Romam transportaverunt.",
+      "adaptation": "Transcripción literal de la fuente aportada.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s2-017-008": {
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "In eodem homine maximæ virtutes ingentiaque vitia erant.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f029",
+      "locator": {
+        "pdfPage": 17,
+        "exercise": "2",
+        "sourceSegmentId": "S2:17:8"
+      },
+      "originalText": "In eodem homine maximae virtutes ingentiaque vitia erant.",
+      "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s2-017-010": {
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Rex idem et augur erat.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f029",
+      "locator": {
+        "pdfPage": 17,
+        "exercise": "4",
+        "sourceSegmentId": "S2:17:10"
+      },
+      "originalText": "Rex idem et augur erat.",
+      "adaptation": "Transcripción literal de la fuente aportada.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s2-017-012": {
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Sapientes se ipsi non laudant.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f029",
+      "locator": {
+        "pdfPage": 17,
+        "exercise": "1",
+        "sourceSegmentId": "S2:17:12"
+      },
+      "originalText": "Sapientes se ipsi non laudant.",
+      "adaptation": "Transcripción literal de la fuente aportada.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s2-017-013": {
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Strenui milites pericula, labores, mortem ipsam non recusant.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f029",
+      "locator": {
+        "pdfPage": 17,
+        "exercise": "2",
+        "sourceSegmentId": "S2:17:13"
+      },
+      "originalText": "Strenui milites pericula, labores, mortem ipsam non recusant.",
+      "adaptation": "Transcripción literal de la fuente aportada.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s2-017-015": {
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Sapiens honores ipsos et divitias contemnit.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f029",
+      "locator": {
+        "pdfPage": 17,
+        "exercise": "4",
+        "sourceSegmentId": "S2:17:15"
+      },
+      "originalText": "Sapiens honores ipsos et divitias contemnit.",
+      "adaptation": "Transcripción literal de la fuente aportada.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s2-017-022": {
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Infelices ii sunt, quibus cupiditates imperant.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f029",
+      "locator": {
+        "pdfPage": 17,
+        "exercise": "3",
+        "sourceSegmentId": "S2:17:22"
+      },
+      "originalText": "Infelices ii sunt, quibus cupiditates imperant.",
+      "adaptation": "Transcripción literal de la fuente aportada.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s2-017-026": {
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Rex, cui omnes cives oboediunt, ipse legibus oboedire debet.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f029",
+      "locator": {
+        "pdfPage": 17,
+        "exercise": "7",
+        "sourceSegmentId": "S2:17:26"
+      },
+      "originalText": "Rex, cui omnes cives oboediunt, ipse legibus oboedire debet.",
+      "adaptation": "Transcripción literal de la fuente aportada.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-s2-017-027": {
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ea libenter credimus, quæ cupimus.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f029",
+      "locator": {
+        "pdfPage": 17,
+        "exercise": "8",
+        "sourceSegmentId": "S2:17:27"
+      },
+      "originalText": "Ea libenter credimus, quae cupimus.",
+      "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-g1-016-014": {
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ἕρμης τὰς τάλαινας ψυχὰς ἄγει.",
+      "origin": "fuente_aportada",
+      "transformation": "correccion_ortografica",
+      "fileId": "f009",
+      "locator": {
+        "pdfPage": 16,
+        "exercise": "block-21",
+        "sourceSegmentId": "G1:16:14"
+      },
+      "originalText": "Ἕρμης τὰς τάλαινας ψυχάς ἄγει.",
+      "adaptation": "Normalización Unicode y acentuación contextual o mayúscula inicial, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-g1-029-001": {
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Οἱ σοφοὶ ἄνθρωποι τὴν σοφίαν διδάσκουσιν.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f009",
+      "locator": {
+        "pdfPage": 29,
+        "exercise": "block-4",
+        "sourceSegmentId": "G1:29:1"
+      },
+      "originalText": "Οἱ σοφοὶ ἄνθρωποι τὴν σοφίαν διδάσκουσιν.",
+      "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-g1-053-009": {
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ἐν Μαραθῶνι ὁ Μιλτιάδης ἦν τῆς ἑλληνικῆς στρατιᾶς ἡγεμών.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f009",
+      "locator": {
+        "pdfPage": 53,
+        "exercise": "block-21",
+        "sourceSegmentId": "G1:53:9"
+      },
+      "originalText": "Ἐν Μαραθῶνι ὁ Μιλτιάδης ἦν τῆς ἑλληνικῆς στρατιᾶς ἡγεμών.",
+      "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-g1-062-009": {
+      "course": "greek1",
+      "unit": 14,
+      "difficulty": "A",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ὁ μὲν Πλάτων μαθητὴς ἦν Σωκράτους, ὁ δ᾿ Ἀριστοτέλης Πλάτωνος.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f009",
+      "locator": {
+        "pdfPage": 62,
+        "exercise": "block-21",
+        "sourceSegmentId": "G1:62:9"
+      },
+      "originalText": "Ὁ μὲν Πλάτων μαθητὴς ἦν Σωκράτους, ὁ δ᾿ Ἀριστοτέλης Πλάτωνος.",
+      "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-g1-095-003": {
+      "course": "greek1",
+      "unit": 14,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Δοκεῖς μοι ἁμαρτάνειν.",
+      "origin": "fuente_aportada",
+      "transformation": "correccion_ortografica",
+      "fileId": "f009",
+      "locator": {
+        "pdfPage": 95,
+        "exercise": "block-6",
+        "sourceSegmentId": "G1:95:3"
+      },
+      "originalText": "δοκεῖς μοι ἁμαρτάνειν.",
+      "adaptation": "Normalización Unicode y acentuación contextual o mayúscula inicial, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-g1-102-001": {
+      "course": "greek1",
+      "unit": 7,
+      "difficulty": "B",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ἐγὼ μὲν λέγω, σὺ δὲ ἀκούεις.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f009",
+      "locator": {
+        "pdfPage": 102,
+        "exercise": "block-2",
+        "sourceSegmentId": "G1:102:1"
+      },
+      "originalText": "Ἐγὼ μὲν λέγω, σὺ δὲ ἀκούεις.",
+      "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-g1-112-005": {
+      "course": "greek1",
+      "unit": 12,
+      "difficulty": "A",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Οἰδίπους, λύσας τὸ τῆς Σφιγγὸς αἴνιγμα, ἐβασίλευσεν ἐν ταῖς Θήβαις.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f009",
+      "locator": {
+        "pdfPage": 112,
+        "exercise": "block-2",
+        "sourceSegmentId": "G1:112:5"
+      },
+      "originalText": "Οἰδίπους, λύσας τὸ τῆς Σφιγγὸς αἴνιγμα, ἐβασίλευσεν ἐν ταῖς Θήβαις.",
+      "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-g1-112-006": {
+      "course": "greek1",
+      "unit": 13,
+      "difficulty": "A",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ὁ Πεισίστρατος, τοὺς Ἀθηναίους τεθεραπευκώς, ἐτυράννευσε.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f009",
+      "locator": {
+        "pdfPage": 112,
+        "exercise": "block-2",
+        "sourceSegmentId": "G1:112:6"
+      },
+      "originalText": "Ὁ Πεισίστρατος, τοὺς Ἀθηναίους τεθεραπευκώς, ἐτυράννευσε.",
+      "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-g2-035-002": {
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ἐκείνος ὁ νεανίας, ὃν δίκαιον νομίζεις, στρατιώτης ἐστίν.",
+      "origin": "fuente_aportada",
+      "transformation": "correccion_ortografica",
+      "fileId": "f011",
+      "locator": {
+        "pdfPage": 35,
+        "exercise": "block-9",
+        "sourceSegmentId": "G2:35:2"
+      },
+      "originalText": "Ἐκείνος ὁ νεανίας, ὅν δίκαιον νομίζεις, στρατιώτης ἐστίν.",
+      "adaptation": "Normalización Unicode y acentuación contextual o mayúscula inicial, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-g2-043-003": {
+      "course": "greek1",
+      "unit": 14,
+      "difficulty": "B",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ὁ ἄνθρωπος φιλεῖ τὸν βίον.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f011",
+      "locator": {
+        "pdfPage": 43,
+        "exercise": "block-10",
+        "sourceSegmentId": "G2:43:3"
+      },
+      "originalText": "Ὁ ἄνθρωπος φιλεῖ τὸν βίον.",
+      "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-g2-048-006": {
+      "course": "greek1",
+      "unit": 14,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Φιλοῦμαι ὑπὸ τοῦ πατρός.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f011",
+      "locator": {
+        "pdfPage": 48,
+        "exercise": "block-8",
+        "sourceSegmentId": "G2:48:6"
+      },
+      "originalText": "Φιλοῦμαι ὑπὸ τοῦ πατρός.",
+      "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
+    },
+    "source-20261209-r8-g2-048-007": {
+      "course": "greek1",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Αἵδε πόμπαι κωλύονται τῷ νόμῳ.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f011",
+      "locator": {
+        "pdfPage": 48,
+        "exercise": "block-8",
+        "sourceSegmentId": "G2:48:7"
+      },
+      "originalText": "Αἵδε πόμπαι κωλύονται τῷ νόμῳ.",
+      "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda8"
     }
   }
 }
