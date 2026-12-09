@@ -7,11 +7,11 @@
     "fuente_aportada": "Extraída de un material aportado, con localizador y texto original registrados; no se presenta como elaboración propia, aunque se normalice o corrija.",
     "origen_no_acreditado": "No se atribuye autoría por ausencia de evidencia.",
     "transformation": "Distingue identidad literal, normalización, corrección ortográfica, corrección ratificada, adaptación textual y extracto autónomo.",
-    "coverage": "2580 oraciones históricas distintas y 906 candidatas documentales. Se conserva la evidencia histórica y los localizadores de cada candidata, incluida la tanda 13."
+    "coverage": "2580 oraciones históricas distintas y 924 candidatas documentales. Se conserva la evidencia histórica y los localizadores de cada candidata, incluida la tanda 14."
   },
   "snapshot": {
     "proposalPath": "data/proposals/ampliacion-fuentes-20261209.json",
-    "proposalBlob": "81607c9c53350dbc3115d40f9584b93a2f8393cf",
+    "proposalBlob": "cf98d7b9d9b63b64cf80f5ed32a8a3f57d46ae4c",
     "banks": [
       {
         "path": "data/latin4-sentences.json",
@@ -472,14 +472,14 @@
     }
   },
   "summary": {
-    "total": 3486,
+    "total": 3504,
     "byOrigin": {
       "elaboracion_propia": 2580,
-      "fuente_aportada": 906
+      "fuente_aportada": 924
     },
     "byState": {
       "bank": 2580,
-      "proposal": 906
+      "proposal": 924
     },
     "byCourse": {
       "latin4": {
@@ -516,28 +516,28 @@
         }
       },
       "greek1": {
-        "total": 1233,
+        "total": 1251,
         "origins": {
           "elaboracion_propia": 910,
-          "fuente_aportada": 323
+          "fuente_aportada": 341
         },
         "scopes": {
-          "exam": 505,
-          "review": 728
+          "exam": 511,
+          "review": 740
         },
         "sourceTransformations": {
-          "transcripcion_o_normalizacion": 297,
-          "literal": 10,
+          "transcripcion_o_normalizacion": 298,
+          "literal": 26,
           "adaptacion_textual": 1,
           "correccion_ratificada": 3,
-          "correccion_ortografica": 12
+          "correccion_ortografica": 13
         }
       }
     },
     "sourceTransformations": {
-      "transcripcion_o_normalizacion": 646,
-      "literal": 237,
-      "correccion_ortografica": 18,
+      "transcripcion_o_normalizacion": 647,
+      "literal": 253,
+      "correccion_ortografica": 19,
       "adaptacion_textual": 1,
       "correccion_ratificada": 3,
       "extracto_de_oracion_autonoma": 1
@@ -46475,6 +46475,381 @@
       "originalText": "ὁ δοῦλος οὐκ ἔστιν Ἀθηναῖος.",
       "adaptation": "Transcripción visual de la página impresa; mayúscula inicial y punto final cuando no figuran en el ejemplo; normalización Unicode, sin cambio léxico.",
       "referenceStatus": "visual_tanda13"
+    },
+    "source-20261209-r14-13-039-C001": {
+      "course": "greek1",
+      "unit": 4,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Τὸ παιδίον ἐκ τοῦ διδασκαλείου ἐκβαίνει.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f032",
+      "locator": {
+        "pdfPage": 39,
+        "exercise": "textos.1",
+        "sourceSegmentId": "R14:C001",
+        "printedPage": 45
+      },
+      "originalText": "Τὸ παιδίον ἐκ τοῦ διδασκαλείου ἐκβαίνει.",
+      "adaptation": "Transcripción visual de la página impresa, sin cambio léxico.",
+      "referenceStatus": "visual_tanda14"
+    },
+    "source-20261209-r14-13-039-C004": {
+      "course": "greek1",
+      "unit": 14,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Τὰ μύρα τῶν φύλλων καὶ τῶν ἄνθων ἐστιν ἀρωματικά.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f032",
+      "locator": {
+        "pdfPage": 39,
+        "exercise": "recorda",
+        "sourceSegmentId": "R14:C004",
+        "printedPage": 45
+      },
+      "originalText": "Τὰ μύρα τῶν φύλλων καὶ τῶν ἄνθων ἐστιν ἀρωματικά",
+      "adaptation": "Transcripción visual de la página impresa, sin cambio léxico. Se añade punto final editorial.",
+      "referenceStatus": "visual_tanda14"
+    },
+    "source-20261209-r14-13-057-C005": {
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ὦ ναῦται, οὐκ ἐγιγνώσκετε τὰς τῆς θαλάττης θυέλλας.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f032",
+      "locator": {
+        "pdfPage": 57,
+        "exercise": "textos.1",
+        "sourceSegmentId": "R14:C005",
+        "printedPage": 63
+      },
+      "originalText": "Ὦ ναῦται, οὐκ ἐγιγνώσκετε τὰς τῆς θαλάττης θυέλλας.",
+      "adaptation": "Transcripción visual de la página impresa, sin cambio léxico.",
+      "referenceStatus": "visual_tanda14"
+    },
+    "source-20261209-r14-13-057-C006": {
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Οἱ μὲν στρατιῶται ἐν ταῖς σκηναῖς ἤσθιον καὶ ἔπινον, οἱ δὲ στρατιῶται ἐχόρευον καὶ ἐκύβευον.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f032",
+      "locator": {
+        "pdfPage": 57,
+        "exercise": "textos.2",
+        "sourceSegmentId": "R14:C006",
+        "printedPage": 63
+      },
+      "originalText": "Οἱ μὲν στρατιῶται ἐν ταῖς σκηναῖς ἤσθιον καὶ ἔπινον, οἱ δὲ στρατιῶται ἐχόρευον καὶ ἐκύβευον.",
+      "adaptation": "Transcripción visual de la página impresa, sin cambio léxico.",
+      "referenceStatus": "visual_tanda14"
+    },
+    "source-20261209-r14-13-057-C007": {
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Οἱ νεανίαι ἐθαύμαζον τὴν τῶν Ἀθηναίων ἐκκλησίαν καὶ τὴν βουλήν.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f032",
+      "locator": {
+        "pdfPage": 57,
+        "exercise": "textos.3",
+        "sourceSegmentId": "R14:C007",
+        "printedPage": 63
+      },
+      "originalText": "Οἱ νεανίαι ἐθαύμαζον τὴν τῶν Ἀθηναίων ἐκκλησίαν καὶ τὴν βουλήν.",
+      "adaptation": "Transcripción visual de la página impresa, sin cambio léxico.",
+      "referenceStatus": "visual_tanda14"
+    },
+    "source-20261209-r14-13-057-C008": {
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ὁ ἀθλητὴς ταχέως ἐκ τῆς ἀγορᾶς εἰς τὴν παλαίστραν ἔτρεχε.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f032",
+      "locator": {
+        "pdfPage": 57,
+        "exercise": "textos.4",
+        "sourceSegmentId": "R14:C008",
+        "printedPage": 63
+      },
+      "originalText": "Ὁ ἀθλητὴς ταχέως ἐκ τῆς ἀγορᾶς εἰς τὴν παλαίστραν ἔτρεχε.",
+      "adaptation": "Transcripción visual de la página impresa, sin cambio léxico.",
+      "referenceStatus": "visual_tanda14"
+    },
+    "source-20261209-r14-13-057-C009": {
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ὦ πολῖτα, ἐλεύθερος ἄνθρωπος εἶ, οὐ γὰρ δοῦλος εἶ.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f032",
+      "locator": {
+        "pdfPage": 57,
+        "exercise": "textos.5",
+        "sourceSegmentId": "R14:C009",
+        "printedPage": 63
+      },
+      "originalText": "Ὦ πολῖτα, ἐλεύθερος ἄνθρωπος εἶ, οὐ γὰρ δοῦλος εἶ.",
+      "adaptation": "Transcripción visual de la página impresa, sin cambio léxico.",
+      "referenceStatus": "visual_tanda14"
+    },
+    "source-20261209-r14-13-068-C012": {
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Οἱ ἀθληταὶ ἔχαιρον τῇ τῶν ἄθλων νίκῃ.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f032",
+      "locator": {
+        "pdfPage": 68,
+        "exercise": "Tradueix.c",
+        "sourceSegmentId": "R14:C012",
+        "printedPage": 70
+      },
+      "originalText": "Οἱ ἀθληταὶ ἔχαιρον τῇ τῶν ἄθλων νίκῃ.",
+      "adaptation": "Transcripción visual de la página impresa, sin cambio léxico.",
+      "referenceStatus": "visual_tanda14"
+    },
+    "source-20261209-r14-13-069-C017": {
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Οἱ πολῖταί εἰσι καλοὶ καὶ ἀγαθοί.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f032",
+      "locator": {
+        "pdfPage": 69,
+        "exercise": "14.c",
+        "sourceSegmentId": "R14:C017",
+        "printedPage": 71
+      },
+      "originalText": "Οἱ πολῖταί εἰσι καλοὶ καὶ ἀγαθοί.",
+      "adaptation": "Transcripción visual de la página impresa, sin cambio léxico.",
+      "referenceStatus": "visual_tanda14"
+    },
+    "source-20261209-r14-13-069-C018": {
+      "course": "greek1",
+      "unit": 7,
+      "difficulty": "B",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ἐγὼ σοφός εἰμι καὶ σὺ δίκαιος εἶ.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f032",
+      "locator": {
+        "pdfPage": 69,
+        "exercise": "14.d",
+        "sourceSegmentId": "R14:C018",
+        "printedPage": 71
+      },
+      "originalText": "Ἐγὼ σοφός εἰμι καὶ σὺ δίκαιος εἶ.",
+      "adaptation": "Transcripción visual de la página impresa, sin cambio léxico.",
+      "referenceStatus": "visual_tanda14"
+    },
+    "source-20261209-r14-13-069-C019": {
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "B",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ἡ δάφνη ἐστι δένδρον ἱερόν.",
+      "origin": "fuente_aportada",
+      "transformation": "correccion_ortografica",
+      "fileId": "f032",
+      "locator": {
+        "pdfPage": 69,
+        "exercise": "14.e",
+        "sourceSegmentId": "R14:C019",
+        "printedPage": 71
+      },
+      "originalText": "Ἡ δάφνη ἔστι δένδρον ἱερόν.",
+      "adaptation": "Transcripción visual de la página impresa, sin cambio léxico. Se regulariza el acento de la cópula enclítica, sin cambio de sentido.",
+      "referenceStatus": "visual_tanda14"
+    },
+    "source-20261209-r14-13-085-C021": {
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ὁ κῆρυξ σὺν τῇ σάλπιγγι τοὺς ἀγῶνας τῶν ποιητῶν ἀγγέλλει.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f032",
+      "locator": {
+        "pdfPage": 85,
+        "exercise": "5.b",
+        "sourceSegmentId": "R14:C021",
+        "printedPage": 87
+      },
+      "originalText": "Ὁ κῆρυξ σὺν τῇ σάλπιγγι τοὺς ἀγῶνας τῶν ποιητῶν ἀγγέλλει.",
+      "adaptation": "Transcripción visual de la página impresa, sin cambio léxico.",
+      "referenceStatus": "visual_tanda14"
+    },
+    "source-20261209-r14-13-085-C024": {
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ὀδυσσεὺς καὶ οἱ ἑταῖροι τελευταῖον ἥξουσι εἰς τὴν πατρίδα.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f032",
+      "locator": {
+        "pdfPage": 85,
+        "exercise": "5.e",
+        "sourceSegmentId": "R14:C024",
+        "printedPage": 87
+      },
+      "originalText": "Ὀδυσσεὺς καὶ οἱ ἑταῖροι τελευταῖον ἥξουσι εἰς τὴν πατρίδα.",
+      "adaptation": "Transcripción visual de la página impresa, sin cambio léxico.",
+      "referenceStatus": "visual_tanda14"
+    },
+    "source-20261209-r14-13-085-C025": {
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ἐθαυμάζομεν ἐν ταῖς Ἀθήναις τὸν Παρθενῶνα, καλὸν τῆς Παλλάδος Ἀθηνᾶς ἱερόν.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f032",
+      "locator": {
+        "pdfPage": 85,
+        "exercise": "5.f",
+        "sourceSegmentId": "R14:C025",
+        "printedPage": 87
+      },
+      "originalText": "Ἐθαυμάζομεν ἐν ταῖς Ἀθήναις τὸν Παρθενῶνα, καλὸν τῆς Παλλάδος Ἀθηνᾶς ἱερόν.",
+      "adaptation": "Transcripción visual de la página impresa, sin cambio léxico.",
+      "referenceStatus": "visual_tanda14"
+    },
+    "source-20261209-r14-13-108-C037": {
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Οἱ ἄνθρωποι οὔτε τὸ νέκταρ οὔτε τὴν ἀμβροσίαν ἐσθίουσιν, ταῦτα γὰρ τῶν θεῶν τροφή ἐστιν.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f032",
+      "locator": {
+        "pdfPage": 108,
+        "exercise": "4.c",
+        "sourceSegmentId": "R14:C037",
+        "printedPage": 110
+      },
+      "originalText": "Οἱ ἄνθρωποι οὔτε τὸ νέκταρ οὔτε τὴν ἀμβροσίαν ἐσθίουσιν, ταῦτα γὰρ τῶν θεῶν τροφή ἐστιν.",
+      "adaptation": "Transcripción visual de la página impresa, sin cambio léxico.",
+      "referenceStatus": "visual_tanda14"
+    },
+    "source-20261209-r14-17-035-V006": {
+      "course": "greek1",
+      "unit": 3,
+      "difficulty": "B",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Οἱ λόγοι εἰσὶ φάρμακον τοῦ θυμοῦ.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f033",
+      "locator": {
+        "pdfPage": 35,
+        "exercise": "OCR17:35:67-1-1",
+        "sourceSegmentId": "R14:V006"
+      },
+      "originalText": "Οἱ λόγοι εἰσὶ φάρμακον τοῦ θυμοῦ.",
+      "adaptation": "Transcripción visual de la página impresa, sin cambio léxico.",
+      "referenceStatus": "visual_tanda14"
+    },
+    "source-20261209-r14-27-042-V083": {
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ἐν ταῖς τῶν δικαίων ἀνδρῶν οἰκίαις πολλάκις τὰ κακὰ γίγνεται ἀγαθά.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f031",
+      "locator": {
+        "pdfPage": 42,
+        "exercise": "OCR11-27-42-19-1-3",
+        "sourceSegmentId": "R14:V083"
+      },
+      "originalText": "Ἐν ταῖς τῶν δικαίων ἀνδρῶν οἰκίαις πολλάκις τὰ κακὰ γίγνεται ἀγαθά.",
+      "adaptation": "Transcripción visual de la página impresa, sin cambio léxico.",
+      "referenceStatus": "visual_tanda14"
+    },
+    "source-20261209-r14-27-055-V089": {
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Οἱ θνητοὶ δουλεύουσι ταῖς δόξαις ἀλλ᾽ οὐ ταῖς ἀληθείαις.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f031",
+      "locator": {
+        "pdfPage": 55,
+        "exercise": "OCR11-27-55-9-1-6",
+        "sourceSegmentId": "R14:V089"
+      },
+      "originalText": "Οἱ θνητοὶ δουλεύουσι ταῖς δόξαις ἀλλ᾽ οὐ ταῖς ἀληθείαις.",
+      "adaptation": "Transcripción visual de la página impresa, sin cambio léxico.",
+      "referenceStatus": "visual_tanda14"
     }
   }
 }
