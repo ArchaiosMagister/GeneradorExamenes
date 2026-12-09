@@ -48,7 +48,6 @@ async function check(browser,file){
   await selectUnit(page,4);
   assert.equal(await page.locator(table).count(),0);
   await page.locator('#examPanelShortcuts > [data-target="examQuestionSettings"]').click();
-  await page.locator(menu+' summary').click();
   await page.evaluate(()=>{
    window.preservedNodes=[
     $('paper').querySelector('[data-syntagm-slot] > i'),
@@ -59,6 +58,7 @@ async function check(browser,file){
   });
   await page.locator('#examQuestionPicker').evaluate(node=>node.open=true);
   await page.locator(toggle).check();
+  await page.locator(menu+' > summary').click();
   assert.equal(await page.locator('#latinThirdDeclensionAdjectives').isVisible(),false);
   assert.equal((await page.locator(heading+' .exam-question-caption').innerText()).trim(),'Completa la tabla con la forma que se pide.');
   assert.equal(await page.locator(heading+' .exam-q-number').innerText(),'2.');

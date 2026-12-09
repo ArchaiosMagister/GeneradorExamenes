@@ -408,7 +408,7 @@ async function checkFile(browser,filename){
   await page.waitForFunction(()=>!!window.ExaminaScoring&&
    [...document.querySelectorAll('#paper .exam-question')].every(el=>!!el.querySelector('.exam-question-points')));
   await page.locator('#examPanelShortcuts [data-target="examQuestionSettings"]').click();
-   await page.locator('#suiteScoringTitle').click();
+   await page.locator('#suiteScoringDetails').evaluate(node=>node.open=true);
   const scoringRows=page.locator('#examScoring .exam-scoring-row input');
   const scoreCount=await page.locator('#paper .exam-question').count();
   assert.equal(await scoringRows.count(),scoreCount,filename+' '+course+'/'+model+': falta puntuación en una pregunta');
@@ -599,7 +599,8 @@ async function checkFile(browser,filename){
   }
   if(course==='greek1'&&model==='complete'){
    await page.locator('#group-sentences').evaluate(el=>el.open=true);
-   await page.locator('#newSentences').fill('ὁ ἄνθρωπος ἐν τῇ οἰκίᾳ μένει.');
+   await page.locator('#sentenceBulk').evaluate(el=>el.open=true);
+  await page.locator('#newSentences').fill('ὁ ἄνθρωπος ἐν τῇ οἰκίᾳ μένει.');
    const greekGloss=await page.evaluate(()=>({
     sentenceCount:document.querySelectorAll('#paper .exam-sentence').length,
     glossCount:document.querySelectorAll('#paper .final-gloss .gloss-item').length,

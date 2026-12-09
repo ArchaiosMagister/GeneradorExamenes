@@ -74,7 +74,7 @@ async function run(browser,file,courseId,scope){
   fields[0].value=edited;fields[0].dispatchEvent(new InputEvent('input',{bubbles:true}));
   panel.querySelectorAll('[data-rows] .sentence-lock')[1].click();
   const oldThird=$('paper').querySelectorAll('[data-sentence-slot]')[2].textContent;
-  panel.querySelectorAll('[data-rows] button')[2].click();
+  panel.querySelectorAll('[data-rows] .sentence-regenerate')[2].click();
   $('saveDraft').click();$('restoreDraft').click();
   window.ExaminaFlushSentenceGlossary();
   const sentences=[...$('paper').querySelectorAll('[data-sentence-slot]')].map(slot=>slot.textContent);
@@ -124,9 +124,9 @@ async function run(browser,file,courseId,scope){
    return original.call(this,source,...other);
   };
  });
- const pdfWait=page.waitForEvent('download',{timeout:120000});
- await page.locator('#pdfDownload').click();
- const pdfDownload=await pdfWait;
+ const [pdfDownload]=await Promise.all([
+  page.waitForEvent('download',{timeout:120000}),page.locator('#pdfDownload').click()
+ ]);
  assert.equal(pdfDownload.suggestedFilename(),prefix+' ud6 '+({latin1:'lat1',latin4:'lat4',greek1:'gr1'}[courseId])+'.pdf');
  const pdfBytes=fs.readFileSync(await pdfDownload.path());
  assert.equal(pdfBytes.subarray(0,5).toString('ascii'),'%PDF-',label+': descarga PDF inválida');

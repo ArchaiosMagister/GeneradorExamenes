@@ -135,7 +135,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
   assert.equal(lexicon.latinisms.canonical,'ex libris');
   await page.waitForFunction(()=>!!window.ExaminaScoring);
   await page.locator('#examPanelShortcuts [data-target="examQuestionSettings"]').click();
-   await page.locator('#suiteScoringTitle').click();
+   await page.locator('#suiteScoringDetails').evaluate(node=>node.open=true);
   await page.locator('#examScoring .exam-scoring-heading button').click();
   const score=await page.evaluate(()=>{
    window.ExaminaScoring.sync();

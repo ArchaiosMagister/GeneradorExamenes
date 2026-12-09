@@ -73,7 +73,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
    document.getElementById('paper'),'lat1').ok),false,'La revocación debe invalidar un ítem existente');
   await page.getByRole('dialog').getByRole('button',{name:'Cerrar',exact:true}).click();
   await page.locator('#docx').click();
-  assert.match(await page.locator('#academicEvidenceSummary').textContent(),/Exportación bloqueada/);
+  assert.match(await page.locator('#exportValidationStatus').textContent(),/forma pendiente/);
   assert.deepEqual(errors,[],'Errores JavaScript en la interfaz de evidencias');
   // Fase IV: pruebas de interacción de la cola docente en el mismo Chromium.
   await require('./test-phase-four-review-browser.cjs')(browser);

@@ -67,11 +67,11 @@ async function checkOne(browser,filename){
  await page.waitForFunction(()=>document.querySelector('#paper .exam-sheet')&&window.ExaminaScoring?.rows().length>0);
  assert.equal((await assertVisibility(page,false)).tab,undefined);
  const original=await exportXml(page);
- for(const width of [1180,1024,901]){
+ for(const width of [1180,1024,951]){
   await page.setViewportSize({width,height:820});
   await assertVisibility(page,false);
  }
- for(const width of [900,820,768,390,360]){
+ for(const width of [950,900,820,768,390,360]){
   await page.setViewportSize({width,height:780});
   await page.waitForFunction(()=>document.getElementById('examLayout').dataset.examTab==='settings');
   await assertVisibility(page,true);
@@ -109,6 +109,8 @@ async function checkOne(browser,filename){
  await page.locator('#examQuestionsTab').click();
  assert.equal(await input.inputValue(),'CAMBIO_DESDE_VISTA','Se pierde la edición hecha en la vista previa');
  // Las puntuaciones deben conservarse durante cambios de vista y de tamaño.
+ await page.locator('#examQuestionsTab').click();
+ await page.locator('#suiteScoringDetails').evaluate(node=>node.open=true);
  const score=page.locator('#examScoring input[data-scoring-key]').first();
  assert(await score.count()>0);
  await score.fill('1,75');await score.dispatchEvent('change');
@@ -122,18 +124,19 @@ async function checkOne(browser,filename){
  await page.keyboard.press('Home');
  assert.equal(await page.locator('#examSettingsTab').getAttribute('aria-selected'),'true');
  // Los tres temas conservan el papel blanco y OLED reutiliza los controles oscuros.
- await page.locator('#appearanceMode').selectOption('dark');
+ await page.locator('#suiteSettings').evaluate(node=>node.open=true);await page.locator('#appearanceMode').selectOption('dark');await page.locator('#suiteSettings').evaluate(node=>node.open=false);
  const dark=await page.evaluate(()=>({
   button:getComputedStyle(document.querySelector('.vocab-tabbar button:not(.active)')).backgroundColor,
   paper:getComputedStyle(document.getElementById('paper')).backgroundColor
  }));
- await page.locator('#appearanceMode').selectOption('oled');
+ await page.locator('#suiteSettings').evaluate(node=>node.open=true);await page.locator('#appearanceMode').selectOption('oled');await page.locator('#suiteSettings').evaluate(node=>node.open=false);
  const oled=await page.evaluate(()=>({
   button:getComputedStyle(document.querySelector('.vocab-tabbar button:not(.active)')).backgroundColor,
   paper:getComputedStyle(document.getElementById('paper')).backgroundColor,
   body:getComputedStyle(document.body).backgroundColor
  }));
- assert.equal(oled.button,dark.button,'OLED cambió los colores de los botones del oscuro');
+ assert.equal(oled.button,'rgb(0, 0, 0)','Los botones OLED deben ser negros');
+ assert.notEqual(oled.button,dark.button);
  assert.equal(oled.paper,dark.paper,'El papel académico cambia según el tema');
  assert.equal(oled.body,'rgb(0, 0, 0)','El fondo OLED no es negro puro');
  await page.emulateMedia({media:'print'});

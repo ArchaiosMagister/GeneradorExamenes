@@ -84,6 +84,8 @@ async function verify(engine){
   assert.equal(await bank.locator('.sentence-bank-row').count(),1);
   const [backup]=await Promise.all([page.waitForEvent('download'),bank.getByRole('button',{name:'Exportar JSON',exact:true}).click()]);
   assert.equal(backup.suggestedFilename(),'banco-docente-oraciones.json');
+  await bank.locator('input[type="file"]').setInputFiles(await backup.path());
+  await bank.getByRole('status').filter({hasText:'Copia importada.'}).waitFor();
   await page.locator('#vmShowExam').click();
   await page.locator('#examPanelShortcuts [data-target="group-drafts"]').click();
   await page.locator('#group-drafts').evaluate(element=>element.open=true);
@@ -99,6 +101,17 @@ async function verify(engine){
   await page.locator('#suiteDocumentList').selectOption(copy);
   await page.getByRole('button',{name:'Abrir',exact:true}).click();
   assert.equal((await snapshot(page)).sentenceState.lines[1],inspection);
+  await page.evaluate(()=>{
+   const type=document.getElementById('sheetType');type.value='review';type.dispatchEvent(new Event('change'));
+  });
+  await page.locator('#examPanelShortcuts [data-target="examQuestionSettings"]').click();
+  const unordered=(await snapshot(page)).questionOrder;
+  assert(unordered.length>1);
+  const decl=page.locator('#examQuestionMenus [data-question="decl"]');
+  await decl.evaluate(node=>node.open=true);
+  await decl.getByRole('button',{name:'Bajar pregunta',exact:true}).click();
+  const reordered=(await snapshot(page)).questionOrder;
+  assert.deepEqual(reordered,[unordered[1],unordered[0],...unordered.slice(2)]);
   await page.locator('#suiteExpand').click();
   assert(!(await page.locator('#examEditorPanel').isVisible()));
   await page.keyboard.press('Escape');

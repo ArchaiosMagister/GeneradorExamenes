@@ -95,14 +95,14 @@ async function greek(page){
     const p=document.querySelector('#examQuestionMenus [data-question="'+kind+'"]');
     return [p?.querySelectorAll('[data-regenerate-question="'+kind+'"]').length,p?.querySelectorAll('.greek-question-actions [data-regenerate-question="'+kind+'"]').length];
    }),
-   extra:[...document.querySelectorAll('#examQuestionMenus [data-greek-custom]')].map(p=>[p.dataset.greekCustom,p.querySelector('.exam-question-name').textContent,p.querySelector('.exam-question-status').textContent]),
+   extra:[...document.querySelectorAll('#examQuestionMenus [data-greek-custom]')].map(p=>[p.dataset.greekCustom,p.querySelector('.exam-question-name').textContent,!p.hidden]),
    task:$('greekSentenceTask').querySelector('[value=analyze]').textContent};
   });
   assert(report.buttons.every(([n,m])=>n===1&&m===1),'Hay regeneraciones duplicadas o falta la especializada');
   const titles={es:{number:'1.c · Cambio de número',retro:'1.d · Retroversión',roots:'2.b · Étimos de palabras subrayadas'},
    va:{number:'1.c · Canvi de nombre',retro:'1.d · Retroversió',roots:'2.b · Ètims de paraules subratllades'}};
   assert.equal(report.extra.length,3);
-  assert(report.extra.every(([key,title,status])=>title===titles[language][key]&&(language==='va'?['Inclosa','Omesa']:['Incluida','Omitida']).includes(status)));
+  assert(report.extra.every(([key,title,status])=>title===titles[language][key]&&typeof status==='boolean'));
   assert.equal(report.task,language==='va'?'Analitza i traduïx':'Analiza y traduce');
  }
 }

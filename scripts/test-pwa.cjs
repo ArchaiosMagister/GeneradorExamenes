@@ -424,7 +424,13 @@ const server=http.createServer(async(req,res)=>{
    'No funciona la regeneración griega en la PWA sin red');
   await context.setOffline(false);
   release='test-two';
-  await page.evaluate(()=>{window.__borradorSinGuardar=77});
+  const teacherId=await page.evaluate(async()=>{
+   window.__borradorSinGuardar=77;
+   await caches.open('schola-morphology-prueba-independiente');
+   sentenceBank.archive('latin1-1.01',true);
+   return sentenceBank.addOrEdit({course:'latin1',scope:'exam',unit:1,difficulty:'B',
+    text:'Æmilia chartam novam portat.',tags:[]}).row.id;
+  });
   await page.evaluate(async()=>{const reg=await navigator.serviceWorker.getRegistration();await reg.update()});
   await page.locator('#suiteSettings > summary').click();
   await page.locator('#pwaUpdate').waitFor({state:'visible',timeout:45000});
@@ -446,11 +452,20 @@ const server=http.createServer(async(req,res)=>{
    const reg=await navigator.serviceWorker.getRegistration();
    return {active:reg.active?.state,waiting:reg.waiting?.state,controller:navigator.serviceWorker.controller?.state};
   });
-  assert(keys.length===1&&keys[0].includes('test-two'),
+  assert(keys.filter(key=>key.startsWith('examina-pwa-')).length===1&&keys.some(key=>key.includes('test-two'))&&
+   keys.includes('schola-morphology-prueba-independiente'),
    'Las cachés no se actualizaron de forma atómica: '+JSON.stringify({keys,worker}));
   await context.setOffline(true);
   await page.reload();
   assert(await page.locator('#paper .exam-sheet').count()>0,'La nueva versión no funciona offline');
+  await page.waitForFunction(()=>sentenceBanksLoaded);
+  assert(await page.evaluate(id=>sentenceBank.rows().find(row=>row.id===id)?.text==='Æmilia chartam novam portat.'&&
+   sentenceBank.rows().find(row=>row.id==='latin1-1.01')?.archived,teacherId),
+   'La actualización debe conservar altas y archivos del banco docente');
+  assert(await page.evaluate(async()=>{
+   await document.fonts.load('16px "Gentium Book Plus"','ἄνθρωπος');
+   return [...document.fonts].some(font=>font.family.includes('Gentium')&&font.status==='loaded');
+  }),'Gentium no se carga desde la caché sin red');
   assert.deepEqual(errors,[],'Errores JavaScript en la PWA');
   console.log('OK PWA: instalación, bancos aislados precargados, latín/griego sin Internet, borradores y actualización voluntaria.');
   await context.close();

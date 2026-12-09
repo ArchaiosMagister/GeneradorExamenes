@@ -1269,7 +1269,6 @@
   "Examen": "Examen",
   "Generar": "Generar",
   "Descargar Word": "Descarregar Word",
-  "Word con soluciones": "Word amb solucions",
   "La vista previa se puede editar antes de exportar.": "La vista prèvia es pot editar abans d’exportar.",
   "Asignatura": "Assignatura",
   "Modelo": "Model",
@@ -1376,7 +1375,7 @@
   "No se asignan puntos.": "No s’assignen punts.",
   "Sin formas verificadas": "Sense formes verificades"
 };
- // Rótulos del solucionario generado. Los lemas y las glosas se conservan.
+ // Rótulos del análisis interno. Los lemas y las glosas se conservan.
  const MORPHOLOGY_VA={
   'presente':'present','imperfecto':'imperfet','perfecto':'perfet','pluscuamperfecto':'plusquamperfet',
   'futuro':'futur','aoristo segundo':'aorist segon','aoristo sigmático':'aorist sigmàtic','aoristo':'aorist',

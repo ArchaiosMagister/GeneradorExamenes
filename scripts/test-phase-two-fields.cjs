@@ -104,7 +104,7 @@ async function sentences(page,course,model,text){
    count.value=invalid;change(count);
    rejected.push({value:count.value,same:list===slots()[0]?.closest('ol'),sameText:JSON.stringify(current)===JSON.stringify(slots().map(n=>n.textContent))});
   }
-  return {manual,manualActual,attrs,snapshot,multiline,cleared,reverse,rejected,bulkHidden:bulk.hidden};
+  return {manual,manualActual,attrs,snapshot,multiline,cleared,reverse,rejected,bulkHidden:!bulk.closest('details').open};
  },text);
  assert.deepEqual(result.manualActual,result.manual,'El editor manual perdió un hueco o alteró caracteres');
  assert.deepEqual(result.attrs,{tag:'TEXTAREA',lang:course==='greek1'?'grc':'la',spellcheck:'false',autocorrect:'off',autocapitalize:'none'});

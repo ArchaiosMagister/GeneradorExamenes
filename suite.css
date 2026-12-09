@@ -44,7 +44,7 @@
   --suite-input:#000;
   --suite-border:#333;
  }
- html:root,html:root[data-course] {
+ html:root,html:root[data-course],html:root[data-course][data-appearance] {
   --canvas:var(--suite-canvas);
   --surface:var(--suite-panel);
   --control:var(--suite-input);
@@ -248,7 +248,9 @@
  body #examEditorPanel .sentence-lock[aria-pressed="true"] {background:var(--suite-tint);color:var(--suite-accent-ink);border-color:var(--suite-accent-ink)}
  #approvedSentenceControls :is([data-available],#approvedSentenceStatus) {margin:3px 0;line-height:1.25;color:var(--suite-muted)}
  #approvedSentenceStatus:empty {display:none}
- #newSentences,#sentenceInputHint,label[for="newSentences"] {display:none!important}
+ #sentenceInputHint,label[for="newSentences"] {display:none!important}
+ #sentenceBulk {margin-block:5px;border-top:1px solid var(--suite-border)}
+ #sentenceBulk>summary {min-height:var(--suite-control);padding:5px 0;cursor:pointer}
  .suite-document-library {
   display:flex;flex-wrap:wrap;align-items:center;gap:var(--suite-gap);
   border-top:1px solid var(--suite-border);padding-top:8px;
@@ -435,6 +437,7 @@
  }
 }
 @media screen and (max-width:950px) {
+ :root,:root[data-course] {--suite-control:44px}
  html body.exam-redesign #examLayout.layout>#examMobileTabs {
   top:var(--suite-header-height,50px);border:0;border-bottom:1px solid var(--suite-border);border-radius:0;
  }

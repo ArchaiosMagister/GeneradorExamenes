@@ -11,7 +11,7 @@
  const bankButton=button('Banco de oraciones',()=>navigate('bank'),'vmShowSentences');
  const editorTab=el('examQuestionsTab'),generator=el('vmShowExam');
  const history=[],future=[];
- let current=null,currentJson='',timer=null,restoring=false,workspace='generator',pendingOrder=[],orderContext='';
+ let current=null,currentJson='',timer=null,restoring=false,workspace='generator',pendingOrder=[],orderContext='',editorInput=null;
  const scrollPositions=new Map();
  function button(label,action,id){
   const result=document.createElement('button');
@@ -133,22 +133,29 @@
   el('undoGeneration').disabled=!history.length&&!read('examina_previous_v14',null);
   el('redoGeneration').disabled=!future.length;
  }
- function commit({record=true}={}){
-  clearTimeout(timer);timer=null;
-  if(restoring)return;
-  const next=snapshot();
-  if(!next)return;
+ function rememberSnapshot(next,record){
+  if(!next||restoring)return false;
   const json=savedJson(next);
-  if(json===currentJson)return;
+  if(json===currentJson)return false;
   if(record&&current){
    history.push(current);
    if(history.length>25)history.shift();
    future.length=0;
   }
   current=next;currentJson=json;
+  return true;
+ }
+ function checkpoint(draft){
+  if(el('redoGeneration'))rememberSnapshot(draft,true);
+ }
+ function commit({record=true}={}){
+  clearTimeout(timer);timer=null;
+  if(restoring)return;
+  const next=snapshot();
+  if(!rememberSnapshot(next,record))return;
   const ok=write(autoKey,next);
-  el('suiteAutosaveStatus').textContent=ok?tr('Guardado automático','Guardat automàtic'):
-   tr('No se pudo guardar automáticamente.','No s’ha pogut guardar automàticament.');
+  el('suiteAutosaveStatus').dataset.saved=String(ok);
+  localizeAutosave();
   updateHistoryControls();
  }
  function schedule(){
@@ -165,12 +172,17 @@
   const from=undo?history:future,to=undo?future:history;
   const next=from.pop()||(undo?read('examina_previous_v14',null):null);
   if(!next)return;
+  editorInput=null;
   if(current)to.push(current);
   restore(next);
   updateHistoryControls();
  }
  function promoteTemplate(value){
-  const {html,answerData,externalGloss,created,...draft}=value;
+  const {html,answerData,externalGloss,glossReadings,passiveReadings,created,...draft}=value;
+  if(draft.greekChoices){
+   const {flags,number,retro}=draft.greekChoices;
+   draft.greekChoices={flags,number:{quantity:number.quantity},retro:{quantity:retro.quantity}};
+  }
   return {...draft,created,html:'',seed:'',
    sentenceState:{...draft.sentenceState,lines:[],locked:[]},
    questionActivation:{...draft.questionActivation,omitted:[]}};
@@ -199,7 +211,7 @@
    const name=prompt(template?tr('Nombre de la plantilla','Nom de la plantilla'):tr('Nombre de la copia','Nom de la còpia'),draft.title+' · '+fallback)?.trim();
    if(!name)return;
    const library=read(libraryKey,{version:1,items:[]}),id=crypto.randomUUID();
-   library.items.push({id,name,template,draft:template?promoteTemplate(draft):{...draft,title:name}});
+   library.items.push({id,name,template,draft:template?promoteTemplate(draft):draft});
    if(write(libraryKey,library)){paint();select.value=id;selection()}
    else el('suiteAutosaveStatus').textContent=tr('No hay espacio para guardar la copia.','No hi ha espai per a guardar la còpia.');
   }
@@ -232,6 +244,8 @@
   settingsTitle.textContent=tr('Ajustes','Ajustos');
   el('vgShow').textContent=tr('Generar vocabulario','Genera vocabulari');
   el('vmShowList').textContent=tr('Vocabulario exigible','Vocabulari exigible');
+  window.ExaminaValencianGloss?.translateDom?.(settingsContent,el('lang').value);
+  el('appearanceMode').setAttribute('aria-label',tr('Modo de apariencia','Mode d’aparença'));
   el('examSettingsTab').textContent=tr('Documento','Document');
   el('suiteOpenDrafts').textContent=tr('Borradores','Esborranys');
   el('generate').textContent=tr('Sortear','Sorteja');
@@ -246,6 +260,13 @@
   expand.title=layout.classList.contains('suite-expanded')?tr('Restaurar editor','Recupera l’editor'):tr('Ampliar vista previa','Amplia la vista prèvia');
   expand.setAttribute('aria-label',expand.title);
   expand.setAttribute('aria-pressed',String(layout.classList.contains('suite-expanded')));
+  localizeAutosave();
+ }
+ function localizeAutosave(){
+  const status=el('suiteAutosaveStatus');
+  if(status?.dataset.saved)status.textContent=status.dataset.saved==='true'?
+   tr('Guardado automático','Guardat automàtic'):
+   tr('No se pudo guardar automáticamente.','No s’ha pogut guardar automàticament.');
  }
  function setupWorkspace(){
   const toolbar=el('examPreviewActions');
@@ -291,6 +312,12 @@
    else el('examQuestionMenus').querySelectorAll('.suite-reorder').forEach(buttons=>buttons.remove());
   }).observe(paper,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['data-sentence-locked']});
   new MutationObserver(renderMoveButtons).observe(el('examQuestionMenus'),{childList:true});
+  layout.addEventListener('beforeinput',event=>{
+   if(event.target!==editorInput||timer===null){
+    checkpoint(snapshot());
+    editorInput=event.target;
+   }
+  },true);
   layout.addEventListener('input',schedule,true);
   layout.addEventListener('change',schedule,true);
   el('sheetType').addEventListener('change',localize);
@@ -334,11 +361,10 @@
   el('vmShowList').addEventListener('click',()=>navigate('required'));
   el('lang').addEventListener('change',()=>requestAnimationFrame(()=>{
    localize();renderMoveButtons();
-   el('suiteAutosaveStatus').textContent=tr('Guardado automático','Guardat automàtic');
   }));
   document.addEventListener('examina-workspace-ready',setupWorkspace,{once:true});
  }
- window.ExaminaSuite={openEvidence,restoreOrder,applyQuestionOrder,questionOrder:()=>orderedParts().map(([key])=>key)};
+ window.ExaminaSuite={openEvidence,checkpoint,restoreOrder,applyQuestionOrder,questionOrder:()=>orderedParts().map(([key])=>key)};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});
  else mount();
 })();

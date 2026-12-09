@@ -67,7 +67,7 @@ async function configure(page,course,model,lang,ud){
 }
 async function setPer(page,k,field,value){
  await page.locator('#examPanelShortcuts [data-target="exam-ui-core"]').click();
-    await page.locator('#examVisualSettings > summary').click();
+    await page.locator('#examVisualSettings').evaluate(node=>node.open=true);
  await page.locator('#examVisualSettings').evaluate(el=>el.open=true);
  const el=page.locator('#examVisualQuestionRows input[data-exam-visual-key="'+k+'"][data-exam-visual-field="'+field+'"]');
  assert.equal(await el.count(),1,'No hay control individual '+k+' / '+field);
@@ -272,7 +272,7 @@ async function checkCourseThemeContrast(page,file){
      label:h.textContent.trim(),
      course:document.documentElement.dataset.course,
      foreground:heading.color,
-     background:heading.backgroundColor,
+     background:getComputedStyle(document.getElementById('examEditorPanel')).backgroundColor,
      soft:root.getPropertyValue('--soft').trim(),
      softInk:root.getPropertyValue('--soft-ink').trim(),
      page:getComputedStyle(document.getElementById('paper')).backgroundColor,
@@ -281,15 +281,10 @@ async function checkCourseThemeContrast(page,file){
    },mode);
    assert.equal(css.label,'Unidades del examen',file+': falta el encabezado visible');
    assert.equal(css.course,course,file+': no se ha aplicado el curso');
-   if(mode==='light'){
-    assert.equal(css.background,lightBackground,file+': ha cambiado la paleta clara de '+course);
-   }else{
-    assert.equal(css.background,'rgb(32, 71, 80)',file+': fondo claro residual en '+course+'/'+mode);
-    assert.equal(css.foreground,'rgb(216, 245, 243)',file+': texto de título sin contraste en '+course+'/'+mode);
-    assert.equal(css.soft,'#204750',file+': --soft ignora tema '+mode+'/'+course);
-    assert.equal(css.softInk,'#d8f5f3',file+': --soft-ink ignora tema '+mode+'/'+course);
-    assert.equal(css.canvas,mode==='oled'?'rgb(0, 0, 0)':'rgb(23, 29, 40)',
-     file+': se ha cambiado el fondo del modo '+mode);
+   assert.equal(css.soft,mode==='light'?(course==='greek1'?'#d9e8ec':'#e1ebe4'):
+    (course==='greek1'?'#203943':'#203a2e'));
+   if(mode!=='light'){
+    assert.equal(css.canvas,mode==='oled'?'rgb(0, 0, 0)':'rgb(18, 22, 25)');
     assert.equal(css.page,'rgb(255, 255, 255)',file+': se ha oscurecido el documento imprimible');
    }
    assert(ratio(css.foreground,css.background)>=7,

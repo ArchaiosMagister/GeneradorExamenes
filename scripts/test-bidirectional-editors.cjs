@@ -332,7 +332,8 @@ async function checkFile(browser,filename){
  // Las oraciones deben conservar su sincronización previa en ambas direcciones.
  await configure(page,'latin1','mixto','UD6');
  await page.locator('#group-sentences').evaluate(el=>el.open=true);
- await page.locator('#newSentences').fill('Puella in villa laborat.\nNauta navigat.');
+ await page.locator('#sentenceBulk').evaluate(el=>el.open=true);
+  await page.locator('#newSentences').fill('Puella in villa laborat.\nNauta navigat.');
  const sentence=page.locator('#paper [data-sentence-slot="0"]');
  assert.equal(await sentence.textContent(),'Puella in villa laborat.');
  await sentence.fill('Puer amat.');
@@ -468,7 +469,8 @@ async function checkFile(browser,filename){
 
  await configure(page,'latin1','mixto','UD6');
  await page.locator('#group-sentences').evaluate(el=>el.open=true);
- await page.locator('#newSentences').fill('Puer amat.');
+ await page.locator('#sentenceBulk').evaluate(el=>el.open=true);
+  await page.locator('#newSentences').fill('Puer amat.');
 
  // Glosario real: resolver formas del banco y textos introducidos manualmente.
  await page.evaluate(()=>{
@@ -502,7 +504,8 @@ async function checkFile(browser,filename){
  });
  await page.waitForFunction(()=>window.__glossReaderCalls>=2&&
   [...document.querySelectorAll('#examSentenceGlossary .gloss-item')].some(node=>/margarita.*perla/i.test(node.textContent)),{},{timeout:20000});
- await page.locator('#newSentences').fill('Puer amat.');
+ await page.locator('#sentenceBulk').evaluate(el=>el.open=true);
+  await page.locator('#newSentences').fill('Puer amat.');
  // Word debe reflejar lo que está en la vista después de la edición.
  const pending=page.waitForEvent('download');
  await page.evaluate(()=>exportWord(false));

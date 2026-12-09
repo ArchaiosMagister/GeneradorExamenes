@@ -5,7 +5,7 @@ const out=path.resolve('test-artifacts/greek1-bullets-spacing');fs.mkdirSync(out
 function entry(b,name){let p=0;while(b.readUInt32LE(p)===0x04034b50){const n=b.readUInt16LE(p+26),e=b.readUInt16LE(p+28),size=b.readUInt32LE(p+18),s=p+30+n+e;if(b.toString('utf8',p+30,p+30+n)===name)return b.toString('utf8',s,s+size);p=s+size}throw Error(name)}
 async function gap(page,model,kind,value){
  await page.locator('#examPanelShortcuts [data-target="exam-ui-core"]').click();
-    await page.locator('#examVisualSettings > summary').click();
+    await page.locator('#examVisualSettings').evaluate(node=>node.open=true);
  await page.locator('#examVisualSettings').evaluate(n=>n.open=true);
  const input=page.locator('input[data-exam-visual-key="greek1/'+model+'/exam:'+kind+'"][data-exam-visual-field="items"]');
  assert.equal(await input.count(),1);await input.fill(String(value));await input.press('Tab');

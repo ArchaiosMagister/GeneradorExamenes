@@ -98,7 +98,7 @@ async function pick(page,course,model,unit){
    assert.equal(await page.locator('#examQuestionMenus [data-question="forms"] .exam-ui-categories input').count(),3);
    assert.equal(await page.locator('#exam-ui-bulk').isVisible(),true);
    await page.locator('#examPanelShortcuts [data-target="examQuestionSettings"]').click();
-   await page.locator('#suiteScoringTitle').click();
+   await page.locator('#suiteScoringDetails').evaluate(node=>node.open=true);
    const score=page.locator('#examScoring .exam-scoring-row').first();
    const points=score.locator('input');
    const originalPoints=await points.inputValue();

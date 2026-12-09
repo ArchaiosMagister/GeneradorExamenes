@@ -55,15 +55,15 @@ La consulta reutiliza los análisis durante la sesión. Los lectores se ejecutan
 
 ## Banco docente de oraciones
 
-En el apartado **Oraciones**, elige **Selección automática** para usar las 200 oraciones aprobadas de Latín 4.º ESO o las 250 de Latín I. Puedes seleccionar dificultad básica, media, avanzada o equilibrada; editar cada oración; bloquear las que deseas conservar; sustituir una fila con **Otra** o regenerar todas las no bloqueadas. La selección es local y funciona sin conexión. La introducción manual sigue disponible.
+El espacio **Banco de oraciones** permite buscar, filtrar, editar, archivar, restaurar y trasladar oraciones de Latín 4.º ESO, Latín I y Griego I. Cada asignatura tiene un banco de **Examen** y otro de **Repaso**. El JSON del banco guarda los corpus, las personalizaciones, las bajas y el historial local de selección. **Importar texto** incorpora una oración por línea a la asignatura, banco, unidad y dificultad elegidos.
 
-En Latín I, **Unidades del cuaderno para las oraciones** permite escoger UD1–UD10, incluidas UD9 y UD10 por separado. La gramática es acumulativa hasta la última unidad marcada y se da prioridad a las unidades elegidas. El selector general conserva los bloques léxicos existentes; **Usar unidades del examen** vuelve a seguir su selección compatible. El bloque léxico UD11–12 requiere escoger expresamente una unidad del cuaderno para las oraciones. Cambiar estas opciones no sustituye los textos hasta que se solicita una regeneración.
+En **Preguntas → Oraciones** puedes escribir, elegir del banco o sortear. Los candados protegen cada fila de la regeneración. El control de la cabecera regenera las oraciones desbloqueadas y el botón junto a cada fila cambia solo esa oración. El signo **+** permite guardar el texto de la fila en el banco correspondiente. Las dos selecciones consultan las unidades generales y el banco del tipo de documento. El bloque léxico UD9–10 de Latín I cubre las unidades gramaticales 9 y 10. UD11–12 aporta léxico y por sí solo no fija una unidad gramatical para las oraciones.
 
-Los borradores conservan textos, bloqueos, dificultad y selección gramatical. La regeneración de oraciones actualiza su vocabulario y conserva las demás preguntas y puntuaciones. Word y PDF incluyen las oraciones vigentes. Véase la [incorporación de Latín I](docs/banco-oraciones-latin1.md) para el reparto y las comprobaciones.
+Las personalizaciones se guardan por identificador en este navegador. Las actualizaciones mantienen las fichas editadas y las bajas. **Recuperar original** retira la personalización de esa ficha. Los documentos guardan su propio texto y sus cambios de glosario. Word y PDF incluyen las oraciones del documento abierto.
 
 ## Lematización offline latina y griega
 
-La edición autónoma incorpora un **lematizador de consulta** para los lemas del vocabulario docente, alimentado por UniMorph y modelos explícitos de las dos lenguas. En «Laboratorio y consulta morfológica» permite buscar una forma o ver las flexiones registradas de un lema, incluso sin Internet. Conserva todos los análisis registrados para la clave de búsqueda y muestra sus etiquetas originales. En griego muestra primero las coincidencias con los diacríticos escritos.
+La edición autónoma incorpora un **lematizador de consulta** para los lemas del vocabulario docente, alimentado por UniMorph y modelos explícitos de las dos lenguas. El generador y el glosario utilizan este índice local para consultar formas y flexiones incluso sin Internet. En griego se conservan los diacríticos de las formas documentadas.
 
 El índice se genera desde una instantánea fijada de `VocabulaLatinaGraecaque` y se incluye dentro de `offline.html`; no afecta automáticamente a la selección de respuestas de los exámenes.
 
@@ -94,7 +94,7 @@ Para recrear `offline.html` desde el código del proyecto, ejecuta `npm run offl
 ## Edición, puntuación y exportación
 
 - Se pueden elegir unidades aisladas o combinadas, de forma acumulativa o por selección explícita.
-- La vista previa y los controles permiten editar enunciados, oraciones y otros elementos. Guarda un borrador antes de regenerar un examen completo.
+- La vista previa y los controles permiten editar enunciados, oraciones y otros elementos. El Generador guarda automáticamente el último documento de trabajo y permite deshacer y rehacer cambios durante la sesión. En Borradores puedes duplicar el documento o guardar una plantilla con la estructura, las cantidades y las puntuaciones.
 - El control de exportación definitiva comprueba el total de 10 puntos en los exámenes completos. Las pruebas parciales de morfología conservan su baremo independiente.
 - Word (.docx) y PDF permiten descargar exclusivamente la hoja del alumnado. Los nombres se forman a partir del curso, las unidades elegidas, el tipo de documento y el idioma.
 - Las decisiones y los exámenes se guardan localmente. Usa la copia unificada JSON para trasladarlos entre navegadores o dispositivos.

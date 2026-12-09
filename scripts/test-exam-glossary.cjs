@@ -89,15 +89,15 @@ for(const [entry,course,kind] of [
  ['Galli, –orum','lat1','nouns'],
  ['hic, haec, hoc (pron.)','lat1','pronouns'],
  ['amo, amavi, amatum (1ª)','lat1','verbs'],
- ['bene (adv.)','lat1','other'],
- ['et (conj.)','lat1','other'],
- ['cum (conj.)','lat1','other'],
+ ['bene (adv.)','lat1','adverbs'],
+ ['et (conj.)','lat1','conjunctions'],
+ ['cum (conj.)','lat1','conjunctions'],
  ['cum (prep. + abl.)','lat1','prepositions'],
  ['ad (prep. + ac.)','lat1','prepositions'],
  ['ad','lat1','prepositions'],
  ['ἐν','gr1','prepositions'],
  ['ἐν (prep. + dat.)','gr1','prepositions'],
- ['καί (conj.)','gr1','other'],
+ ['καί (conj.)','gr1','conjunctions'],
  ['ὁ, ἡ, τό (art.)','gr1','articles'],
  ['μέν (part.)','gr1','particles'],
  ['ἐκεῖνος, –η, –ο (pron. dem.)','gr1','pronouns'],
@@ -114,7 +114,7 @@ const groupedRows=[
 const project={course:'lat1',lang:'es',groupTypes:true,count:1,
  units:[{title:'UD1',mode:'complete',text:'Bonus amo hic bene.',analyzed:true,rows:groupedRows}]};
 const xml=engine.documentXml(project);
-for(const heading of ['Sustantivos y adjetivos','Verbos','Pronombres','Adverbios, conjunciones y otras palabras'])
+for(const heading of ['Adjetivos','Verbos','Pronombres','Adverbios'])
  assert(xml.includes(heading),'Agrupación ausente: '+heading);
 assert(xml.indexOf('Sustantivos y adjetivos')<xml.indexOf('Verbos'));
 assert(xml.indexOf('Verbos')<xml.indexOf('Pronombres'));
@@ -303,7 +303,7 @@ assert(!engine.documentXml({...project,groupTypes:false}).includes('Sustantivos 
    assert.equal(await page.locator('#'+id).count(),1,id);
   const independent=await page.evaluate(()=>{
    const preps=document.getElementById('glossPrepositions');
-   const other=document.getElementById('glossOther');
+   const other=document.getElementById('glossConjunctions'),adverbs=document.getElementById('glossAdverbs');
    const scope=document.getElementById('glossScope');
    scope.value='all';
    const run=()=>({prep:glossAccept('ad (prep. + ac.)',['UD7']),
@@ -311,9 +311,9 @@ assert(!engine.documentXml({...project,groupTypes:false}).includes('Sustantivos 
     conj:glossAccept('cum (conj.)',['UD7']),
     adv:glossAccept('bene (adv.)',['UD7'])});
    const initial=run();
-   other.checked=false;other.dispatchEvent(new Event('change',{bubbles:true}));
+   other.checked=false;adverbs.checked=false;other.dispatchEvent(new Event('change',{bubbles:true}));
    const onlyPrepositions=run();
-   other.checked=true;other.dispatchEvent(new Event('change',{bubbles:true}));
+   other.checked=true;adverbs.checked=true;other.dispatchEvent(new Event('change',{bubbles:true}));
    preps.checked=false;preps.dispatchEvent(new Event('change',{bubbles:true}));
    const onlyOther=run();
    preps.checked=true;preps.dispatchEvent(new Event('change',{bubbles:true}));
@@ -330,22 +330,24 @@ assert(!engine.documentXml({...project,groupTypes:false}).includes('Sustantivos 
    document.getElementById('autoGloss').checked=true;
    document.getElementById('glossScope').value='all';
    const prep=document.getElementById('glossPrepositions');
-   const other=document.getElementById('glossOther');
-   const previous={prep:prep.checked,other:other.checked};
+   const other=document.getElementById('glossConjunctions'),adverbs=document.getElementById('glossAdverbs');
+   const previous={prep:prep.checked,other:other.checked,adverbs:adverbs.checked};
    const render=()=>{
     const root=document.createElement('div');
     root.innerHTML=buildFinalLexicon(['UD7'],
      [{text:'Ad urbem ambulat et bene laborat.'}]);
     return [...root.querySelectorAll('.gloss-item')].map(el=>el.textContent.trim());
    };
-   prep.checked=true;other.checked=true;
+   prep.checked=true;other.checked=true;adverbs.checked=true;
    const both=render();
    prep.checked=false;
    const withoutPrep=render();
    prep.checked=true;other.checked=false;
-   const withoutOther=render();
-   prep.checked=previous.prep;other.checked=previous.other;
-   return {both,withoutPrep,withoutOther};
+   const withoutConjunction=render();
+   other.checked=true;adverbs.checked=false;
+   const withoutAdverbs=render();
+   prep.checked=previous.prep;other.checked=previous.other;adverbs.checked=previous.adverbs;
+   return {both,withoutPrep,withoutConjunction,withoutAdverbs};
   });
   const hasPrep=rows=>rows.some(row=>/^ad\b/i.test(row)&&/prep/i.test(row));
   // El banco puede conservar una cita docente sin abreviatura POS; la
@@ -358,8 +360,10 @@ assert(!engine.documentXml({...project,groupTypes:false}).includes('Sustantivos 
    'Faltan adverbios o conjunciones: '+JSON.stringify(categories));
   assert(!hasPrep(categories.withoutPrep)&&hasConj(categories.withoutPrep)&&hasAdv(categories.withoutPrep),
    'Excluir preposiciones no debe ocultar adverbios ni conjunciones');
-  assert(hasPrep(categories.withoutOther)&&!hasConj(categories.withoutOther)&&!hasAdv(categories.withoutOther),
-   'Excluir otras invariables no debe ocultar las preposiciones');
+  assert(hasPrep(categories.withoutConjunction)&&!hasConj(categories.withoutConjunction)&&hasAdv(categories.withoutConjunction),
+   'Excluir conjunciones conserva preposiciones y adverbios');
+  assert(hasPrep(categories.withoutAdverbs)&&hasConj(categories.withoutAdverbs)&&!hasAdv(categories.withoutAdverbs),
+   'Excluir adverbios conserva preposiciones y conjunciones');
 
   // Tres palabras de oraciones de Latín de 4.º: no figuran en su
   // programación curricular, pero sí tienen análisis escolares verificables.

@@ -28,3 +28,25 @@ El lema y la categoría distinguen algunas lecturas latinas, pero la clasificaci
 ## Línea base y cobertura pendiente
 
 Pasaron las comprobaciones estáticas, revisión docente, copia unificada y reproducibilidad del HTML autónomo. El primer intento del test de ámbitos quedó detenido por el permiso de escucha en localhost. El repositorio incluye pruebas de modelos, currículo, preservación de estímulos, exportación, glosas, evidencia, migraciones, PWA y navegadores. Hacen falta regresiones específicas para la capa editable del banco, historial por ámbito, selección manual con los mismos filtros y borradores ante actualizaciones. La inspección visual debe cubrir escritorio, iPad en ambas orientaciones, móvil, temas y campos con teclado.
+
+## Resultado de la integración
+
+- Dos espacios principales, con apariencia, instalación, actualización, ScholaClassica y acceso a vocabulario desde Ajustes. La evidencia de una forma se puede revisar desde el aviso de exportación. Los servicios filológicos siguen disponibles para el motor.
+- Banco local versionado sobre los 2.580 originales. El JSON completo incluye los corpus de referencia y su capa de personalizaciones. El historial breve funciona por asignatura y ámbito y la rotación completa de Latín I sigue activa.
+- Puntuación por pregunta, baremo, edición enlazada, selección manual y sorteo de oraciones, bloqueo, vista ampliada, historial de edición, autoguardado, duplicación y plantillas. El reordenamiento se habilita en fichas con preguntas independientes. Los modelos con optatividad mantienen su estructura.
+- Los borradores conservan los textos, los filtros, el formato, los bloqueos y las decisiones de glosario contextual. Las clases gramaticales se conservan por separado y pueden agruparse para el documento. El PDF elimina los indicadores visuales de los campos editables.
+- Gentium Book Plus local, con subconjuntos griegos y griego extendido. Las fuentes y sus licencias se distribuyen con la web y se incorporan al HTML autónomo. Los documentos conservan Palatino Linotype.
+
+## Validación local
+
+Se ejecutaron 93 comprobaciones sin navegador y siete pruebas Python. Se reconstruyeron el HTML autónomo y el paquete de distribución y se verificó la integridad de los corpus. Se ejecutó la matriz de Chromium de 91 casos, con reejecución individual de las regresiones afectadas por la navegación nueva, el cambio de base y la restauración de borradores.
+
+Las pruebas de exportación generaron DOCX y PDF reales en Chromium y WebKit para las tres asignaturas, examen y ficha, en la web y en el HTML autónomo. Se inspeccionaron páginas A4 en castellano y valenciano con tablas y caracteres griegos politónicos. La PWA se probó en instalación, recarga sin red, activación voluntaria, conservación de altas y bajas y protección de una caché de otra aplicación. La prueba del banco docente incluye edición, traslado, exportación e importación JSON, selección contextual, bloqueo, plantillas y restauración.
+
+La revisión visual usó perfiles de ordenador, iPad horizontal y vertical, iPhone y Android. WebKit y Chromium permitieron comprobar el foco, textos largos y el desplazamiento del editor. El teclado y las áreas seguras se comprobaron mediante emulación. Falta la comprobación en dispositivos físicos con el teclado del sistema.
+
+## Criterios para revisión docente
+
+- En Latín I, UD9–10 selecciona las dos unidades gramaticales. UD11–12 es un bloque léxico y por sí solo no amplía la elegibilidad de oraciones. Con otra unidad gramatical marcada, el límite procede de esa selección.
+- Las fichas con preguntas independientes admiten reordenación. Las estructuras de examen y las alternativas agrupadas de Griego I conservan su numeración curricular.
+- La capa local conserva los originales y sus etiquetas. Las glosas y la restauración de una lectura se apoyan en datos documentados, con intervención del profesor para las ambigüedades.

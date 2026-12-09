@@ -11,7 +11,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   await page.goto(pathToFileURL(path.resolve(__dirname,'../offline.html')).href,{waitUntil:'load'});
-  await page.click('#vgShow');
+  await page.locator('#suiteSettings').evaluate(node=>node.open=true);await page.click('#vgShow');
   await page.locator('#vgUnitButtons .vg-unit-button').first().waitFor();
 
   async function unitColors(){
@@ -33,7 +33,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
    });
   }
   async function assertColors(mode){
-   await page.selectOption('#appearanceMode',mode);
+   await page.locator('#suiteSettings').evaluate(node=>node.open=true);await page.selectOption('#appearanceMode',mode);await page.locator('#suiteSettings').evaluate(node=>node.open=false);
    const colors=await unitColors();
    assert(colors.length>=3,'Necesitamos una unidad vacía, una llena y una seleccionada');
    assert(colors.every(x=>x.ratio>=4.5),
@@ -75,7 +75,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
   assert.deepEqual(errors,[],'Errores JS durante las comprobaciones de modo claro y oscuro');
 
   // Una cancelación no puede borrar contenido ni modificar el almacenamiento local.
-  await page.selectOption('#appearanceMode','light');
+  await page.locator('#suiteSettings').evaluate(node=>node.open=true);await page.selectOption('#appearanceMode','light');await page.locator('#suiteSettings').evaluate(node=>node.open=false);
   const previous=await page.evaluate(()=>localStorage.getItem('examina_vocabulary_project_v1'));
   assert(previous?.includes('Servus currit'));
   let cancelObserved=false;
@@ -129,7 +129,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
 
   // El restablecimiento se conserva tras recargar la webapp sin conexión.
   await page.reload({waitUntil:'load'});
-  await page.click('#vgShow');
+  await page.locator('#suiteSettings').evaluate(node=>node.open=true);await page.click('#vgShow');
   assert.equal(await page.inputValue('#vgCount'),'1');
   assert.equal(await page.inputValue('#vgText'),'');
   assert.equal(await page.locator('#vgUnitButtons .vg-unit-button').count(),1);

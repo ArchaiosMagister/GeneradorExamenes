@@ -86,7 +86,8 @@ async function run(browser,file){
    assert.equal(resized.slots,count-1);
    assert.equal(resized.sentCents,600);
    assert.equal(resized.total,1000);
-   await page.locator('#examPanelShortcuts button').nth(2).click();
+   await page.locator('#examPanelShortcuts [data-target="examQuestionSettings"]').click();
+   await page.locator('#suiteScoringDetails').evaluate(node=>node.open=true);
    const score=page.locator('#examScoring .exam-scoring-rows input[data-scoring-key="greek1/'+model+'/sent"]');
    await score.fill('7');await score.dispatchEvent('input');
    const edited=await report(page);

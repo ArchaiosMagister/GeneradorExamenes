@@ -12,8 +12,8 @@ assert(before('<header class="top">','<nav class="vocab-tabbar'), 'Primero el t�
 assert(before('<nav class="vocab-tabbar','<div class="exam-coursebar'), 'Después los tres apartados');
 assert.match(index,/id="vgUnitButtons"/,'No desaparecerán los botones por unidad');
 assert.match(vocab,/function renderUnitButtons\(\)/,'Los botones deben conservar su renderizado');
-assert.match(index,/for\(const id of \['glossScope','glossNouns','glossVerbs','glossAdjectives','glossPronouns','glossArticles','glossParticles','glossOther','glossPrepositions','glossHideRequired'\]\)/,
- 'Los filtros deben actualizar el glosario');
+assert(index.includes("Object.values(examGlossFields).map(field=>'gloss'+field)"),
+ 'Los filtros de cada categoría deben actualizar el glosario');
 assert.match(index,/if\(\/artículo\|articulo\/\.test\(a\)\)return null/,
  'El artículo no debe identificarse como sustantivo');
 
@@ -32,15 +32,15 @@ assert.match(index,/if\(\/artículo\|articulo\/\.test\(a\)\)return null/,
   await page.goto('http://127.0.0.1:'+server.address().port+'/offline.html',{waitUntil:'load'});
   await page.locator('#examPanelShortcuts>button[data-target="examQuestionSettings"]').click();
   await page.locator('#examQuestionMenus .exam-question-panel').first().waitFor();
-  assert.equal(await page.locator('.vocab-tabbar>button').count(),4,
-   'Tres módulos originales más Herramientas académicas');
+  assert.equal(await page.locator('.vocab-tabbar>button').count(),2,
+   'Dos espacios de trabajo');
   assert.equal(await page.locator('#examQuestionMenus details[data-question]').count(),5,
    'Cada pregunta debe tener su propio desplegable');
   assert.equal(await page.locator('#examQuestionSettings').evaluate(el=>el.tagName),'SECTION',
    'No se debe anidar un gran desplegable que contenga todas las preguntas');
   assert.equal(await page.locator('#regenerateAllQuestions').count(),0);
   assert.equal(await page.locator('#examQuestionMenus [data-question=sent] #newSentences').count(),1);
-  assert(!(await page.locator('#generate').isVisible()));
+  assert(await page.locator('#generate').isVisible());
   await page.evaluate(()=>{
    const paper=document.getElementById('paper');
    window.__glossUpdates=0;
@@ -63,8 +63,8 @@ assert.match(index,/if\(\/artículo\|articulo\/\.test\(a\)\)return null/,
   await page.locator('#examQuestionMenus [data-question="lex"]').waitFor({state:'detached'});
   const morphology=await page.locator('#examQuestionMenus .exam-question-panel').evaluateAll(nodes=>
    Object.fromEntries(nodes.map(node=>[node.dataset.question,{
-    checked:node.querySelector('input[type="checkbox"]').checked,
-    disabled:node.querySelector('input[type="checkbox"]').disabled
+    checked:document.querySelector('[data-question-choice="'+node.dataset.question+'"] input').checked,
+    disabled:document.querySelector('[data-question-choice="'+node.dataset.question+'"] input').disabled
    }])));
   assert.equal(morphology.decl.checked,true);
   assert.equal(morphology.verb.checked,true);
@@ -82,7 +82,7 @@ assert.match(index,/if\(\/artículo\|articulo\/\.test\(a\)\)return null/,
   await page.locator('#examPanelShortcuts>button[data-target="group-drafts"]').click();
   await page.locator('#undoGeneration').click();
   assert.match(await page.locator('#draftStatus').textContent(),/Borrador recuperado/);
-  await page.locator('#vgShow').click();
+  await page.locator('#suiteSettings').evaluate(node=>node.open=true);await page.locator('#vgShow').click();
   await page.locator('#vocabularyGenerator.active').waitFor();
   assert.equal(await page.locator('#vgUnitButtons button').count(),Number(await page.locator('#vgCount').inputValue()));
   await page.locator('#vgText').fill('λόγου καὶ λόγου.');
@@ -113,7 +113,7 @@ assert.match(index,/if\(\/artículo\|articulo\/\.test\(a\)\)return null/,
   for(const width of [1150,390]){
    await page.setViewportSize({width,height:850});
    for(const mode of ['light','dark','oled']){
-    await page.selectOption('#appearanceMode',mode);
+    await page.locator('#suiteSettings').evaluate(node=>node.open=true);await page.selectOption('#appearanceMode',mode);await page.locator('#suiteSettings').evaluate(node=>node.open=false);
     const contrast=await page.evaluate(()=>{
      const luminance=color=>color.match(/[\d.]+/g).slice(0,3).map(Number)
       .map(channel=>channel/255)
@@ -126,6 +126,7 @@ assert.match(index,/if\(\/artículo\|articulo\/\.test\(a\)\)return null/,
      const fields=[...document.querySelectorAll('select, textarea, input:not([type=checkbox],[type=radio],[type=hidden])')];
      const failures=[];
      for(const field of fields){
+      if(field.getBoundingClientRect().width===0)continue;
       const style=getComputedStyle(field);
       const name=field.id||field.getAttribute('aria-label')||field.outerHTML.slice(0,80);
       if(style.backgroundColor==='rgba(0, 0, 0, 0)'||

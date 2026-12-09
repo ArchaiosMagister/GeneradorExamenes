@@ -64,7 +64,7 @@ async function configure(page,lang){
    padding:getComputedStyle(second).paddingLeft,
    gap:getComputedStyle(second).marginTop,
    before:getComputedStyle(q).marginTop,
-   formatShown:!!document.querySelector('#exam-ui-shell>#examVisualSettings')&&
+   formatShown:!!document.querySelector('#exam-ui-core>#examVisualSettings')&&
     !document.querySelector('#examQuestionMenus #examVisualSettings'),
    culturaVisible:!document.getElementById('examCultureFormatRow').hidden,
    html:sheet.innerHTML
@@ -116,7 +116,7 @@ function validateXml(xml,questions,before,gap){
     const htmlAfterWord=await page.locator('#paper .exam-sheet').evaluate(el=>el.innerHTML);
 
     await page.locator('#examPanelShortcuts [data-target="exam-ui-core"]').click();
-    await page.locator('#examVisualSettings > summary').click();
+    await page.locator('#examVisualSettings').evaluate(node=>node.open=true);
     const layout=page.locator('#examVisualSettings');
     await layout.evaluate(el=>el.open=true);
     const change=async(id,value)=>{

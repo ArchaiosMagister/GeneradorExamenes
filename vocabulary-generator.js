@@ -1961,7 +1961,7 @@ function displayEntry(entry,mode){
 // Es independiente del sorteo o certificación de paradigmas.
 const vocabularyTypeLabels={
  nouns:['Sustantivos','Substantius'],adjectives:['Adjetivos','Adjectius'],
- pronouns:['Pronombres','Pronoms'],verbs:['Verbos','Verbs'],
+ verbs:['Verbos','Verbs'],pronouns:['Pronombres','Pronoms'],
  prepositions:['Preposiciones','Preposicions'],conjunctions:['Conjunciones','Conjuncions'],
  adverbs:['Adverbios','Adverbis'],interjections:['Interjecciones','Interjeccions'],
  numerals:['Numerales','Numerals'],articles:['Artículos','Articles'],
@@ -2004,6 +2004,7 @@ function classifyVocabularyEntry(item,course='lat1'){
  const explicit=explicitVocabularyType(entry);
  if(explicit)return explicit;
  if(greek&&/^ὁ\s*,\s*ἡ\s*,\s*(?:τό|τὸ)/u.test(entry))return 'articles';
+ if(greek&&/^εἷς(?:\s*[, (]|$)/u.test(entry))return 'numerals';
  if(greek&&greekParticleLemmas.has(lemma))return 'particles';
  if(greek&&greekPrepositionLemmas.has(lemma)&&
   (lemma!=='εισ'||first.normalize('NFC')==='εἰς'))return 'prepositions';

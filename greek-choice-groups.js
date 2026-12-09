@@ -547,6 +547,16 @@
    }
   }
  }
+ function restoreTemplateChoices(draft){
+  if(!onlyGreek()||!draft.greekChoices)return;
+  restoreChoices(draft);
+  for(const key of ['number','retro']){
+   const api=APIs[key]();
+   api.setCount(draft.greekChoices[key]?.quantity);
+   api.regenerateAll();
+  }
+  APIs.roots().regenerate();
+ }
  let installing=false;
  function ensureMenu(){
   if(installing)return;installing=true;
@@ -662,7 +672,7 @@
    edits.set(row.dataset.greekChoiceSlot,itemText(row));
   ensureMenu();
  };
- window.ExaminaGreekChoiceGroups={active:onlyGreek,regroup,replaceGenerated,ensureMenu,flags,snapshot:snapshotChoices,restore:restoreChoices};
+ window.ExaminaGreekChoiceGroups={active:onlyGreek,regroup,replaceGenerated,ensureMenu,flags,snapshot:snapshotChoices,restore:restoreChoices,restoreTemplate:restoreTemplateChoices};
  document.addEventListener('DOMContentLoaded',()=>{
   ensureMenu();
   if(onlyGreek())generateGreekExam();
