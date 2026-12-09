@@ -15,7 +15,8 @@
     "Tercera tanda: 54 candidatas griegas procedentes de la lectura directa de Hélade (escaneado) y dos fuentes con capa de texto. Cotejo docente local y remoto con los siete bancos y las 344 anteriores. Se conserva el borrador sin activar ni modificar los registros anteriores. El registro auxiliar privado conserva las exclusiones y casos retenidos.",
     "Cuarta tanda: nueva lectura de fuentes latinas de 2021–2022, Segura Munguía y Hélade. Se conservan 398 candidatas anteriores sin modificar. El cotejo local comprende 27 documentos docentes/repertorios y 51.239 segmentos; el remoto comprende los siete bancos de referencia y el borrador anterior. Se mantiene la exclusión prudente de frases poco autónomas o con fenómenos no confirmados.",
     "El cotejo complementario por cláusulas de la cuarta tanda retiró r4-048 por combinar dos predicaciones de Diana ya presentes. La cuarta tanda queda cerrada provisionalmente con 59 incorporaciones y 457 candidatas acumuladas.",
-    "Quinta tanda: lectura directa de Anaya, Santillana y Hélade, y extracción de Método de latín I de Segura Munguía. Se conservan las 457 candidatas anteriores sin modificar. El cotejo local comprende 27 documentos docentes/repertorios y 54.497 segmentos, incluyendo división de cláusulas; el remoto comprende los siete bancos de referencia y el borrador anterior. Se han excluido tres coincidencias temáticas/semánticas y retenido dos casos adicionales."
+    "Quinta tanda: lectura directa de Anaya, Santillana y Hélade, y extracción de Método de latín I de Segura Munguía. Se conservan las 457 candidatas anteriores sin modificar. El cotejo local comprende 27 documentos docentes/repertorios y 54.497 segmentos, incluyendo división de cláusulas; el remoto comprende los siete bancos de referencia y el borrador anterior. Se han excluido tres coincidencias temáticas/semánticas y retenido dos casos adicionales.",
+    "Sexta tanda: dosier de Latín I del IES Santa Pola y Anaya, especialmente participios y genitivo absoluto. El registro individual de procedencia queda en data/proposals/procedencia-oraciones-20261209.json, con origen histórico de bancos y localizador de cada candidata, sin activar."
   ],
   "bankAudit": {
     "files": [
@@ -581,8 +582,8 @@
       "excludedCorpus": "Solo cuadernos vigentes abiertos de nuevo en esta sesión; ZIP ratificado del próximo curso no reabierto en contenido por fallo del entorno de ejecución."
     },
     "latestVerification": {
-      "before": 457,
-      "after": 557,
+      "before": 557,
+      "after": 598,
       "comparedOldRecords": 2930,
       "exactDuplicateCount": 0,
       "invalidRecords": 0,
@@ -590,8 +591,8 @@
       "bankBlobsMatch": true,
       "noActivation": true,
       "priorRound": {
-        "before": 398,
-        "after": 457,
+        "before": 457,
+        "after": 557,
         "comparedOldRecords": 2930,
         "exactDuplicateCount": 0,
         "invalidRecords": 0,
@@ -599,8 +600,8 @@
         "bankBlobsMatch": true,
         "noActivation": true,
         "priorRound": {
-          "before": 344,
-          "after": 398,
+          "before": 398,
+          "after": 457,
           "comparedOldRecords": 2930,
           "exactDuplicateCount": 0,
           "invalidRecords": 0,
@@ -608,8 +609,8 @@
           "bankBlobsMatch": true,
           "noActivation": true,
           "priorRound": {
-            "before": 293,
-            "after": 344,
+            "before": 344,
+            "after": 398,
             "comparedOldRecords": 2930,
             "exactDuplicateCount": 0,
             "invalidRecords": 0,
@@ -617,48 +618,68 @@
             "bankBlobsMatch": true,
             "noActivation": true,
             "priorRound": {
-              "before": 299,
-              "after": 293,
+              "before": 293,
+              "after": 344,
               "comparedOldRecords": 2930,
               "exactDuplicateCount": 0,
               "invalidRecords": 0,
               "poetaFalseLigatureCount": 0,
               "bankBlobsMatch": true,
-              "noActivation": true
+              "noActivation": true,
+              "priorRound": {
+                "before": 299,
+                "after": 293,
+                "comparedOldRecords": 2930,
+                "exactDuplicateCount": 0,
+                "invalidRecords": 0,
+                "poetaFalseLigatureCount": 0,
+                "bankBlobsMatch": true,
+                "noActivation": true
+              },
+              "checkedNewRecords": 51,
+              "semanticCertification": false,
+              "checkedRecords": 344,
+              "nearMatchesNewRecords": 0,
+              "distinctIds": 344,
+              "unchangedFirst293": true
             },
-            "checkedNewRecords": 51,
+            "checkedNewRecords": 54,
             "semanticCertification": false,
-            "checkedRecords": 344,
+            "checkedRecords": 398,
             "nearMatchesNewRecords": 0,
-            "distinctIds": 344,
-            "unchangedFirst293": true
+            "distinctIds": 398,
+            "unchangedFirst293": true,
+            "unchangedFirst344": true
           },
-          "checkedNewRecords": 54,
+          "checkedNewRecords": 59,
           "semanticCertification": false,
-          "checkedRecords": 398,
+          "checkedRecords": 457,
           "nearMatchesNewRecords": 0,
-          "distinctIds": 398,
+          "distinctIds": 457,
           "unchangedFirst293": true,
-          "unchangedFirst344": true
+          "unchangedFirst344": true,
+          "unchangedFirst398": true
         },
-        "checkedNewRecords": 59,
+        "checkedNewRecords": 100,
         "semanticCertification": false,
-        "checkedRecords": 457,
+        "checkedRecords": 557,
         "nearMatchesNewRecords": 0,
-        "distinctIds": 457,
+        "distinctIds": 557,
         "unchangedFirst293": true,
         "unchangedFirst344": true,
-        "unchangedFirst398": true
+        "unchangedFirst398": true,
+        "unchangedFirst457": true
       },
-      "checkedNewRecords": 100,
+      "checkedNewRecords": 41,
       "semanticCertification": false,
-      "checkedRecords": 557,
+      "checkedRecords": 598,
       "nearMatchesNewRecords": 0,
-      "distinctIds": 557,
+      "distinctIds": 598,
       "unchangedFirst293": true,
       "unchangedFirst344": true,
       "unchangedFirst398": true,
-      "unchangedFirst457": true
+      "unchangedFirst457": true,
+      "unchangedFirst557": true
     },
     "continuationRound2": {
       "status": "partial-not-certified",
@@ -2372,12 +2393,478 @@
         "mainCommit": "0e86949e6f8d795d466d83a9525ec54953b9b276",
         "note": "Comprobación de estructura, texto normalizado, similitud de tokens y cláusulas; no sustituye la certificación semántica y curricular."
       }
+    },
+    "continuationRound6": {
+      "status": "partial-not-certified",
+      "before": 557,
+      "after": 598,
+      "added": 41,
+      "sourceItemsExamined": 75,
+      "sources": {
+        "D": {
+          "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+          "file": "pdfslide.net_dossier-latin-i.pdf",
+          "folder": "01_Fuentes_latin",
+          "title": "Dosier de Latín I, IES Santa Pola (2012–2013), Israel Hurtado"
+        },
+        "A": {
+          "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+          "file": "frases griego/libros y cuadernillos/3.- GRIEGO 1 BACH. ANAYA.pdf",
+          "folder": "02_Fuentes_griego",
+          "title": "Griego 1 Bachillerato, Anaya"
+        }
+      },
+      "sourcePagesRead": {
+        "D": [
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "A": [
+          139,
+          140,
+          159,
+          160
+        ]
+      },
+      "workbookDocumentsAndRepertories": 27,
+      "workbookSegments": 54497,
+      "workbookMatches": 5,
+      "localEditorialHolds": 4,
+      "localPass": 66,
+      "remoteExclusions": [
+        {
+          "sourceRow": 1,
+          "sourceKey": "D",
+          "pdfPage": 21,
+          "exercise": "1",
+          "originalText": "Regina fabulam audit.",
+          "id": "source-20261209-011",
+          "text": "Regina fabulam audit.",
+          "path": "data/proposals/ampliacion-fuentes-20261209.json",
+          "reason": "exact"
+        },
+        {
+          "sourceRow": 18,
+          "sourceKey": "D",
+          "pdfPage": 21,
+          "exercise": "26",
+          "originalText": "Plebs nova e populis finitimis Romam veniebat.",
+          "id": "source-20261209-docx-T-7",
+          "text": "Plebs nova e populis finitimis Romam veniebat.",
+          "path": "data/proposals/ampliacion-fuentes-20261209.json",
+          "reason": "exact"
+        },
+        {
+          "sourceRow": 20,
+          "sourceKey": "D",
+          "pdfPage": 22,
+          "exercise": "30",
+          "originalText": "Tibi eas historias narravit.",
+          "id": "source-20261209-073",
+          "text": "Tibi eas historias narravit.",
+          "path": "data/proposals/ampliacion-fuentes-20261209.json",
+          "reason": "exact"
+        },
+        {
+          "sourceRow": 38,
+          "sourceKey": "D",
+          "pdfPage": 23,
+          "exercise": "63",
+          "originalText": "Pater finem pugnae imponit.",
+          "id": "source-20261209-docx-T-21",
+          "text": "Pater finem pugnæ imponit.",
+          "path": "data/proposals/ampliacion-fuentes-20261209.json",
+          "reason": "exact"
+        },
+        {
+          "sourceRow": 47,
+          "sourceKey": "D",
+          "pdfPage": 24,
+          "exercise": "934",
+          "originalText": "Naues in ponto uento agitantur, sed in portu tutae manent",
+          "id": "source-20261209-docx-T-68",
+          "text": "Naves in ponto vento agitantur, sed in portu tutæ manent.",
+          "path": "data/proposals/ampliacion-fuentes-20261209.json",
+          "reason": "exact"
+        },
+        {
+          "sourceRow": 48,
+          "sourceKey": "D",
+          "pdfPage": 24,
+          "exercise": "941",
+          "originalText": "Totum templum flammis consumptum est",
+          "id": "source-20261209-091",
+          "text": "Totum templum flammis consumptum est.",
+          "path": "data/proposals/ampliacion-fuentes-20261209.json",
+          "reason": "exact"
+        },
+        {
+          "sourceRow": 50,
+          "sourceKey": "D",
+          "pdfPage": 25,
+          "exercise": "946",
+          "originalText": "Verborum lenitate tristitia mitigatur",
+          "id": "source-20261209-docx-T-80",
+          "text": "Verborum lenitate mæstitia mitigatur.",
+          "path": "data/proposals/ampliacion-fuentes-20261209.json",
+          "reason": "edit1"
+        },
+        {
+          "sourceRow": 52,
+          "sourceKey": "D",
+          "pdfPage": 25,
+          "exercise": "780",
+          "originalText": "Nidos, quos ad fluminis ripas columbae fecerant, uentus deleuit",
+          "id": "source-20261209-074",
+          "text": "Nidos, quos ad fluminis ripas columbæ fecerant, ventus delevit.",
+          "path": "data/proposals/ampliacion-fuentes-20261209.json",
+          "reason": "exact"
+        },
+        {
+          "sourceRow": 55,
+          "sourceKey": "D",
+          "pdfPage": 26,
+          "exercise": "457",
+          "originalText": "Consulis uxor tabulam frangere non potuit",
+          "id": "source-20261209-docx-I-2",
+          "text": "Consulis uxor tabulam frangere non potuit.",
+          "path": "data/proposals/ampliacion-fuentes-20261209.json",
+          "reason": "exact"
+        },
+        {
+          "sourceRow": 58,
+          "sourceKey": "D",
+          "pdfPage": 27,
+          "exercise": "472",
+          "originalText": "Scimus omnes medicos aegrotam puellam curauisse",
+          "id": "source-20261209-084",
+          "text": "Scimus omnes medicos ægrotam puellam curavisse.",
+          "path": "data/proposals/ampliacion-fuentes-20261209.json",
+          "reason": "exact"
+        },
+        {
+          "sourceRow": 59,
+          "sourceKey": "D",
+          "pdfPage": 27,
+          "exercise": "475",
+          "originalText": "Narrant scriptores Germanos cum Romanis pacem fecisse",
+          "id": "source-20261209-docx-I-12",
+          "text": "Narrant scriptores Germanos cum Romanis pacem fecisse.",
+          "path": "data/proposals/ampliacion-fuentes-20261209.json",
+          "reason": "exact"
+        }
+      ],
+      "additionalEditorialHolds": [
+        {
+          "sourceRow": 12,
+          "sourceKey": "D",
+          "pdfPage": 21,
+          "exercise": "16",
+          "originalText": "Concilia deorum omnes audimus.",
+          "reason": "Sentido de concilia deorum y sujeto omnes: reserva para revisar valor de sustantivación."
+        },
+        {
+          "sourceRow": 13,
+          "sourceKey": "D",
+          "pdfPage": 21,
+          "exercise": "18",
+          "originalText": "Hi homines bellum civile amabunt.",
+          "reason": "Contenido poco natural (amarán la guerra civil); se conserva para decisión de selección, no se inventa una variante."
+        },
+        {
+          "sourceRow": 17,
+          "sourceKey": "D",
+          "pdfPage": 21,
+          "exercise": "25",
+          "originalText": "Oraculum deorum ipse audit.",
+          "reason": "Ipse sin antecedente y sujeto no identificado; reserva."
+        },
+        {
+          "sourceRow": 24,
+          "sourceKey": "D",
+          "pdfPage": 22,
+          "exercise": "36",
+          "originalText": "Cum magnis clamoribus veniunt.",
+          "reason": "Locución cum magnis clamoribus sin contexto y sujeto tácito; reserva temática."
+        },
+        {
+          "sourceRow": 26,
+          "sourceKey": "D",
+          "pdfPage": 22,
+          "exercise": "40",
+          "originalText": "Dux militem cum telo vulnerabat.",
+          "reason": "Cum telo como instrumento o compañía; no alterar el régimen original sin decisión docente."
+        },
+        {
+          "sourceRow": 28,
+          "sourceKey": "D",
+          "pdfPage": 22,
+          "exercise": "43",
+          "originalText": "Romani cum Sabinis in bello pugnant.",
+          "reason": "Romanus/Sabini sustantivados y repetición temática; reserva."
+        },
+        {
+          "sourceRow": 41,
+          "sourceKey": "D",
+          "pdfPage": 23,
+          "exercise": "67",
+          "originalText": "Nos praemium pudori damus.",
+          "reason": "Sentido de praemium pudori damus, personificación poco transparente; reserva."
+        },
+        {
+          "sourceRow": 56,
+          "sourceKey": "D",
+          "pdfPage": 26,
+          "exercise": "458",
+          "originalText": "Inter densas arbores uenator praedas spectare poterat",
+          "reason": "No se ha encontrado explicación explícita de possum en UD4 del cuaderno; retener hasta confirmar."
+        },
+        {
+          "sourceRow": 60,
+          "sourceKey": "D",
+          "pdfPage": 28,
+          "exercise": "484",
+          "originalText": "Petrus amicum Claudiae uidere non poterat",
+          "reason": "No se ha encontrado explicación explícita de possum en UD4 del cuaderno; retener hasta confirmar."
+        },
+        {
+          "sourceRow": 61,
+          "sourceKey": "A",
+          "pdfPage": 139,
+          "exercise": "ej1",
+          "originalText": "Τίνες οἱ διαφθείροντες αὐτούς;",
+          "reason": "Elipsis y pronombre sin antecedente; revisar autonomía."
+        },
+        {
+          "sourceRow": 62,
+          "sourceKey": "A",
+          "pdfPage": 139,
+          "exercise": "ej2",
+          "originalText": "Οἱ Λακεδαιμόνιοι τοὺς Ἀθηναίοις συμπράττοντας ἀποκτείνουσιν.",
+          "reason": "Se reserva por la preferencia de no sobrecargar de violencia histórica."
+        },
+        {
+          "sourceRow": 67,
+          "sourceKey": "A",
+          "pdfPage": 140,
+          "exercise": "11.7",
+          "originalText": "Ταῦτά ἐστιν δίκαια καὶ ὁ μὴ πράττων ταῦτα ἄδικος.",
+          "reason": "La segunda predicación tiene elipsis de cópula; confirmar que se quiere este enunciado."
+        },
+        {
+          "sourceRow": 68,
+          "sourceKey": "A",
+          "pdfPage": 140,
+          "exercise": "11.9",
+          "originalText": "Οἱ δ᾽ Ἀθηναῖοι ταῦτα ἀκούοντες κήρυκας πέμπουσιν.",
+          "reason": "Demostrativo anafórico y alta proximidad temática a otros participios con ταῦτα; reserva para cotejo semántico."
+        },
+        {
+          "sourceRow": 75,
+          "sourceKey": "A",
+          "pdfPage": 160,
+          "exercise": "3.7",
+          "originalText": "Ἐν Βυζαντίῳ δ᾽ ὄντος τοῦ στρατηγοῦ, ναυμαχία γίγνεται.",
+          "reason": "Genitivo absoluto válido, pero batalla naval con contexto indeterminado; reserva temática si hay exceso bélico."
+        }
+      ],
+      "remoteReferenceRecords": 2930,
+      "existingCandidates": 557,
+      "normalization": "Ligaduras, diacríticos, mayúsculas, u/v, i/j, sigma final, puntuación, orden de palabras, edición de 1 token o 2 a partir de 5, inclusión de cláusulas, prefijos y variantes de cláusulas.",
+      "summaryAdded": {
+        "latin4": {
+          "exam": 5,
+          "review": 6,
+          "units": {
+            "1": {
+              "exam": 0,
+              "review": 0
+            },
+            "2": {
+              "exam": 0,
+              "review": 0
+            },
+            "3": {
+              "exam": 1,
+              "review": 2
+            },
+            "4": {
+              "exam": 0,
+              "review": 1
+            },
+            "5": {
+              "exam": 2,
+              "review": 1
+            },
+            "6": {
+              "exam": 0,
+              "review": 0
+            },
+            "7": {
+              "exam": 1,
+              "review": 0
+            },
+            "8": {
+              "exam": 1,
+              "review": 2
+            }
+          },
+          "difficulty": {
+            "B": 6,
+            "M": 5,
+            "A": 0
+          }
+        },
+        "latin1": {
+          "exam": 11,
+          "review": 9,
+          "units": {
+            "1": {
+              "exam": 0,
+              "review": 0
+            },
+            "2": {
+              "exam": 0,
+              "review": 0
+            },
+            "3": {
+              "exam": 1,
+              "review": 1
+            },
+            "4": {
+              "exam": 1,
+              "review": 0
+            },
+            "5": {
+              "exam": 0,
+              "review": 1
+            },
+            "6": {
+              "exam": 4,
+              "review": 2
+            },
+            "7": {
+              "exam": 4,
+              "review": 4
+            },
+            "8": {
+              "exam": 1,
+              "review": 0
+            },
+            "9": {
+              "exam": 0,
+              "review": 0
+            },
+            "10": {
+              "exam": 0,
+              "review": 1
+            }
+          },
+          "difficulty": {
+            "B": 4,
+            "M": 16,
+            "A": 0
+          }
+        },
+        "greek1": {
+          "exam": 6,
+          "review": 4,
+          "units": {
+            "1": {
+              "exam": 0,
+              "review": 0
+            },
+            "2": {
+              "exam": 0,
+              "review": 0
+            },
+            "3": {
+              "exam": 0,
+              "review": 0
+            },
+            "4": {
+              "exam": 0,
+              "review": 0
+            },
+            "5": {
+              "exam": 0,
+              "review": 0
+            },
+            "6": {
+              "exam": 0,
+              "review": 0
+            },
+            "7": {
+              "exam": 0,
+              "review": 0
+            },
+            "8": {
+              "exam": 1,
+              "review": 0
+            },
+            "9": {
+              "exam": 0,
+              "review": 0
+            },
+            "10": {
+              "exam": 5,
+              "review": 4
+            },
+            "11": {
+              "exam": 0,
+              "review": 0
+            },
+            "12": {
+              "exam": 0,
+              "review": 0
+            },
+            "13": {
+              "exam": 0,
+              "review": 0
+            },
+            "14": {
+              "exam": 0,
+              "review": 0
+            }
+          },
+          "difficulty": {
+            "B": 2,
+            "M": 5,
+            "A": 3
+          }
+        }
+      },
+      "workbookExclusionRows": [
+        35,
+        39,
+        40,
+        43,
+        44
+      ],
+      "localHoldRows": [
+        6,
+        31,
+        32,
+        45
+      ],
+      "requiredLatinBlob": "1d7af569a0cb2fd5e6c29b75dcc644a2b5ea3f28",
+      "requiredGreekBlob": "6b6330c8311b6b29e8d3981c2f1cef5491502a2e",
+      "teacherVocabularyBlob": "f210de714c7c17c9e4b09ab76f865c1b84f188ae",
+      "generalVocabularyBlob": "62d6823bf5305bcb49f6b1f6f58b101ce6b5dcb7",
+      "additionalSourceScreening": "Lectura directa de inma.pdf, pp. 40-43 y 78-82, cotejada con los párrafos 1063-1139 y 1881-1922 del cuaderno vigente de Griego I. Coincidencias extensas; no se incorporó material de esas secciones. No incluido en el recuento de 75, que corresponde solo a las candidatas individualizadas de D y A.",
+      "remaining": "Extracción íntegra, auditoría filológica, léxica, semántica y reserva final pendientes. Griego UD6 sigue deficitario."
     }
   },
   "summary": {
     "latin4": {
-      "exam": 74,
-      "review": 96,
+      "exam": 79,
+      "review": 102,
       "units": {
         "1": {
           "exam": 4,
@@ -2388,39 +2875,39 @@
           "review": 8
         },
         "3": {
-          "exam": 9,
-          "review": 9
+          "exam": 10,
+          "review": 11
         },
         "4": {
           "exam": 7,
-          "review": 6
+          "review": 7
         },
         "5": {
-          "exam": 15,
-          "review": 24
+          "exam": 17,
+          "review": 25
         },
         "6": {
           "exam": 15,
           "review": 18
         },
         "7": {
-          "exam": 7,
+          "exam": 8,
           "review": 8
         },
         "8": {
-          "exam": 13,
-          "review": 15
+          "exam": 14,
+          "review": 17
         }
       },
       "difficulty": {
-        "B": 46,
-        "M": 101,
+        "B": 52,
+        "M": 106,
         "A": 23
       }
     },
     "latin1": {
-      "exam": 99,
-      "review": 121,
+      "exam": 110,
+      "review": 130,
       "units": {
         "1": {
           "exam": 7,
@@ -2431,27 +2918,27 @@
           "review": 13
         },
         "3": {
-          "exam": 5,
-          "review": 8
+          "exam": 6,
+          "review": 9
         },
         "4": {
-          "exam": 5,
+          "exam": 6,
           "review": 8
         },
         "5": {
           "exam": 8,
-          "review": 10
-        },
-        "6": {
-          "exam": 9,
-          "review": 8
-        },
-        "7": {
-          "exam": 10,
           "review": 11
         },
+        "6": {
+          "exam": 13,
+          "review": 10
+        },
+        "7": {
+          "exam": 14,
+          "review": 15
+        },
         "8": {
-          "exam": 12,
+          "exam": 13,
           "review": 13
         },
         "9": {
@@ -2460,18 +2947,18 @@
         },
         "10": {
           "exam": 20,
-          "review": 21
+          "review": 22
         }
       },
       "difficulty": {
-        "B": 40,
-        "M": 141,
+        "B": 44,
+        "M": 157,
         "A": 39
       }
     },
     "greek1": {
-      "exam": 80,
-      "review": 87,
+      "exam": 86,
+      "review": 91,
       "units": {
         "1": {
           "exam": 3,
@@ -2502,7 +2989,7 @@
           "review": 6
         },
         "8": {
-          "exam": 9,
+          "exam": 10,
           "review": 11
         },
         "9": {
@@ -2510,8 +2997,8 @@
           "review": 3
         },
         "10": {
-          "exam": 2,
-          "review": 1
+          "exam": 7,
+          "review": 5
         },
         "11": {
           "exam": 12,
@@ -2531,9 +3018,9 @@
         }
       },
       "difficulty": {
-        "B": 33,
-        "M": 109,
-        "A": 25
+        "B": 35,
+        "M": 114,
+        "A": 28
       }
     }
   },
@@ -22889,6 +23376,1994 @@
           "habeo"
         ]
       }
+    },
+    {
+      "id": "source-20261209-r6-002",
+      "course": "latin4",
+      "unit": 4,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Agricola in agro erat.",
+      "tags": [
+        "Imperfecto",
+        "Preposición"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "pdfslide.net_dossier-latin-i.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 21,
+        "exercise": "2",
+        "originalText": "Agricola in agro erat.",
+        "adaptation": "Extracción comprobada de capa de texto; normalización editorial de ligaduras, u/v consonántica y punto final cuando falta; sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido contrastados con las listas exigibles vigentes, índice docente de formas y presencia textual del lema; no certificación completa de acepción o morfología.",
+        "supportGlosses": [],
+        "requiredLemmas": [
+          "agricola",
+          "ager",
+          "sum"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r6-003",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Nos hastam habemus.",
+      "tags": [
+        "Pronombre personal",
+        "Presente"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "pdfslide.net_dossier-latin-i.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 21,
+        "exercise": "3",
+        "originalText": "Nos hastam habemus.",
+        "adaptation": "Extracción comprobada de capa de texto; normalización editorial de ligaduras, u/v consonántica y punto final cuando falta; sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido contrastados con las listas exigibles vigentes, índice docente de formas y presencia textual del lema; no certificación completa de acepción o morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "nos",
+            "glossEs": "nosotros",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          },
+          {
+            "lemma": "hasta",
+            "glossEs": "lanza",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "habeo"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r6-004",
+      "course": "latin1",
+      "unit": 4,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Multi agricolæ in urbe permanebant.",
+      "tags": [
+        "Tercera declinación",
+        "Imperfecto",
+        "Preposición"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "pdfslide.net_dossier-latin-i.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 21,
+        "exercise": "5",
+        "originalText": "Multi agricolae in urbe permanebant.",
+        "adaptation": "Extracción comprobada de capa de texto; normalización editorial de ligaduras, u/v consonántica y punto final cuando falta; sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido contrastados con las listas exigibles vigentes, índice docente de formas y presencia textual del lema; no certificación completa de acepción o morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "permaneo",
+            "glossEs": "permanecer",
+            "requiredBlock": null,
+            "firstRequiredUnit": 8,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "multus",
+          "agricola",
+          "urbs"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r6-005",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Tu multos amicos habes.",
+      "tags": [
+        "Pronombre personal",
+        "Adjetivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "pdfslide.net_dossier-latin-i.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 21,
+        "exercise": "6",
+        "originalText": "Tu multos amicos habes.",
+        "adaptation": "Extracción comprobada de capa de texto; normalización editorial de ligaduras, u/v consonántica y punto final cuando falta; sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido contrastados con las listas exigibles vigentes, índice docente de formas y presencia textual del lema; no certificación completa de acepción o morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "tu",
+            "glossEs": "tú",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "multus",
+          "amicus",
+          "habeo"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r6-007",
+      "course": "latin4",
+      "unit": 5,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Nautæ naves habebant.",
+      "tags": [
+        "Tercera declinación",
+        "Imperfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "pdfslide.net_dossier-latin-i.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 21,
+        "exercise": "9",
+        "originalText": "Nautae naves habebant.",
+        "adaptation": "Extracción comprobada de capa de texto; normalización editorial de ligaduras, u/v consonántica y punto final cuando falta; sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido contrastados con las listas exigibles vigentes, índice docente de formas y presencia textual del lema; no certificación completa de acepción o morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "navis",
+            "glossEs": "nave",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "nauta",
+          "habeo"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r6-008",
+      "course": "latin4",
+      "unit": 3,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Pecuniam nostram semper habemus.",
+      "tags": [
+        "Posesivo",
+        "Presente"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "pdfslide.net_dossier-latin-i.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 21,
+        "exercise": "11",
+        "originalText": "Pecuniam nostram semper habemus.",
+        "adaptation": "Extracción comprobada de capa de texto; normalización editorial de ligaduras, u/v consonántica y punto final cuando falta; sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido contrastados con las listas exigibles vigentes, índice docente de formas y presencia textual del lema; no certificación completa de acepción o morfología.",
+        "supportGlosses": [],
+        "requiredLemmas": [
+          "pecunia",
+          "noster",
+          "semper",
+          "habeo"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r6-009",
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Hi homines numquam inimicos habebant.",
+      "tags": [
+        "Demostrativo",
+        "Imperfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "pdfslide.net_dossier-latin-i.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 21,
+        "exercise": "13",
+        "originalText": "Hi homines numquam inimicos habebant.",
+        "adaptation": "Extracción comprobada de capa de texto; normalización editorial de ligaduras, u/v consonántica y punto final cuando falta; sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido contrastados con las listas exigibles vigentes, índice docente de formas y presencia textual del lema; no certificación completa de acepción o morfología.",
+        "supportGlosses": [],
+        "requiredLemmas": [
+          "homo",
+          "numquam",
+          "inimicus",
+          "habeo"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r6-010",
+      "course": "latin4",
+      "unit": 5,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Pater filios suos amat.",
+      "tags": [
+        "Tercera declinación",
+        "Posesivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "pdfslide.net_dossier-latin-i.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 21,
+        "exercise": "14",
+        "originalText": "Pater filios suos amat.",
+        "adaptation": "Extracción comprobada de capa de texto; normalización editorial de ligaduras, u/v consonántica y punto final cuando falta; sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido contrastados con las listas exigibles vigentes, índice docente de formas y presencia textual del lema; no certificación completa de acepción o morfología.",
+        "supportGlosses": [],
+        "requiredLemmas": [
+          "pater",
+          "filius",
+          "suus",
+          "amo"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r6-011",
+      "course": "latin4",
+      "unit": 3,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Dominus servos bonos non habet.",
+      "tags": [
+        "Adjetivo",
+        "Presente"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "pdfslide.net_dossier-latin-i.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 21,
+        "exercise": "15",
+        "originalText": "Dominus servos bonos non habet.",
+        "adaptation": "Extracción comprobada de capa de texto; normalización editorial de ligaduras, u/v consonántica y punto final cuando falta; sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido contrastados con las listas exigibles vigentes, índice docente de formas y presencia textual del lema; no certificación completa de acepción o morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "servus",
+            "glossEs": "esclavo",
+            "requiredBlock": null,
+            "firstRequiredUnit": 4,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "dominus",
+          "bonus",
+          "habeo"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r6-014",
+      "course": "latin4",
+      "unit": 3,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "In agro cum amicis sum.",
+      "tags": [
+        "Preposición",
+        "Copulativa"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "pdfslide.net_dossier-latin-i.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 21,
+        "exercise": "20",
+        "originalText": "In agro cum amicis sum.",
+        "adaptation": "Extracción comprobada de capa de texto; normalización editorial de ligaduras, u/v consonántica y punto final cuando falta; sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido contrastados con las listas exigibles vigentes, índice docente de formas y presencia textual del lema; no certificación completa de acepción o morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "ager",
+            "glossEs": "campo",
+            "requiredBlock": null,
+            "firstRequiredUnit": 4,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "amicus",
+          "sum"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r6-015",
+      "course": "latin4",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Exercitus Romanus clamorem ex urbe audiebat.",
+      "tags": [
+        "Cuarta declinación",
+        "Imperfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "pdfslide.net_dossier-latin-i.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 21,
+        "exercise": "21",
+        "originalText": "Exercitus Romanus clamorem ex urbe audiebat.",
+        "adaptation": "Extracción comprobada de capa de texto; normalización editorial de ligaduras, u/v consonántica y punto final cuando falta; sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido contrastados con las listas exigibles vigentes, índice docente de formas y presencia textual del lema; no certificación completa de acepción o morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "clamor",
+            "glossEs": "grito",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "exercitus",
+          "Romanus",
+          "urbs",
+          "audio"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r6-016",
+      "course": "latin1",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Senatus orationem Ciceronis audiet.",
+      "tags": [
+        "Cuarta declinación",
+        "Futuro"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "pdfslide.net_dossier-latin-i.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 21,
+        "exercise": "23",
+        "originalText": "Senatus orationem Ciceronis audiet.",
+        "adaptation": "Extracción comprobada de capa de texto; normalización editorial de ligaduras, u/v consonántica y punto final cuando falta; sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido contrastados con las listas exigibles vigentes, índice docente de formas y presencia textual del lema; no certificación completa de acepción o morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "oratio",
+            "glossEs": "discurso",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "senatus",
+          "Cicero",
+          "audio"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r6-019",
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Hi clari homines sententias tuas defendebant.",
+      "tags": [
+        "Demostrativo",
+        "Imperfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "pdfslide.net_dossier-latin-i.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 22,
+        "exercise": "27",
+        "originalText": "Hi clari homines sententias tuas defendebant.",
+        "adaptation": "Extracción comprobada de capa de texto; normalización editorial de ligaduras, u/v consonántica y punto final cuando falta; sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido contrastados con las listas exigibles vigentes, índice docente de formas y presencia textual del lema; no certificación completa de acepción o morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "sententia",
+            "glossEs": "opinión",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "defendo",
+            "glossEs": "defender",
+            "requiredBlock": null,
+            "firstRequiredUnit": 8,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "clarus",
+          "homo",
+          "tuus"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r6-021",
+      "course": "latin1",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Dei testes harum rerum sunt.",
+      "tags": [
+        "Quinta declinación",
+        "Demostrativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "pdfslide.net_dossier-latin-i.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 22,
+        "exercise": "31",
+        "originalText": "Dei testes harum rerum sunt.",
+        "adaptation": "Extracción comprobada de capa de texto; normalización editorial de ligaduras, u/v consonántica y punto final cuando falta; sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido contrastados con las listas exigibles vigentes, índice docente de formas y presencia textual del lema; no certificación completa de acepción o morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "testis",
+            "glossEs": "testigo",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "deus",
+          "res",
+          "sum"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r6-022",
+      "course": "latin4",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Mater omnes res filiis parabat.",
+      "tags": [
+        "Adjetivo de tercera",
+        "Quinta declinación",
+        "Imperfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "pdfslide.net_dossier-latin-i.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 22,
+        "exercise": "34",
+        "originalText": "Mater omnes res filiis parabat.",
+        "adaptation": "Extracción comprobada de capa de texto; normalización editorial de ligaduras, u/v consonántica y punto final cuando falta; sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido contrastados con las listas exigibles vigentes, índice docente de formas y presencia textual del lema; no certificación completa de acepción o morfología.",
+        "supportGlosses": [],
+        "requiredLemmas": [
+          "mater",
+          "omnis",
+          "res",
+          "filius",
+          "paro"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r6-023",
+      "course": "latin1",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Meas nuptias in urbe celebrabo.",
+      "tags": [
+        "Futuro",
+        "Posesivo",
+        "Pluralia tantum"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "pdfslide.net_dossier-latin-i.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 22,
+        "exercise": "35",
+        "originalText": "Meas nuptias in urbe celebrabo.",
+        "adaptation": "Extracción comprobada de capa de texto; normalización editorial de ligaduras, u/v consonántica y punto final cuando falta; sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido contrastados con las listas exigibles vigentes, índice docente de formas y presencia textual del lema; no certificación completa de acepción o morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "nuptiae",
+            "glossEs": "boda",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "celebro",
+            "glossEs": "celebrar",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "meus",
+          "urbs"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r6-025",
+      "course": "latin4",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Hora tarda hominibus pigris est.",
+      "tags": [
+        "Tercera declinación",
+        "Dativo",
+        "Adjetivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "pdfslide.net_dossier-latin-i.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 22,
+        "exercise": "37",
+        "originalText": "Hora tarda hominibus pigris est.",
+        "adaptation": "Extracción comprobada de capa de texto; normalización editorial de ligaduras, u/v consonántica y punto final cuando falta; sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido contrastados con las listas exigibles vigentes, índice docente de formas y presencia textual del lema; no certificación completa de acepción o morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "hora",
+            "glossEs": "hora",
+            "requiredBlock": null,
+            "firstRequiredUnit": 8,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          },
+          {
+            "lemma": "tardus",
+            "glossEs": "tardío",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "homo",
+          "piger",
+          "sum"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r6-027",
+      "course": "latin1",
+      "unit": 7,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Equitatus hostium prœlium committet.",
+      "tags": [
+        "Cuarta declinación",
+        "Futuro"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "pdfslide.net_dossier-latin-i.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 22,
+        "exercise": "41",
+        "originalText": "Equitatus hostium proelium committet.",
+        "adaptation": "Extracción comprobada de capa de texto; normalización editorial de ligaduras, u/v consonántica y punto final cuando falta; sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido contrastados con las listas exigibles vigentes, índice docente de formas y presencia textual del lema; no certificación completa de acepción o morfología.",
+        "supportGlosses": [],
+        "requiredLemmas": [
+          "equitatus",
+          "hostis",
+          "proelium",
+          "committo"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r6-029",
+      "course": "latin4",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Albani ad exercitum Romanum legatos mittebant.",
+      "tags": [
+        "Cuarta declinación",
+        "Imperfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "pdfslide.net_dossier-latin-i.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 22,
+        "exercise": "44",
+        "originalText": "Albani ad exercitum Romanum legatos mittebant.",
+        "adaptation": "Extracción comprobada de capa de texto; normalización editorial de ligaduras, u/v consonántica y punto final cuando falta; sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido contrastados con las listas exigibles vigentes, índice docente de formas y presencia textual del lema; no certificación completa de acepción o morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "Albanus",
+            "glossEs": "albano",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "mitto",
+            "glossEs": "enviar",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "exercitus",
+          "Romanus",
+          "legatus"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r6-030",
+      "course": "latin4",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Romani in agro Albano acria prœlia faciunt.",
+      "tags": [
+        "Adjetivo de tercera",
+        "Preposición"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "pdfslide.net_dossier-latin-i.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 22,
+        "exercise": "45",
+        "originalText": "Romani in agro Albano acria proelia faciunt.",
+        "adaptation": "Extracción comprobada de capa de texto; normalización editorial de ligaduras, u/v consonántica y punto final cuando falta; sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido contrastados con las listas exigibles vigentes, índice docente de formas y presencia textual del lema; no certificación completa de acepción o morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "Albanus",
+            "glossEs": "albano",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "Romanus",
+          "ager",
+          "acer",
+          "proelium",
+          "facio"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r6-033",
+      "course": "latin1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Tu lætus mala nostra rides.",
+      "tags": [
+        "Predicativo",
+        "Pronombre personal",
+        "Posesivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "pdfslide.net_dossier-latin-i.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 22,
+        "exercise": "51",
+        "originalText": "Tu laetus mala nostra rides.",
+        "adaptation": "Extracción comprobada de capa de texto; normalización editorial de ligaduras, u/v consonántica y punto final cuando falta; sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido contrastados con las listas exigibles vigentes, índice docente de formas y presencia textual del lema; no certificación completa de acepción o morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "tu",
+            "glossEs": "tú",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          },
+          {
+            "lemma": "laetus",
+            "glossEs": "alegre",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          },
+          {
+            "lemma": "malus",
+            "glossEs": "malo",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          },
+          {
+            "lemma": "rideo",
+            "glossEs": "reírse de",
+            "requiredBlock": null,
+            "firstRequiredUnit": 10,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "noster"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r6-034",
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Ille deo similis erat.",
+      "tags": [
+        "Demostrativo",
+        "Adjetivo de tercera",
+        "Dativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "pdfslide.net_dossier-latin-i.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 22,
+        "exercise": "53",
+        "originalText": "Ille deo similis erat.",
+        "adaptation": "Extracción comprobada de capa de texto; normalización editorial de ligaduras, u/v consonántica y punto final cuando falta; sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido contrastados con las listas exigibles vigentes, índice docente de formas y presencia textual del lema; no certificación completa de acepción o morfología.",
+        "supportGlosses": [],
+        "requiredLemmas": [
+          "deus",
+          "similis",
+          "sum"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r6-036",
+      "course": "latin1",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Legio Antonium hostem iudicabit.",
+      "tags": [
+        "Futuro",
+        "Predicativo del CD"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "pdfslide.net_dossier-latin-i.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 23,
+        "exercise": "57",
+        "originalText": "Legio Antonium hostem iudicabit.",
+        "adaptation": "Extracción comprobada de capa de texto; normalización editorial de ligaduras, u/v consonántica y punto final cuando falta; sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido contrastados con las listas exigibles vigentes, índice docente de formas y presencia textual del lema; no certificación completa de acepción o morfología.",
+        "supportGlosses": [],
+        "requiredLemmas": [
+          "legio",
+          "Antonius",
+          "hostis",
+          "iudico"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r6-037",
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Iuvenes cædis obliviscuntur.",
+      "tags": [
+        "Deponente de presente",
+        "Genitivo de régimen"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "pdfslide.net_dossier-latin-i.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 23,
+        "exercise": "60",
+        "originalText": "Iuvenes caedis obliviscuntur.",
+        "adaptation": "Extracción comprobada de capa de texto; normalización editorial de ligaduras, u/v consonántica y punto final cuando falta; sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido contrastados con las listas exigibles vigentes, índice docente de formas y presencia textual del lema; no certificación completa de acepción o morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "caedes",
+            "glossEs": "matanza",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "iuvenis",
+          "obliviscor"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r6-042",
+      "course": "latin1",
+      "unit": 7,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Auxilia vobis sunt.",
+      "tags": [
+        "Dativo posesivo",
+        "Pronombre personal"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "pdfslide.net_dossier-latin-i.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 23,
+        "exercise": "69",
+        "originalText": "Auxilia vobis sunt.",
+        "adaptation": "Extracción comprobada de capa de texto; normalización editorial de ligaduras, u/v consonántica y punto final cuando falta; sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido contrastados con las listas exigibles vigentes, índice docente de formas y presencia textual del lema; no certificación completa de acepción o morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "auxilium",
+            "glossEs": "ayuda",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "vos",
+            "glossEs": "vosotros",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "sum"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r6-046",
+      "course": "latin1",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Civitates ab hostium exercitu oppugnabuntur.",
+      "tags": [
+        "Cuarta declinación",
+        "Futuro pasivo",
+        "Agente"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "pdfslide.net_dossier-latin-i.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 24,
+        "exercise": "927",
+        "originalText": "Ciuitates ab hostium exercitu oppugnabuntur",
+        "adaptation": "Extracción comprobada de capa de texto; normalización editorial de ligaduras, u/v consonántica y punto final cuando falta; sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido contrastados con las listas exigibles vigentes, índice docente de formas y presencia textual del lema; no certificación completa de acepción o morfología.",
+        "supportGlosses": [],
+        "requiredLemmas": [
+          "civitas",
+          "hostis",
+          "exercitus",
+          "oppugno"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r6-049",
+      "course": "latin1",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Amicus certus in re incerta cernitur.",
+      "tags": [
+        "Quinta declinación",
+        "Presente pasivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "pdfslide.net_dossier-latin-i.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 24,
+        "exercise": "945",
+        "originalText": "Amicus certus in re incerta cernitur",
+        "adaptation": "Extracción comprobada de capa de texto; normalización editorial de ligaduras, u/v consonántica y punto final cuando falta; sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido contrastados con las listas exigibles vigentes, índice docente de formas y presencia textual del lema; no certificación completa de acepción o morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "certus",
+            "glossEs": "seguro",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          },
+          {
+            "lemma": "incertus",
+            "glossEs": "incierto",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "amicus",
+          "res",
+          "cerno"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r6-051",
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Verba mea de quibus iam tibi scribo in Ciceronis libro sunt.",
+      "tags": [
+        "Relativo",
+        "Preposición",
+        "Genitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "pdfslide.net_dossier-latin-i.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 25,
+        "exercise": "769",
+        "originalText": "Verba mea de quibus iam tibi scribo in Ciceronis libro sunt",
+        "adaptation": "Extracción comprobada de capa de texto; normalización editorial de ligaduras, u/v consonántica y punto final cuando falta; sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido contrastados con las listas exigibles vigentes, índice docente de formas y presencia textual del lema; no certificación completa de acepción o morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "iam",
+            "glossEs": "ya",
+            "requiredBlock": null,
+            "firstRequiredUnit": 7,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          },
+          {
+            "lemma": "tu",
+            "glossEs": "tú",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          },
+          {
+            "lemma": "liber",
+            "glossEs": "libro",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "verbum",
+          "meus",
+          "scribo",
+          "Cicero",
+          "sum"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r6-053",
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Invenerunt latrones quibus pecuniam dederant.",
+      "tags": [
+        "Relativo en dativo",
+        "Perfecto y pluscuamperfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "pdfslide.net_dossier-latin-i.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 26,
+        "exercise": "793",
+        "originalText": "Inuenerunt latrones quibus pecuniam dederant",
+        "adaptation": "Extracción comprobada de capa de texto; normalización editorial de ligaduras, u/v consonántica y punto final cuando falta; sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido contrastados con las listas exigibles vigentes, índice docente de formas y presencia textual del lema; no certificación completa de acepción o morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "latro",
+            "glossEs": "ladrón",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "invenio",
+          "pecunia",
+          "do"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r6-054",
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Hoc est argumentum quod tibi magister dedit.",
+      "tags": [
+        "Demostrativo",
+        "Relativo",
+        "Perfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "pdfslide.net_dossier-latin-i.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 26,
+        "exercise": "794",
+        "originalText": "Hoc est argumentum quod tibi magister dedit",
+        "adaptation": "Extracción comprobada de capa de texto; normalización editorial de ligaduras, u/v consonántica y punto final cuando falta; sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido contrastados con las listas exigibles vigentes, índice docente de formas y presencia textual del lema; no certificación completa de acepción o morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "argumentum",
+            "glossEs": "argumento",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "tu",
+            "glossEs": "tú",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "sum",
+          "magister",
+          "do"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r6-057",
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Puto leges ad hominum vitam necessarias esse.",
+      "tags": [
+        "Acusativo con infinitivo",
+        "Adjetivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "pdfslide.net_dossier-latin-i.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 27,
+        "exercise": "469",
+        "originalText": "Puto leges ad hominum uitam necessarias esse",
+        "adaptation": "Extracción comprobada de capa de texto; normalización editorial de ligaduras, u/v consonántica y punto final cuando falta; sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido contrastados con las listas exigibles vigentes, índice docente de formas y presencia textual del lema; no certificación completa de acepción o morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "lex",
+            "glossEs": "ley",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "necessarius",
+            "glossEs": "necesario",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "puto",
+          "homo",
+          "vita",
+          "sum"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r6-063",
+      "course": "greek1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Οἱ ἐν Ἀθήναις ὄντες ἄνθρωποι φεύγουσιν.",
+      "tags": [
+        "Participio atributivo",
+        "Preposición"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/3.- GRIEGO 1 BACH. ANAYA.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 139,
+        "printedPage": 139,
+        "exercise": "ej4",
+        "originalText": "Οἱ ἐν Ἀθήναις ὄντες ἄνθρωποι φεύγουσιν.",
+        "adaptation": "Transcripción visual de la página física; normalización Unicode y del signo de elisión; sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido contrastados con las listas exigibles vigentes, índice docente de formas y presencia textual del lema; no certificación completa de acepción o morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "εἰμί",
+            "glossEs": "estar",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "Ἀθῆναι",
+          "ἄνθρωπος",
+          "φεύγω"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r6-064",
+      "course": "greek1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Ταῦτα λέγοντες οἱ στρατηγοὶ πείθουσι τὸν δῆμον.",
+      "tags": [
+        "Participio concertado",
+        "Demostrativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/3.- GRIEGO 1 BACH. ANAYA.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 140,
+        "printedPage": 140,
+        "exercise": "ej1",
+        "originalText": "Ταῦτα λέγοντες οἱ στρατηγοὶ πείθουσι τὸν δῆμον.",
+        "adaptation": "Transcripción visual de la página física; normalización Unicode y del signo de elisión; sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido contrastados con las listas exigibles vigentes, índice docente de formas y presencia textual del lema; no certificación completa de acepción o morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "πείθω",
+            "glossEs": "convencer",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "λέγω",
+          "στρατηγός",
+          "δῆμος"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r6-065",
+      "course": "greek1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ταῦτα δὲ πράττει ὁ Σόλων βουλόμενος τοὺς πολίτας παιδεύειν.",
+      "tags": [
+        "Participio medio concertado",
+        "Infinitivo concertado"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/3.- GRIEGO 1 BACH. ANAYA.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 140,
+        "printedPage": 140,
+        "exercise": "ej2",
+        "originalText": "Ταῦτα δὲ πράττει ὁ Σόλων βουλόμενος τοὺς πολίτας παιδεύειν.",
+        "adaptation": "Transcripción visual de la página física; normalización Unicode y del signo de elisión; sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido contrastados con las listas exigibles vigentes, índice docente de formas y presencia textual del lema; no certificación completa de acepción o morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "πράττω",
+            "glossEs": "hacer",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          },
+          {
+            "lemma": "Σόλων",
+            "glossEs": "Solón",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "βούλομαι",
+          "πολίτης",
+          "παιδεύω"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r6-066",
+      "course": "greek1",
+      "unit": 10,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Οἱ δ᾽ εὖ πράττοντες οὐκ εὐδαίμονες;",
+      "tags": [
+        "Participio sustantivado",
+        "Elipsis de cópula",
+        "Interrogación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/3.- GRIEGO 1 BACH. ANAYA.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 140,
+        "printedPage": 140,
+        "exercise": "11.4",
+        "originalText": "Οἱ δ᾽ εὖ πράττοντες οὐκ εὐδαίμονες;",
+        "adaptation": "Transcripción visual de la página física; normalización Unicode y del signo de elisión; sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido contrastados con las listas exigibles vigentes, índice docente de formas y presencia textual del lema; no certificación completa de acepción o morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "εὖ",
+            "glossEs": "bien",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "πράττω",
+            "glossEs": "actuar",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          },
+          {
+            "lemma": "εὐδαίμων",
+            "glossEs": "feliz",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r6-069",
+      "course": "greek1",
+      "unit": 10,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Οἱ δ᾽ Ἀθηναῖοι πέμπουσιν ἀγγέλους παρὰ Λακεδαιμονίους βουλόμενοι σύμμαχοι εἶναι αὐτοῖς.",
+      "tags": [
+        "Participio medio concertado",
+        "Infinitivo concertado",
+        "Preposición"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/3.- GRIEGO 1 BACH. ANAYA.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 140,
+        "printedPage": 140,
+        "exercise": "11.12",
+        "originalText": "Οἱ δ᾽ Ἀθηναῖοι πέμπουσιν ἀγγέλους παρὰ Λακεδαιμονίους βουλόμενοι σύμμαχοι εἶναι αὐτοῖς.",
+        "adaptation": "Transcripción visual de la página física; normalización Unicode y del signo de elisión; sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido contrastados con las listas exigibles vigentes, índice docente de formas y presencia textual del lema; no certificación completa de acepción o morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "Ἀθηναῖος",
+            "glossEs": "ateniense",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          },
+          {
+            "lemma": "πέμπω",
+            "glossEs": "enviar",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          },
+          {
+            "lemma": "ἄγγελος",
+            "glossEs": "mensajero",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          },
+          {
+            "lemma": "Λακεδαιμόνιος",
+            "glossEs": "lacedemonio",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "εἰμί",
+            "glossEs": "ser",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "βούλομαι",
+          "σύμμαχος"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r6-070",
+      "course": "greek1",
+      "unit": 10,
+      "difficulty": "A",
+      "scope": "exam",
+      "text": "Οἱ δ᾽ ἄρχοντες δίκαιοι ὄντες ἀγαθὰ πᾶσι τοῖς πολίταις πράττουσιν.",
+      "tags": [
+        "Participio de εἰμί",
+        "Dativo",
+        "Adjetivos"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/3.- GRIEGO 1 BACH. ANAYA.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 140,
+        "printedPage": 140,
+        "exercise": "11.15",
+        "originalText": "Οἱ δ᾽ ἄρχοντες δίκαιοι ὄντες ἀγαθὰ πᾶσι τοῖς πολίταις πράττουσιν.",
+        "adaptation": "Transcripción visual de la página física; normalización Unicode y del signo de elisión; sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido contrastados con las listas exigibles vigentes, índice docente de formas y presencia textual del lema; no certificación completa de acepción o morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "εἰμί",
+            "glossEs": "ser",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          },
+          {
+            "lemma": "πᾶς",
+            "glossEs": "todo",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          },
+          {
+            "lemma": "πράττω",
+            "glossEs": "hacer",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "ἄρχων",
+          "δίκαιος",
+          "ἀγαθός",
+          "πολίτης"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r6-071",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Τοῦτο τὸ ἔργον ὑπὸ τῶν Ἀρκάδων πράττεται.",
+      "tags": [
+        "Presente pasivo",
+        "Agente",
+        "Demostrativo",
+        "Tercera declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/3.- GRIEGO 1 BACH. ANAYA.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 159,
+        "printedPage": 159,
+        "exercise": "1.5",
+        "originalText": "Τοῦτο τὸ ἔργον ὑπὸ τῶν Ἀρκάδων πράττεται.",
+        "adaptation": "Transcripción visual de la página física; normalización Unicode y del signo de elisión; sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido contrastados con las listas exigibles vigentes, índice docente de formas y presencia textual del lema; no certificación completa de acepción o morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "ἔργον",
+            "glossEs": "trabajo",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "Ἀρκάς",
+            "glossEs": "arcadio",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "πράττω",
+            "glossEs": "hacer",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r6-072",
+      "course": "greek1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Εὐθὺς παῖδες ὄντες μανθάνουσιν ἄρχειν καὶ ἄρχεσθαι.",
+      "tags": [
+        "Participio concertado",
+        "Infinitivo activo y medio-pasivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/3.- GRIEGO 1 BACH. ANAYA.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 159,
+        "printedPage": 159,
+        "exercise": "1.9",
+        "originalText": "Εὐθὺς παῖδες ὄντες μανθάνουσιν ἄρχειν καὶ ἄρχεσθαι.",
+        "adaptation": "Transcripción visual de la página física; normalización Unicode y del signo de elisión; sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido contrastados con las listas exigibles vigentes, índice docente de formas y presencia textual del lema; no certificación completa de acepción o morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "εὐθύς",
+            "glossEs": "inmediatamente",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "εἰμί",
+            "glossEs": "ser",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "παῖς",
+          "μανθάνω",
+          "ἄρχω"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r6-073",
+      "course": "greek1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Πυθοδώρου δ᾽ ἐν Ἀθήναις ἄρχοντος, γίγνεται ἥδε ἡ ὀλιγαρχία.",
+      "tags": [
+        "Genitivo absoluto",
+        "Presente medio",
+        "Demostrativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/3.- GRIEGO 1 BACH. ANAYA.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 160,
+        "printedPage": 160,
+        "exercise": "3.1",
+        "originalText": "Πυθοδώρου δ᾽ ἐν Ἀθήναις ἄρχοντος, γίγνεται ἥδε ἡ ὀλιγαρχία.",
+        "adaptation": "Transcripción visual de la página física; normalización Unicode y del signo de elisión; sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido contrastados con las listas exigibles vigentes, índice docente de formas y presencia textual del lema; no certificación completa de acepción o morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "Πυθόδωρος",
+            "glossEs": "Pitodoro",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "ὀλιγαρχία",
+            "glossEs": "oligarquía",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "Ἀθῆναι",
+          "ἄρχω",
+          "γίγνομαι"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r6-074",
+      "course": "greek1",
+      "unit": 10,
+      "difficulty": "A",
+      "scope": "exam",
+      "text": "Ἐν Ἐφέσῳ δὲ ὄντων τῶν Ἀθηναίων, ὁ Λύσανδρος ἀπάγει εἰς τὴν Λυδίαν τὸν στρατόν.",
+      "tags": [
+        "Genitivo absoluto",
+        "Presente activo",
+        "Preposición"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/3.- GRIEGO 1 BACH. ANAYA.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 160,
+        "printedPage": 160,
+        "exercise": "3.4",
+        "originalText": "Ἐν Ἐφέσῳ δὲ ὄντων τῶν Ἀθηναίων, ὁ Λύσανδρος ἀπάγει εἰς τὴν Λυδίαν τὸν στρατόν.",
+        "adaptation": "Transcripción visual de la página física; normalización Unicode y del signo de elisión; sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido contrastados con las listas exigibles vigentes, índice docente de formas y presencia textual del lema; no certificación completa de acepción o morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "Ἔφεσος",
+            "glossEs": "Éfeso",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "εἰμί",
+            "glossEs": "estar",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          },
+          {
+            "lemma": "Ἀθηναῖος",
+            "glossEs": "ateniense",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          },
+          {
+            "lemma": "Λύσανδρος",
+            "glossEs": "Lisandro",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "ἀπάγω",
+            "glossEs": "llevar",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "Λυδία",
+            "glossEs": "Lidia",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "στρατός",
+            "glossEs": "ejército",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": []
+      }
     }
   ],
   "teacherDecisions": [
@@ -22959,6 +25434,12 @@
       "workbookMatches": 14,
       "bankOrCandidateMatches": 9,
       "sourceMismatch": 0,
+      "editorialHolds": 18,
+      "notInMainReserve": true
+    },
+    "round6AnnexCandidates": {
+      "workbookMatches": 5,
+      "bankOrCandidateMatches": 11,
       "editorialHolds": 18,
       "notInMainReserve": true
     }
