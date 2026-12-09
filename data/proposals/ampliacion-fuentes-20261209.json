@@ -8,7 +8,8 @@
     "El cotejo independiente tras guardar confirmó los 141 registros, sin coincidencias exactas normalizadas y con los mismos blobs de bancos. Los dos registros descartados por proximidad conservan ahora el texto de la candidata y el texto confrontado.",
     "Segunda tanda centrada en Griego I, a partir de lectura visual de Hélade y de la transcripción del texto codificado de inma.pdf. Se repitió el filtro de cuadernos antes de cotejar bancos y nuevas candidatas. Se añadió una cópula explícita en un ejemplo elíptico, debidamente identificada; no se construyeron frases nuevas.",
     "El profesor ratifica las tres correcciones filológicas. Se añaden al borrador, sin activar, con la clasificación y la decisión conservadas. No se han reabierto los ZIP por indisponibilidad del entorno de archivos. Se ha solicitado una reserva docente en tres DOCX por curso y unidad, con todas las oraciones aprovechables de las fuentes no seleccionadas, sin solapamientos con las nuevas adiciones; se elaborará al cerrar la extracción y el cotejo. No se declara cerrado el corpus.",
-    "Nueva tanda procedente exclusivamente de párrafos de DOCX contenidos en el ZIP latino. Se cotejaron 27 documentos y repertorios del curso actual y 2027-2028 (49.539 párrafos y celdas). Se descartaron marcas explícitas de uso previo en materiales con código cromático. Se reservan 68 candidatas preseleccionadas para valorar posteriormente, sin activar. El conjunto no está cerrado; quedan pendientes los PDF, la reserva completa y el control filológico y léxico final. Los documentos de reserva no se incorporan a este repositorio público."
+    "Nueva tanda procedente exclusivamente de párrafos de DOCX contenidos en el ZIP latino. Se cotejaron 27 documentos y repertorios del curso actual y 2027-2028 (49.539 párrafos y celdas). Se descartaron marcas explícitas de uso previo en materiales con código cromático. Se reservan 68 candidatas preseleccionadas para valorar posteriormente, sin activar. El conjunto no está cerrado; quedan pendientes los PDF, la reserva completa y el control filológico y léxico final. Los documentos de reserva no se incorporan a este repositorio público.",
+    "El cotejo post-escritura de las 299 candidatas no detectó duplicados normalizados, IDs repetidos, registros inválidos ni divergencias de normalización en las 134 fuentes DOCX. La reserva provisional conserva localizadores para reconstruirla sin publicar sus textos. Cuatro nuevos pasajes con problemas de lectura quedan fuera hasta decisión docente. Los PDF todavía no se han reextraído: la lectura de los ZIP funciona, pero el entorno de ejecución PDF/DOCX de producción falla."
   ],
   "bankAudit": {
     "files": [
@@ -187,6 +188,90 @@
         "V": "frases sueltas/Verbos con CRV latín.docx",
         "U": "Oraciones de repaso UD5.docx",
         "D": "latin_1_desarrollo 2023-03-16 16_56_40.docx"
+      },
+      "provisionalReserveLocators": [
+        "T:25",
+        "T:84",
+        "T:86",
+        "P:18",
+        "P:19",
+        "P:27",
+        "S:12",
+        "C:5",
+        "C:28",
+        "C:37",
+        "C:41",
+        "C:45",
+        "C:55",
+        "C:57",
+        "C:65",
+        "C:69",
+        "C:78",
+        "C:79",
+        "I:3",
+        "I:5",
+        "I:15",
+        "I:19",
+        "I:21",
+        "I:27",
+        "I:29",
+        "G:20",
+        "G:21",
+        "G:56",
+        "G:61",
+        "G:77",
+        "G:81",
+        "G:85",
+        "G:96",
+        "G:98",
+        "G:100",
+        "G:102",
+        "G:107",
+        "R:2",
+        "R:3",
+        "R:5",
+        "R:6",
+        "R:8",
+        "H:2",
+        "H:5",
+        "H:6",
+        "H:7",
+        "H:8",
+        "H:10",
+        "H:12",
+        "H:15",
+        "H:19",
+        "H:22",
+        "H:24",
+        "H:25",
+        "H:27",
+        "H:29",
+        "H:30",
+        "H:31",
+        "H:33",
+        "H:34",
+        "D:1309",
+        "D:1310",
+        "D:1312",
+        "D:1327",
+        "D:2452",
+        "D:2501",
+        "D:2597",
+        "D:2623"
+      ],
+      "postWriteVerification": {
+        "checkedRecords": 299,
+        "addedDocx": 134,
+        "comparedRecords": 2930,
+        "duplicateIdsOrNormalizedTexts": 0,
+        "invalidRecords": 0,
+        "normalizedSourceMismatchesDocx": 0,
+        "verifiedBlob": "da9e2b74d5627aab442ae68d06ffb4fae0cb82f5"
+      },
+      "extraExclusion": {
+        "file": "frases sueltas/Verbos con CRV latín.docx",
+        "paragraph": 15,
+        "reason": "La corrección esperada ya aparece literalmente en Cuaderno_Latin_I_2027-2028.docx; no incorporar."
       }
     }
   },
@@ -353,7 +438,40 @@
       }
     }
   },
-  "philologicalQuestions": [],
+  "philologicalQuestions": [
+    {
+      "source": "frases sueltas/frases 4ª y 5ª.docx",
+      "paragraph": 7,
+      "text": "Fides iustitia fundamentum semper fuit.",
+      "proposal": "Fides iustitiæ fundamentum semper fuit.",
+      "question": "Entender la justicia como genitivo dependiente de fundamentum; confirmar.",
+      "workbookExactAndNear": 0
+    },
+    {
+      "source": "frases sueltas/Frases sobrantes.docx",
+      "paragraph": 8,
+      "text": "Impetus Germanorum a legione duodecima fortiter repeletur.",
+      "proposal": "Impetus Germanorum a legione duodecima fortiter repelletur.",
+      "question": "¿Conservar el futuro pasivo repelletur o preferir presente pasivo repellitur? El futuro es el arreglo mínimo.",
+      "workbookExactAndNear": 0
+    },
+    {
+      "source": "frases sueltas/Verbos con CRV latín.docx",
+      "paragraph": 19,
+      "text": "Filii consilo patri usus erat.",
+      "proposal": "Filii consilio pater usus erat.",
+      "question": "Restituir pater como sujeto de usus erat y consilio como ablativo de régimen.",
+      "workbookExactAndNear": 0
+    },
+    {
+      "source": "frases sueltas/Frases ud final.docx",
+      "paragraph": 29,
+      "text": "Tarquinio rege, graves iniuriæ contra populo Romano factæ erant.",
+      "proposal": "Tarquinio rege, graves iniuriæ populo Romano factæ erant.",
+      "question": "Eliminar contra y mantener el dativo de perjuicio; alternativa contra populum Romanum.",
+      "workbookExactAndNear": 0
+    }
+  ],
   "sentences": [
     {
       "id": "source-20261209-001",
