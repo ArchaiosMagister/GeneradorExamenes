@@ -17,7 +17,8 @@
     "El cotejo complementario por cláusulas de la cuarta tanda retiró r4-048 por combinar dos predicaciones de Diana ya presentes. La cuarta tanda queda cerrada provisionalmente con 59 incorporaciones y 457 candidatas acumuladas.",
     "Quinta tanda: lectura directa de Anaya, Santillana y Hélade, y extracción de Método de latín I de Segura Munguía. Se conservan las 457 candidatas anteriores sin modificar. El cotejo local comprende 27 documentos docentes/repertorios y 54.497 segmentos, incluyendo división de cláusulas; el remoto comprende los siete bancos de referencia y el borrador anterior. Se han excluido tres coincidencias temáticas/semánticas y retenido dos casos adicionales.",
     "Sexta tanda: dosier de Latín I del IES Santa Pola y Anaya, especialmente participios y genitivo absoluto. El registro individual de procedencia queda en data/proposals/procedencia-oraciones-20261209.json, con origen histórico de bancos y localizador de cada candidata, sin activar.",
-    "Séptima tanda: 48 candidatas documentales a partir de cinco PDF; 87 pasajes preseleccionados, 14 coincidencias con cuadernos, 18 retenciones editoriales locales, tres exclusiones del cotejo remoto y cuatro retenciones adicionales. Cotejo léxico preliminar de lemas seleccionados contra listas exigibles, pendiente certificación completa. No se activan los bancos."
+    "Séptima tanda: 48 candidatas documentales a partir de cinco PDF; 87 pasajes preseleccionados, 14 coincidencias con cuadernos, 18 retenciones editoriales locales, tres exclusiones del cotejo remoto y cuatro retenciones adicionales. Cotejo léxico preliminar de lemas seleccionados contra listas exigibles, pendiente certificación completa. No se activan los bancos.",
+    "Octava tanda: cribado masivo automatizado de siete PDF; 1198 páginas nuevas cribadas, 717 nuevas con segmentos candidatos no pertenecientes a solucionarios. Acumulado preliminar conservador 857/3591 (23,9 %), distinto de certificación editorial. 85 nuevas candidatas documentales con comprobación textual directa contra registros históricos y propuestas, sin activar; glosas y progresión definitiva pendientes."
   ],
   "bankAudit": {
     "files": [
@@ -583,26 +584,28 @@
       "excludedCorpus": "Solo cuadernos vigentes abiertos de nuevo en esta sesión; ZIP ratificado del próximo curso no reabierto en contenido por fallo del entorno de ejecución."
     },
     "latestVerification": {
-      "before": 598,
-      "after": 646,
-      "comparedOldRecords": 2930,
-      "exactDuplicateCount": 0,
-      "distinctIds": 646,
-      "unchangedFirst598": true,
+      "before": 646,
+      "after": 731,
+      "distinctIds": 731,
+      "unchangedFirst646": true,
+      "checkedNewRecords": 85,
+      "bankRegistryRecordsCompared": 3226,
+      "exactDuplicateCountNew": 0,
+      "nearMatchesNewRecords": 0,
       "noActivation": true,
       "semanticCertification": false,
       "priorRound": {
-        "before": 557,
-        "after": 598,
+        "before": 598,
+        "after": 646,
         "comparedOldRecords": 2930,
         "exactDuplicateCount": 0,
-        "invalidRecords": 0,
-        "poetaFalseLigatureCount": 0,
-        "bankBlobsMatch": true,
+        "distinctIds": 646,
+        "unchangedFirst598": true,
         "noActivation": true,
+        "semanticCertification": false,
         "priorRound": {
-          "before": 457,
-          "after": 557,
+          "before": 557,
+          "after": 598,
           "comparedOldRecords": 2930,
           "exactDuplicateCount": 0,
           "invalidRecords": 0,
@@ -610,8 +613,8 @@
           "bankBlobsMatch": true,
           "noActivation": true,
           "priorRound": {
-            "before": 398,
-            "after": 457,
+            "before": 457,
+            "after": 557,
             "comparedOldRecords": 2930,
             "exactDuplicateCount": 0,
             "invalidRecords": 0,
@@ -619,8 +622,8 @@
             "bankBlobsMatch": true,
             "noActivation": true,
             "priorRound": {
-              "before": 344,
-              "after": 398,
+              "before": 398,
+              "after": 457,
               "comparedOldRecords": 2930,
               "exactDuplicateCount": 0,
               "invalidRecords": 0,
@@ -628,8 +631,8 @@
               "bankBlobsMatch": true,
               "noActivation": true,
               "priorRound": {
-                "before": 293,
-                "after": 344,
+                "before": 344,
+                "after": 398,
                 "comparedOldRecords": 2930,
                 "exactDuplicateCount": 0,
                 "invalidRecords": 0,
@@ -637,59 +640,69 @@
                 "bankBlobsMatch": true,
                 "noActivation": true,
                 "priorRound": {
-                  "before": 299,
-                  "after": 293,
+                  "before": 293,
+                  "after": 344,
                   "comparedOldRecords": 2930,
                   "exactDuplicateCount": 0,
                   "invalidRecords": 0,
                   "poetaFalseLigatureCount": 0,
                   "bankBlobsMatch": true,
-                  "noActivation": true
+                  "noActivation": true,
+                  "priorRound": {
+                    "before": 299,
+                    "after": 293,
+                    "comparedOldRecords": 2930,
+                    "exactDuplicateCount": 0,
+                    "invalidRecords": 0,
+                    "poetaFalseLigatureCount": 0,
+                    "bankBlobsMatch": true,
+                    "noActivation": true
+                  },
+                  "checkedNewRecords": 51,
+                  "semanticCertification": false,
+                  "checkedRecords": 344,
+                  "nearMatchesNewRecords": 0,
+                  "distinctIds": 344,
+                  "unchangedFirst293": true
                 },
-                "checkedNewRecords": 51,
+                "checkedNewRecords": 54,
                 "semanticCertification": false,
-                "checkedRecords": 344,
+                "checkedRecords": 398,
                 "nearMatchesNewRecords": 0,
-                "distinctIds": 344,
-                "unchangedFirst293": true
+                "distinctIds": 398,
+                "unchangedFirst293": true,
+                "unchangedFirst344": true
               },
-              "checkedNewRecords": 54,
+              "checkedNewRecords": 59,
               "semanticCertification": false,
-              "checkedRecords": 398,
+              "checkedRecords": 457,
               "nearMatchesNewRecords": 0,
-              "distinctIds": 398,
+              "distinctIds": 457,
               "unchangedFirst293": true,
-              "unchangedFirst344": true
+              "unchangedFirst344": true,
+              "unchangedFirst398": true
             },
-            "checkedNewRecords": 59,
+            "checkedNewRecords": 100,
             "semanticCertification": false,
-            "checkedRecords": 457,
+            "checkedRecords": 557,
             "nearMatchesNewRecords": 0,
-            "distinctIds": 457,
+            "distinctIds": 557,
             "unchangedFirst293": true,
             "unchangedFirst344": true,
-            "unchangedFirst398": true
+            "unchangedFirst398": true,
+            "unchangedFirst457": true
           },
-          "checkedNewRecords": 100,
+          "checkedNewRecords": 41,
           "semanticCertification": false,
-          "checkedRecords": 557,
+          "checkedRecords": 598,
           "nearMatchesNewRecords": 0,
-          "distinctIds": 557,
+          "distinctIds": 598,
           "unchangedFirst293": true,
           "unchangedFirst344": true,
           "unchangedFirst398": true,
-          "unchangedFirst457": true
-        },
-        "checkedNewRecords": 41,
-        "semanticCertification": false,
-        "checkedRecords": 598,
-        "nearMatchesNewRecords": 0,
-        "distinctIds": 598,
-        "unchangedFirst293": true,
-        "unchangedFirst344": true,
-        "unchangedFirst398": true,
-        "unchangedFirst457": true,
-        "unchangedFirst557": true
+          "unchangedFirst457": true,
+          "unchangedFirst557": true
+        }
       }
     },
     "continuationRound2": {
@@ -2985,12 +2998,66 @@
       "requiredGreekBlob": "6b6330c8311b6b29e8d3981c2f1cef5491502a2e",
       "remoteReferenceRecords": 3178,
       "remaining": "Registro privado completo de reserva y exclusiones; extracción y auditoría léxica, semántica y curricular final pendientes."
+    },
+    "continuationRound8": {
+      "status": "partial-not-certified",
+      "before": 646,
+      "after": 731,
+      "added": 85,
+      "screening": {
+        "pdfs": 7,
+        "totalCorpusPages": 3591,
+        "previousDocumentedPages": 140,
+        "newTextScreenedPages": 1198,
+        "newCandidateBearingPagesNonKey": 717,
+        "accumulatedPreliminaryPages": 857,
+        "accumulatedTextScreenedPages": 1338,
+        "extractedSegments": 12410,
+        "uniqueNormalizedSegments": 10450,
+        "teacherIndexSegments": 21622,
+        "bankIndexReferenceBlob": "9a81d8ba51c351fdefaa96c103398120b1fe08a0",
+        "bankIndexMethod": "Bloom filter normalized sorted tokens and clauses; not final duplicate adjudication."
+      },
+      "editorialShortlist": 101,
+      "submittedDirectComparison": 87,
+      "heldBeforeDirectComparison": 14,
+      "remoteReferenceRecords": 3226,
+      "remoteExclusions": [
+        {
+          "row": "G1:16:12",
+          "against": "source-20261209-107",
+          "reason": "near-token-edit"
+        },
+        {
+          "row": "G1:27:9",
+          "against": "source-20261209-105",
+          "reason": "near-token-edit"
+        }
+      ],
+      "summaryAdded": {
+        "latin4": {
+          "exam": 1,
+          "review": 3,
+          "total": 4
+        },
+        "latin1": {
+          "exam": 29,
+          "review": 40,
+          "total": 69
+        },
+        "greek1": {
+          "exam": 6,
+          "review": 6,
+          "total": 12
+        }
+      },
+      "remaining": "Pending individual editorial, semantic, curricular and lexical certification; private page/segment index and queue preserved."
     }
   },
   "summary": {
     "latin4": {
-      "exam": 86,
-      "review": 109,
+      "exam": 87,
+      "review": 112,
       "units": {
         "1": {
           "exam": 4,
@@ -3002,7 +3069,7 @@
         },
         "3": {
           "exam": 10,
-          "review": 13
+          "review": 15
         },
         "4": {
           "exam": 8,
@@ -3021,19 +3088,19 @@
           "review": 10
         },
         "8": {
-          "exam": 14,
-          "review": 17
+          "exam": 15,
+          "review": 18
         }
       },
       "difficulty": {
-        "B": 61,
-        "M": 110,
+        "B": 64,
+        "M": 111,
         "A": 24
       }
     },
     "latin1": {
-      "exam": 125,
-      "review": 145,
+      "exam": 154,
+      "review": 185,
       "units": {
         "1": {
           "exam": 7,
@@ -3049,42 +3116,42 @@
         },
         "4": {
           "exam": 6,
-          "review": 8
-        },
-        "5": {
-          "exam": 10,
           "review": 11
         },
+        "5": {
+          "exam": 13,
+          "review": 15
+        },
         "6": {
-          "exam": 17,
-          "review": 17
+          "exam": 25,
+          "review": 22
         },
         "7": {
           "exam": 16,
-          "review": 16
+          "review": 21
         },
         "8": {
-          "exam": 16,
-          "review": 17
+          "exam": 23,
+          "review": 25
         },
         "9": {
-          "exam": 17,
-          "review": 24
+          "exam": 26,
+          "review": 38
         },
         "10": {
-          "exam": 21,
-          "review": 23
+          "exam": 23,
+          "review": 24
         }
       },
       "difficulty": {
-        "B": 51,
-        "M": 177,
-        "A": 42
+        "B": 70,
+        "M": 222,
+        "A": 47
       }
     },
     "greek1": {
-      "exam": 88,
-      "review": 93,
+      "exam": 94,
+      "review": 99,
       "units": {
         "1": {
           "exam": 3,
@@ -3104,22 +3171,22 @@
         },
         "5": {
           "exam": 17,
-          "review": 23
+          "review": 25
         },
         "6": {
           "exam": 1,
           "review": 2
         },
         "7": {
-          "exam": 10,
-          "review": 6
+          "exam": 11,
+          "review": 7
         },
         "8": {
           "exam": 10,
           "review": 11
         },
         "9": {
-          "exam": 2,
+          "exam": 3,
           "review": 3
         },
         "10": {
@@ -3128,25 +3195,25 @@
         },
         "11": {
           "exam": 12,
-          "review": 11
+          "review": 12
         },
         "12": {
-          "exam": 3,
+          "exam": 4,
           "review": 2
         },
         "13": {
           "exam": 3,
-          "review": 2
+          "review": 3
         },
         "14": {
-          "exam": 3,
-          "review": 6
+          "exam": 6,
+          "review": 7
         }
       },
       "difficulty": {
-        "B": 38,
-        "M": 115,
-        "A": 28
+        "B": 41,
+        "M": 121,
+        "A": 31
       }
     }
   },
@@ -28071,6 +28138,2575 @@
           "θεός",
           "ἀθάνατος"
         ]
+      }
+    },
+    {
+      "id": "source-20261209-r8-l-031-001",
+      "course": "latin4",
+      "unit": 3,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Iulius vir Romanus est.",
+      "tags": [
+        "Adjetivo",
+        "Presente de sum"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "Latín 1 21_22 COMPLETO.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 31,
+        "exercise": "a",
+        "sourceSegmentId": "L:31:1",
+        "originalText": "Iulius uir Romanus est.",
+        "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-l-031-002",
+      "course": "latin4",
+      "unit": 3,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Marcus puer Romanus non est.",
+      "tags": [
+        "Adjetivo",
+        "Negación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "Latín 1 21_22 COMPLETO.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 31,
+        "exercise": "b",
+        "sourceSegmentId": "L:31:2",
+        "originalText": "Marcus puer Romanus non est.",
+        "adaptation": "Transcripción literal de la fuente aportada.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-l-077-001",
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Hanc civitatem ego per multos annos defendi.",
+      "tags": [
+        "Demostrativo",
+        "Perfecto",
+        "Acusativo de duración"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "Latín 1 21_22 COMPLETO.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 77,
+        "exercise": "a",
+        "sourceSegmentId": "L:77:1",
+        "originalText": "Hanc civitatem ego per multos annos defendi.",
+        "adaptation": "Transcripción literal de la fuente aportada.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-l-077-002",
+      "course": "latin1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Dux Romanorum secum magnas maritimas copias duxit.",
+      "tags": [
+        "Reflexivo",
+        "Perfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "Latín 1 21_22 COMPLETO.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 77,
+        "exercise": "b",
+        "sourceSegmentId": "L:77:2",
+        "originalText": "Dux Romanorum secum magnas maritimas copias duxit.",
+        "adaptation": "Transcripción literal de la fuente aportada.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-l-077-004",
+      "course": "latin1",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Hoc tibi et rei publicæ grave est.",
+      "tags": [
+        "Quinta declinación",
+        "Demostrativo",
+        "Dativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "Latín 1 21_22 COMPLETO.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 77,
+        "exercise": "d",
+        "sourceSegmentId": "L:77:4",
+        "originalText": "Hoc tibi et rei publicae graue est.",
+        "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-l-083-004",
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Toga est vestimentum album, quod viri et pueri Romani gerunt.",
+      "tags": [
+        "Relativo",
+        "Presente"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "Latín 1 21_22 COMPLETO.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 83,
+        "exercise": "i",
+        "sourceSegmentId": "L:83:4",
+        "originalText": "Toga est vestimentum album, quod viri et pueri Romani gerunt.",
+        "adaptation": "Transcripción literal de la fuente aportada.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-l-083-006",
+      "course": "latin1",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Domus illa, in qua habitatis, ingens est.",
+      "tags": [
+        "Cuarta declinación",
+        "Relativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "Latín 1 21_22 COMPLETO.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 83,
+        "exercise": "k",
+        "sourceSegmentId": "L:83:6",
+        "originalText": "Domus illa, in qua habitatis, ingens est.",
+        "adaptation": "Transcripción literal de la fuente aportada.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-l-089-005",
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Videmus aves nidos suos mirabili arte ædificare.",
+      "tags": [
+        "Infinitivo no concertado",
+        "Ablativo de modo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "Latín 1 21_22 COMPLETO.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 89,
+        "exercise": "h",
+        "sourceSegmentId": "L:89:5",
+        "originalText": "Videmus aves nidos suos mirabili arte aedificare.",
+        "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-l-090-005",
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Rex eum pauperem esse putavit.",
+      "tags": [
+        "Infinitivo no concertado",
+        "Predicativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "Latín 1 21_22 COMPLETO.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 90,
+        "exercise": "n",
+        "sourceSegmentId": "L:90:5",
+        "originalText": "Rex eum pauperem esse putauit.",
+        "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-l-104-001",
+      "course": "latin4",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Quintus eam ad villam invitavit.",
+      "tags": [
+        "Fórico",
+        "Perfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "Latín 1 21_22 COMPLETO.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 104,
+        "exercise": "h",
+        "sourceSegmentId": "L:104:1",
+        "originalText": "Quintus eam ad uillam inuitauit.",
+        "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s1-043-007",
+      "course": "latin1",
+      "unit": 4,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Amor et felle et melle est fecundus.",
+      "tags": [
+        "Tercera declinación",
+        "Coordinación",
+        "Ablativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 43,
+        "exercise": "10",
+        "sourceSegmentId": "S1:43:7",
+        "originalText": "Amor et felle et melle est fecundus.",
+        "adaptation": "Transcripción literal de la fuente aportada.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s1-043-008",
+      "course": "latin1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Fratres pares in amore esse debent.",
+      "tags": [
+        "Adjetivo de tercera",
+        "Infinitivo concertado"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 43,
+        "exercise": "11",
+        "sourceSegmentId": "S1:43:8",
+        "originalText": "Fratres pares in amore esse debent.",
+        "adaptation": "Transcripción literal de la fuente aportada.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s1-043-009",
+      "course": "latin1",
+      "unit": 4,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Patrum nostrorum ætas paupertatis timore non terrebatur.",
+      "tags": [
+        "Tercera declinación",
+        "Imperfecto pasivo",
+        "Causa"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 43,
+        "exercise": "12",
+        "sourceSegmentId": "S1:43:9",
+        "originalText": "Patrum nostrorum aetas paupertatis timore non terrebatur.",
+        "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s1-043-013",
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Longa hæc itinera fuerant.",
+      "tags": [
+        "Demostrativo",
+        "Pluscuamperfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 43,
+        "exercise": "16",
+        "sourceSegmentId": "S1:43:13",
+        "originalText": "Longa haec itinera fuerant.",
+        "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s1-070-009",
+      "course": "latin4",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Manus manum lavat.",
+      "tags": [
+        "Cuarta declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 70,
+        "exercise": "28",
+        "sourceSegmentId": "S1:70:9",
+        "originalText": "Manus manum lavat.",
+        "adaptation": "Transcripción literal de la fuente aportada.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s1-070-016",
+      "course": "latin1",
+      "unit": 7,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Cornibus tauri se defendunt.",
+      "tags": [
+        "Cuarta declinación",
+        "Reflexivo",
+        "Instrumental"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 70,
+        "exercise": "35",
+        "sourceSegmentId": "S1:70:16",
+        "originalText": "Cornibus tauri se defendunt.",
+        "adaptation": "Transcripción literal de la fuente aportada.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s1-074-025",
+      "course": "latin1",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "In ducis facie magna fides eminebat.",
+      "tags": [
+        "Quinta declinación",
+        "Imperfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 74,
+        "exercise": "36",
+        "sourceSegmentId": "S1:74:25",
+        "originalText": "In ducis facie magna fides eminebat.",
+        "adaptation": "Transcripción literal de la fuente aportada.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s1-081-013",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Sæpe remedium malo peius est.",
+      "tags": [
+        "Comparativo irregular",
+        "Ablativo de comparación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 81,
+        "exercise": "13",
+        "sourceSegmentId": "S1:81:13",
+        "originalText": "Saepe remedium malo peius est.",
+        "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s1-081-014",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Vergilius poeta tam clarus est quam Homerus.",
+      "tags": [
+        "Comparación de igualdad",
+        "Aposición"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 81,
+        "exercise": "14",
+        "sourceSegmentId": "S1:81:14",
+        "originalText": "Vergilius poeta tam clarus est quam Homerus.",
+        "adaptation": "Transcripción literal de la fuente aportada.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s1-081-016",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Curatio vulneris gravior vulnere sæpe est.",
+      "tags": [
+        "Comparativo con ablativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 81,
+        "exercise": "16",
+        "sourceSegmentId": "S1:81:16",
+        "originalText": "Curatio vulneris gravior vulnere saepe est.",
+        "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s1-081-019",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Platonis oratio melle dulcior erat.",
+      "tags": [
+        "Comparativo con ablativo",
+        "Imperfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 81,
+        "exercise": "19",
+        "sourceSegmentId": "S1:81:19",
+        "originalText": "Platonis oratio melle dulcior erat.",
+        "adaptation": "Transcripción literal de la fuente aportada.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s1-081-026",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Velocior testudine lepus est.",
+      "tags": [
+        "Comparativo con ablativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 81,
+        "exercise": "26",
+        "sourceSegmentId": "S1:81:26",
+        "originalText": "Velocior testudine lepus est.",
+        "adaptation": "Transcripción literal de la fuente aportada.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s1-081-028",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Terra est gravior quam aqua.",
+      "tags": [
+        "Comparativo con quam"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 81,
+        "exercise": "28",
+        "sourceSegmentId": "S1:81:28",
+        "originalText": "Terra est gravior quam aqua.",
+        "adaptation": "Transcripción literal de la fuente aportada.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s1-081-029",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Filius clarior fuit patre, sed pater callidior erat filio.",
+      "tags": [
+        "Comparativo con ablativo",
+        "Coordinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 81,
+        "exercise": "29",
+        "sourceSegmentId": "S1:81:29",
+        "originalText": "Filius clarior fuit patre, sed pater callidior erat filio.",
+        "adaptation": "Transcripción literal de la fuente aportada.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s1-084-002",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Hieme dies brevissimi sunt, æstate longissimi.",
+      "tags": [
+        "Superlativo",
+        "Ablativo temporal"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 84,
+        "exercise": "2",
+        "sourceSegmentId": "S1:84:2",
+        "originalText": "Hieme dies brevissimi sunt, aestate longissimi.",
+        "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s1-084-005",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Hercules ab infantia firmissimus fortissimusque fuit.",
+      "tags": [
+        "Superlativo",
+        "Perfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 84,
+        "exercise": "5",
+        "sourceSegmentId": "S1:84:5",
+        "originalText": "Hercules ab infantia firmissimus fortissimusque fuit.",
+        "adaptation": "Transcripción literal de la fuente aportada.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s1-084-009",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Iuppiter erat deorum potentissimus.",
+      "tags": [
+        "Superlativo",
+        "Genitivo partitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 84,
+        "exercise": "9",
+        "sourceSegmentId": "S1:84:9",
+        "originalText": "Iuppiter erat deorum potentissimus.",
+        "adaptation": "Transcripción literal de la fuente aportada.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s1-084-010",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ver est anni temporum iucundissimum.",
+      "tags": [
+        "Superlativo",
+        "Genitivo partitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 84,
+        "exercise": "10",
+        "sourceSegmentId": "S1:84:10",
+        "originalText": "Ver est anni temporum iucundissimum.",
+        "adaptation": "Transcripción literal de la fuente aportada.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s1-101-002",
+      "course": "latin1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Pater filios amat, sed eorum vitia vituperat.",
+      "tags": [
+        "Fórico",
+        "Coordinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 101,
+        "exercise": "2",
+        "sourceSegmentId": "S1:101:2",
+        "originalText": "Pater filios amat, sed eorum vitia vituperat.",
+        "adaptation": "Transcripción literal de la fuente aportada.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s1-101-003",
+      "course": "latin1",
+      "unit": 5,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Bonos amamus, eisque favemus.",
+      "tags": [
+        "Fórico",
+        "Adjetivo sustantivado"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 101,
+        "exercise": "3",
+        "sourceSegmentId": "S1:101:3",
+        "originalText": "Bonos amamus, eisque favemus.",
+        "adaptation": "Transcripción literal de la fuente aportada.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s1-101-007",
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Consul ipse agmen ducebat.",
+      "tags": [
+        "Ipse",
+        "Imperfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 101,
+        "exercise": "7",
+        "sourceSegmentId": "S1:101:7",
+        "originalText": "Consul ipse agmen ducebat.",
+        "adaptation": "Transcripción literal de la fuente aportada.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s1-101-008",
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Senectus ipsa morbus est.",
+      "tags": [
+        "Ipse",
+        "Tercera declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 101,
+        "exercise": "8",
+        "sourceSegmentId": "S1:101:8",
+        "originalText": "Senectus ipsa morbus est.",
+        "adaptation": "Transcripción literal de la fuente aportada.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s1-102-001",
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Non semper eodem modo de iisdem rebus iudicamus.",
+      "tags": [
+        "Idem",
+        "Quinta declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 102,
+        "exercise": "11",
+        "sourceSegmentId": "S1:102:1",
+        "originalText": "Non semper eodem modo de iisdem rebus iudicamus.",
+        "adaptation": "Transcripción literal de la fuente aportada.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s1-102-003",
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Omne animal se ipsum diligit.",
+      "tags": [
+        "Ipse",
+        "Reflexivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 102,
+        "exercise": "13",
+        "sourceSegmentId": "S1:102:3",
+        "originalText": "Omne animal se ipsum diligit.",
+        "adaptation": "Transcripción literal de la fuente aportada.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s1-102-012",
+      "course": "latin1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Virtus conciliat amicitias easque conservat.",
+      "tags": [
+        "Fórico",
+        "Presente"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 102,
+        "exercise": "22",
+        "sourceSegmentId": "S1:102:12",
+        "originalText": "Virtus conciliat amicitias easque conservat.",
+        "adaptation": "Transcripción literal de la fuente aportada.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s1-102-013",
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ducis ipsius exemplo militum virtus augebatur.",
+      "tags": [
+        "Ipse",
+        "Imperfecto pasivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 102,
+        "exercise": "23",
+        "sourceSegmentId": "S1:102:13",
+        "originalText": "Ducis ipsius exemplo militum virtus augebatur.",
+        "adaptation": "Transcripción literal de la fuente aportada.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s1-102-014",
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Non famulo tuam epistulam reddidi, sed domino ipsi.",
+      "tags": [
+        "Ipse",
+        "Perfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 102,
+        "exercise": "24",
+        "sourceSegmentId": "S1:102:14",
+        "originalText": "Non famulo tuam epistulam reddidi, sed domino ipsi.",
+        "adaptation": "Transcripción literal de la fuente aportada.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s1-102-017",
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "A",
+      "scope": "exam",
+      "text": "His fratribus est idem vultus, sed non eadem indoles.",
+      "tags": [
+        "Idem",
+        "Dativo posesivo",
+        "Cuarta declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 102,
+        "exercise": "26",
+        "sourceSegmentId": "S1:102:17",
+        "originalText": "His fratribus est idem vultus, sed non eadem indoles.",
+        "adaptation": "Transcripción literal de la fuente aportada.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s1-102-018",
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Non omnes eadem sentimus.",
+      "tags": [
+        "Idem",
+        "Adjetivo sustantivado"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 102,
+        "exercise": "27",
+        "sourceSegmentId": "S1:102:18",
+        "originalText": "Non omnes eadem sentimus.",
+        "adaptation": "Transcripción literal de la fuente aportada.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s1-102-019",
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Eadem via in Italiam pervenimus.",
+      "tags": [
+        "Idem",
+        "Ablativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 102,
+        "exercise": "28",
+        "sourceSegmentId": "S1:102:19",
+        "originalText": "Eadem via in Italiam pervenimus.",
+        "adaptation": "Transcripción literal de la fuente aportada.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s1-102-020",
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Eisdem morbis non eadem remedia adhibentur ab omnibus medicis.",
+      "tags": [
+        "Idem",
+        "Pasiva",
+        "Agente"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 102,
+        "exercise": "29",
+        "sourceSegmentId": "S1:102:20",
+        "originalText": "Eisdem morbis non eadem remedia adhibentur ab omnibus medicis.",
+        "adaptation": "Transcripción literal de la fuente aportada.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s1-105-001",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Urbs, quæ a Romulo condita est, Roma appellatur.",
+      "tags": [
+        "Relativo",
+        "Perfecto pasivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 105,
+        "exercise": "1",
+        "sourceSegmentId": "S1:105:1",
+        "originalText": "Urbs, quae a Romulo condita est, Roma appellatur.",
+        "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s1-105-002",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Herodotus bellum, quod a Græcis cum Persis gestum erat, narravit.",
+      "tags": [
+        "Relativo",
+        "Pluscuamperfecto pasivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 105,
+        "exercise": "2",
+        "sourceSegmentId": "S1:105:2",
+        "originalText": "Herodotus bellum, quod a Graecis cum Persis gestum erat, narravit.",
+        "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s1-105-003",
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Iuppiter, qui deorum rex est, fulmina iacit.",
+      "tags": [
+        "Relativo",
+        "Presente"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 105,
+        "exercise": "3",
+        "sourceSegmentId": "S1:105:3",
+        "originalText": "Iuppiter, qui deorum rex est, fulmina iacit.",
+        "adaptation": "Transcripción literal de la fuente aportada.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s1-105-007",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Socrates, cuius summa erat virtus, a civibus suis damnatus est.",
+      "tags": [
+        "Relativo",
+        "Perfecto pasivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 105,
+        "exercise": "7",
+        "sourceSegmentId": "S1:105:7",
+        "originalText": "Socrates, cuius summa erat virtus, a civibus suis damnatus est.",
+        "adaptation": "Transcripción literal de la fuente aportada.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s1-105-008",
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Romani, quorum imperium erat immensum, vestigia sui ubique reliquerunt.",
+      "tags": [
+        "Relativo",
+        "Reflexivo",
+        "Perfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 105,
+        "exercise": "8",
+        "sourceSegmentId": "S1:105:8",
+        "originalText": "Romani, quorum imperium erat immensum, vestigia sui ubique reliquerunt.",
+        "adaptation": "Transcripción literal de la fuente aportada.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s1-105-012",
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Stilus, quo scribo, fratris mei donum est.",
+      "tags": [
+        "Relativo",
+        "Ablativo instrumental"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 105,
+        "exercise": "12",
+        "sourceSegmentId": "S1:105:12",
+        "originalText": "Stilus, quo scribo, fratris mei donum est.",
+        "adaptation": "Transcripción literal de la fuente aportada.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s1-105-014",
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Clementes esse debemus erga eos, a quibus iniurias accepimus.",
+      "tags": [
+        "Relativo",
+        "Infinitivo concertado",
+        "Perfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 105,
+        "exercise": "14",
+        "sourceSegmentId": "S1:105:14",
+        "originalText": "Clementes esse debemus erga eos, a quibus iniurias accepimus.",
+        "adaptation": "Transcripción literal de la fuente aportada.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s1-105-019",
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Bis dat qui cito dat.",
+      "tags": [
+        "Relativo sustantivado",
+        "Presente"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 105,
+        "exercise": "19",
+        "sourceSegmentId": "S1:105:19",
+        "originalText": "Bis dat qui cito dat.",
+        "adaptation": "Transcripción literal de la fuente aportada.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s1-105-029",
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Is dives est, cui id satis est, quod habet.",
+      "tags": [
+        "Relativos",
+        "Fórico",
+        "Dativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 105,
+        "exercise": "29",
+        "sourceSegmentId": "S1:105:29",
+        "originalText": "Is dives est, cui id satis est, quod habet.",
+        "adaptation": "Transcripción literal de la fuente aportada.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s2-014-001",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Apud Gallos de maioribus rebus principes consultant, de minoribus omnes.",
+      "tags": [
+        "Comparativos",
+        "Elipsis",
+        "Quinta declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 2 2023-03-12 16_00_27.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 14,
+        "exercise": "1",
+        "sourceSegmentId": "S2:14:1",
+        "originalText": "Apud Gallos de maioribus rebus principes consultant, de minoribus omnes.",
+        "adaptation": "Transcripción literal de la fuente aportada.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s2-014-009",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Cato litteras græcas iam senior didicit.",
+      "tags": [
+        "Comparativo",
+        "Perfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 2 2023-03-12 16_00_27.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 14,
+        "exercise": "9",
+        "sourceSegmentId": "S2:14:9",
+        "originalText": "Cato litteras graecas iam senior didicit.",
+        "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s2-014-015",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Potior est dignitas sine vita, quam vita sine dignitate.",
+      "tags": [
+        "Comparativo",
+        "Preposición"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 2 2023-03-12 16_00_27.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 14,
+        "exercise": "15",
+        "sourceSegmentId": "S2:14:15",
+        "originalText": "Potior est dignitas sine vita, quam vita sine dignitate.",
+        "adaptation": "Transcripción literal de la fuente aportada.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s2-015-005",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Vergilius et Horatius poetarum latinorum nobilissimi, eodem tempore vixerunt.",
+      "tags": [
+        "Superlativo",
+        "Idem",
+        "Perfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 2 2023-03-12 16_00_27.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 15,
+        "exercise": "6",
+        "sourceSegmentId": "S2:15:5",
+        "originalText": "Vergilius et Horatius poetarum latinorum nobilissimi, eodem tempore vixerunt.",
+        "adaptation": "Transcripción literal de la fuente aportada.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s2-015-014",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Nero fuit Caligulæ simillimus.",
+      "tags": [
+        "Superlativo",
+        "Dativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 2 2023-03-12 16_00_27.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 15,
+        "exercise": "15",
+        "sourceSegmentId": "S2:15:14",
+        "originalText": "Nero fuit Caligulae simillimus.",
+        "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s2-015-015",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Italia Galliæ proxima est.",
+      "tags": [
+        "Superlativo",
+        "Dativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 2 2023-03-12 16_00_27.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 15,
+        "exercise": "16",
+        "sourceSegmentId": "S2:15:15",
+        "originalText": "Italia Galliae proxima est.",
+        "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s2-015-017",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Scipio adulescens summæ virtutis erat.",
+      "tags": [
+        "Superlativo",
+        "Genitivo de cualidad"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 2 2023-03-12 16_00_27.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 15,
+        "exercise": "18",
+        "sourceSegmentId": "S2:15:17",
+        "originalText": "Scipio adulescens summae virtutis erat.",
+        "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s2-016-010",
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Servus a te missus tuam epistulam mihi reddidit.",
+      "tags": [
+        "Participio de perfecto",
+        "Pronombres personales"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 2 2023-03-12 16_00_27.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 16,
+        "exercise": "10",
+        "sourceSegmentId": "S2:16:10",
+        "originalText": "Servus a te missus tuam epistulam mihi reddidit.",
+        "adaptation": "Transcripción literal de la fuente aportada.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s2-016-013",
+      "course": "latin1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Consul urbem cepit eiusque divitias diripuit.",
+      "tags": [
+        "Fórico",
+        "Perfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 2 2023-03-12 16_00_27.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 16,
+        "exercise": "13",
+        "sourceSegmentId": "S2:16:13",
+        "originalText": "Consul urbem cepit eiusque divitias diripuit.",
+        "adaptation": "Transcripción literal de la fuente aportada.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s2-016-014",
+      "course": "latin1",
+      "unit": 4,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Athenienses in suas naves confugerunt.",
+      "tags": [
+        "Tercera declinación",
+        "Perfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 2 2023-03-12 16_00_27.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 16,
+        "exercise": "14",
+        "sourceSegmentId": "S2:16:14",
+        "originalText": "Athenienses in suas naves confugerunt.",
+        "adaptation": "Transcripción literal de la fuente aportada.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s2-016-016",
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Huic epistulæ omnia mea consilia commissi.",
+      "tags": [
+        "Demostrativo",
+        "Perfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 2 2023-03-12 16_00_27.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 16,
+        "exercise": "2",
+        "sourceSegmentId": "S2:16:16",
+        "originalText": "Huic epistulae omnia mea consilia commissi.",
+        "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s2-016-019",
+      "course": "latin1",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Catilinæ, istius rei publicæ pestis, nefaria scelera patent.",
+      "tags": [
+        "Demostrativo",
+        "Quinta declinación",
+        "Aposición"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 2 2023-03-12 16_00_27.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 16,
+        "exercise": "2",
+        "sourceSegmentId": "S2:16:19",
+        "originalText": "Catilinae, istius rei publicae pestis, nefaria scelera patent.",
+        "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s2-016-022",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Hæc sunt facilia, illa difficillima.",
+      "tags": [
+        "Superlativo",
+        "Demostrativos"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 2 2023-03-12 16_00_27.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 16,
+        "exercise": "2",
+        "sourceSegmentId": "S2:16:22",
+        "originalText": "Haec sunt facilia, illa difficillima.",
+        "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s2-017-001",
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Eis, qui nobis iniuriam fecerunt, ignoscere debemus.",
+      "tags": [
+        "Relativo",
+        "Fórico",
+        "Infinitivo concertado"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 2 2023-03-12 16_00_27.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 17,
+        "exercise": "1",
+        "sourceSegmentId": "S2:17:1",
+        "originalText": "Eis, qui nobis iniuriam fecerunt, ignoscere debemus.",
+        "adaptation": "Transcripción literal de la fuente aportada.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s2-017-002",
+      "course": "latin1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Romani Albam expugnaverunt eiusque incolas Romam transportaverunt.",
+      "tags": [
+        "Fórico",
+        "Perfecto",
+        "Dirección"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 2 2023-03-12 16_00_27.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 17,
+        "exercise": "2",
+        "sourceSegmentId": "S2:17:2",
+        "originalText": "Romani Albam expugnaverunt eiusque incolas Romam transportaverunt.",
+        "adaptation": "Transcripción literal de la fuente aportada.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s2-017-008",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "In eodem homine maximæ virtutes ingentiaque vitia erant.",
+      "tags": [
+        "Idem",
+        "Superlativo",
+        "Adjetivo de tercera"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 2 2023-03-12 16_00_27.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 17,
+        "exercise": "2",
+        "sourceSegmentId": "S2:17:8",
+        "originalText": "In eodem homine maximae virtutes ingentiaque vitia erant.",
+        "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s2-017-010",
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Rex idem et augur erat.",
+      "tags": [
+        "Idem",
+        "Imperfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 2 2023-03-12 16_00_27.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 17,
+        "exercise": "4",
+        "sourceSegmentId": "S2:17:10",
+        "originalText": "Rex idem et augur erat.",
+        "adaptation": "Transcripción literal de la fuente aportada.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s2-017-012",
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Sapientes se ipsi non laudant.",
+      "tags": [
+        "Ipse",
+        "Adjetivo sustantivado"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 2 2023-03-12 16_00_27.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 17,
+        "exercise": "1",
+        "sourceSegmentId": "S2:17:12",
+        "originalText": "Sapientes se ipsi non laudant.",
+        "adaptation": "Transcripción literal de la fuente aportada.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s2-017-013",
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Strenui milites pericula, labores, mortem ipsam non recusant.",
+      "tags": [
+        "Ipse",
+        "Coordinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 2 2023-03-12 16_00_27.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 17,
+        "exercise": "2",
+        "sourceSegmentId": "S2:17:13",
+        "originalText": "Strenui milites pericula, labores, mortem ipsam non recusant.",
+        "adaptation": "Transcripción literal de la fuente aportada.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s2-017-015",
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Sapiens honores ipsos et divitias contemnit.",
+      "tags": [
+        "Ipse",
+        "Adjetivo sustantivado"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 2 2023-03-12 16_00_27.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 17,
+        "exercise": "4",
+        "sourceSegmentId": "S2:17:15",
+        "originalText": "Sapiens honores ipsos et divitias contemnit.",
+        "adaptation": "Transcripción literal de la fuente aportada.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s2-017-022",
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Infelices ii sunt, quibus cupiditates imperant.",
+      "tags": [
+        "Relativo",
+        "Fórico",
+        "Dativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 2 2023-03-12 16_00_27.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 17,
+        "exercise": "3",
+        "sourceSegmentId": "S2:17:22",
+        "originalText": "Infelices ii sunt, quibus cupiditates imperant.",
+        "adaptation": "Transcripción literal de la fuente aportada.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s2-017-026",
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Rex, cui omnes cives oboediunt, ipse legibus oboedire debet.",
+      "tags": [
+        "Relativo",
+        "Ipse",
+        "Infinitivo concertado"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 2 2023-03-12 16_00_27.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 17,
+        "exercise": "7",
+        "sourceSegmentId": "S2:17:26",
+        "originalText": "Rex, cui omnes cives oboediunt, ipse legibus oboedire debet.",
+        "adaptation": "Transcripción literal de la fuente aportada.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-s2-017-027",
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Ea libenter credimus, quæ cupimus.",
+      "tags": [
+        "Relativo",
+        "Fórico"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 2 2023-03-12 16_00_27.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 17,
+        "exercise": "8",
+        "sourceSegmentId": "S2:17:27",
+        "originalText": "Ea libenter credimus, quae cupimus.",
+        "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-g1-016-014",
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ἕρμης τὰς τάλαινας ψυχὰς ἄγει.",
+      "tags": [
+        "Adjetivo",
+        "Presente activo",
+        "Primera declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/Cuadernillogriego I MUY BUENO.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 16,
+        "exercise": "block-21",
+        "sourceSegmentId": "G1:16:14",
+        "originalText": "Ἕρμης τὰς τάλαινας ψυχάς ἄγει.",
+        "adaptation": "Normalización Unicode y acentuación contextual o mayúscula inicial, sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-g1-029-001",
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Οἱ σοφοὶ ἄνθρωποι τὴν σοφίαν διδάσκουσιν.",
+      "tags": [
+        "Adjetivo",
+        "Presente activo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/Cuadernillogriego I MUY BUENO.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 29,
+        "exercise": "block-4",
+        "sourceSegmentId": "G1:29:1",
+        "originalText": "Οἱ σοφοὶ ἄνθρωποι τὴν σοφίαν διδάσκουσιν.",
+        "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-g1-053-009",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ἐν Μαραθῶνι ὁ Μιλτιάδης ἦν τῆς ἑλληνικῆς στρατιᾶς ἡγεμών.",
+      "tags": [
+        "Imperfecto",
+        "Tercera declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/Cuadernillogriego I MUY BUENO.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 53,
+        "exercise": "block-21",
+        "sourceSegmentId": "G1:53:9",
+        "originalText": "Ἐν Μαραθῶνι ὁ Μιλτιάδης ἦν τῆς ἑλληνικῆς στρατιᾶς ἡγεμών.",
+        "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-g1-062-009",
+      "course": "greek1",
+      "unit": 14,
+      "difficulty": "A",
+      "scope": "exam",
+      "text": "Ὁ μὲν Πλάτων μαθητὴς ἦν Σωκράτους, ὁ δ᾿ Ἀριστοτέλης Πλάτωνος.",
+      "tags": [
+        "Temas en silbante",
+        "Imperfecto",
+        "Coordinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/Cuadernillogriego I MUY BUENO.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 62,
+        "exercise": "block-21",
+        "sourceSegmentId": "G1:62:9",
+        "originalText": "Ὁ μὲν Πλάτων μαθητὴς ἦν Σωκράτους, ὁ δ᾿ Ἀριστοτέλης Πλάτωνος.",
+        "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-g1-095-003",
+      "course": "greek1",
+      "unit": 14,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Δοκεῖς μοι ἁμαρτάνειν.",
+      "tags": [
+        "Contracto",
+        "Infinitivo concertado"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/Cuadernillogriego I MUY BUENO.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 95,
+        "exercise": "block-6",
+        "sourceSegmentId": "G1:95:3",
+        "originalText": "δοκεῖς μοι ἁμαρτάνειν.",
+        "adaptation": "Normalización Unicode y acentuación contextual o mayúscula inicial, sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-g1-102-001",
+      "course": "greek1",
+      "unit": 7,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Ἐγὼ μὲν λέγω, σὺ δὲ ἀκούεις.",
+      "tags": [
+        "Pronombres personales",
+        "Coordinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/Cuadernillogriego I MUY BUENO.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 102,
+        "exercise": "block-2",
+        "sourceSegmentId": "G1:102:1",
+        "originalText": "Ἐγὼ μὲν λέγω, σὺ δὲ ἀκούεις.",
+        "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-g1-112-005",
+      "course": "greek1",
+      "unit": 12,
+      "difficulty": "A",
+      "scope": "exam",
+      "text": "Οἰδίπους, λύσας τὸ τῆς Σφιγγὸς αἴνιγμα, ἐβασίλευσεν ἐν ταῖς Θήβαις.",
+      "tags": [
+        "Participio de aoristo",
+        "Aoristo sigmático"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/Cuadernillogriego I MUY BUENO.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 112,
+        "exercise": "block-2",
+        "sourceSegmentId": "G1:112:5",
+        "originalText": "Οἰδίπους, λύσας τὸ τῆς Σφιγγὸς αἴνιγμα, ἐβασίλευσεν ἐν ταῖς Θήβαις.",
+        "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-g1-112-006",
+      "course": "greek1",
+      "unit": 13,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Ὁ Πεισίστρατος, τοὺς Ἀθηναίους τεθεραπευκώς, ἐτυράννευσε.",
+      "tags": [
+        "Participio de perfecto",
+        "Aoristo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/Cuadernillogriego I MUY BUENO.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 112,
+        "exercise": "block-2",
+        "sourceSegmentId": "G1:112:6",
+        "originalText": "Ὁ Πεισίστρατος, τοὺς Ἀθηναίους τεθεραπευκώς, ἐτυράννευσε.",
+        "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-g2-035-002",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Ἐκείνος ὁ νεανίας, ὃν δίκαιον νομίζεις, στρατιώτης ἐστίν.",
+      "tags": [
+        "Relativo",
+        "Demostrativo",
+        "Predicativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/Cuadernillo griego II.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 35,
+        "exercise": "block-9",
+        "sourceSegmentId": "G2:35:2",
+        "originalText": "Ἐκείνος ὁ νεανίας, ὅν δίκαιον νομίζεις, στρατιώτης ἐστίν.",
+        "adaptation": "Normalización Unicode y acentuación contextual o mayúscula inicial, sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-g2-043-003",
+      "course": "greek1",
+      "unit": 14,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Ὁ ἄνθρωπος φιλεῖ τὸν βίον.",
+      "tags": [
+        "Contracto",
+        "Presente activo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/Cuadernillo griego II.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 43,
+        "exercise": "block-10",
+        "sourceSegmentId": "G2:43:3",
+        "originalText": "Ὁ ἄνθρωπος φιλεῖ τὸν βίον.",
+        "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-g2-048-006",
+      "course": "greek1",
+      "unit": 14,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Φιλοῦμαι ὑπὸ τοῦ πατρός.",
+      "tags": [
+        "Contracto",
+        "Voz pasiva",
+        "Agente"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/Cuadernillo griego II.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 48,
+        "exercise": "block-8",
+        "sourceSegmentId": "G2:48:6",
+        "originalText": "Φιλοῦμαι ὑπὸ τοῦ πατρός.",
+        "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r8-g2-048-007",
+      "course": "greek1",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Αἵδε πόμπαι κωλύονται τῷ νόμῳ.",
+      "tags": [
+        "Demostrativo",
+        "Voz pasiva",
+        "Dativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/Cuadernillo griego II.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 48,
+        "exercise": "block-8",
+        "sourceSegmentId": "G2:48:7",
+        "originalText": "Αἵδε πόμπαι κωλύονται τῷ νόμῳ.",
+        "adaptation": "Normalización editorial Unicode, ligaduras o u/v, sin cambio léxico.",
+        "origin": "fuente_aportada"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
       }
     }
   ],
