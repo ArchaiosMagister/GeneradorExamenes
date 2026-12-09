@@ -105,8 +105,8 @@ async function checkFile(browser,filename){
    document.querySelectorAll('.unit-choice').forEach(el=>{el.checked=units[Number(el.value)]===unit;if(el.checked)checked=el});
    checked?.dispatchEvent(new Event('change',{bubbles:true}));
    return [...document.querySelectorAll('#examQuestionMenus [data-question]')].map(el=>({
-    kind:el.dataset.question,checked:el.querySelector('.exam-question-toggle')?.checked,
-    disabled:el.querySelector('.exam-question-toggle')?.disabled
+    kind:el.dataset.question,checked:document.querySelector('[data-question-choice="'+el.dataset.question+'"] input')?.checked,
+    disabled:document.querySelector('[data-question-choice="'+el.dataset.question+'"] input')?.disabled
    }));
   },{course,model,unit});
   assert(menu.every(x=>!x.disabled),filename+' '+course+'/'+model+': solo deben verse preguntas disponibles');
@@ -126,7 +126,8 @@ async function checkFile(browser,filename){
    unit?.dispatchEvent(new Event('change',{bubbles:true}));
   },{course,model});
   const count=await page.locator('#paper .exam-question').count();
-  const toggle=page.locator('#examQuestionMenus [data-question="verb"] .exam-question-toggle');
+  await page.locator('#examQuestionPicker').evaluate(node=>node.open=true);
+  const toggle=page.locator('[data-question-choice="verb"] input');
   await toggle.uncheck();
   assert.equal(await page.locator('#paper .exam-question').count(),count-1,
    filename+' '+course+': quitar tabla verbal debe quitar la pregunta');
@@ -406,7 +407,8 @@ async function checkFile(browser,filename){
   // Las puntuaciones son campos propios, se reflejan en el enunciado y en Word.
   await page.waitForFunction(()=>!!window.ExaminaScoring&&
    [...document.querySelectorAll('#paper .exam-question')].every(el=>!!el.querySelector('.exam-question-points')));
-  await page.locator('#examPanelShortcuts>button[data-target="examScoring"]').click();
+  await page.locator('#examPanelShortcuts [data-target="examQuestionSettings"]').click();
+   await page.locator('#suiteScoringTitle').click();
   const scoringRows=page.locator('#examScoring .exam-scoring-row input');
   const scoreCount=await page.locator('#paper .exam-question').count();
   assert.equal(await scoringRows.count(),scoreCount,filename+' '+course+'/'+model+': falta puntuación en una pregunta');

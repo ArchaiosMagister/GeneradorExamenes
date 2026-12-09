@@ -13,7 +13,7 @@ let site,tempSite;
 let release='test-one';
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8',
  '.json':'application/json; charset=utf-8','.webmanifest':'application/manifest+json; charset=utf-8',
- '.png':'image/png'};
+ '.png':'image/png','.css':'text/css','.woff2':'font/woff2'};
 const server=http.createServer(async(req,res)=>{
  const url=new URL(req.url,'http://localhost');
  if(!url.pathname.startsWith(PREFIX)){res.writeHead(404).end();return}
@@ -300,6 +300,7 @@ const server=http.createServer(async(req,res)=>{
   await context.setOffline(true);
   await page.reload({waitUntil:'load'});
   assert(await page.locator('#paper .exam-sheet').count()>0,'La vista previa no se carga sin red');
+  await page.locator('#suiteSettings > summary').click();
   await page.locator('#pwaStatus').waitFor({state:'visible'});
   const offlineStatus=await page.evaluate(async()=>{
    const connected=await fetch('./comprobar-conexion-pwa',{cache:'no-store'})
@@ -348,17 +349,16 @@ const server=http.createServer(async(req,res)=>{
    {course:'latin4',status:200,count:200,approved:true},
    {course:'latin1',status:200,count:750,approved:true}
   ],'Los dos bancos aprobados deben permanecer completos al desconectar la PWA');
-  await page.locator('#offlineLemmaPanel').waitFor({state:'attached'});
-  await page.locator('#academicNav').click();
-  assert(await page.locator('#academicWorkspace').isVisible(),
-   'Las consultas morfológicas deben permanecer accesibles sin conexión');
-  await page.selectOption('#offlineLemmaCourse','gr1');
-  await page.selectOption('#offlineLemmaMode','lemma');
-  await page.locator('#offlineLemmaInput').fill('λύω');
-  await page.locator('#offlineLemmaSearch').click();
-  await page.locator('#offlineLemmaResults .lemma-entry').first().waitFor({timeout:30000});
-  assert(await page.locator('#offlineLemmaResults .lemma-entry').count()>=5,
-   'Faltan las flexiones griegas offline');
+  const greekForms=await page.evaluate(()=>{
+   const lemmatizer=window.ExaminaOfflineLemmatizer;
+   return lemmatizer.query(lemmatizer.currentData(),{course:'gr1',mode:'lemma',text:'λύω'}).total;
+  });
+  assert(greekForms>=5,'Faltan las flexiones griegas offline');
+  await page.locator('#vmShowSentences').click();
+  assert(await page.locator('#sentenceBankWorkspace .sentence-bank-row').count()>0,
+   'El banco docente debe estar disponible sin red');
+  await page.locator('#vmShowExam').click();
+  await page.locator('#suiteSettings > summary').click();
   assert(requests.every(url=>url.startsWith(origin+PREFIX)),
    'La PWA contactó un servidor externo: '+JSON.stringify(requests));
   // Regresar online y simular publicación nueva: la app antigua no se recarga.
@@ -426,6 +426,7 @@ const server=http.createServer(async(req,res)=>{
   release='test-two';
   await page.evaluate(()=>{window.__borradorSinGuardar=77});
   await page.evaluate(async()=>{const reg=await navigator.serviceWorker.getRegistration();await reg.update()});
+  await page.locator('#suiteSettings > summary').click();
   await page.locator('#pwaUpdate').waitFor({state:'visible',timeout:45000});
   assert.equal(await page.evaluate(()=>window.__borradorSinGuardar),77,
    'Se recargó la página sin autorización al detectar la actualización');

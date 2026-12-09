@@ -127,28 +127,29 @@ async function run(page,file){
   assert.notEqual(oldFirst,newFirst,file+'/'+model+': regeneración individual no cambió el sintagma: '+JSON.stringify({oldFirst,newFirst}));
   assert((await page.locator('#paper').textContent()).includes('MARCA-DOCENTE'));
   assert((await page.locator('[data-greek-choice-slot="retroversion:1"]').textContent()).includes('GUARDA-RETRO'));
-  await page.locator('[data-greek-custom="retro"] .exam-question-toggle').uncheck();
+  await page.locator('#examQuestionPicker').evaluate(node=>node.open=true);
+  await page.locator('[data-question-choice="retroversion"] input').uncheck();
   x=await query(page);
   assert.match(x.choose,/Elige tres de estas cuatro preguntas/,file+'/'+model+': enunciado de cuatro alternativas');
-  await page.locator('[data-greek-custom="retro"] .exam-question-toggle').check();
+  await page.locator('[data-question-choice="retroversion"] input').check();
   x=await query(page);assert.match(x.choose,/Elige tres de estas cinco preguntas/);
   // Cinco, cuatro, tres, dos y una: la numeración se ajusta con
   // numerales escritos en letra al retirar cualquier alternativa.
-  await page.locator('[data-question="decl"] .exam-question-toggle').uncheck();
+  await page.locator('[data-question-choice="decl"] input').uncheck();
   x=await query(page);
   assert.match(x.choose,/Elige tres de estas cuatro preguntas/,file+'/'+model+': quedan cuatro');
-  await page.locator('[data-question="forms"] .exam-question-toggle').uncheck();
+  await page.locator('[data-question-choice="forms"] input').uncheck();
   x=await query(page);
   assert.match(x.choose,/Responde a las tres preguntas siguientes/,file+'/'+model+': quedan tres');
-  await page.locator('[data-question="verb"] .exam-question-toggle').uncheck();
+  await page.locator('[data-question-choice="verb"] input').uncheck();
   x=await query(page);
   assert.match(x.choose,/Responde a las dos preguntas siguientes/,file+'/'+model+': quedan dos');
-  await page.locator('[data-greek-custom="retro"] .exam-question-toggle').uncheck();
+  await page.locator('[data-question-choice="retroversion"] input').uncheck();
   x=await query(page);
   assert.match(x.choose,/Responde a la siguiente pregunta/,file+'/'+model+': queda una');
-  await page.locator('[data-greek-custom="retro"] .exam-question-toggle').check();
+  await page.locator('[data-question-choice="retroversion"] input').check();
   for(const kind of ['verb','forms','decl'])
-   await page.locator('[data-question="'+kind+'"] .exam-question-toggle').check();
+   await page.locator('[data-question-choice="'+kind+'"] input').check();
   x=await query(page);
   assert.match(x.choose,/Elige tres de estas cinco preguntas/,file+'/'+model+': restaurar cinco');
   // Edición de puntos: el grupo y las oraciones no quedan bloqueados por
@@ -160,11 +161,11 @@ async function run(page,file){
   await scoreControl.fill('3');
   assert.equal((await query(page)).total,1000,file+'/'+model+': puntuación inicial no recuperada');
   await page.locator('#examPanelShortcuts button').nth(1).click(); // Preguntas
-  await page.locator('[data-greek-custom="roots"] .exam-question-toggle').uncheck();
+  await page.locator('[data-question-choice="roots"] input').uncheck();
   x=await query(page);
   assert(!x.options.includes('roots'),file+'/'+model+': plurilingüismo no respeta desmarcado');
   assert.match(x.headings[1],/Responde a la siguiente pregunta/);
-  await page.locator('[data-greek-custom="roots"] .exam-question-toggle').check();
+  await page.locator('[data-question-choice="roots"] input').check();
  }
  await select(page,'greek1','morphology','UD7');
  let x=await query(page);

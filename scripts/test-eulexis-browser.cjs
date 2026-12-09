@@ -25,7 +25,13 @@ const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
   });
   const url='http://127.0.0.1:'+server.address().port+'/offline.html';
   await page.goto(url,{waitUntil:'load'});
-  await page.locator('#academicNav').click();
+  await page.evaluate(()=>{
+   const fixture=document.createElement('section');document.body.append(fixture);
+   for(const id of ['offlineLemmaPanel','morphTeacherReview','greekDiscrepancyReview']){
+    const node=document.getElementById(id);
+    if(node){node.style.setProperty('display','block','important');fixture.append(node)}
+   }
+  });
   await page.locator('#offlineLemmaPanel').evaluate(el=>{const d=el.closest('details');if(d)d.open=true;});
   await page.locator('#greekDiscrepancyReview > details').evaluate(el=>el.open=true);
   await page.locator('#grReviewInstallEulexis').evaluate(el=>el.closest('details').open=true);
@@ -39,7 +45,13 @@ const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
    'La tarjeta debe mostrar las interpretaciones locales');
   const before=downloads;
   await page.reload({waitUntil:'load'});
-  await page.locator('#academicNav').click();
+  await page.evaluate(()=>{
+   const fixture=document.createElement('section');document.body.append(fixture);
+   for(const id of ['offlineLemmaPanel','morphTeacherReview','greekDiscrepancyReview']){
+    const node=document.getElementById(id);
+    if(node){node.style.setProperty('display','block','important');fixture.append(node)}
+   }
+  });
   await page.locator('#offlineLemmaPanel').evaluate(el=>{const d=el.closest('details');if(d)d.open=true;});
   await page.locator('#greekDiscrepancyReview > details').evaluate(el=>el.open=true);
   await page.locator('#grReviewInstallEulexis').evaluate(el=>el.closest('details').open=true);

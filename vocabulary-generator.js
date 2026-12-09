@@ -1959,28 +1959,54 @@ function displayEntry(entry,mode){
 }
 // Clasificación compartida por el glosario del examen y el vocabulario por UD.
 // Es independiente del sorteo o certificación de paradigmas.
+const vocabularyTypeLabels={
+ nouns:['Sustantivos','Substantius'],adjectives:['Adjetivos','Adjectius'],
+ pronouns:['Pronombres','Pronoms'],verbs:['Verbos','Verbs'],
+ prepositions:['Preposiciones','Preposicions'],conjunctions:['Conjunciones','Conjuncions'],
+ adverbs:['Adverbios','Adverbis'],interjections:['Interjecciones','Interjeccions'],
+ numerals:['Numerales','Numerals'],articles:['Artículos','Articles'],
+ particles:['Partículas','Partícules'],other:['Otras categorías','Altres categories']
+};
+const vocabularyTypeMarkers={
+ prepositions:'prep',conjunctions:'conj',adverbs:'adv',interjections:'interj',
+ numerals:'num',articles:'art',particles:'part'
+};
+const vocabularyExplicitTypes={
+ prepositions:/^(?:prep|preposicion)(?:[. +]|$)/u,
+ conjunctions:/^(?:conj|conjuncion|conjuncio)(?:[. +]|$)/u,
+ adverbs:/^(?:adv|adverbio|adverbi)(?:[. +]|$)/u,
+ interjections:/^(?:interj|interjeccion|interjeccio)(?:[. +]|$)/u,
+ numerals:/^(?:num|numeral|cardinal|ordinal)(?:[. +]|$)/u,
+ articles:/^(?:art|articulo|article)(?:[. +]|$)/u,
+ particles:/^(?:particula|part\.(?=$|[,;)])|part$)/u
+};
+const vocabularyNormalizeType=value=>String(value).normalize('NFD').replace(/\p{M}/gu,'')
+ .replace(/æ/gi,'ae').replace(/ς/g,'σ').toLowerCase();
+function explicitVocabularyType(entry){
+ for(const note of String(entry).matchAll(/\(([^)]*)\)/gu)){
+  const value=vocabularyNormalizeType(note[1]);
+  const category=Object.keys(vocabularyExplicitTypes).find(type=>vocabularyExplicitTypes[type].test(value));
+  if(category)return category;
+ }
+ return '';
+}
+const greekPrepositionLemmas=new Set([
+ 'αμφι','ανα','αντι','απο','δια','εισ','εκ','εξ','εν','επι',
+ 'κατα','μετα','παρα','περι','προ','προσ','συν','υπερ','υπο','ανευ'
+]);
+const greekParticleLemmas=new Set(['μεν','δε','τε','γε','δη','περ','τοι','ουν','αρα']);
 function classifyVocabularyEntry(item,course='lat1'){
  const entry=String(typeof item==='string'?item:item?.entry||'').trim();
  const first=entry.split(',')[0].trim();
- const norm=value=>String(value).normalize('NFD').replace(/\p{M}/gu,'')
-  .replace(/æ/gi,'ae').replace(/ς/g,'σ').toLowerCase();
- const lemma=norm(first),label=norm(entry);
+ const norm=vocabularyNormalizeType;
+ const lemma=norm(first.replace(/\s*\(.*$/u,''));
  const greek=course==='gr1'||course==='greek1';
- if(greek&&(/^ὁ\s*,\s*ἡ\s*,\s*(?:τό|τὸ)/u.test(entry)||/\b(?:art[íi]culo|article)\b/iu.test(entry)))
-  return 'articles';
- if(greek&&(/\((?:part\.?|part[íi]cula)\)/iu.test(entry)||
-  ['μεν','δε','τε','γε','δη','περ','τοι','ουν','αρα'].includes(lemma)))
-  return 'particles';
- // Todas las preposiciones áticas de UD4 y otras del banco tienen
- // categoría independiente: el filtro del glosario debe excluirlas.
- // Se comprueba εἰς antes de los pronombres sin confundirlo con εἷς.
- const greekPrepositionLemmas=new Set([
-  'αμφι','ανα','αντι','απο','δια','εισ','εκ','εξ','εν','επι',
-  'κατα','μετα','παρα','περι','προ','προσ','συν','υπερ','υπο','ανευ'
- ]);
+ const explicit=explicitVocabularyType(entry);
+ if(explicit)return explicit;
+ if(greek&&/^ὁ\s*,\s*ἡ\s*,\s*(?:τό|τὸ)/u.test(entry))return 'articles';
+ if(greek&&greekParticleLemmas.has(lemma))return 'particles';
  if(greek&&greekPrepositionLemmas.has(lemma)&&
-  (lemma!=='εισ'||first.normalize('NFC')==='εἰς'))
-  return 'prepositions';
+  (lemma!=='εισ'||first.normalize('NFC')==='εἰς'))return 'prepositions';
  const pronouns=greek?
   new Set(['εγω','συ','ημεισ','υμεισ','αυτοσ','ουτοσ','οδε','εκεινοσ',
    'οσ','οστισ','τισ','τι','εμαυτου','σεαυτου','αλληλων','εισ','ουδεισ']):
@@ -1990,15 +2016,7 @@ function classifyVocabularyEntry(item,course='lat1'){
    'noster','vester','nostras','vestras']);
  if(/\((?:pron\.?|pronombre|pronom\.?|demostrativo|interrogativo|relativo|anaf[oó]rico|personal|indefinido|f[oó]rico)[^)]*\)/iu.test(entry)||
   pronouns.has(lemma))return 'pronouns';
- // Las preposiciones constituyen una categoría independiente en el
- // vocabulario de las oraciones. No inferir "cum" como preposición cuando
- // también puede ser conjunción: una etiqueta explícita tiene prioridad.
- if(/\((?:prep\.?|preposici[oó]n)(?:\s|\.|\)|\+)/iu.test(entry)||
-  (greek?new Set(['εν','εισ','εκ','εξ','απο','προσ','δια']).has(lemma):
-   new Set(['a','ab','ad','e','ex','de','per']).has(lemma)))
-  return 'prepositions';
- if(/\((?:adv\.?|adverbio|conj\.?|conjunci[oó]n|part\.?|interj\.?|interjecci[oó]n)[^)]*\)/iu.test(entry))
-  return 'other';
+ if(!greek&&['a','ab','ad','e','ex','de','per'].includes(lemma))return 'prepositions';
  if(/\((?:[1-4][ªa]|mx\.?|irr\.?|dep\.?|semidep\.?|verbo)[^)]*\)/iu.test(entry))
   return 'verbs';
  if(greek){
@@ -2026,26 +2044,19 @@ function classifyVocabularyEntry(item,course='lat1'){
  return 'other';
 }
 function vocabularyGroups(rows,course,language='es'){
- const labels=language==='va'?[
-  ['nouns','Substantius i adjectius'],
-  ['verbs','Verbs'],
-  ['pronouns','Pronoms'],
-  ['other','Adverbis, conjuncions i altres paraules']
- ]:[
-  ['nouns','Sustantivos y adjetivos'],
-  ['verbs','Verbos'],
-  ['pronouns','Pronombres'],
-  ['other','Adverbios, conjunciones y otras palabras']
- ];
- const grouped=new Map(labels.map(([key])=>[key,[]]));
+ const grouped=new Map();
  for(const row of rows){
   const kind=classifyVocabularyEntry(row,course);
-  const target=kind==='adjectives'?'nouns':
-   ['articles','particles'].includes(kind)?'other':kind;
-  (grouped.get(target)||grouped.get('other')).push(row);
+  if(!grouped.has(kind))grouped.set(kind,[]);
+  grouped.get(kind).push(row);
  }
- return labels.map(([key,label])=>({key,label,rows:grouped.get(key)}))
-  .filter(group=>group.rows.length);
+ return Object.entries(vocabularyTypeLabels).filter(([key])=>grouped.has(key)).map(([key,labels])=>({
+  key,label:labels[language==='va'?1:0],rows:grouped.get(key)
+ }));
+}
+function vocabularyTypeCitation(entry,kind){
+ const marker=vocabularyTypeMarkers[kind];
+ return marker&&!explicitVocabularyType(entry)?entry+' ('+marker+'.)':entry;
 }
 
 function formatVocabularyEntry(row,mode,course,language='es'){
@@ -2240,7 +2251,7 @@ function migrateProject(project){
  }
  return project;
 }
-window.ExaminaVocabulary={validateProject,analyze,passivePhrases,entries,displayEntry,formatVocabularyEntry,localizedVocabularyGloss,quoteVocabularyGloss,documentXml,classifyVocabularyEntry,vocabularyGroups};
+window.ExaminaVocabulary={validateProject,analyze,passivePhrases,entries,displayEntry,formatVocabularyEntry,localizedVocabularyGloss,quoteVocabularyGloss,documentXml,classifyVocabularyEntry,vocabularyGroups,vocabularyTypeLabels,vocabularyTypeCitation};
 function init(){
  const $=id=>document.getElementById(id),storage='examina_vocabulary_project_v1';
  let project={count:1,course:'lat1',lang:'es',units:[]},selected=0;

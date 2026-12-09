@@ -29,7 +29,7 @@ async function configure(page,course,model){
 async function morph(page,course,model,value){
  await configure(page,course,model);
  const result=await page.evaluate(value=>{
-  const toggle=document.querySelector('#examQuestionMenus [data-question="forms"] > summary input');
+  const toggle=document.querySelector('[data-question-choice="forms"] input');
   if(toggle&&!toggle.checked)toggle.click();
   const target=document.querySelector('#paper [data-exam-editor-key*="/forms:"]');
   if(!target)throw Error('Falta el estímulo de análisis');

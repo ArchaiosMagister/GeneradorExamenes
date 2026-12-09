@@ -38,7 +38,7 @@ async function verify(page,url){
   const lines=()=>[...$('paper').querySelectorAll('[data-sentence-slot]')].map(node=>node.textContent);
   const font=()=>[...$('paper').querySelectorAll('[data-sentence-slot]')].map(node=>node.tagName);
   const unit=document.querySelector('#unitChoices .unit-choice');
-  document.querySelectorAll('#unitChoices .unit-choice').forEach(box=>box.checked=units[Number(box.value)]==='UD2');
+  document.querySelectorAll('#unitChoices .unit-choice').forEach(box=>box.checked=['UD2','UD3'].includes(units[Number(box.value)]));
   if(!document.querySelector('#unitChoices .unit-choice:checked'))unit.checked=true;
   generate();
   const otherQuestion=$('paper').querySelector('.exam-question[data-exam-kind="decl"]');
@@ -49,19 +49,18 @@ async function verify(page,url){
   const reviewInitiallyEmpty=lines().every(x=>!x);
   change($('count-sent'),'4');
   change(select('[data-difficulty]'),'B');
-  panel.querySelectorAll('[data-sentence-unit]').forEach(box=>{if(box.checked!==['2','3'].includes(box.value))box.click()});
   change(select('[data-mode]'),'automatic');
   const sample=lines();
   const latinTags=font();
   const members=sample.map(text=>approvedReviewSentenceBank.find(row=>
    row.course==='latin1'&&row.text===text));
-  select('[data-rows] input[type=checkbox]').click();
+  select('[data-rows] .sentence-lock').click();
   const slot=$('paper').querySelector('[data-sentence-slot="1"]');
   slot.textContent='Ædificium magistri.';
   slot.dispatchEvent(new InputEvent('input',{bubbles:true}));
   const field=select('[data-sentence-editor="1"]');
   const back=field.value;
-  select('[data-rows] button[aria-label$=" b"]').click();
+  select('[data-rows] button.sentence-regenerate[aria-label$=" b"]').click();
   const substitution=lines();
   const otherPreserved=otherQuestion.isConnected&&otherQuestion.textContent.includes('EDICIÓN CONSERVADA');
   const remainingUnits=selectedUnits(false);
@@ -121,7 +120,7 @@ async function verify(page,url){
   };
   change('sheetType','review');
   const state=sentenceSelection();
-  const persisted={lines:sentenceLines().slice(),count:state.count,locked:[...state.locked],units:state.units,
+  const persisted={lines:sentenceLines().slice(),count:state.count,locked:[...state.locked],
    difficulty:state.difficulty,mode:state.mode};
   change('model','mixto');
   const separateModel=sentenceLines().length===0;
@@ -169,7 +168,7 @@ async function verify(page,url){
    editedGloss,examGloss,switchedGloss,restoredGloss,compoundGloss};
  });
  assert.deepEqual(restored.persisted,{
-  lines:result.substitution,count:4,locked:[0],units:[2,3],difficulty:'B',mode:'automatic'
+  lines:result.substitution,count:4,locked:[0],difficulty:'B',mode:'automatic'
  });
  assert(restored.separateModel&&restored.separateCourse);
  assert.deepEqual(restored.fromOtherModel,result.substitution);

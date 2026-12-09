@@ -341,7 +341,8 @@ async function checkFile(browser,filename){
  // Fase 1: conservar las ediciones al alternar preguntas y restaurar borradores.
  for(const [course,model,unit] of [['latin1','tablas','UD7'],['latin1','morf','UD7'],['latin4','tablas','UD7'],['greek1','morphology','UD7'],['greek1','complete','UD7']]){
   await configure(page,course,model,unit);
-  const formToggle=page.locator('#examQuestionMenus [data-question="forms"] > summary input');
+  await page.locator('#examQuestionPicker').evaluate(node=>node.open=true);
+  const formToggle=page.locator('[data-question-choice="forms"] input');
   if(!await formToggle.isChecked())await formToggle.check();
   const word=page.locator('#paper [data-exam-editor-key*="/forms:"]').first();
   assert(await word.count(),course+'/'+model+': falta enlace estable de análisis');
@@ -360,7 +361,7 @@ async function checkFile(browser,filename){
    return row.key;
   });
   await word.evaluate(node=>window.examinaPhase1PreservedNode=node);
-  const toggle=page.locator('#examQuestionMenus [data-question="verb"] > summary input');
+  const toggle=page.locator('[data-question-choice="verb"] input');
   const was=await toggle.isChecked();
   await toggle.setChecked(!was);
   assert.equal(await word.textContent(),marker,course+'/'+model+': activar/desactivar verbo alteró análisis');

@@ -14,7 +14,13 @@ const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
   });
   await page.goto(pathToFileURL(path.resolve(__dirname,'../offline.html')).href,{waitUntil:'load'});
   await page.locator('#offlineLemmaPanel').waitFor({state:'attached'});
-  await page.locator('#academicNav').click();
+  await page.evaluate(()=>{
+   const fixture=document.createElement('section');document.body.append(fixture);
+   for(const id of ['offlineLemmaPanel','morphTeacherReview','greekDiscrepancyReview']){
+    const node=document.getElementById(id);
+    if(node){node.style.setProperty('display','block','important');fixture.append(node)}
+   }
+  });
   await page.locator('#offlineLemmaPanel').evaluate(el=>{
    const details=el.closest('details');if(details)details.open=true;
   });

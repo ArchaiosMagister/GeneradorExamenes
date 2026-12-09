@@ -6,10 +6,10 @@ mkdir -- "$site"
 for asset in index.html offline.html greek-choice-{number,retroversion,etymology,groups}.js \
   offline-lemmas.js verification-review.js greek-review.js eulexis-local.js culture-lat4.js \
   lexicon-valenciano.js required-latin-units.js vocabulary-{quality,generator}.js exam-scoring.js \
-  unified-backup.js exam-selection-summary.js pwa.js pdf-export.js export-workspace.js manifest.webmanifest; do
+  unified-backup.js exam-selection-summary.js pwa.js pdf-export.js export-workspace.js suite.js suite.css fonts.css sentence-bank.js sentence-bank-ui.js manifest.webmanifest; do
   cp -- "$asset" "$site/"
 done
-cp -R icons data vendor THIRD_PARTY_LICENSES "$site/"
+cp -R icons fonts data vendor THIRD_PARTY_LICENSES "$site/"
 rm -- "$site"/data/review/*-audit-changes.json "$site"/data/review/*-lexical-audit.json
 mkdir "$site/docs"
 cp docs/lematizacion-lectores.md "$site/docs/"

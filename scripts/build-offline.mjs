@@ -26,6 +26,23 @@ export async function renderOffline(root=projectRoot){
  const noHead=metadata.reduce((html,tag)=>html.replace(tag,''),sourceHtml);
  const noPanel=noHead.slice(0,noHead.indexOf(begin))+noHead.slice(noHead.indexOf(end)+end.length);
  let html=noPanel.replace('<script src="pwa.js" defer></script>','');
+ for(const file of ['sentence-bank.js','sentence-bank-ui.js','suite.js']){
+  const loading=file==='sentence-bank.js'?'':' defer';
+  const tag='<script src="'+file+'"'+loading+'></script>';
+  if(!html.includes(tag))throw new Error('Falta el módulo: '+file);
+  const code=await readFile(resolve(root,file),'utf8');
+  html=html.replace(tag,()=>'<script>'+code.replace(/<\/script/gi,'<\\/script')+'</script>');
+ }
+ for(const file of ['fonts.css','suite.css']){
+  const tag='<link rel="stylesheet" href="'+file+'">';
+  if(!html.includes(tag))throw new Error('Falta la hoja de estilo: '+file);
+  let style=await readFile(resolve(root,file),'utf8');
+  for(const [url,path] of style.matchAll(/url\((fonts\/[^)]+\.woff2)\)/g)){
+   const font=await readFile(resolve(root,path));
+   style=style.replace(url,'url(data:font/woff2;base64,'+font.toString('base64')+')');
+  }
+  html=html.replace(tag,()=>'<style>'+style+'</style>');
+ }
  // Conservar un único origen para los widgets de interfaz en la PWA
  // y el HTML autónomo, evitando dos implementaciones divergentes.
  const summaryExternal='<script src="exam-selection-summary.js" defer></script>';

@@ -11,7 +11,7 @@ const rows=table+' tbody tr';
 const answers='#examinaInternalAnswers [data-third-declension-answer]';
 const button='[data-regenerate-third-declension="0"]';
 const menu='[data-question="latin-third-declension"]';
-const toggle=menu+' .exam-question-toggle';
+const toggle='[data-question-choice="latin-third-declension"] input';
 const heading='#paper .exam-question[data-morph-kind="latin-third-declension"]';
 
 async function change(page,id,value){
@@ -57,6 +57,7 @@ async function check(browser,file){
    ];
    window.preservedNodes.forEach((node,i)=>node.textContent='Edición docente '+i);
   });
+  await page.locator('#examQuestionPicker').evaluate(node=>node.open=true);
   await page.locator(toggle).check();
   assert.equal(await page.locator('#latinThirdDeclensionAdjectives').isVisible(),false);
   assert.equal((await page.locator(heading+' .exam-question-caption').innerText()).trim(),'Completa la tabla con la forma que se pide.');
@@ -85,6 +86,7 @@ async function check(browser,file){
   await page.locator(toggle).uncheck();
   assert.equal(await page.locator(table).count(),0);
   assert(await page.evaluate(()=>window.preservedNodes.every(node=>node.isConnected)));
+  await page.locator('#examQuestionPicker').evaluate(node=>node.open=true);
   await page.locator(toggle).check();
   assert.deepEqual(await taskRows(page),after);
   assert.equal(await page.evaluate(()=>window.ExaminaScoring.rows()
@@ -158,7 +160,7 @@ async function check(browser,file){
   await page.locator('[data-regenerate-question="latin-third-declension"]').click();
   assert.notDeepEqual(await taskRows(page),savedRows);
   assert.deepEqual(await page.locator('#paper .exam-question:not([data-morph-kind="latin-third-declension"])').allTextContents(),otherQuestions);
-  await page.locator('[data-question="decl"] .exam-question-toggle').uncheck();
+  await page.locator('[data-question-choice="decl"] input').uncheck();
   assert.equal(await page.locator('#paper .exam-question[data-morph-kind="decl"]').count(),0);
   assert.equal(await page.locator(heading+' .exam-q-number').innerText(),'1.');
   assert.equal(await taskRows(page).then(rows=>rows.length),20);

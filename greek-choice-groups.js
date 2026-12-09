@@ -451,15 +451,24 @@
   check.checked=included(config.key);check.setAttribute('aria-label',t('Incluir ','Incloure ')+t(config.title,config.titleVa));
   check.onclick=event=>event.stopPropagation();
   const name=document.createElement('span');name.className='exam-question-name';name.textContent=t(config.title,config.titleVa);
-  const status=document.createElement('span');status.className='exam-question-status';
-  status.textContent=check.checked?t('Incluida','Inclosa'):t('Omitida','Omesa');
-  summary.append(check,name,status);detail.append(summary);
-  detail.dataset.included=String(check.checked);
+  const option=document.createElement('label');
+  option.className='check suite-switch';option.dataset.questionChoice=config.kind;
+  const caption=document.createElement('span');caption.textContent=name.textContent;
+  check.setAttribute('role','switch');option.append(check,caption);
+  const picker=$('examQuestionPicker');
+  let group=picker.querySelector('[data-greek-choices]');
+  if(!group){
+   group=document.createElement('fieldset');group.dataset.greekChoices='';
+   const legend=document.createElement('legend');legend.textContent=t('Alternativas de Griego I','Alternatives de Grec I');
+   group.append(legend);picker.append(group);
+  }
+  group.append(option);summary.append(name);detail.append(summary);
+  detail.dataset.included=String(check.checked);detail.hidden=!check.checked;
   check.onchange=()=>{
     window.ExaminaSavePreviousExam?.();
    flags[$('model').value][config.key]=check.checked;save();
    detail.dataset.included=String(check.checked);
-   status.textContent=check.checked?t('Incluida','Inclosa'):t('Omitida','Omesa');
+   detail.hidden=!check.checked;
    updateExamActivation(generateGreekExam);refreshCustomRows();
   };
   const body=document.createElement('div');body.className='exam-question-config';detail.append(body);
@@ -553,19 +562,23 @@
     const panel=host.querySelector('[data-question="'+kind+'"]');
     const x=panel?.querySelector('.exam-question-name'),name=t(...pair);
     if(x&&x.textContent!==name)x.textContent=name;
-    panel?.querySelector('.exam-question-toggle')?.setAttribute('aria-label',t('Incluir ','Incloure ')+name);
+    const option=$('examQuestionPicker')?.querySelector('[data-question-choice="'+kind+'"]');
+    option?.querySelector('input')?.setAttribute('aria-label',t('Incluir ','Incloure ')+name);
+    const caption=option?.querySelector('span');
+    if(caption&&caption.textContent!==name)caption.textContent=name;
    }
    for(const config of extras)
     if(!host.querySelector('[data-greek-custom="'+config.key+'"]'))host.append(menuBox(config));
    for(const config of extras){
     const panel=host.querySelector('[data-greek-custom="'+config.key+'"]');
-    const check=panel?.querySelector('.exam-question-toggle');
+    const option=$('examQuestionPicker')?.querySelector('[data-question-choice="'+config.kind+'"]');
+    const check=option?.querySelector('input');
     if(check){check.checked=included(config.key);panel.dataset.included=String(check.checked);
      const name=t(config.title,config.titleVa),caption=panel.querySelector('.exam-question-name');
      if(caption.textContent!==name)caption.textContent=name;
      check.setAttribute('aria-label',t('Incluir ','Incloure ')+name);
-     const status=panel.querySelector('.exam-question-status'),value=check.checked?t('Incluida','Inclosa'):t('Omitida','Omesa');
-     if(status.textContent!==value)status.textContent=value}
+     panel.hidden=!check.checked;
+     const label=option.querySelector('span');if(label.textContent!==name)label.textContent=name}
     const count=panel?.querySelector('[data-greek-custom-count]');
     if(count)count.value=APIs[config.key]().state().quantity;
    }

@@ -11,7 +11,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(pathToFileURL(path.resolve(__dirname,'../offline.html')).href,{waitUntil:'load'});
   await page.waitForFunction(()=>!!window.ExaminaTeacherReview?.evidenceApproved);
-  await page.locator('#academicNav').click();
+  await page.evaluate(()=>ExaminaSuite.openEvidence());
   // Debe ser una propuesta todavía pendiente, no una forma verificada del lote 200.
   const form='appropinquabas';
   await page.evaluate(()=>{
@@ -71,7 +71,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
   await page.waitForFunction(()=>document.querySelector('#academicEvidenceRows .evidence-card button')?.textContent.includes('Autorizar'));
   assert.equal(await page.evaluate(()=>window.ExaminaTeacherReview.evidenceCheckExam(
    document.getElementById('paper'),'lat1').ok),false,'La revocación debe invalidar un ítem existente');
-  await page.locator('#vmShowExam').click();
+  await page.getByRole('dialog').getByRole('button',{name:'Cerrar',exact:true}).click();
   await page.locator('#docx').click();
   assert.match(await page.locator('#academicEvidenceSummary').textContent(),/Exportación bloqueada/);
   assert.deepEqual(errors,[],'Errores JavaScript en la interfaz de evidencias');

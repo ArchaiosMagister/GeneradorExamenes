@@ -7,7 +7,7 @@ const latin1=require('../data/latin1-sentences.json');
 const greek1=require('../data/greek1-sentences.json');
 const bank=[...latin4,...latin1,...greek1];
 const html=fs.readFileSync(require.resolve('../index.html'),'utf8');
-const code=html.slice(html.indexOf('const sentenceBankPath='),html.indexOf('function sentenceSelection(){'));
+const code=html.slice(html.indexOf('const sentenceKey='),html.indexOf('function sentenceSelection(){'));
 const {eligibleSentenceRows,selectApprovedSentences,sentenceCurricularTopics,sentenceFeatures}=vm.runInNewContext(
  code+'\n({eligibleSentenceRows,selectApprovedSentences,sentenceCurricularTopics,sentenceFeatures})');
 // La cobertura curricular compara conceptos completos: el imperfecto no

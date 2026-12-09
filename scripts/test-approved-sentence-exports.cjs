@@ -72,7 +72,7 @@ async function run(browser,file,courseId,scope){
   const panel=$('approvedSentenceControls');
   const fields=panel.querySelectorAll('[data-rows] [data-sentence-editor]');
   fields[0].value=edited;fields[0].dispatchEvent(new InputEvent('input',{bubbles:true}));
-  panel.querySelectorAll('[data-rows] input[type=checkbox]')[1].click();
+  panel.querySelectorAll('[data-rows] .sentence-lock')[1].click();
   const oldThird=$('paper').querySelectorAll('[data-sentence-slot]')[2].textContent;
   panel.querySelectorAll('[data-rows] button')[2].click();
   $('saveDraft').click();$('restoreDraft').click();
