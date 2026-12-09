@@ -18,7 +18,8 @@
     "Quinta tanda: lectura directa de Anaya, Santillana y Hélade, y extracción de Método de latín I de Segura Munguía. Se conservan las 457 candidatas anteriores sin modificar. El cotejo local comprende 27 documentos docentes/repertorios y 54.497 segmentos, incluyendo división de cláusulas; el remoto comprende los siete bancos de referencia y el borrador anterior. Se han excluido tres coincidencias temáticas/semánticas y retenido dos casos adicionales.",
     "Sexta tanda: dosier de Latín I del IES Santa Pola y Anaya, especialmente participios y genitivo absoluto. El registro individual de procedencia queda en data/proposals/procedencia-oraciones-20261209.json, con origen histórico de bancos y localizador de cada candidata, sin activar.",
     "Séptima tanda: 48 candidatas documentales a partir de cinco PDF; 87 pasajes preseleccionados, 14 coincidencias con cuadernos, 18 retenciones editoriales locales, tres exclusiones del cotejo remoto y cuatro retenciones adicionales. Cotejo léxico preliminar de lemas seleccionados contra listas exigibles, pendiente certificación completa. No se activan los bancos.",
-    "Octava tanda: cribado masivo automatizado de siete PDF; 1198 páginas nuevas cribadas, 717 nuevas con segmentos candidatos no pertenecientes a solucionarios. Acumulado preliminar conservador 857/3591 (23,9 %), distinto de certificación editorial. 85 nuevas candidatas documentales con comprobación textual directa contra registros históricos y propuestas, sin activar; glosas y progresión definitiva pendientes."
+    "Octava tanda: cribado masivo automatizado de siete PDF; 1198 páginas nuevas cribadas, 717 nuevas con segmentos candidatos no pertenecientes a solucionarios. Acumulado preliminar conservador 857/3591 (23,9 %), distinto de certificación editorial. 85 nuevas candidatas documentales con comprobación textual directa contra registros históricos y propuestas, sin activar; glosas y progresión definitiva pendientes.",
+    "Novena tanda: recuperación de codificación griega de inma.pdf y del dossier del IES Pradolongo. 320 páginas de estos dos PDF inspeccionadas por extracción, 237 nuevas con segmentos candidatos, cotejados con el índice de los cuadernos y del banco; 1827 segmentos detectados y 699 coincidencias docentes preliminares. Se reconoce la equivalencia visual probable de 107 dobles páginas de dos digitalizaciones de Hélade (no computadas adicionalmente). Se añade selección de 48 candidatas griegas; examen léxico, semántico y curricular definitivo pendiente. Los escaneos no se consideran agotados."
   ],
   "bankAudit": {
     "files": [
@@ -584,37 +585,39 @@
       "excludedCorpus": "Solo cuadernos vigentes abiertos de nuevo en esta sesión; ZIP ratificado del próximo curso no reabierto en contenido por fallo del entorno de ejecución."
     },
     "latestVerification": {
-      "before": 646,
-      "after": 731,
-      "distinctIds": 731,
-      "unchangedFirst646": true,
-      "checkedNewRecords": 85,
-      "bankRegistryRecordsCompared": 3226,
+      "before": 731,
+      "after": 779,
+      "distinctIds": 779,
+      "unchangedFirst731": true,
+      "checkedNewRecords": 48,
+      "bankRegistryRecordsCompared": 3311,
       "exactDuplicateCountNew": 0,
       "nearMatchesNewRecords": 0,
       "noActivation": true,
       "semanticCertification": false,
       "priorRound": {
-        "before": 598,
-        "after": 646,
-        "comparedOldRecords": 2930,
-        "exactDuplicateCount": 0,
-        "distinctIds": 646,
-        "unchangedFirst598": true,
+        "before": 646,
+        "after": 731,
+        "distinctIds": 731,
+        "unchangedFirst646": true,
+        "checkedNewRecords": 85,
+        "bankRegistryRecordsCompared": 3226,
+        "exactDuplicateCountNew": 0,
+        "nearMatchesNewRecords": 0,
         "noActivation": true,
         "semanticCertification": false,
         "priorRound": {
-          "before": 557,
-          "after": 598,
+          "before": 598,
+          "after": 646,
           "comparedOldRecords": 2930,
           "exactDuplicateCount": 0,
-          "invalidRecords": 0,
-          "poetaFalseLigatureCount": 0,
-          "bankBlobsMatch": true,
+          "distinctIds": 646,
+          "unchangedFirst598": true,
           "noActivation": true,
+          "semanticCertification": false,
           "priorRound": {
-            "before": 457,
-            "after": 557,
+            "before": 557,
+            "after": 598,
             "comparedOldRecords": 2930,
             "exactDuplicateCount": 0,
             "invalidRecords": 0,
@@ -622,8 +625,8 @@
             "bankBlobsMatch": true,
             "noActivation": true,
             "priorRound": {
-              "before": 398,
-              "after": 457,
+              "before": 457,
+              "after": 557,
               "comparedOldRecords": 2930,
               "exactDuplicateCount": 0,
               "invalidRecords": 0,
@@ -631,8 +634,8 @@
               "bankBlobsMatch": true,
               "noActivation": true,
               "priorRound": {
-                "before": 344,
-                "after": 398,
+                "before": 398,
+                "after": 457,
                 "comparedOldRecords": 2930,
                 "exactDuplicateCount": 0,
                 "invalidRecords": 0,
@@ -640,8 +643,8 @@
                 "bankBlobsMatch": true,
                 "noActivation": true,
                 "priorRound": {
-                  "before": 293,
-                  "after": 344,
+                  "before": 344,
+                  "after": 398,
                   "comparedOldRecords": 2930,
                   "exactDuplicateCount": 0,
                   "invalidRecords": 0,
@@ -649,59 +652,69 @@
                   "bankBlobsMatch": true,
                   "noActivation": true,
                   "priorRound": {
-                    "before": 299,
-                    "after": 293,
+                    "before": 293,
+                    "after": 344,
                     "comparedOldRecords": 2930,
                     "exactDuplicateCount": 0,
                     "invalidRecords": 0,
                     "poetaFalseLigatureCount": 0,
                     "bankBlobsMatch": true,
-                    "noActivation": true
+                    "noActivation": true,
+                    "priorRound": {
+                      "before": 299,
+                      "after": 293,
+                      "comparedOldRecords": 2930,
+                      "exactDuplicateCount": 0,
+                      "invalidRecords": 0,
+                      "poetaFalseLigatureCount": 0,
+                      "bankBlobsMatch": true,
+                      "noActivation": true
+                    },
+                    "checkedNewRecords": 51,
+                    "semanticCertification": false,
+                    "checkedRecords": 344,
+                    "nearMatchesNewRecords": 0,
+                    "distinctIds": 344,
+                    "unchangedFirst293": true
                   },
-                  "checkedNewRecords": 51,
+                  "checkedNewRecords": 54,
                   "semanticCertification": false,
-                  "checkedRecords": 344,
+                  "checkedRecords": 398,
                   "nearMatchesNewRecords": 0,
-                  "distinctIds": 344,
-                  "unchangedFirst293": true
+                  "distinctIds": 398,
+                  "unchangedFirst293": true,
+                  "unchangedFirst344": true
                 },
-                "checkedNewRecords": 54,
+                "checkedNewRecords": 59,
                 "semanticCertification": false,
-                "checkedRecords": 398,
+                "checkedRecords": 457,
                 "nearMatchesNewRecords": 0,
-                "distinctIds": 398,
+                "distinctIds": 457,
                 "unchangedFirst293": true,
-                "unchangedFirst344": true
+                "unchangedFirst344": true,
+                "unchangedFirst398": true
               },
-              "checkedNewRecords": 59,
+              "checkedNewRecords": 100,
               "semanticCertification": false,
-              "checkedRecords": 457,
+              "checkedRecords": 557,
               "nearMatchesNewRecords": 0,
-              "distinctIds": 457,
+              "distinctIds": 557,
               "unchangedFirst293": true,
               "unchangedFirst344": true,
-              "unchangedFirst398": true
+              "unchangedFirst398": true,
+              "unchangedFirst457": true
             },
-            "checkedNewRecords": 100,
+            "checkedNewRecords": 41,
             "semanticCertification": false,
-            "checkedRecords": 557,
+            "checkedRecords": 598,
             "nearMatchesNewRecords": 0,
-            "distinctIds": 557,
+            "distinctIds": 598,
             "unchangedFirst293": true,
             "unchangedFirst344": true,
             "unchangedFirst398": true,
-            "unchangedFirst457": true
-          },
-          "checkedNewRecords": 41,
-          "semanticCertification": false,
-          "checkedRecords": 598,
-          "nearMatchesNewRecords": 0,
-          "distinctIds": 598,
-          "unchangedFirst293": true,
-          "unchangedFirst344": true,
-          "unchangedFirst398": true,
-          "unchangedFirst457": true,
-          "unchangedFirst557": true
+            "unchangedFirst457": true,
+            "unchangedFirst557": true
+          }
         }
       }
     },
@@ -3052,6 +3065,163 @@
         }
       },
       "remaining": "Pending individual editorial, semantic, curricular and lexical certification; private page/segment index and queue preserved."
+    },
+    "continuationRound9": {
+      "status": "partial-not-certified",
+      "before": 731,
+      "after": 779,
+      "added": 48,
+      "legacyScreening": {
+        "files": 2,
+        "physicalPages": 320,
+        "newSegmentPages": 237,
+        "newScreenPages": 300,
+        "segments": 1827,
+        "workbookMatches": 699,
+        "teacherIndexSegments": 21622,
+        "referenceRegistryBlob": "117d17b823d56b7d4d1d4ea39bc697323f5cd640",
+        "referenceBankDistinctRecords": 3311,
+        "method": "Font-span recovery; normalized candidate-like segments; workbook and updated Bloom comparison. Includes possible fragments and paradigms; no page certification."
+      },
+      "scanPilot": {
+        "attemptedPages": 20,
+        "completedPages": 9,
+        "qualifiedGreekRuns": 65,
+        "countedAsCotejo": false
+      },
+      "visualPagesCompared": {
+        "H": [
+          41,
+          44
+        ],
+        "A": [
+          88,
+          89,
+          92
+        ]
+      },
+      "preliminaryTotalPages": 1099,
+      "preliminaryPercent": 30.6,
+      "screenedAccumulatedPages": 1638,
+      "priorPreliminaryPages": 857,
+      "duplicateScanEquivalence": {
+        "probablePairs": 107,
+        "possiblePairs": 108,
+        "notAddedToMetric": true
+      },
+      "shortlist": 60,
+      "localWorkbookExclusions": 1,
+      "heldBeforeRemoteComparison": 1,
+      "submittedDirectComparison": 58,
+      "remoteReferenceRecords": 3311,
+      "greekReferenceRecords": 1103,
+      "remoteExclusions": [
+        {
+          "row": "IN:39:1",
+          "against": "review-greek1-6.13",
+          "againstText": "οἱ ἵπποι ὑπὸ τῶν γεωργῶν θεραπεύονται.",
+          "reason": "near-token-edit"
+        },
+        {
+          "row": "IN:42:2",
+          "against": "greek1-6.23",
+          "againstText": "ὁ στρατηγὸς βούλεται τοὺς στρατιώτας παιδεύειν.",
+          "reason": "near-token-edit"
+        },
+        {
+          "row": "PR:41:2",
+          "against": "source-20261209-r3-011",
+          "againstText": "Ἡ ἡσυχία τίκτει τῆς ψυχῆς εἰρήνην.",
+          "reason": "near-token-edit"
+        },
+        {
+          "row": "PR:49:1",
+          "against": "review-greek1-5.18",
+          "againstText": "ἡ τῶν πολιτῶν ὁδὸς μακρά ἐστιν.",
+          "reason": "near-token-edit"
+        },
+        {
+          "row": "PR:49:3",
+          "against": "source-20261209-r3-009",
+          "againstText": "Ἡ δικαιοσύνη μεγάλη ἀρετή.",
+          "reason": "near-token-edit"
+        },
+        {
+          "row": "PR:64:3",
+          "against": "source-20261209-115",
+          "againstText": "Οἱ στρατιῶται θαυμάζουσιν τὴν μεγάλην πυραμίδα.",
+          "reason": "near-token-edit"
+        },
+        {
+          "row": "PR:83:3",
+          "against": "review-greek1-2.11",
+          "againstText": "τὰ δένδρα τοῦ γεωργοῦ καρποὺς φέρει.",
+          "reason": "near-token-edit"
+        },
+        {
+          "row": "PR:84:3",
+          "against": "source-20261209-r3-045",
+          "againstText": "Λέγω τοῦτο πρὸς πάντας ὑμᾶς.",
+          "reason": "near-token-edit"
+        },
+        {
+          "row": "PR:131:2",
+          "against": "source-20261209-180",
+          "againstText": "Ἐκεῖνος ὁ παῖς, ὃς σφαίρᾳ παίζει, ἐμὸς ἀδελφός ἐστιν.",
+          "reason": "near-token-edit"
+        },
+        {
+          "row": "PR:131:3",
+          "against": "source-20261209-182",
+          "againstText": "Καὶ ἡ μουσική, ἥνπερ σὺ νῦν μανθάνεις, με τέρπει.",
+          "reason": "near-token-edit"
+        }
+      ],
+      "summaryAdded": {
+        "exam": 22,
+        "review": 26,
+        "total": 48,
+        "units": {
+          "2": {
+            "exam": 1,
+            "review": 0
+          },
+          "3": {
+            "exam": 1,
+            "review": 0
+          },
+          "5": {
+            "exam": 5,
+            "review": 7
+          },
+          "6": {
+            "exam": 3,
+            "review": 3
+          },
+          "7": {
+            "exam": 0,
+            "review": 1
+          },
+          "8": {
+            "exam": 7,
+            "review": 10
+          },
+          "9": {
+            "exam": 3,
+            "review": 2
+          },
+          "11": {
+            "exam": 2,
+            "review": 3
+          }
+        },
+        "difficulty": {
+          "B": 12,
+          "M": 36,
+          "A": 0
+        }
+      },
+      "remaining": "Visual review of image-only sources, glyph verification, complete lexical/curricular/semantic certification and reserve."
     }
   },
   "summary": {
@@ -3150,19 +3320,19 @@
       }
     },
     "greek1": {
-      "exam": 94,
-      "review": 99,
+      "exam": 116,
+      "review": 125,
       "units": {
         "1": {
           "exam": 3,
           "review": 5
         },
         "2": {
-          "exam": 5,
+          "exam": 6,
           "review": 4
         },
         "3": {
-          "exam": 8,
+          "exam": 9,
           "review": 8
         },
         "4": {
@@ -3170,32 +3340,32 @@
           "review": 5
         },
         "5": {
-          "exam": 17,
-          "review": 25
+          "exam": 22,
+          "review": 32
         },
         "6": {
-          "exam": 1,
-          "review": 2
+          "exam": 4,
+          "review": 5
         },
         "7": {
           "exam": 11,
-          "review": 7
+          "review": 8
         },
         "8": {
-          "exam": 10,
-          "review": 11
+          "exam": 17,
+          "review": 21
         },
         "9": {
-          "exam": 3,
-          "review": 3
+          "exam": 6,
+          "review": 5
         },
         "10": {
           "exam": 7,
           "review": 5
         },
         "11": {
-          "exam": 12,
-          "review": 12
+          "exam": 14,
+          "review": 15
         },
         "12": {
           "exam": 4,
@@ -3211,8 +3381,8 @@
         }
       },
       "difficulty": {
-        "B": 41,
-        "M": 121,
+        "B": 53,
+        "M": 157,
         "A": 31
       }
     }
@@ -30705,6 +30875,1553 @@
       "lexicalReview": {
         "status": "pending",
         "basis": "Selección editorial de segmentos extraídos y cotejo textual; pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r9-in-014-005",
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Ὁ σοφὸς νόμους τοῖς Ἀθηναίοις γράφει.",
+      "tags": [
+        "Adjetivo sustantivado",
+        "Dativo",
+        "Presente activo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/inma.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 14,
+        "exercise": "5",
+        "sourceSegmentId": "IN:14:5",
+        "originalText": "Ὁ σοφὸς νόμους τοῖς Ἀθηναίοις γράφει.",
+        "adaptation": "Recuperación de glifos de fuente NGraeca; original codificado conservado en registro privado por ID. Sin cambios léxicos.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "legacy-font-recovery"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos de las fuentes aportadas y contraste de texto. Pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r9-in-036-006",
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Οἱ ἄνθρωποι οἱ δίκαιοι τὴν εἰρήνην διώκουσιν.",
+      "tags": [
+        "Adjetivo atributivo",
+        "Presente activo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/inma.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 36,
+        "exercise": "18",
+        "sourceSegmentId": "IN:36:6",
+        "originalText": "Οἱ ἄνθρωποι οἱ δίκαιοι τὴν εἰρήνην διώκουσιν.",
+        "adaptation": "Recuperación de glifos de fuente NGraeca; original codificado conservado en registro privado por ID. Sin cambios léxicos.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "legacy-font-recovery"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos de las fuentes aportadas y contraste de texto. Pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r9-in-036-012",
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Ὁ χρόνος τοῖς ἀνθρώποις ἀεὶ ὀλίγος ἐστιν.",
+      "tags": [
+        "Adjetivo",
+        "Dativo",
+        "Cópula"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/inma.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 36,
+        "exercise": "24",
+        "sourceSegmentId": "IN:36:12",
+        "originalText": "Ὁ χρόνος τοῖς ἀνθρώποις ἀεὶ ὀλίγος ἐστιν.",
+        "adaptation": "Recuperación de glifos de fuente NGraeca; original codificado conservado en registro privado por ID. Sin cambios léxicos.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "legacy-font-recovery"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos de las fuentes aportadas y contraste de texto. Pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r9-in-037-001",
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Τὰ βιβλία πολλὰ καλὰ λέγει τοῖς ἀνθρώποις.",
+      "tags": [
+        "Neutro plural",
+        "Adjetivo sustantivado",
+        "Dativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/inma.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 37,
+        "exercise": "25",
+        "sourceSegmentId": "IN:37:1",
+        "originalText": "Τὰ βιβλία πολλὰ καλὰ λέγει τοῖς ἀνθρώποις.",
+        "adaptation": "Recuperación de glifos de fuente NGraeca; original codificado conservado en registro privado por ID. Sin cambios léxicos.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "legacy-font-recovery"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos de las fuentes aportadas y contraste de texto. Pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r9-in-037-005",
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Οἱ νόμοι πολλῶν ἀγαθῶν ἀρχή εἰσι τοῖς πολίταις.",
+      "tags": [
+        "Adjetivo sustantivado",
+        "Dativo",
+        "Cópula"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/inma.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 37,
+        "exercise": "29",
+        "sourceSegmentId": "IN:37:5",
+        "originalText": "Οἱ νόμοι πολλῶν ἀγαθῶν ἀρχή εἰσι τοῖς πολίταις.",
+        "adaptation": "Recuperación de glifos de fuente NGraeca; original codificado conservado en registro privado por ID. Sin cambios léxicos.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "legacy-font-recovery"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos de las fuentes aportadas y contraste de texto. Pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r9-in-043-005",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Οἱ Πέρσαι ἄρχειν τῆς Ἑλλάδος βούλονται.",
+      "tags": [
+        "Infinitivo concertado",
+        "Régimen verbal",
+        "Tercera declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/inma.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 43,
+        "exercise": "12",
+        "sourceSegmentId": "IN:43:5",
+        "originalText": "Οἱ Πέρσαι ἄρχειν τῆς Ἑλλάδος βούλονται.",
+        "adaptation": "Recuperación de glifos de fuente NGraeca; original codificado conservado en registro privado por ID. Sin cambios léxicos.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "legacy-font-recovery"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos de las fuentes aportadas y contraste de texto. Pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r9-in-043-006",
+      "course": "greek1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Οὔτε ἄρχειν οὔτε ἄρχεσθαι ἐθέλω.",
+      "tags": [
+        "Infinitivo concertado",
+        "Voz pasiva",
+        "Coordinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/inma.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 43,
+        "exercise": "13",
+        "sourceSegmentId": "IN:43:6",
+        "originalText": "Οὔτε ἄρχειν οὔτε ἄρχεσθαι ἐθέλω",
+        "adaptation": "Recuperación de glifos de fuente NGraeca; original codificado conservado en registro privado por ID. Normalización contextual de acento, mayúscula o puntuación, sin cambios léxicos.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "legacy-font-recovery"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos de las fuentes aportadas y contraste de texto. Pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r9-in-060-003",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Τίνα θεραπεύει ὁ ἰατρός;",
+      "tags": [
+        "Interrogativo",
+        "Presente activo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/inma.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 60,
+        "exercise": "block-7-line-2",
+        "sourceSegmentId": "IN:60:3",
+        "originalText": "Τίνα θεραπεύει ὁ ἰατρός;",
+        "adaptation": "Recuperación de glifos de fuente NGraeca; original codificado conservado en registro privado por ID. Sin cambios léxicos.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "legacy-font-recovery"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos de las fuentes aportadas y contraste de texto. Pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r9-in-060-005",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Τίνι παρέχω τὸ δῶρον;",
+      "tags": [
+        "Interrogativo",
+        "Dativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/inma.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 60,
+        "exercise": "block-9-line-2",
+        "sourceSegmentId": "IN:60:5",
+        "originalText": "Τίνι παρέχω τὸ δῶρον;",
+        "adaptation": "Recuperación de glifos de fuente NGraeca; original codificado conservado en registro privado por ID. Sin cambios léxicos.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "legacy-font-recovery"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos de las fuentes aportadas y contraste de texto. Pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r9-in-074-001",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Ὁ παῖς ὃς δῶρον τῷ φίλῳ πέμπει ἀγαθός ἐστιν.",
+      "tags": [
+        "Relativo",
+        "Tercera declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/inma.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 74,
+        "exercise": "block-2-line-2",
+        "sourceSegmentId": "IN:74:1",
+        "originalText": "Ὁ παῖς ὅς δῶρον τῷ φίλῳ πέμπει ἀγαθός ἐστιν.",
+        "adaptation": "Recuperación de glifos de fuente NGraeca; original codificado conservado en registro privado por ID. Normalización contextual de acento, mayúscula o puntuación, sin cambios léxicos.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "legacy-font-recovery"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos de las fuentes aportadas y contraste de texto. Pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r9-in-074-008",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ὁ ἄνθρωπος, ὃς καλὴν καὶ ἀγαθὴν ψυχὴν ἔχει, δίκαιός ἐστιν.",
+      "tags": [
+        "Relativo",
+        "Adjetivos"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/inma.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 74,
+        "exercise": "block-9-line-2",
+        "sourceSegmentId": "IN:74:8",
+        "originalText": "Ὁ ἄνθρωπος, ὅς καλὴν καὶ ἀγαθὴν ψυχὴν ἔχει, δίκαιός ἐστιν.",
+        "adaptation": "Recuperación de glifos de fuente NGraeca; original codificado conservado en registro privado por ID. Normalización contextual de acento, mayúscula o puntuación, sin cambios léxicos.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "legacy-font-recovery"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos de las fuentes aportadas y contraste de texto. Pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r9-in-075-007",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Ὁ ἄνθρωπος, ὃς καλὴν ψυχὴν ἔχει, δίκαιος εἶναι ἐθέλει.",
+      "tags": [
+        "Relativo",
+        "Infinitivo concertado"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/inma.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 75,
+        "exercise": "block-8-line-2",
+        "sourceSegmentId": "IN:75:7",
+        "originalText": "Ὁ ἄνθρωπος, ὅς καλὴν ψυχὴν ἔχει, δίκαιος εἶναι ἐθέλει.",
+        "adaptation": "Recuperación de glifos de fuente NGraeca; original codificado conservado en registro privado por ID. Normalización contextual de acento, mayúscula o puntuación, sin cambios léxicos.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "legacy-font-recovery"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos de las fuentes aportadas y contraste de texto. Pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r9-in-093-008",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Οἱ στρατιῶται τοὺς πολεμίους ἐν τῇ νήσῳ λείψουσι.",
+      "tags": [
+        "Futuro de indicativo",
+        "Complemento de lugar"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/inma.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 93,
+        "exercise": "11",
+        "sourceSegmentId": "IN:93:8",
+        "originalText": "Οἱ στρατιῶται τοὺς πολεμίους ἐν τῇ νήσῳ λείψουσι.",
+        "adaptation": "Recuperación de glifos de fuente NGraeca; original codificado conservado en registro privado por ID. Sin cambios léxicos.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "legacy-font-recovery"
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos de las fuentes aportadas y contraste de texto. Pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r9-pr-026-003",
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Ὁ τοῦ φύλλου βίος μικρός ἐστι.",
+      "tags": [
+        "Adjetivo",
+        "Genitivo",
+        "Cópula"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_03_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/dossier ies pradolongo completo.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 26,
+        "exercise": "g",
+        "sourceSegmentId": "PR:26:3",
+        "originalText": "Ὁ τοῦ φύλλου βίος μικρός ἐστι.",
+        "adaptation": "Recuperación de glifos de fuente Graeca/TT26Dt00; original codificado conservado en registro privado por ID. Sin cambios léxicos.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "legacy-font-recovery",
+        "printedPage": 22
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos de las fuentes aportadas y contraste de texto. Pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r9-pr-026-004",
+      "course": "greek1",
+      "unit": 2,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Ὁ ἥλιος φίλος τοῦ φύλλου ἐστι.",
+      "tags": [
+        "Segunda declinación",
+        "Genitivo",
+        "Cópula"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_03_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/dossier ies pradolongo completo.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 26,
+        "exercise": "block-7-line-2",
+        "sourceSegmentId": "PR:26:4",
+        "originalText": "Ὁ ἥλιος φίλος τοῦ φύλλου ἐστι.",
+        "adaptation": "Recuperación de glifos de fuente Graeca/TT26Dt00; original codificado conservado en registro privado por ID. Sin cambios léxicos.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "legacy-font-recovery",
+        "printedPage": 22
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos de las fuentes aportadas y contraste de texto. Pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r9-pr-026-005",
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Τὸ ἱερὸν τοῦ θεοῦ καθαρόν ἐστι.",
+      "tags": [
+        "Neutro",
+        "Adjetivo",
+        "Cópula"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_03_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/dossier ies pradolongo completo.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 26,
+        "exercise": "block-8-line-2",
+        "sourceSegmentId": "PR:26:5",
+        "originalText": "Τὸ ἱερὸν τοῦ θεοῦ καθαρόν ἐστι.",
+        "adaptation": "Recuperación de glifos de fuente Graeca/TT26Dt00; original codificado conservado en registro privado por ID. Sin cambios léxicos.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "legacy-font-recovery",
+        "printedPage": 22
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos de las fuentes aportadas y contraste de texto. Pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r9-pr-033-001",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Αἱ μητέρες στέργουσι τὰ τέκνα.",
+      "tags": [
+        "Tercera declinación",
+        "Presente activo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_03_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/dossier ies pradolongo completo.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 33,
+        "exercise": "block-36-line-1",
+        "sourceSegmentId": "PR:33:1",
+        "originalText": "Αἱ μητέρες στέργουσι τὰ τέκνα.",
+        "adaptation": "Recuperación de glifos de fuente Graeca/TT26Dt00; original codificado conservado en registro privado por ID. Sin cambios léxicos.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "legacy-font-recovery",
+        "printedPage": 29
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos de las fuentes aportadas y contraste de texto. Pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r9-pr-034-001",
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Ὁ βίος καλός ἐστι.",
+      "tags": [
+        "Adjetivo",
+        "Cópula"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_03_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/dossier ies pradolongo completo.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 34,
+        "exercise": "block-25-line-1",
+        "sourceSegmentId": "PR:34:1",
+        "originalText": "Ὁ βίος καλός ἐστι.",
+        "adaptation": "Recuperación de glifos de fuente Graeca/TT26Dt00; original codificado conservado en registro privado por ID. Sin cambios léxicos.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "legacy-font-recovery",
+        "printedPage": 30
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos de las fuentes aportadas y contraste de texto. Pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r9-pr-034-002",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Ὁ παῖς ἥσυχος ἐστι.",
+      "tags": [
+        "Tercera declinación",
+        "Adjetivo",
+        "Cópula"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_03_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/dossier ies pradolongo completo.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 34,
+        "exercise": "block-25-line-6",
+        "sourceSegmentId": "PR:34:2",
+        "originalText": "Ὁ παῖς ἥσυχος ἐστι.",
+        "adaptation": "Recuperación de glifos de fuente Graeca/TT26Dt00; original codificado conservado en registro privado por ID. Sin cambios léxicos.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "legacy-font-recovery",
+        "printedPage": 30
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos de las fuentes aportadas y contraste de texto. Pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r9-pr-041-001",
+      "course": "greek1",
+      "unit": 3,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Ὁ ἵππος τὴν ἅμαξαν ἕλκει.",
+      "tags": [
+        "Primera declinación",
+        "Presente activo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_03_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/dossier ies pradolongo completo.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 41,
+        "exercise": "a",
+        "sourceSegmentId": "PR:41:1",
+        "originalText": "Ὁ ἵππος τὴν ἅμαξαν ἕλκει.",
+        "adaptation": "Recuperación de glifos de fuente Graeca/TT26Dt00; original codificado conservado en registro privado por ID. Sin cambios léxicos.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "legacy-font-recovery",
+        "printedPage": 37
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos de las fuentes aportadas y contraste de texto. Pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r9-pr-043-005",
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Ἡ πενία χαλεπή ἐστιν.",
+      "tags": [
+        "Adjetivo",
+        "Cópula"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_03_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/dossier ies pradolongo completo.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 43,
+        "exercise": "block-17-line-1",
+        "sourceSegmentId": "PR:43:5",
+        "originalText": "Ἡ πενία χαλεπή ἐστιν.",
+        "adaptation": "Recuperación de glifos de fuente Graeca/TT26Dt00; original codificado conservado en registro privado por ID. Sin cambios léxicos.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "legacy-font-recovery",
+        "printedPage": 39
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos de las fuentes aportadas y contraste de texto. Pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r9-pr-048-012",
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Ἡ σοφία τῷ ποιητῇ ἀναγκαία ἐστι.",
+      "tags": [
+        "Adjetivo",
+        "Dativo",
+        "Cópula"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_03_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/dossier ies pradolongo completo.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 48,
+        "exercise": "block-22-line-2",
+        "sourceSegmentId": "PR:48:12",
+        "originalText": "Ἡ σοφία τῷ ποιητῇ ἀναγκαία ἐστι.",
+        "adaptation": "Recuperación de glifos de fuente Graeca/TT26Dt00; original codificado conservado en registro privado por ID. Sin cambios léxicos.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "legacy-font-recovery",
+        "printedPage": 44
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos de las fuentes aportadas y contraste de texto. Pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r9-pr-048-013",
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ἡ τῆς δεσποίνης οἰκία μικρά ἐστι.",
+      "tags": [
+        "Adjetivo",
+        "Genitivo",
+        "Cópula"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_03_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/dossier ies pradolongo completo.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 48,
+        "exercise": "block-23-line-2",
+        "sourceSegmentId": "PR:48:13",
+        "originalText": "Ἡ τῆς δεσποίνης οἰκία μικρά ἐστι.",
+        "adaptation": "Recuperación de glifos de fuente Graeca/TT26Dt00; original codificado conservado en registro privado por ID. Sin cambios léxicos.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "legacy-font-recovery",
+        "printedPage": 44
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos de las fuentes aportadas y contraste de texto. Pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r9-pr-063-006",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Οἱ Αἰθίοπες ἐσθίουσι τοὺς τῶν φοινίκων καρπούς.",
+      "tags": [
+        "Tercera declinación",
+        "Genitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_03_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/dossier ies pradolongo completo.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 63,
+        "exercise": "b",
+        "sourceSegmentId": "PR:63:6",
+        "originalText": "Οἱ Αἰθίοπες ἐσθίουσι τοὺς τῶν φοινίκων καρπούς.",
+        "adaptation": "Recuperación de glifos de fuente Graeca/TT26Dt00; original codificado conservado en registro privado por ID. Sin cambios léxicos.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "legacy-font-recovery",
+        "printedPage": 59
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos de las fuentes aportadas y contraste de texto. Pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r9-pr-064-002",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Τοὺς ἵππους μάστιξι ἐλαύνομεν.",
+      "tags": [
+        "Tercera declinación",
+        "Dativo instrumental"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_03_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/dossier ies pradolongo completo.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 64,
+        "exercise": "d",
+        "sourceSegmentId": "PR:64:2",
+        "originalText": "Τοὺς ἵππους μάστιξι ἐλαύνομεν.",
+        "adaptation": "Recuperación de glifos de fuente Graeca/TT26Dt00; original codificado conservado en registro privado por ID. Sin cambios léxicos.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "legacy-font-recovery",
+        "printedPage": 60
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos de las fuentes aportadas y contraste de texto. Pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r9-pr-067-001",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ἐν τῷ στόματι οἱ ὀδόντες καὶ ἡ γλῶττα εἰσίν.",
+      "tags": [
+        "Tercera declinación",
+        "Coordinación",
+        "Cópula"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_03_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/dossier ies pradolongo completo.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 67,
+        "exercise": "a",
+        "sourceSegmentId": "PR:67:1",
+        "originalText": "Ἐν τῷ στόματι οἱ ὀδόντες καί ἡ γλῶττα εἰσίν.",
+        "adaptation": "Recuperación de glifos de fuente Graeca/TT26Dt00; original codificado conservado en registro privado por ID. Normalización contextual de acento, mayúscula o puntuación, sin cambios léxicos.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "legacy-font-recovery",
+        "printedPage": 63
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos de las fuentes aportadas y contraste de texto. Pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r9-pr-067-005",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Αἱ τῶν ὀρνίθων ᾠδαὶ ἔτερπον τοὺς γέροντας.",
+      "tags": [
+        "Imperfecto",
+        "Tercera declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_03_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/dossier ies pradolongo completo.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 67,
+        "exercise": "d",
+        "sourceSegmentId": "PR:67:5",
+        "originalText": "Αἱ τῶν ὀρνίθων ᾠδαὶ ἔτερπον τοὺς γέροντας.",
+        "adaptation": "Recuperación de glifos de fuente Graeca/TT26Dt00; original codificado conservado en registro privado por ID. Sin cambios léxicos.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "legacy-font-recovery",
+        "printedPage": 63
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos de las fuentes aportadas y contraste de texto. Pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r9-pr-114-002",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ἥλιος ὀφθαλμὸς καὶ ψυχὴ τῆς φύσεως ἐστι.",
+      "tags": [
+        "Tercera declinación",
+        "Atributo",
+        "Coordinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_03_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/dossier ies pradolongo completo.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 114,
+        "exercise": "b",
+        "sourceSegmentId": "PR:114:2",
+        "originalText": "Ἥλιος ὀφθαλμὸς καὶ ψυχὴ τῆς φύσεως ἐστι.",
+        "adaptation": "Recuperación de glifos de fuente Graeca/TT26Dt00; original codificado conservado en registro privado por ID. Sin cambios léxicos.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "legacy-font-recovery",
+        "printedPage": 110
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos de las fuentes aportadas y contraste de texto. Pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r9-pr-114-003",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Ἡ Νέμεσις τὴν τῶν ἀνθρώπων ὕβριν κολάζει.",
+      "tags": [
+        "Tercera declinación",
+        "Genitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_03_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/dossier ies pradolongo completo.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 114,
+        "exercise": "g",
+        "sourceSegmentId": "PR:114:3",
+        "originalText": "Ἡ Νέμεσις τὴν τῶν ἀνθρώπων ὕβριν κολάζει.",
+        "adaptation": "Recuperación de glifos de fuente Graeca/TT26Dt00; original codificado conservado en registro privado por ID. Sin cambios léxicos.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "legacy-font-recovery",
+        "printedPage": 110
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos de las fuentes aportadas y contraste de texto. Pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r9-pr-114-004",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Αἱ ἀλκύονες τοὺς ἰχθῦς ἐκ τῆς θαλάττης καὶ ἐκ τῶν ποταμῶν ἁρπάζουσιν.",
+      "tags": [
+        "Tercera declinación",
+        "Preposiciones",
+        "Coordinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_03_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/dossier ies pradolongo completo.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 114,
+        "exercise": "d",
+        "sourceSegmentId": "PR:114:4",
+        "originalText": "Αἱ ἀλκύονες τοὺς ἰχθῦς ἐκ τῆς θαλάττης καὶ ἐκ τῶν ποταμῶν ἁρπάζουσιν.",
+        "adaptation": "Recuperación de glifos de fuente Graeca/TT26Dt00; original codificado conservado en registro privado por ID. Sin cambios léxicos.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "legacy-font-recovery",
+        "printedPage": 110
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos de las fuentes aportadas y contraste de texto. Pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r9-pr-114-005",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Ἡμεῖς ἐν τῷ ἄστει ἦμεν καὶ τὴν πομπὴν ἐβλέπομεν.",
+      "tags": [
+        "Imperfecto",
+        "Tercera declinación",
+        "Pronombre personal"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_03_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/dossier ies pradolongo completo.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 114,
+        "exercise": "e",
+        "sourceSegmentId": "PR:114:5",
+        "originalText": "Ἡμεῖς ἐν τῷ ἄστει ἦμεν καὶ τὴν πομπὴν ἐβλέπομεν.",
+        "adaptation": "Recuperación de glifos de fuente Graeca/TT26Dt00; original codificado conservado en registro privado por ID. Sin cambios léxicos.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "legacy-font-recovery",
+        "printedPage": 110
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos de las fuentes aportadas y contraste de texto. Pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r9-pr-114-006",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Δύναμις ἄνευ φρονήσεως δεινὸν χρῆμα τῷ ἀνθρώπῳ ἐστι.",
+      "tags": [
+        "Tercera declinación",
+        "Preposición",
+        "Dativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_03_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/dossier ies pradolongo completo.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 114,
+        "exercise": "z",
+        "sourceSegmentId": "PR:114:6",
+        "originalText": "Δύναμις ἄνευ φρονήσεως δεινὸν χρῆμα τῷ ἀνθρώπῳ ἐστι.",
+        "adaptation": "Recuperación de glifos de fuente Graeca/TT26Dt00; original codificado conservado en registro privado por ID. Sin cambios léxicos.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "legacy-font-recovery",
+        "printedPage": 110
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos de las fuentes aportadas y contraste de texto. Pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r9-pr-115-002",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ἐν μέσῳ τῆς πόλεως ὁδὸς εἰς ἱερὸν Ἀσκληπιοῦ ἐστίν.",
+      "tags": [
+        "Tercera declinación",
+        "Preposiciones"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_03_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/dossier ies pradolongo completo.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 115,
+        "exercise": "q",
+        "sourceSegmentId": "PR:115:2",
+        "originalText": "Ἐν μέσῳ τῆς πόλεως ὁδὸς εἰς ἱερὸν Ἀσκληπιοῦ ἐστίν.",
+        "adaptation": "Recuperación de glifos de fuente Graeca/TT26Dt00; original codificado conservado en registro privado por ID. Sin cambios léxicos.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "legacy-font-recovery",
+        "printedPage": 111
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos de las fuentes aportadas y contraste de texto. Pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r9-pr-118-006",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ἀχιλλεὺς Θέτιδος καὶ Πηλέως παῖς ἦν.",
+      "tags": [
+        "Imperfecto",
+        "Tercera declinación",
+        "Genitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_03_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/dossier ies pradolongo completo.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 118,
+        "exercise": "g",
+        "sourceSegmentId": "PR:118:6",
+        "originalText": "Ἀχιλλεὺς Θέτιδος καὶ Πηλέως παῖς ἦν.",
+        "adaptation": "Recuperación de glifos de fuente Graeca/TT26Dt00; original codificado conservado en registro privado por ID. Sin cambios léxicos.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "legacy-font-recovery",
+        "printedPage": 114
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos de las fuentes aportadas y contraste de texto. Pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r9-pr-131-001",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Οἱ ἄλλοι νόμοι, οὓς γράφει Κῦρος, χαλεποί εἰσιν.",
+      "tags": [
+        "Relativo",
+        "Adjetivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_03_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/dossier ies pradolongo completo.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 131,
+        "exercise": "a",
+        "sourceSegmentId": "PR:131:1",
+        "originalText": "Οἱ ἄλλοι νόμοι, οὓς γράφει Κῦρος, χαλεποί εἰσιν.",
+        "adaptation": "Recuperación de glifos de fuente Graeca/TT26Dt00; original codificado conservado en registro privado por ID. Sin cambios léxicos.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "legacy-font-recovery",
+        "printedPage": 127
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos de las fuentes aportadas y contraste de texto. Pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r9-pr-132-001",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Εὐδαίμων ἐστὶν ὁ ἄνθρωπος ὃς φίλους ἔχει.",
+      "tags": [
+        "Relativo",
+        "Cópula"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_03_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/dossier ies pradolongo completo.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 132,
+        "exercise": "z",
+        "sourceSegmentId": "PR:132:1",
+        "originalText": "Εὐδαίμων ἐστὶν ὁ ἄνθρωπος ὃς φίλους ἔχει.",
+        "adaptation": "Recuperación de glifos de fuente Graeca/TT26Dt00; original codificado conservado en registro privado por ID. Sin cambios léxicos.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "legacy-font-recovery",
+        "printedPage": 128
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos de las fuentes aportadas y contraste de texto. Pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r9-pr-142-002",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Ἡ τοῦ φιλοσόφου ψυχὴ φεύγει ἀπὸ τοῦ σώματος.",
+      "tags": [
+        "Tercera declinación",
+        "Preposición"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_03_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/dossier ies pradolongo completo.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 142,
+        "exercise": "b",
+        "sourceSegmentId": "PR:142:2",
+        "originalText": "Ἡ τοῦ φιλοσόφου ψυχὴ φεύγει ἀπὸ τοῦ σώματος.",
+        "adaptation": "Recuperación de glifos de fuente Graeca/TT26Dt00; original codificado conservado en registro privado por ID. Sin cambios léxicos.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "legacy-font-recovery",
+        "printedPage": 138
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos de las fuentes aportadas y contraste de texto. Pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r9-pr-142-003",
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ἡ ῥητορικὴ σῴζει ἐκ θανάτου τοὺς ἀνθρώπους.",
+      "tags": [
+        "Adjetivo sustantivado",
+        "Preposición"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_03_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/dossier ies pradolongo completo.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 142,
+        "exercise": "g",
+        "sourceSegmentId": "PR:142:3",
+        "originalText": "Ἡ ῥητορικὴ σῴζει ἐκ θανάτου τοὺς ἀνθρώπους.",
+        "adaptation": "Recuperación de glifos de fuente Graeca/TT26Dt00; original codificado conservado en registro privado por ID. Sin cambios léxicos.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "legacy-font-recovery",
+        "printedPage": 138
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos de las fuentes aportadas y contraste de texto. Pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r9-pr-143-001",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Ἐν τῇ Ἑλλάδι ὀλίγοι οἱ ποταμοί εἰσιν καὶ οὐ πολὺ ὕδωρ φέρουσιν.",
+      "tags": [
+        "Tercera declinación",
+        "Neutro",
+        "Coordinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_03_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/dossier ies pradolongo completo.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 143,
+        "exercise": "h",
+        "sourceSegmentId": "PR:143:1",
+        "originalText": "Ἐν τῇ Ἑλλάδι ὀλίγοι οἱ ποταμοί εἰσιν καὶ οὐ πολὺ ὕδωρ φέρουσιν.",
+        "adaptation": "Recuperación de glifos de fuente Graeca/TT26Dt00; original codificado conservado en registro privado por ID. Sin cambios léxicos.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "legacy-font-recovery",
+        "printedPage": 139
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos de las fuentes aportadas y contraste de texto. Pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r9-pr-143-002",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Ὁ ἀήρ ἐστιν ἐν παντὶ τῷ κόσμῳ.",
+      "tags": [
+        "Tercera declinación",
+        "Preposición"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_03_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/dossier ies pradolongo completo.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 143,
+        "exercise": "i",
+        "sourceSegmentId": "PR:143:2",
+        "originalText": "Ὁ Ἀήρ ἐστιν ἐν παντὶ τῷ κόσμῳ.",
+        "adaptation": "Recuperación de glifos de fuente Graeca/TT26Dt00; original codificado conservado en registro privado por ID. Normalización contextual de acento, mayúscula o puntuación, sin cambios léxicos.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "legacy-font-recovery",
+        "printedPage": 139
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos de las fuentes aportadas y contraste de texto. Pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r9-h-044-002",
+      "course": "greek1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Αἱ ψυχαὶ τῇ κακίᾳ χωλεύονται.",
+      "tags": [
+        "Presente pasivo",
+        "Dativo de causa"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 44,
+        "exercise": "2",
+        "sourceSegmentId": "H:44:2",
+        "originalText": "Αἱ ψυχαὶ τῇ κακίᾳ χωλεύονται.",
+        "adaptation": "Transcripción visual de la página física; normalización Unicode y elisión, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual",
+        "printedPage": 88
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos de las fuentes aportadas y contraste de texto. Pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r9-h-044-004",
+      "course": "greek1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Ταῖς τῶν ἄλλων συμφοραῖς παιδευόμεθα.",
+      "tags": [
+        "Presente pasivo",
+        "Dativo instrumental"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 44,
+        "exercise": "4",
+        "sourceSegmentId": "H:44:4",
+        "originalText": "Ταῖς τῶν ἄλλων συμφοραῖς παιδευόμεθα.",
+        "adaptation": "Transcripción visual de la página física; normalización Unicode y elisión, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual",
+        "printedPage": 88
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos de las fuentes aportadas y contraste de texto. Pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r9-h-041-009",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ἐν ταύτῃ τῇ ταραχῇ σὺ μόνος ἡσύχαζες.",
+      "tags": [
+        "Imperfecto",
+        "Demostrativo",
+        "Pronombre personal"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 41,
+        "exercise": "9",
+        "sourceSegmentId": "H:41:9",
+        "originalText": "Ἐν ταύτῃ τῇ ταραχῇ σὺ μόνος ἡσύχαζες.",
+        "adaptation": "Transcripción visual de la página física; normalización Unicode y elisión, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual",
+        "printedPage": 82
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos de las fuentes aportadas y contraste de texto. Pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r9-a-088-002",
+      "course": "greek1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Οὐ βούλεται ἀδίκους νόμους γράφειν.",
+      "tags": [
+        "Voz media",
+        "Infinitivo concertado"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/3.- GRIEGO 1 BACH. ANAYA.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 88,
+        "exercise": "2",
+        "sourceSegmentId": "A:88:2",
+        "originalText": "Οὐ βούλεται ἀδίκους νόμους γράφειν.",
+        "adaptation": "Transcripción visual de la página física; normalización Unicode y elisión, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual",
+        "printedPage": 89
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos de las fuentes aportadas y contraste de texto. Pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r9-a-089-002",
+      "course": "greek1",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Παρ᾽ αὐτῶν οὔτ᾽ ἀργύρια οὔτε χρυσὸν δέχομαι.",
+      "tags": [
+        "Voz media",
+        "Pronombre anafórico",
+        "Coordinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/3.- GRIEGO 1 BACH. ANAYA.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 89,
+        "exercise": "2",
+        "sourceSegmentId": "A:89:2",
+        "originalText": "Παρ᾽ αὐτῶν οὔτ᾽ ἀργύρια οὔτε χρυσὸν δέχομαι.",
+        "adaptation": "Transcripción visual de la página física; normalización Unicode y elisión, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual",
+        "printedPage": 90
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos de las fuentes aportadas y contraste de texto. Pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r9-a-089-006",
+      "course": "greek1",
+      "unit": 6,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Οὐ βουλόμεθα τῷ Φιλίππῳ μάχεσθαι.",
+      "tags": [
+        "Voz media",
+        "Infinitivo concertado",
+        "Dativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/3.- GRIEGO 1 BACH. ANAYA.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 89,
+        "exercise": "6",
+        "sourceSegmentId": "A:89:6",
+        "originalText": "Οὐ βουλόμεθα τῷ Φιλίππῳ μάχεσθαι.",
+        "adaptation": "Transcripción visual de la página física; normalización Unicode y elisión, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual",
+        "printedPage": 90
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos de las fuentes aportadas y contraste de texto. Pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r9-a-089-009",
+      "course": "greek1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Ὁ δίκαιος ἄνθρωπος τὰ ἄδικα πράττειν οὐ βούλεται.",
+      "tags": [
+        "Voz media",
+        "Infinitivo concertado",
+        "Adjetivo sustantivado"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/3.- GRIEGO 1 BACH. ANAYA.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 89,
+        "exercise": "9",
+        "sourceSegmentId": "A:89:9",
+        "originalText": "Ὁ δίκαιος ἄνθρωπος τὰ ἄδικα πράττειν οὐ βούλεται.",
+        "adaptation": "Transcripción visual de la página física; normalización Unicode y elisión, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual",
+        "printedPage": 90
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos de las fuentes aportadas y contraste de texto. Pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
+        "supportGlosses": [],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r9-a-092-001",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ἰώνων τέκνα δοῦλοι τῶν Περσῶν γίγνονται ἀντ᾽ ἐλευθέρων.",
+      "tags": [
+        "Tercera declinación",
+        "Voz media",
+        "Preposición"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/3.- GRIEGO 1 BACH. ANAYA.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 92,
+        "exercise": "1",
+        "sourceSegmentId": "A:92:1",
+        "originalText": "Ἰώνων τέκνα δοῦλοι τῶν Περσῶν γίγνονται ἀντ᾽ ἐλευθέρων.",
+        "adaptation": "Transcripción visual de la página física; normalización Unicode y elisión, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual",
+        "printedPage": 93
+      },
+      "lexicalReview": {
+        "status": "pending",
+        "basis": "Selección editorial de segmentos de las fuentes aportadas y contraste de texto. Pendiente comprobación del vocabulario exigible, glosas y progresión definitiva.",
         "supportGlosses": [],
         "requiredLemmas": []
       }
