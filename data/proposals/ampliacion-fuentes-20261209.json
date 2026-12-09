@@ -1,0 +1,3033 @@
+{
+  "status": "draft-not-active",
+  "baseCommit": "85a618c9fc0db012d64d5a9b28ecba5235831b25",
+  "notes": [
+    "Primera tanda: extracción comprobada en las páginas y párrafos indicados, cotejo normalizado con los tres DOCX actuales y los 24 documentos del paquete ratificado, incluyendo tablas y materiales complementarios; las coincidencias exactas y proximidades detectadas se excluyeron antes de este fichero.",
+    "Los registros no se cargan en el generador ni se marcan aprobados. Faltan ampliar cobertura de unidades escasas, cotejo léxico por unidad, revisar formas y acentos y comprobar variantes semánticas. El cotejo automático no certifica por sí solo la filología.",
+    "Se ha conservado la distribución vigente de 8, 10 y 14 unidades. B/M/A es relativa a la unidad. Las referencias PDF indican página física, no la numeración impresa."
+  ],
+  "bankAudit": {
+    "files": [
+      {
+        "path": "data/latin4-sentences.json",
+        "sha": "1f199452e41f0def1bb413feff3e8f8df76225a4",
+        "count": 200
+      },
+      {
+        "path": "data/latin1-sentences.json",
+        "sha": "5f732c589481124ee05383ee223a97e3bcb9fb9e",
+        "count": 750
+      },
+      {
+        "path": "data/greek1-sentences.json",
+        "sha": "ac616d27d0601b8f001128b657ad81f49547e5a3",
+        "count": 350
+      },
+      {
+        "path": "data/review/latin4-sentences-draft.json",
+        "sha": "902a89f9b0c5df562bf3e520bc3ff35d1704755e",
+        "count": 320
+      },
+      {
+        "path": "data/review/latin1-sentences-draft.json",
+        "sha": "97694bed1d724e88724b7e1b6847c3cf69be1aac",
+        "count": 400
+      },
+      {
+        "path": "data/review/greek1-sentences-draft.json",
+        "sha": "17f24f97aab4adee0fb97d3b56ccc0d402a4b5b4",
+        "count": 560
+      },
+      {
+        "path": "data/greek1-sentences-draft.json",
+        "sha": "6ddfd9c61de2c7b31d74ed16cae7d47cd3ade1da",
+        "count": 350
+      }
+    ],
+    "candidateCount": 143,
+    "rejectedCount": 2,
+    "rejected": [
+      {
+        "id": "source-20261209-055",
+        "text": "Incolæ muros defendunt.",
+        "reason": "edición 1",
+        "against": "review-latin4-2.06",
+        "path": "data/review/latin4-sentences-draft.json"
+      },
+      {
+        "id": "source-20261209-155",
+        "text": "Οἱ νόμοι φυλάττουσι τὸν βίον τῶν πολιτῶν.",
+        "reason": "edición 2",
+        "against": "source-20261209-105",
+        "path": "candidatos de la ampliación"
+      }
+    ]
+  },
+  "summary": {
+    "latin4": {
+      "exam": 25,
+      "review": 38,
+      "units": {
+        "1": {
+          "exam": 4,
+          "review": 7
+        },
+        "2": {
+          "exam": 4,
+          "review": 7
+        },
+        "3": {
+          "exam": 3,
+          "review": 4
+        },
+        "4": {
+          "exam": 2,
+          "review": 2
+        },
+        "5": {
+          "exam": 5,
+          "review": 9
+        },
+        "6": {
+          "exam": 2,
+          "review": 4
+        },
+        "7": {
+          "exam": 3,
+          "review": 2
+        },
+        "8": {
+          "exam": 2,
+          "review": 3
+        }
+      },
+      "difficulty": {
+        "B": 11,
+        "M": 38,
+        "A": 14
+      }
+    },
+    "latin1": {
+      "exam": 20,
+      "review": 19,
+      "units": {
+        "1": {
+          "exam": 2,
+          "review": 0
+        },
+        "2": {
+          "exam": 2,
+          "review": 2
+        },
+        "3": {
+          "exam": 2,
+          "review": 4
+        },
+        "4": {
+          "exam": 1,
+          "review": 2
+        },
+        "5": {
+          "exam": 2,
+          "review": 2
+        },
+        "6": {
+          "exam": 2,
+          "review": 2
+        },
+        "7": {
+          "exam": 1,
+          "review": 0
+        },
+        "8": {
+          "exam": 3,
+          "review": 3
+        },
+        "9": {
+          "exam": 2,
+          "review": 2
+        },
+        "10": {
+          "exam": 3,
+          "review": 2
+        }
+      },
+      "difficulty": {
+        "B": 1,
+        "M": 27,
+        "A": 11
+      }
+    },
+    "greek1": {
+      "exam": 18,
+      "review": 21,
+      "units": {
+        "1": {
+          "exam": 0,
+          "review": 1
+        },
+        "3": {
+          "exam": 1,
+          "review": 2
+        },
+        "4": {
+          "exam": 1,
+          "review": 2
+        },
+        "5": {
+          "exam": 1,
+          "review": 2
+        },
+        "6": {
+          "exam": 0,
+          "review": 1
+        },
+        "7": {
+          "exam": 2,
+          "review": 0
+        },
+        "8": {
+          "exam": 5,
+          "review": 6
+        },
+        "10": {
+          "exam": 1,
+          "review": 0
+        },
+        "11": {
+          "exam": 4,
+          "review": 3
+        },
+        "12": {
+          "exam": 2,
+          "review": 2
+        },
+        "14": {
+          "exam": 1,
+          "review": 2
+        }
+      },
+      "difficulty": {
+        "B": 1,
+        "M": 27,
+        "A": 11
+      }
+    }
+  },
+  "philologicalQuestions": [
+    {
+      "source": "CUADERNO-DE-GRIEGO-I-copia-2.pdf",
+      "pdfPage": 31,
+      "text": "Τὴν θύραν τῇ βακτηρίᾳ κρύομεν.",
+      "question": "¿Errata por κρούομεν (golpear la puerta con el bastón)? No incorporar hasta decidir."
+    },
+    {
+      "source": "Cuadernillogriego I MUY BUENO.pdf",
+      "pdfPage": 37,
+      "text": "Οἱ φιλόσοφοι οὖκ αεὶ τοὺς τῆς ἀληθείας ἀναγκαίους λόγους ηὑρίσκοντο.",
+      "question": "¿Corregir οὖκ y αεὶ a οὐκ y ἀεὶ, y sustituir la voz media ηὑρίσκοντο por activa ηὕρισκον si el sentido es hallar? No incorporar."
+    },
+    {
+      "source": "CUADERNO-DE-GRIEGO-I-copia-2.pdf",
+      "pdfPage": 31,
+      "text": "Ἡ δημοκρατία καὶ ἡ μοναρχία πολιτείαι εἰσίν.",
+      "question": "Acentuación de πολιτεῖαι (nominativo plural) frente a πολιτείαι de la fuente. Reservada para ratificación."
+    }
+  ],
+  "sentences": [
+    {
+      "id": "source-20261209-001",
+      "course": "latin4",
+      "unit": 1,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Stellæ micant.",
+      "tags": [
+        "Nominativo plural"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 16,
+        "originalText": "Stellae micant.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-002",
+      "course": "latin4",
+      "unit": 1,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Vitam amamus.",
+      "tags": [
+        "Acusativo singular"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 16,
+        "originalText": "Vitam amamus.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-003",
+      "course": "latin4",
+      "unit": 1,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Fabulas amatis.",
+      "tags": [
+        "Acusativo plural"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 16,
+        "originalText": "Fabulas amatis.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-004",
+      "course": "latin4",
+      "unit": 1,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Puellæ columbas amant.",
+      "tags": [
+        "Nominativo y acusativo plurales"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 16,
+        "originalText": "Puellae columbas amant.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-005",
+      "course": "latin4",
+      "unit": 1,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Aquilæ columbas fugant.",
+      "tags": [
+        "Nominativo y acusativo plurales"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 16,
+        "originalText": "Aquilae columbas fugant.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-006",
+      "course": "latin4",
+      "unit": 1,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Nautæ stellas spectant, nam stellæ viam nautis monstrant.",
+      "tags": [
+        "Dativo plural",
+        "Coordinación explicativa"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 16,
+        "originalText": "Nautae stellas spectant, nam stellae viam nautis monstrant.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-007",
+      "course": "latin4",
+      "unit": 1,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Diana est dea lunæ.",
+      "tags": [
+        "Copulativa",
+        "Genitivo singular"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 16,
+        "originalText": "Diana est dea lunae.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-008",
+      "course": "latin4",
+      "unit": 1,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Laudatis prudentiam aurigæ.",
+      "tags": [
+        "Genitivo singular",
+        "Acusativo singular"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 16,
+        "originalText": "Laudatis prudentiam aurigae.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-009",
+      "course": "latin4",
+      "unit": 1,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Diana tunicam et sagittas portat.",
+      "tags": [
+        "CD coordinados"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 17,
+        "originalText": "Diana tunicam et sagittas portat.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-010",
+      "course": "latin4",
+      "unit": 1,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Pœtæ prudentiam Minervæ laudant.",
+      "tags": [
+        "Genitivo singular",
+        "Masculino de primera"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "Latín 1 21_22 COMPLETO.pdf",
+        "pdfPage": 23,
+        "originalText": "Poetae prudentiam Minervae laudant.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-011",
+      "course": "latin4",
+      "unit": 1,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Regina fabulam audit.",
+      "tags": [
+        "Sujeto",
+        "CD"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "pdfslide.net_dossier-latin-i.pdf",
+        "pdfPage": 21,
+        "originalText": "Regina fabulam audit.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-013",
+      "course": "latin4",
+      "unit": 2,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Lupi agnos devorant.",
+      "tags": [
+        "Segunda declinación",
+        "Presente"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 21,
+        "originalText": "Lupi agnos devorant.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-014",
+      "course": "latin4",
+      "unit": 2,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Medicus servorum morbos curat.",
+      "tags": [
+        "Genitivo plural",
+        "Presente"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 21,
+        "originalText": "Medicus servorum morbos curat.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-015",
+      "course": "latin4",
+      "unit": 2,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Servus rivi aqua hortum irrigat.",
+      "tags": [
+        "Ablativo de medio",
+        "Genitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 21,
+        "originalText": "Servus rivi aqua hortum irrigat.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-016",
+      "course": "latin4",
+      "unit": 2,
+      "difficulty": "A",
+      "scope": "exam",
+      "text": "Romanorum socii gladiis barbaros fugant.",
+      "tags": [
+        "Genitivo plural",
+        "Ablativo de medio"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 21,
+        "originalText": "Romanorum socii gladiis barbaros fugant.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-017",
+      "course": "latin4",
+      "unit": 2,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Ventus horti muros vastat et mali ramos agitat.",
+      "tags": [
+        "Genitivos",
+        "Coordinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 21,
+        "originalText": "Ventus horti muros vastat et mali ramos agitat.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-018",
+      "course": "latin4",
+      "unit": 2,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ludus discipulorum animos delectat.",
+      "tags": [
+        "Genitivo plural"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 21,
+        "originalText": "Ludus discipulorum animos delectat.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-019",
+      "course": "latin4",
+      "unit": 2,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Lupus et aquila prædam captant.",
+      "tags": [
+        "Sujeto compuesto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 21,
+        "originalText": "Lupus et aquila praedam captant.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-020",
+      "course": "latin4",
+      "unit": 2,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Vilicus agnis herbas dat.",
+      "tags": [
+        "Dativo plural"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 21,
+        "originalText": "Vilicus agnis herbas dat.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-021",
+      "course": "latin4",
+      "unit": 2,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Servi equos domini curant.",
+      "tags": [
+        "Genitivo singular"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 21,
+        "originalText": "Servi equos domini curant.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-022",
+      "course": "latin4",
+      "unit": 2,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Dominus pecuniam filiis dat.",
+      "tags": [
+        "Dativo plural"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 21,
+        "originalText": "Dominus pecuniam filiis dat.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-023",
+      "course": "latin4",
+      "unit": 3,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Scopulos periti nautæ vitant.",
+      "tags": [
+        "Adjetivo",
+        "Masculino de primera"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 21,
+        "originalText": "Scopulos periti nautae vitant.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-024",
+      "course": "latin4",
+      "unit": 3,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "In agris aprum sagitta vulneratis.",
+      "tags": [
+        "Preposición",
+        "Ablativo de medio"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 24,
+        "originalText": "In agris aprum sagitta vulneratis.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-025",
+      "course": "latin4",
+      "unit": 3,
+      "difficulty": "A",
+      "scope": "exam",
+      "text": "Magister pigros pueros non laudat, sed impigris pueris libros pulchros dat.",
+      "tags": [
+        "Concordancia",
+        "Coordinación adversativa",
+        "Dativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 24,
+        "originalText": "Magister pigros pueros non laudat, sed impigris pueris libros pulchros dat.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-026",
+      "course": "latin4",
+      "unit": 3,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Magister libros pulchros liberis virorum bonorum dat.",
+      "tags": [
+        "Concordancia",
+        "Genitivo plural",
+        "Dativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 24,
+        "originalText": "Magister libros pulchros liberis virorum bonorum dat.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-027",
+      "course": "latin4",
+      "unit": 3,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Miser puer oculos nigros habet.",
+      "tags": [
+        "Adjetivos"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 24,
+        "originalText": "Miser puer oculos nigros habet.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-028",
+      "course": "latin4",
+      "unit": 3,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Piger agricola numquam agrum frugiferum colit.",
+      "tags": [
+        "Adjetivos"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 24,
+        "originalText": "Piger agricola numquam agrum frugiferum colit.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-029",
+      "course": "latin4",
+      "unit": 2,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Socer genero cultrum dat et gener cultro aprum vulnerat.",
+      "tags": [
+        "Segunda declinación en -er",
+        "Ablativo de medio"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 24,
+        "originalText": "Socer genero cultrum dat et gener cultro aprum vulnerat.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-030",
+      "course": "latin4",
+      "unit": 3,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Medicus ægros pueros sanat.",
+      "tags": [
+        "Concordancia"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 24,
+        "originalText": "Medicus aegros pueros sanat.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-031",
+      "course": "latin4",
+      "unit": 4,
+      "difficulty": "A",
+      "scope": "exam",
+      "text": "Romani magna et pulchra templa deis et deabus ædificabant.",
+      "tags": [
+        "Imperfecto",
+        "Dativo plural",
+        "Neutro"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 27,
+        "originalText": "Romani magna et pulchra templa deis et deabus aedificabant.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-032",
+      "course": "latin4",
+      "unit": 4,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Bella multos captivos Romanis præbebant.",
+      "tags": [
+        "Imperfecto",
+        "Neutro plural"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 27,
+        "originalText": "Bella multos captivos Romanis praebebant.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-034",
+      "course": "latin4",
+      "unit": 4,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Puer semper laborabat et multa præmia accipiebat.",
+      "tags": [
+        "Imperfecto",
+        "Coordinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 27,
+        "originalText": "Puer semper laborabat et multa praemia accipiebat.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-035",
+      "course": "latin4",
+      "unit": 4,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Fabulæ pueris multum placebant.",
+      "tags": [
+        "Imperfecto",
+        "Dativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 27,
+        "originalText": "Fabulae pueris multum placebant.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-036",
+      "course": "latin4",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Sacerdotes taurorum capita floribus ornant.",
+      "tags": [
+        "Tercera declinación",
+        "Ablativo de medio"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "Latín 1 21_22 COMPLETO.pdf",
+        "pdfPage": 55,
+        "originalText": "Sacerdotes taurorum capita floribus ornant.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-037",
+      "course": "latin4",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Nubes montium cacumina sæpe occultant.",
+      "tags": [
+        "Tercera declinación",
+        "Neutro plural"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "Latín 1 21_22 COMPLETO.pdf",
+        "pdfPage": 56,
+        "originalText": "Nubes montium cacumina saepe occultant.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-038",
+      "course": "latin4",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Celeritas militibus victoriam sæpe dat.",
+      "tags": [
+        "Tercera declinación",
+        "Dativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 36,
+        "originalText": "Celeritas militibus victoriam saepe dat.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-039",
+      "course": "latin4",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Bellua multorum capitum est.",
+      "tags": [
+        "Genitivo plural de tercera"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 36,
+        "originalText": "Bellua multorum capitum est.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-040",
+      "course": "latin4",
+      "unit": 5,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Dei custodes urbis sunt.",
+      "tags": [
+        "Tercera declinación",
+        "Copulativa"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 36,
+        "originalText": "Dei custodes urbis sunt.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-041",
+      "course": "latin4",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Carne et lacte Britanni vivunt.",
+      "tags": [
+        "Tercera declinación",
+        "Ablativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 46,
+        "originalText": "Carne et lacte Britanni vivunt.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-042",
+      "course": "latin4",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Fontium et montium numina ab incolis pœtisque colebantur.",
+      "tags": [
+        "Imperfecto pasivo",
+        "Agente"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "pdfslide.net_dossier-latin-i.pdf",
+        "pdfPage": 24,
+        "originalText": "Fontium et montium numina ab incolis poetisque colebantur.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-043",
+      "course": "latin4",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Aræ coronis a filiabus domini ornantur.",
+      "tags": [
+        "Presente pasivo",
+        "Agente",
+        "Medio"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 21,
+        "originalText": "Arae coronis a filiabus domini ornantur.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-044",
+      "course": "latin4",
+      "unit": 6,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Morbi a medicis curantur.",
+      "tags": [
+        "Presente pasivo",
+        "Agente"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 21,
+        "originalText": "Morbi a medicis curantur.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-046",
+      "course": "latin4",
+      "unit": 6,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Magnum bellum gerebatur a Romanis, sed agricolæ bellum non amabant, nam bellum agriculturæ nocet.",
+      "tags": [
+        "Imperfecto pasivo",
+        "Coordinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 27,
+        "originalText": "Magnum bellum gerebatur a Romanis, sed agricolae bellum non amabant, nam bellum agriculturae nocet.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-047",
+      "course": "latin4",
+      "unit": 5,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Homines ex munitionibus eruptiones crebras faciebant fulminaque belli fortunæque non timebant.",
+      "tags": [
+        "Tercera declinación",
+        "Coordinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 46,
+        "originalText": "Homines ex munitionibus eruptiones crebras faciebant fulminaque belli fortunaeque non timebant.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-049",
+      "course": "latin4",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Cursus curruum in circo spectabamus.",
+      "tags": [
+        "Cuarta declinación",
+        "Genitivo plural"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/frases 4ª y 5ª.docx",
+        "locator": "párrafo de origen",
+        "originalText": "Cursus curruum in circo spectabamus.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-050",
+      "course": "latin4",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "In lacubus pisces sunt.",
+      "tags": [
+        "Cuarta declinación",
+        "Ablativo plural"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/frases 4ª y 5ª.docx",
+        "locator": "párrafo de origen",
+        "originalText": "In lacubus pisces sunt.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-051",
+      "course": "latin4",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Meridies diei media pars est.",
+      "tags": [
+        "Quinta declinación",
+        "Genitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/frases 4ª y 5ª.docx",
+        "locator": "párrafo de origen",
+        "originalText": "Meridies diei media pars est.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-052",
+      "course": "latin4",
+      "unit": 8,
+      "difficulty": "A",
+      "scope": "exam",
+      "text": "Postero die exercitus contra aciem processerunt.",
+      "tags": [
+        "Cuarta y quinta declinaciones",
+        "Perfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/frases 4ª y 5ª.docx",
+        "locator": "párrafo de origen",
+        "originalText": "Postero die exercitus contra aciem processerunt.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-054",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Pœta amicum appellat.",
+      "tags": [
+        "Primera y segunda declinaciones"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 21,
+        "originalText": "Poeta amicum appellat.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-056",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Antonius Iuliaque sunt liberi Iulii et Æmiliæ.",
+      "tags": [
+        "Sustantivación",
+        "Genitivo",
+        "Copulativa"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "Latín 1 21_22 COMPLETO.pdf",
+        "pdfPage": 32,
+        "originalText": "Antonius Iuliaque sunt liberi Iulii et Aemiliae.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-057",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Librum pœtæ non legis.",
+      "tags": [
+        "Genitivo",
+        "Presente"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "pdfslide.net_dossier-latin-i.pdf",
+        "pdfPage": 21,
+        "originalText": "Librum poetae non legis.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-058",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Nauta cum gaudio ad insulam navigat.",
+      "tags": [
+        "Preposiciones"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 23,
+        "originalText": "Nauta cum gaudio ad insulam navigat.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-059",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Nauta de muro in aquam cadit.",
+      "tags": [
+        "Preposiciones"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 23,
+        "originalText": "Nauta de muro in aquam cadit.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-060",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Miserum aprum in agris sagittis captamus.",
+      "tags": [
+        "Concordancia",
+        "Preposición",
+        "Medio"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 24,
+        "originalText": "Miserum aprum in agris sagittis captamus.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-061",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "A",
+      "scope": "exam",
+      "text": "Puer ad ludum cotidie veniebat; magister docta verba pueris dicebat; pueri tabellas aperiebant et stilo scribebant.",
+      "tags": [
+        "Imperfecto",
+        "Dativo",
+        "Medio"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 27,
+        "originalText": "Puer ad ludum cotidie veniebat; magister docta verba pueris dicebat; pueri tabellas aperiebant et stilo scribebant.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-062",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Campi silvæque Hispaniæ a claris pœtis celebrantur.",
+      "tags": [
+        "Presente pasivo",
+        "Agente"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 21,
+        "originalText": "Campi silvaeque Hispaniae a claris poetis celebrantur.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-063",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Teneri agni a lupis devorantur.",
+      "tags": [
+        "Presente pasivo",
+        "Agente"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 24,
+        "originalText": "Teneri agni a lupis devorantur.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-064",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "A",
+      "scope": "exam",
+      "text": "Pueri impigri in ludo sedent; libros pulchros legunt et a magistro erudiuntur.",
+      "tags": [
+        "Activa y pasiva",
+        "Coordinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 24,
+        "originalText": "Pueri impigri in ludo sedent; libros pulchros legunt et a magistro erudiuntur.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-065",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Virorum improborum vita misera est et a viris integris non laudatur.",
+      "tags": [
+        "Pasiva",
+        "Concordancia"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 24,
+        "originalText": "Virorum improborum vita misera est et a viris integris non laudatur.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-066",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Villa domini a vilico administratur.",
+      "tags": [
+        "Presente pasivo",
+        "Agente"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 21,
+        "originalText": "Villa domini a vilico administratur.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-067",
+      "course": "latin1",
+      "unit": 4,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Homo lumen in limine collocavit.",
+      "tags": [
+        "Tercera declinación",
+        "Perfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 46,
+        "originalText": "Homo lumen in limine collocavit.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-068",
+      "course": "latin1",
+      "unit": 4,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Militum duces leges pacemque semper defenderunt, atque ducum vox ad victoriam pacemque milites sæpe duxit.",
+      "tags": [
+        "Perfecto",
+        "Tercera declinación",
+        "Coordinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 39,
+        "originalText": "Militum duces leges pacemque semper defenderunt, atque ducum vox ad victoriam pacemque milites saepe duxit.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-069",
+      "course": "latin1",
+      "unit": 4,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Iuppiter, deorum hominumque pater et rex, fulmen in terras sæpe mittit.",
+      "tags": [
+        "Aposición",
+        "Tercera declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 46,
+        "originalText": "Iuppiter, deorum hominumque pater et rex, fulmen in terras saepe mittit.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-070",
+      "course": "latin1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Romani læti victorias celebrabant.",
+      "tags": [
+        "Predicativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "pdfslide.net_dossier-latin-i.pdf",
+        "pdfPage": 22,
+        "originalText": "Romani laeti victorias celebrabant.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-072",
+      "course": "latin1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Id oppidum ab Sidoniis condebatur.",
+      "tags": [
+        "Fórico",
+        "Imperfecto pasivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Oraciones con pronombres.docx",
+        "locator": "párrafo de origen",
+        "originalText": "Id oppidum ab Sidoniis condebatur.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-073",
+      "course": "latin1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Tibi eas historias narravit.",
+      "tags": [
+        "Fórico",
+        "Pronombre personal"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "pdfslide.net_dossier-latin-i.pdf",
+        "pdfPage": 22,
+        "originalText": "Tibi eas historias narravit.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-074",
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "A",
+      "scope": "exam",
+      "text": "Nidos, quos ad fluminis ripas columbæ fecerant, ventus delevit.",
+      "tags": [
+        "Relativa",
+        "Pluscuamperfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "pdfslide.net_dossier-latin-i.pdf",
+        "pdfPage": 25,
+        "originalText": "Nidos, quos ad fluminis ripas columbae fecerant, uentus deleuit.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-075",
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Interim ad eum legati venerunt quibus imperator responderat.",
+      "tags": [
+        "Relativa",
+        "Dativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "pdfslide.net_dossier-latin-i.pdf",
+        "pdfPage": 26,
+        "originalText": "Interim ad eum legati uenerunt quibus imperator responderat.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-076",
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Diodorus, qui magister severus est, tergum pueri virga verberat.",
+      "tags": [
+        "Relativa",
+        "Medio"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/frases pronombres.docx",
+        "locator": "párrafo de origen",
+        "originalText": "Diodorus, qui magister severus est, tergum pueri virga verberat.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-077",
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Multi sunt piratæ quos interfecimus aut cepimus.",
+      "tags": [
+        "Relativa",
+        "Perfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/frases pronombres.docx",
+        "locator": "párrafo de origen",
+        "originalText": "Multi sunt piratae quos interfecimus aut cepimus.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-081",
+      "course": "latin1",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Equitatus hostium cum exercitu nostro pugnavit.",
+      "tags": [
+        "Cuarta declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/frases 4ª y 5ª.docx",
+        "locator": "párrafo de origen",
+        "originalText": "Equitatus hostium cum exercitu nostro pugnavit.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-083",
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Nuntiaverunt centurioni Cæsarem in oppido esse.",
+      "tags": [
+        "Acusativo con infinitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "pdfslide.net_dossier-latin-i.pdf",
+        "pdfPage": 27,
+        "originalText": "Nuntiauerunt centurioni Caesarem in oppido esse.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-084",
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Scimus omnes medicos ægrotam puellam curavisse.",
+      "tags": [
+        "Acusativo con infinitivo de perfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "pdfslide.net_dossier-latin-i.pdf",
+        "pdfPage": 27,
+        "originalText": "Scimus omnes medicos aegrotam puellam curauisse.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-085",
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Dicunt pœtas multas fabulas narrare iocosas.",
+      "tags": [
+        "Acusativo con infinitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "pdfslide.net_dossier-latin-i.pdf",
+        "pdfPage": 27,
+        "originalText": "Dicunt poetas multas fabulas narrare iocosas.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-086",
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Hostes ducem ipsum interfecerant.",
+      "tags": [
+        "Pronombre enfático"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Oraciones con pronombres.docx",
+        "locator": "párrafo de origen",
+        "originalText": "Hostes ducem ipsum interfecerant.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-087",
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Idem consul bellum iterum paravit.",
+      "tags": [
+        "Pronombre de identidad"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Oraciones con pronombres.docx",
+        "locator": "párrafo de origen",
+        "originalText": "Idem consul bellum iterum paravit.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-088",
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "A",
+      "scope": "exam",
+      "text": "Mihi nuntiavit miles centurionem mandata non fecisse.",
+      "tags": [
+        "Acusativo con infinitivo de perfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "pdfslide.net_dossier-latin-i.pdf",
+        "pdfPage": 28,
+        "originalText": "Mihi nuntiauit miles centurionem mandata non fecisse.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-089",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Legiones a Cæsare collocatæ sunt in hibernis.",
+      "tags": [
+        "Perfecto pasivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "pdfslide.net_dossier-latin-i.pdf",
+        "pdfPage": 24,
+        "originalText": "Legiones a Caesare collocatae sunt in hibernis.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-090",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Acies inimicorum impetu militum fracta est.",
+      "tags": [
+        "Perfecto pasivo",
+        "Cuarta y quinta declinaciones"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "pdfslide.net_dossier-latin-i.pdf",
+        "pdfPage": 24,
+        "originalText": "Acies inimicorum impetu militum fracta est.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-091",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Totum templum flammis consumptum est.",
+      "tags": [
+        "Perfecto pasivo",
+        "Causa eficiente"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "pdfslide.net_dossier-latin-i.pdf",
+        "pdfPage": 24,
+        "originalText": "Totum templum flammis consumptum est.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-092",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Iovis fratres a Saturno vorati erant.",
+      "tags": [
+        "Pluscuamperfecto pasivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "pdfslide.net_dossier-latin-i.pdf",
+        "pdfPage": 24,
+        "originalText": "Iouis fratres a Saturno uorati erant.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-093",
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Dux, misericordia motus, veniam hostibus dedit.",
+      "tags": [
+        "Participio concertado"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "pdfslide.net_dossier-latin-i.pdf",
+        "pdfPage": 30,
+        "originalText": "Dux, misericordia motus, ueniam hostibus dedit.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-095",
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Pueri timebant canem vehementer latrantem.",
+      "tags": [
+        "Participio de presente"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "pdfslide.net_dossier-latin-i.pdf",
+        "pdfPage": 30,
+        "originalText": "Pueri timebant canem uehementer latrantem.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-096",
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "In medio atrio sedebat pontifex maximus, togam splendidam gerens.",
+      "tags": [
+        "Participio concertado",
+        "Superlativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "pdfslide.net_dossier-latin-i.pdf",
+        "pdfPage": 30,
+        "originalText": "In medio atrio sedebat pontifex maximus, togam splendidam gerens.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-097",
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "A",
+      "scope": "exam",
+      "text": "Agmen, nullo hoste iter prohibente, in Sequanorum fines venit.",
+      "tags": [
+        "Ablativo absoluto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Frases ud final.docx",
+        "locator": "párrafo de origen",
+        "originalText": "Agmen, nullo hoste iter prohibente, in Sequanorum fines venit.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-098",
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Vobis præsentibus, ea a me facta sunt.",
+      "tags": [
+        "Ablativo absoluto",
+        "Perfecto pasivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Frases ud final.docx",
+        "locator": "párrafo de origen",
+        "originalText": "Vobis praesentibus, ea a me facta sunt.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-101",
+      "course": "greek1",
+      "unit": 1,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ὁ ὕπνος τοῦ θανάτου ἀδελφός ἐστιν.",
+      "tags": [
+        "Copulativa",
+        "Genitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/CUADERNO-DE-GRIEGO-I-copia-2.pdf",
+        "pdfPage": 32,
+        "originalText": "Ὁ ὕπνος τοῦ θανάτου ἀδελφός ἐστιν.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-102",
+      "course": "greek1",
+      "unit": 3,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Τὴν τῆς θαλάττης εἰρήνην βλέπουσιν.",
+      "tags": [
+        "Primera declinación",
+        "Genitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/CUADERNO-DE-GRIEGO-I-copia-2.pdf",
+        "pdfPage": 31,
+        "originalText": "Τὴν τῆς θαλάττης εἰρήνην βλέπουσιν.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-105",
+      "course": "greek1",
+      "unit": 3,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Οἱ νόμοι φυλάττουσι τὸν βίον τῶν πολιτῶν.",
+      "tags": [
+        "Masculinos de primera declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/CUADERNO-DE-GRIEGO-I-copia-2.pdf",
+        "pdfPage": 32,
+        "originalText": "Οἱ νόμοι φυλάττουσι τὸν βίον τῶν πολιτῶν.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-106",
+      "course": "greek1",
+      "unit": 3,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Θαυμάζομεν τὴν ἡσυχίαν, τὴν φιλίαν καὶ τὴν εὐδαιμονίαν.",
+      "tags": [
+        "Primera declinación",
+        "CD"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/Cuadernillogriego I MUY BUENO.pdf",
+        "pdfPage": 12,
+        "originalText": "Θαυμάζομεν τὴν ἡσυχίαν, τὴν φιλίαν καὶ τὴν εὐδαιμονίαν.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-107",
+      "course": "greek1",
+      "unit": 4,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Αἱ θεράπαιναι εἰς τὴν πηγὴν κόρας ἄγουσι.",
+      "tags": [
+        "Preposición",
+        "Acusativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/CUADERNO-DE-GRIEGO-I-copia-2.pdf",
+        "pdfPage": 31,
+        "originalText": "Αἱ θεράπαιναι εἰς τὴν πηγὴν κόρας ἄγουσι.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-108",
+      "course": "greek1",
+      "unit": 4,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Ὁδὸς ἐστιν ἡ θάλαττα· εἰς τὰς νήσους ἄγει.",
+      "tags": [
+        "Preposición",
+        "Copulativa"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/CUADERNO-DE-GRIEGO-I-copia-2.pdf",
+        "pdfPage": 32,
+        "originalText": "Ὁδὸς ἐστιν ἡ θάλαττα· εἰς τὰς νήσους ἄγει.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-110",
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Τὰ τῶν στρατιωτῶν ὅπλα ἐστὶ καλά.",
+      "tags": [
+        "Neutro plural",
+        "Adjetivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/CUADERNO-DE-GRIEGO-I-copia-2.pdf",
+        "pdfPage": 32,
+        "originalText": "Τὰ τῶν στρατιωτῶν ὅπλα ἐστὶ καλά.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-111",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Αἱ κεναὶ ἐλπίδες φθείρουσι τὴν τῶν ἀνθρώπων εὐδαιμονίαν.",
+      "tags": [
+        "Tercera declinación",
+        "Genitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/CUADERNO-DE-GRIEGO-I-copia-2.pdf",
+        "pdfPage": 54,
+        "originalText": "Αἱ κεναὶ ἐλπίδες φθείρουσι τὴν τῶν ἀνθρώπων εὐδαιμονίαν.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-112",
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Αἱ τῶν κορῶν ψυχαὶ ἀγναί εἰσιν.",
+      "tags": [
+        "Adjetivo",
+        "Genitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/Cuadernillogriego I MUY BUENO.pdf",
+        "pdfPage": 32,
+        "originalText": "Αἱ τῶν κορῶν ψυχαὶ ἀγναί εἰσιν.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-113",
+      "course": "greek1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Οἱ ποιηταὶ δέχονται καλὴν καὶ ἀγαθὴν δόξαν.",
+      "tags": [
+        "Presente medio"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/Cuadernillogriego I MUY BUENO.pdf",
+        "pdfPage": 23,
+        "originalText": "Οἱ ποιηταὶ δέχονται καλὴν καὶ ἀγαθὴν δόξαν.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-114",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Οἱ οἰκέται τὰς τοῦ κυρίου αἶγας θεραπεύουσιν.",
+      "tags": [
+        "Tercera declinación",
+        "Genitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/CUADERNO-DE-GRIEGO-I-copia-2.pdf",
+        "pdfPage": 54,
+        "originalText": "Οἱ οἰκέται τὰς τοῦ κυρίου αἶγας θεραπεύουσιν.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-115",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Οἱ στρατιῶται θαυμάζουσιν τὴν μεγάλην πυραμίδα.",
+      "tags": [
+        "Tercera declinación",
+        "Acusativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/CUADERNO-DE-GRIEGO-I-copia-2.pdf",
+        "pdfPage": 54,
+        "originalText": "Οἱ στρατιῶται θαυμάζουσιν τὴν μεγάλην πυραμίδα.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-116",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Οἱ ποιμένες τὰ πρόβατα ἄγουσιν εἰς τὸν λειμῶνα.",
+      "tags": [
+        "Tercera declinación",
+        "Nasales"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/CUADERNO-DE-GRIEGO-I-copia-2.pdf",
+        "pdfPage": 58,
+        "originalText": "Οἱ ποιμένες τὰ πρόβατα ἄγουσιν εἰς τὸν λειμῶνα.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-117",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Παροιμία ἐστίν· παῖς μὲν παῖδα τέρπει, γέρων δὲ γέροντα.",
+      "tags": [
+        "Tercera declinación",
+        "Coordinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/CUADERNO-DE-GRIEGO-I-copia-2.pdf",
+        "pdfPage": 58,
+        "originalText": "Παροιμία ἐστίν· παῖς μὲν παῖδα τέρπει, γέρων δὲ γέροντα.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-118",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Οἱ πατέρες καὶ αἱ μητέρες στέργουσι τοὺς παῖδας.",
+      "tags": [
+        "Tercera declinación",
+        "Temas en líquida"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/CUADERNO-DE-GRIEGO-I-copia-2.pdf",
+        "pdfPage": 58,
+        "originalText": "Οἱ πατέρες καὶ αἱ μητέρες στέργουσι τοὺς παῖδας.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-119",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Δύναμις πολλάκις ἐστὶν ἀρχὴ καὶ αἰτία ὕβρεως.",
+      "tags": [
+        "Tercera declinación",
+        "Temas en -i"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/Cuadernillogriego I MUY BUENO.pdf",
+        "pdfPage": 71,
+        "originalText": "Δύναμις πολλάκις ἐστὶν ἀρχὴ καὶ αἰτία ὕβρεως.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-120",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Αἱ Σειρῆνες ἔχουσιν σώματα μὲν γυναικῶν, πόδας δὲ καὶ πτερὰ ὀρνίθων.",
+      "tags": [
+        "Tercera declinación",
+        "Coordinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/Cuadernillogriego I MUY BUENO.pdf",
+        "pdfPage": 81,
+        "originalText": "Αἱ Σειρῆνες ἔχουσιν σώματα μὲν γυναικῶν, πόδας δὲ καὶ πτερὰ ὀρνίθων.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-121",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Αἱ γυναῖκες καὶ αἱ κόραι ἐκ τῶν κρηνῶν ὕδωρ φέρουσιν.",
+      "tags": [
+        "Tercera declinación",
+        "Preposición"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/Cuadernillogriego I MUY BUENO.pdf",
+        "pdfPage": 81,
+        "originalText": "Αἱ γυναῖκες καὶ αἱ κόραι ἐκ τῶν κρηνῶν ὕδωρ φέρουσιν.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-122",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Ὁ γεωργὸς ἄρτι τὰ δένδρα ἔτεμνε.",
+      "tags": [
+        "Imperfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/CUADERNO-DE-GRIEGO-I-copia-2.pdf",
+        "pdfPage": 48,
+        "originalText": "Ὁ γεωργὸς ἄρτι τὰ δένδρα ἔτεμνε.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-123",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Ἦν προδότης ἐν τῇ τοῦ Λεωνίδου στρατιᾷ.",
+      "tags": [
+        "Imperfecto de εἰμί"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/CUADERNO-DE-GRIEGO-I-copia-2.pdf",
+        "pdfPage": 48,
+        "originalText": "Ἦν προδότης ἐν τῇ τοῦ Λεωνίδου στρατιᾷ.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-124",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "A",
+      "scope": "exam",
+      "text": "Τὰ θεῶν ἀγάλματα οὐ μόνον ἐκ λίθου, ἀλλὰ καὶ ἐκ χρυσοῦ καὶ ἐλέφαντος ἦν.",
+      "tags": [
+        "Imperfecto de εἰμί",
+        "Coordinación",
+        "Neutro plural"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/CUADERNO-DE-GRIEGO-I-copia-2.pdf",
+        "pdfPage": 58,
+        "originalText": "Τὰ θεῶν ἀγάλματα οὐ μόνον ἐκ λίθου, ἀλλὰ καὶ ἐκ χρυσοῦ καὶ ἐλέφαντος ἦν.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-126",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Ὁ χρόνος πάντα ἀμαυρώσει καὶ εἰς τὴν λήθην ἄξει.",
+      "tags": [
+        "Futuro",
+        "Coordinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/CUADERNO-DE-GRIEGO-I-copia-2.pdf",
+        "pdfPage": 72,
+        "originalText": "Ὁ χρόνος πάντα ἀμαυρώσει καὶ εἰς τὴν λήθην ἄξει.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-127",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Ἐν ὀλίγαις ἡμέραις τὰ σώματα αὐτῶν διεφθείρετο.",
+      "tags": [
+        "Imperfecto medio-pasivo",
+        "Neutro plural"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/ORACIONES CON IMPERFECTO.pdf",
+        "pdfPage": 1,
+        "originalText": "Ἐν ὀλίγαις ἡμέραις τὰ σώματα αὐτῶν διεφθείρετο.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-128",
+      "course": "greek1",
+      "unit": 12,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Οἱ Θηβαῖοι ἐν τῷ πεδίῳ τὸ τῆς Ἀθηνᾶς ἱερὸν ἱδρύσαντο.",
+      "tags": [
+        "Aoristo medio"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/Cuadernillogriego I MUY BUENO.pdf",
+        "pdfPage": 58,
+        "originalText": "Οἱ Θηβαῖοι ἐν τῷ πεδίῳ τὸ τῆς Ἀθηνᾶς ἱερὸν ἱδρύσαντο.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-129",
+      "course": "greek1",
+      "unit": 12,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ἀγαμέμνων καὶ Μενέλαος σὺν ἄλλοις Ἀχαιοῖς ἐστρατεύσαντο εἰς Ἴλιον.",
+      "tags": [
+        "Aoristo medio",
+        "Preposiciones"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/Cuadernillogriego I MUY BUENO.pdf",
+        "pdfPage": 58,
+        "originalText": "Ἀγαμέμνων καὶ Μενέλαος σὺν ἄλλοις Ἀχαιοῖς ἐστρατεύσαντο εἰς Ἴλιον.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-134",
+      "course": "greek1",
+      "unit": 14,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Οἱ Σπαρτιάται τὰ σώματα ἤσκουν καὶ τοῦ θανάτου κατεφρόνουν.",
+      "tags": [
+        "Contractos",
+        "Imperfecto",
+        "Régimen"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/Cuadernillogriego I MUY BUENO.pdf",
+        "pdfPage": 49,
+        "originalText": "Οἱ Σπαρτιάται τὰ σώματα ἤσκουν καὶ τοῦ θανάτου κατεφρόνουν.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-135",
+      "course": "greek1",
+      "unit": 14,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Ἀθάνατα τὰ Ὁμέρου ἔπη ἐστίν.",
+      "tags": [
+        "Temas en silbante",
+        "Neutro plural"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/CUADERNO-DE-GRIEGO-I-copia-2.pdf",
+        "pdfPage": 68,
+        "originalText": "Ἀθάνατα τὰ Ὁμέρου ἔπη ἐστίν.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-136",
+      "course": "greek1",
+      "unit": 14,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Ἄρτεμις ἐν ταῖς ὕλαις καὶ ἐν τοῖς ὄρεσι βέλη πρὸς τὰ θηρία βάλλει.",
+      "tags": [
+        "Temas en silbante",
+        "Preposiciones"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/CUADERNO-DE-GRIEGO-I-copia-2.pdf",
+        "pdfPage": 68,
+        "originalText": "Ἄρτεμις ἐν ταῖς ὕλαις καὶ ἐν τοῖς ὄρεσι βέλη πρὸς τὰ θηρία βάλλει.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-137",
+      "course": "latin4",
+      "unit": 5,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Pastor pecora pascit.",
+      "tags": [
+        "Tercera declinación",
+        "Neutro"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 49,
+        "originalText": "Pastor pecora pascit.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-138",
+      "course": "latin4",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Opera scriptorum Neronis scelera narrant.",
+      "tags": [
+        "Tercera declinación",
+        "Neutros"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 49,
+        "originalText": "Opera scriptorum Neronis scelera narrant.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-139",
+      "course": "latin4",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Multa genera pecorum ruri sunt.",
+      "tags": [
+        "Tercera declinación",
+        "Locativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 49,
+        "originalText": "Multa genera pecorum ruri sunt.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-140",
+      "course": "latin4",
+      "unit": 5,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Nauta in litore erat.",
+      "tags": [
+        "Tercera declinación",
+        "Imperfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 49,
+        "originalText": "Nauta in litore erat.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-141",
+      "course": "latin4",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "In ovili oves imber retinet.",
+      "tags": [
+        "Tercera declinación",
+        "Tema en -i"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 52,
+        "originalText": "In ovili oves imber retinet.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-142",
+      "course": "latin4",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Milites de turri iacula in hostes mittebant.",
+      "tags": [
+        "Tercera declinación",
+        "Imperfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 52,
+        "originalText": "Milites de turri iacula in hostes mittebant.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-143",
+      "course": "latin4",
+      "unit": 5,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Pastores sunt pecorum custodes, reges autem pastores populorum esse debent.",
+      "tags": [
+        "Tercera declinación",
+        "Infinitivo",
+        "Coordinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 49,
+        "originalText": "Pastores sunt pecorum custodes, reges autem pastores populorum esse debent.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-144",
+      "course": "latin4",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Roma multarum gentium domina fuit.",
+      "tags": [
+        "Perfecto de sum",
+        "Genitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 55,
+        "originalText": "Roma multarum gentium domina fuit.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-145",
+      "course": "latin4",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Milites in urbis arce castra posuerunt.",
+      "tags": [
+        "Perfecto activo",
+        "Tercera declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 55,
+        "originalText": "Milites in urbis arce castra posuerunt.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-146",
+      "course": "latin4",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Ingentibus nubibus sol celatur.",
+      "tags": [
+        "Adjetivo de tercera",
+        "Presente pasivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 55,
+        "originalText": "Ingentibus nubibus sol celatur.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-147",
+      "course": "latin4",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Vetus miles saxa magni ponderis portabat.",
+      "tags": [
+        "Adjetivo de tercera",
+        "Genitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 49,
+        "originalText": "Vetus miles saxa magni ponderis portabat.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-148",
+      "course": "latin4",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Antiquis temporibus veteres Romani sæpe paterna rura arabant.",
+      "tags": [
+        "Adjetivo de tercera",
+        "Imperfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 49,
+        "originalText": "Antiquis temporibus veteres Romani saepe paterna rura arabant.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-149",
+      "course": "latin4",
+      "unit": 7,
+      "difficulty": "A",
+      "scope": "exam",
+      "text": "Magnarum urbium origines sæpe humiles fuerunt.",
+      "tags": [
+        "Adjetivo de tercera",
+        "Perfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 55,
+        "originalText": "Magnarum urbium origines saepe humiles fuerunt.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-151",
+      "course": "latin4",
+      "unit": 7,
+      "difficulty": "A",
+      "scope": "exam",
+      "text": "Numina antiqua crudelia erant; crudelia numina homines timebant et sacrificiis hominum placabant.",
+      "tags": [
+        "Adjetivos de tercera",
+        "Coordinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 52,
+        "originalText": "Numina antiqua crudelia erant; crudelia numina homines timebant et sacrificiis hominum placabant.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-152",
+      "course": "latin4",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Catilina homo fuit sine spe ac sine fide.",
+      "tags": [
+        "Quinta declinación",
+        "Perfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/frases 4ª y 5ª.docx",
+        "locator": "párrafo de origen",
+        "originalText": "Catilina homo fuit sine spe ac sine fide.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-154",
+      "course": "latin1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Homines sapientes gentium suarum gloria semper fuerunt.",
+      "tags": [
+        "Adjetivo de tercera",
+        "Genitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "pdfPage": 55,
+        "originalText": "Homines sapientes gentium suarum gloria semper fuerunt.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-156",
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ἀνάριθμα τὸν ἄνθρωπον διδάσκει ὁ βίος.",
+      "tags": [
+        "Adjetivo sustantivado",
+        "Doble acusativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/Cuadernillo griego II.pdf",
+        "pdfPage": 49,
+        "originalText": "Ἀνάριθμα τὸν ἄνθρωπον διδάσκει ὁ βίος.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-157",
+      "course": "greek1",
+      "unit": 4,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Οἱ κῆποι ὄζουσιν ἴων καὶ ναρκίσσων καὶ ὑακίνθων καὶ ῥόδων.",
+      "tags": [
+        "Régimen con genitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/Cuadernillo griego II.pdf",
+        "pdfPage": 49,
+        "originalText": "Οἱ κῆποι ὄζουσιν ἴων καὶ ναρκίσσων καὶ ὑακίνθων καὶ ῥόδων.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-158",
+      "course": "greek1",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Φίλιππος ἅμαξαν ἔχει, ἐκεῖνος αὐτὴν ἄγει.",
+      "tags": [
+        "Demostrativo",
+        "Anafórico"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/Cuadernillo griego II.pdf",
+        "pdfPage": 13,
+        "originalText": "Φίλιππος ἅμαξαν ἔχει, ἐκεῖνος αὐτὴν ἄγει.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-161",
+      "course": "greek1",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Τὸν σὸν ἵππον καὶ τὰ σὰ ὅπλα θαυμάζω.",
+      "tags": [
+        "Posesivos",
+        "Concordancia"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/Cuadernillo griego II.pdf",
+        "pdfPage": 17,
+        "originalText": "Τὸν σὸν ἵππον καὶ τὰ σὰ ὅπλα θαυμάζω.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-163",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "A",
+      "scope": "exam",
+      "text": "Ἡ πόλις ἡμῶν αἰτία τοῖς Ἕλλησι τῆς σωτηρίας.",
+      "tags": [
+        "Tercera declinación",
+        "Pronombre personal"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/Cuadernillo griego II.pdf",
+        "pdfPage": 17,
+        "originalText": "Ἡ πόλις ἡμῶν αἰτία τοῖς Ἕλλησι τῆς σωτηρίας.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-164",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Τοὺς μὲν ἄλλους πονηροὺς λέγεις, σὺ δ᾿ αὐτὸς ἄξιος εἶ τοῦ αὐτοῦ ὀνόματος.",
+      "tags": [
+        "Tercera declinación",
+        "Pronombre enfático"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/Cuadernillo griego II.pdf",
+        "pdfPage": 17,
+        "originalText": "Τοὺς μὲν ἄλλους πονηροὺς λέγεις, σὺ δ᾿ αὐτὸς ἄξιος εἶ τοῦ αὐτοῦ ὀνόματος.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-165",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Κλέαρχος ἐδάκρυε πολὺ χρόνον ἐπὶ τῷ τάφῳ.",
+      "tags": [
+        "Imperfecto",
+        "Complemento temporal"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/Cuadernillo griego II.pdf",
+        "pdfPage": 49,
+        "originalText": "Κλέαρχος ἐδάκρυε πολὺ χρόνον ἐπὶ τῷ τάφῳ.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-166",
+      "course": "greek1",
+      "unit": 10,
+      "difficulty": "A",
+      "scope": "exam",
+      "text": "Τοὺς μὲν παρόντας φίλους νομίζω, τοὺς δ᾿ ἀπόντας ἐχθρούς.",
+      "tags": [
+        "Participios sustantivados",
+        "Coordinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/Cuadernillo griego II.pdf",
+        "pdfPage": 24,
+        "originalText": "Τοὺς μὲν παρόντας φίλους νομίζω, τοὺς δ᾿ ἀπόντας ἐχθρούς.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-167",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Ἐν ἐκείνῃ τῇ μάχῃ, οὗτοι οἱ στρατιῶται ἀνδρεῖοι καὶ ἰσχυροὶ ἦσαν.",
+      "tags": [
+        "Imperfecto de εἰμί",
+        "Demostrativos"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/Cuadernillo griego II.pdf",
+        "pdfPage": 17,
+        "originalText": "Ἐν ἐκείνῃ τῇ μάχῃ, οὗτοι οἱ στρατιῶται ἀνδρεῖοι καὶ ἰσχυροὶ ἦσαν.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-169",
+      "course": "greek1",
+      "unit": 12,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ὁ Ζεὺς τὴν Ἀθηνᾶν ἔφυσεν ἐκ τῆς ἑαυτοῦ κεφαλῆς.",
+      "tags": [
+        "Aoristo activo",
+        "Reflexivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/CUADERNO-DE-GRIEGO-I-copia-2.pdf",
+        "pdfPage": 65,
+        "originalText": "Ὁ Ζεὺς τὴν Ἀθηνᾶν ἔφυσεν ἐκ τῆς ἑαυτοῦ κεφαλῆς.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-170",
+      "course": "greek1",
+      "unit": 12,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Δημήτηρ ἐδίδαξε τοὺς ἀνθρώπους τὴν φυτείαν τοῦ σίτου.",
+      "tags": [
+        "Aoristo activo",
+        "Doble acusativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/Cuadernillo griego II.pdf",
+        "pdfPage": 49,
+        "originalText": "Δημήτηρ ἐδίδαξε τοὺς ἀνθρώπους τὴν φυτείαν τοῦ σίτου.",
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    }
+  ]
+}
