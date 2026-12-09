@@ -9,7 +9,8 @@
     "Segunda tanda centrada en Griego I, a partir de lectura visual de Hélade y de la transcripción del texto codificado de inma.pdf. Se repitió el filtro de cuadernos antes de cotejar bancos y nuevas candidatas. Se añadió una cópula explícita en un ejemplo elíptico, debidamente identificada; no se construyeron frases nuevas.",
     "El profesor ratifica las tres correcciones filológicas. Se añaden al borrador, sin activar, con la clasificación y la decisión conservadas. No se han reabierto los ZIP por indisponibilidad del entorno de archivos. Se ha solicitado una reserva docente en tres DOCX por curso y unidad, con todas las oraciones aprovechables de las fuentes no seleccionadas, sin solapamientos con las nuevas adiciones; se elaborará al cerrar la extracción y el cotejo. No se declara cerrado el corpus.",
     "Nueva tanda procedente exclusivamente de párrafos de DOCX contenidos en el ZIP latino. Se cotejaron 27 documentos y repertorios del curso actual y 2027-2028 (49.539 párrafos y celdas). Se descartaron marcas explícitas de uso previo en materiales con código cromático. Se reservan 68 candidatas preseleccionadas para valorar posteriormente, sin activar. El conjunto no está cerrado; quedan pendientes los PDF, la reserva completa y el control filológico y léxico final. Los documentos de reserva no se incorporan a este repositorio público.",
-    "El cotejo post-escritura de las 299 candidatas no detectó duplicados normalizados, IDs repetidos, registros inválidos ni divergencias de normalización en las 134 fuentes DOCX. La reserva provisional conserva localizadores para reconstruirla sin publicar sus textos. Cuatro nuevos pasajes con problemas de lectura quedan fuera hasta decisión docente. Los PDF todavía no se han reextraído: la lectura de los ZIP funciona, pero el entorno de ejecución PDF/DOCX de producción falla."
+    "El cotejo post-escritura de las 299 candidatas no detectó duplicados normalizados, IDs repetidos, registros inválidos ni divergencias de normalización en las 134 fuentes DOCX. La reserva provisional conserva localizadores para reconstruirla sin publicar sus textos. Cuatro nuevos pasajes con problemas de lectura quedan fuera hasta decisión docente. Los PDF todavía no se han reextraído: la lectura de los ZIP funciona, pero el entorno de ejecución PDF/DOCX de producción falla.",
+    "Nueva auditoría independiente: lectura completa del texto extraído de los tres cuadernos vigentes, 5.165 segmentos comparados. Se retiran cuatro coincidencias/variantes detectadas automáticamente, una variante de ablativo absoluto y una sentencia semánticamente redundante entre candidatas. Se conservan sus localizadores para la reserva y el anexo de exclusiones. Se corrige la falsa ligadura de poeta y se precisan etiquetas y una asignación curricular. Las cuatro consultas filológicas previas permanecen pendientes. Los ZIP se han recuperado en bruto, pero la ejecución necesaria para descomprimirlos y revisar su contenido volvió a fallar; no se añaden frases no verificadas ni se declara cerrada la reserva."
   ],
   "bankAudit": {
     "files": [
@@ -273,12 +274,322 @@
         "paragraph": 15,
         "reason": "La corrección esperada ya aparece literalmente en Cuaderno_Latin_I_2027-2028.docx; no incorporar."
       }
+    },
+    "currentWorkbookRecheck": {
+      "reviewedCandidateCount": 299,
+      "readRanges": [
+        {
+          "course": "latin1",
+          "lines": 4561,
+          "pages": 108
+        },
+        {
+          "course": "greek1",
+          "lines": 4766,
+          "pages": 115
+        },
+        {
+          "course": "latin4",
+          "lines": 3706,
+          "pages": 89
+        }
+      ],
+      "comparisonSegments": 5165,
+      "criterion": "Normalización de ligaduras, diacríticos, mayúsculas, u/v, i/j y puntuación. Segmentos reconstruidos del texto extraído, búsqueda por inclusión, reordenación y distancia de edición de 1 token o 2 a partir de 5 palabras. Control adicional de secuencias comunes y lectura de los casos detectados. La extracción puede fragmentar oraciones; no es una certificación exhaustiva de similitud semántica.",
+      "automaticCandidates": 4,
+      "editorialExtra": 2,
+      "excluded": [
+        {
+          "id": "source-20261209-089",
+          "course": "latin1",
+          "unit": 9,
+          "difficulty": "M",
+          "scope": "exam",
+          "source": {
+            "archive": "libros frases latin.zip",
+            "file": "pdfslide.net_dossier-latin-i.pdf",
+            "pdfPage": 24
+          },
+          "reason": "Variante mínima de una oración del cuaderno: cambio de tiempo verbal.",
+          "workbook": "Latín 4.º ESO 25-26",
+          "page": 51,
+          "match": "edit-2",
+          "reserveCategory": "overlap-with-current-workbook"
+        },
+        {
+          "id": "source-20261209-097",
+          "course": "latin1",
+          "unit": 10,
+          "difficulty": "A",
+          "scope": "exam",
+          "source": {
+            "archive": "libros frases latin.zip",
+            "file": "frases sueltas/Frases ud final.docx"
+          },
+          "reason": "Ablativo absoluto casi idéntico al de una oración cesariana del cuaderno: se reserva por prudencia.",
+          "workbook": "Latín I 25-26",
+          "page": 81,
+          "match": "editorial-clause",
+          "reserveCategory": "overlap-with-current-workbook"
+        },
+        {
+          "id": "source-20261209-docx-T-27",
+          "course": "latin4",
+          "unit": 5,
+          "difficulty": "B",
+          "scope": "review",
+          "source": {
+            "archive": "libros frases latin.zip",
+            "file": "frases sueltas/Frases por temas en latín.docx",
+            "paragraph": 27
+          },
+          "reason": "Sentencia prácticamente equivalente a la candidata docx-T-98; se conserva esta última para trabajar omnis en UD7.",
+          "otherCandidate": "source-20261209-docx-T-98",
+          "match": "editorial-semantic",
+          "reserveCategory": "related-to-selected-sentence"
+        },
+        {
+          "id": "source-20261209-docx-T-85",
+          "course": "latin1",
+          "unit": 4,
+          "difficulty": "M",
+          "scope": "exam",
+          "source": {
+            "archive": "libros frases latin.zip",
+            "file": "frases sueltas/Frases por temas en latín.docx",
+            "paragraph": 85
+          },
+          "reason": "Mismo armazón y construcción con dos sustituciones léxicas.",
+          "workbook": "Latín I 25-26",
+          "page": 29,
+          "match": "edit-2",
+          "reserveCategory": "overlap-with-current-workbook"
+        },
+        {
+          "id": "source-20261209-docx-T-89",
+          "course": "latin4",
+          "unit": 7,
+          "difficulty": "M",
+          "scope": "review",
+          "source": {
+            "archive": "libros frases latin.zip",
+            "file": "frases sueltas/Frases por temas en latín.docx",
+            "paragraph": 89
+          },
+          "reason": "Contiene íntegramente una oración del cuaderno.",
+          "workbook": "Latín I 25-26",
+          "page": 35,
+          "match": "contains-workbook",
+          "reserveCategory": "overlap-with-current-workbook"
+        },
+        {
+          "id": "source-20261209-docx-S-3",
+          "course": "latin1",
+          "unit": 3,
+          "difficulty": "M",
+          "scope": "exam",
+          "source": {
+            "archive": "libros frases latin.zip",
+            "file": "frases sueltas/Frases sobrantes.docx",
+            "paragraph": 3
+          },
+          "reason": "Variante de una cláusula del cuaderno: singular/plural y presente/imperfecto.",
+          "workbook": "Latín I 25-26",
+          "page": 22,
+          "match": "edit-2",
+          "reserveCategory": "overlap-with-current-workbook"
+        }
+      ],
+      "editorialChanges": [
+        {
+          "id": "source-20261209-010",
+          "kind": "orthography",
+          "before": "Pœtæ prudentiam Minervæ laudant.",
+          "after": "Poetæ prudentiam Minervæ laudant.",
+          "reason": "Se corrige exclusivamente la ligadura indebida œ del radical poeta (po-e-ta), sin modificar æ de la desinencia."
+        },
+        {
+          "id": "source-20261209-042",
+          "kind": "orthography",
+          "before": "Fontium et montium numina ab incolis pœtisque colebantur.",
+          "after": "Fontium et montium numina ab incolis poetisque colebantur.",
+          "reason": "Se corrige exclusivamente la ligadura indebida œ del radical poeta (po-e-ta), sin modificar æ de la desinencia."
+        },
+        {
+          "id": "source-20261209-054",
+          "kind": "orthography",
+          "before": "Pœta amicum appellat.",
+          "after": "Poeta amicum appellat.",
+          "reason": "Se corrige exclusivamente la ligadura indebida œ del radical poeta (po-e-ta), sin modificar æ de la desinencia."
+        },
+        {
+          "id": "source-20261209-057",
+          "kind": "orthography",
+          "before": "Librum pœtæ non legis.",
+          "after": "Librum poetæ non legis.",
+          "reason": "Se corrige exclusivamente la ligadura indebida œ del radical poeta (po-e-ta), sin modificar æ de la desinencia."
+        },
+        {
+          "id": "source-20261209-062",
+          "kind": "orthography",
+          "before": "Campi silvæque Hispaniæ a claris pœtis celebrantur.",
+          "after": "Campi silvæque Hispaniæ a claris poetis celebrantur.",
+          "reason": "Se corrige exclusivamente la ligadura indebida œ del radical poeta (po-e-ta), sin modificar æ de la desinencia."
+        },
+        {
+          "id": "source-20261209-085",
+          "kind": "orthography",
+          "before": "Dicunt pœtas multas fabulas narrare iocosas.",
+          "after": "Dicunt poetas multas fabulas narrare iocosas.",
+          "reason": "Se corrige exclusivamente la ligadura indebida œ del radical poeta (po-e-ta), sin modificar æ de la desinencia."
+        },
+        {
+          "id": "source-20261209-163",
+          "kind": "curriculum-or-tags",
+          "before": {
+            "unit": 8,
+            "tags": [
+              "Tercera declinación",
+              "Pronombre personal"
+            ]
+          },
+          "after": {
+            "unit": 8,
+            "tags": [
+              "Tercera declinación",
+              "Pronombre personal",
+              "Oración nominal con elipsis de la cópula"
+            ]
+          },
+          "reason": "No se añade una cópula que no figura en el original; se explicita su elipsis en la etiqueta."
+        },
+        {
+          "id": "source-20261209-174",
+          "kind": "curriculum-or-tags",
+          "before": {
+            "unit": 5,
+            "tags": [
+              "Coordinación",
+              "Genitivo"
+            ]
+          },
+          "after": {
+            "unit": 5,
+            "tags": [
+              "Coordinación μὲν… δὲ",
+              "Genitivo",
+              "Elipsis de la cópula"
+            ]
+          },
+          "reason": "La segunda proposición omite el verbo copulativo."
+        },
+        {
+          "id": "source-20261209-docx-T-43",
+          "kind": "curriculum-or-tags",
+          "before": {
+            "unit": 5,
+            "tags": [
+              "Neutros",
+              "Coordinación"
+            ]
+          },
+          "after": {
+            "unit": 5,
+            "tags": [
+              "Neutros de segunda declinación",
+              "Tercera declinación",
+              "Ambigüedad formal nominativo/acusativo",
+              "Coordinación"
+            ]
+          },
+          "reason": "Ambas formas plurales pueden tener funciones distintas; el sentido permite interpretar la inversión."
+        },
+        {
+          "id": "source-20261209-docx-T-61",
+          "kind": "curriculum-or-tags",
+          "before": {
+            "unit": 7,
+            "tags": [
+              "Imperfecto pasivo",
+              "Agente",
+              "Fero"
+            ]
+          },
+          "after": {
+            "unit": 4,
+            "tags": [
+              "Tercera declinación",
+              "Imperfecto pasivo",
+              "Agente",
+              "Fero"
+            ]
+          },
+          "reason": "El cuaderno vigente ya exige el imperfecto pasivo de fero en UD4, pp. 27-28; el resto de la frase no introduce contenidos de UD7."
+        },
+        {
+          "id": "source-20261209-docx-C-32",
+          "kind": "curriculum-or-tags",
+          "before": {
+            "unit": 10,
+            "tags": [
+              "Participio de perfecto sustantivado",
+              "Genitivo"
+            ]
+          },
+          "after": {
+            "unit": 10,
+            "tags": [
+              "Participio de perfecto con valor adjetival",
+              "Adjetivo sustantivado",
+              "Genitivo"
+            ]
+          },
+          "reason": "Præteritorum concuerda con malorum; es malorum el adjetivo sustantivado."
+        },
+        {
+          "id": "source-20261209-docx-G-106",
+          "kind": "curriculum-or-tags",
+          "before": {
+            "unit": 9,
+            "tags": [
+              "Superlativo",
+              "Adjetivo sustantivado"
+            ]
+          },
+          "after": {
+            "unit": 9,
+            "tags": [
+              "Superlativo",
+              "Adjetivo sustantivado",
+              "Preposición"
+            ]
+          },
+          "reason": "Pares es adjetivo sustantivado; el superlativo firmissima concuerda con amicitia."
+        }
+      ],
+      "shortSentenceBankReview": {
+        "comparedOldRecords": 2930,
+        "flaggedPairs": 6,
+        "decision": "Las cuatro parejas de la candidata griega 197 comparten estructuras elementales pero presentan dos sustituciones que cambian el contenido; no se consideran variantes de una misma frase. Las dos parejas latinas con docx-G-18 cambian sujeto o verbo y, en un caso, tiempo verbal; se conservan de momento como ejercicios distintos, pendientes de cotejo semántico definitivo."
+      },
+      "remainingCount": 293,
+      "excludedCorpus": "Solo cuadernos vigentes abiertos de nuevo en esta sesión; ZIP ratificado del próximo curso no reabierto en contenido por fallo del entorno de ejecución."
+    },
+    "latestVerification": {
+      "before": 299,
+      "after": 293,
+      "comparedOldRecords": 2930,
+      "exactDuplicateCount": 0,
+      "invalidRecords": 0,
+      "poetaFalseLigatureCount": 0,
+      "bankBlobsMatch": true,
+      "noActivation": true
     }
   },
   "summary": {
     "latin4": {
       "exam": 36,
-      "review": 53,
+      "review": 51,
       "units": {
         "1": {
           "exam": 4,
@@ -298,7 +609,7 @@
         },
         "5": {
           "exam": 8,
-          "review": 17
+          "review": 16
         },
         "6": {
           "exam": 5,
@@ -306,7 +617,7 @@
         },
         "7": {
           "exam": 5,
-          "review": 6
+          "review": 5
         },
         "8": {
           "exam": 3,
@@ -314,13 +625,13 @@
         }
       },
       "difficulty": {
-        "B": 20,
-        "M": 49,
+        "B": 19,
+        "M": 48,
         "A": 20
       }
     },
     "latin1": {
-      "exam": 70,
+      "exam": 66,
       "review": 77,
       "units": {
         "1": {
@@ -332,12 +643,12 @@
           "review": 3
         },
         "3": {
-          "exam": 3,
+          "exam": 2,
           "review": 4
         },
         "4": {
-          "exam": 2,
-          "review": 5
+          "exam": 1,
+          "review": 6
         },
         "5": {
           "exam": 4,
@@ -349,25 +660,25 @@
         },
         "7": {
           "exam": 1,
-          "review": 2
+          "review": 1
         },
         "8": {
           "exam": 11,
           "review": 13
         },
         "9": {
-          "exam": 15,
+          "exam": 14,
           "review": 17
         },
         "10": {
-          "exam": 21,
+          "exam": 20,
           "review": 21
         }
       },
       "difficulty": {
         "B": 23,
-        "M": 94,
-        "A": 30
+        "M": 91,
+        "A": 29
       }
     },
     "greek1": {
@@ -653,7 +964,7 @@
       "unit": 1,
       "difficulty": "M",
       "scope": "exam",
-      "text": "Pœtæ prudentiam Minervæ laudant.",
+      "text": "Poetæ prudentiam Minervæ laudant.",
       "tags": [
         "Genitivo singular",
         "Masculino de primera"
@@ -664,7 +975,7 @@
         "file": "Latín 1 21_22 COMPLETO.pdf",
         "pdfPage": 23,
         "originalText": "Poetae prudentiam Minervae laudant.",
-        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico; Se corrige exclusivamente la ligadura indebida œ del radical poeta (po-e-ta), sin modificar æ de la desinencia."
       }
     },
     {
@@ -1247,7 +1558,7 @@
       "unit": 6,
       "difficulty": "M",
       "scope": "exam",
-      "text": "Fontium et montium numina ab incolis pœtisque colebantur.",
+      "text": "Fontium et montium numina ab incolis poetisque colebantur.",
       "tags": [
         "Imperfecto pasivo",
         "Agente"
@@ -1258,7 +1569,7 @@
         "file": "pdfslide.net_dossier-latin-i.pdf",
         "pdfPage": 24,
         "originalText": "Fontium et montium numina ab incolis poetisque colebantur.",
-        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico; Se corrige exclusivamente la ligadura indebida œ del radical poeta (po-e-ta), sin modificar æ de la desinencia."
       }
     },
     {
@@ -1428,7 +1739,7 @@
       "unit": 1,
       "difficulty": "B",
       "scope": "exam",
-      "text": "Pœta amicum appellat.",
+      "text": "Poeta amicum appellat.",
       "tags": [
         "Primera y segunda declinaciones"
       ],
@@ -1438,7 +1749,7 @@
         "file": "método latín 1 2023-03-12 16_00_22.pdf",
         "pdfPage": 21,
         "originalText": "Poeta amicum appellat.",
-        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico; Se corrige exclusivamente la ligadura indebida œ del radical poeta (po-e-ta), sin modificar æ de la desinencia."
       }
     },
     {
@@ -1468,7 +1779,7 @@
       "unit": 1,
       "difficulty": "M",
       "scope": "exam",
-      "text": "Librum pœtæ non legis.",
+      "text": "Librum poetæ non legis.",
       "tags": [
         "Genitivo",
         "Presente"
@@ -1479,7 +1790,7 @@
         "file": "pdfslide.net_dossier-latin-i.pdf",
         "pdfPage": 21,
         "originalText": "Librum poetae non legis.",
-        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico; Se corrige exclusivamente la ligadura indebida œ del radical poeta (po-e-ta), sin modificar æ de la desinencia."
       }
     },
     {
@@ -1568,7 +1879,7 @@
       "unit": 3,
       "difficulty": "M",
       "scope": "exam",
-      "text": "Campi silvæque Hispaniæ a claris pœtis celebrantur.",
+      "text": "Campi silvæque Hispaniæ a claris poetis celebrantur.",
       "tags": [
         "Presente pasivo",
         "Agente"
@@ -1579,7 +1890,7 @@
         "file": "método latín 1 2023-03-12 16_00_22.pdf",
         "pdfPage": 21,
         "originalText": "Campi silvaeque Hispaniae a claris poetis celebrantur.",
-        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico; Se corrige exclusivamente la ligadura indebida œ del radical poeta (po-e-ta), sin modificar æ de la desinencia."
       }
     },
     {
@@ -1925,7 +2236,7 @@
       "unit": 8,
       "difficulty": "M",
       "scope": "review",
-      "text": "Dicunt pœtas multas fabulas narrare iocosas.",
+      "text": "Dicunt poetas multas fabulas narrare iocosas.",
       "tags": [
         "Acusativo con infinitivo"
       ],
@@ -1935,7 +2246,7 @@
         "file": "pdfslide.net_dossier-latin-i.pdf",
         "pdfPage": 27,
         "originalText": "Dicunt poetas multas fabulas narrare iocosas.",
-        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico; Se corrige exclusivamente la ligadura indebida œ del radical poeta (po-e-ta), sin modificar æ de la desinencia."
       }
     },
     {
@@ -1992,25 +2303,6 @@
         "file": "pdfslide.net_dossier-latin-i.pdf",
         "pdfPage": 28,
         "originalText": "Mihi nuntiauit miles centurionem mandata non fecisse.",
-        "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
-      }
-    },
-    {
-      "id": "source-20261209-089",
-      "course": "latin1",
-      "unit": 9,
-      "difficulty": "M",
-      "scope": "exam",
-      "text": "Legiones a Cæsare collocatæ sunt in hibernis.",
-      "tags": [
-        "Perfecto pasivo"
-      ],
-      "approved": false,
-      "source": {
-        "archive": "libros frases latin.zip",
-        "file": "pdfslide.net_dossier-latin-i.pdf",
-        "pdfPage": 24,
-        "originalText": "Legiones a Caesare collocatae sunt in hibernis.",
         "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
       }
     },
@@ -2128,25 +2420,6 @@
         "file": "pdfslide.net_dossier-latin-i.pdf",
         "pdfPage": 30,
         "originalText": "In medio atrio sedebat pontifex maximus, togam splendidam gerens.",
-        "adaptation": "ninguna"
-      }
-    },
-    {
-      "id": "source-20261209-097",
-      "course": "latin1",
-      "unit": 10,
-      "difficulty": "A",
-      "scope": "exam",
-      "text": "Agmen, nullo hoste iter prohibente, in Sequanorum fines venit.",
-      "tags": [
-        "Ablativo absoluto"
-      ],
-      "approved": false,
-      "source": {
-        "archive": "libros frases latin.zip",
-        "file": "frases sueltas/Frases ud final.docx",
-        "locator": "párrafo de origen",
-        "originalText": "Agmen, nullo hoste iter prohibente, in Sequanorum fines venit.",
         "adaptation": "ninguna"
       }
     },
@@ -3136,7 +3409,8 @@
       "text": "Ἡ πόλις ἡμῶν αἰτία τοῖς Ἕλλησι τῆς σωτηρίας.",
       "tags": [
         "Tercera declinación",
-        "Pronombre personal"
+        "Pronombre personal",
+        "Oración nominal con elipsis de la cópula"
       ],
       "approved": false,
       "source": {
@@ -3319,8 +3593,9 @@
       "scope": "review",
       "text": "Ἀρετῆς μὲν μισθός ἐστιν ἔπαινος, κακίας δὲ ψόγος.",
       "tags": [
-        "Coordinación",
-        "Genitivo"
+        "Coordinación μὲν… δὲ",
+        "Genitivo",
+        "Elipsis de la cópula"
       ],
       "approved": false,
       "source": {
@@ -3879,27 +4154,6 @@
       }
     },
     {
-      "id": "source-20261209-docx-T-27",
-      "course": "latin4",
-      "unit": 5,
-      "difficulty": "B",
-      "scope": "review",
-      "text": "Iustitia virtutum regina est.",
-      "tags": [
-        "Tercera declinación",
-        "Copulativa",
-        "Genitivo"
-      ],
-      "approved": false,
-      "source": {
-        "archive": "libros frases latin.zip",
-        "file": "frases sueltas/Frases por temas en latín.docx",
-        "paragraph": 27,
-        "originalText": "Iustitia virtutum regina est.",
-        "adaptation": "ninguna"
-      }
-    },
-    {
       "id": "source-20261209-docx-T-28",
       "course": "latin4",
       "unit": 5,
@@ -4007,7 +4261,9 @@
       "scope": "review",
       "text": "Ædificia artifices ornant, et ædificia artifices delectant.",
       "tags": [
-        "Neutros",
+        "Neutros de segunda declinación",
+        "Tercera declinación",
+        "Ambigüedad formal nominativo/acusativo",
         "Coordinación"
       ],
       "approved": false,
@@ -4064,11 +4320,12 @@
     {
       "id": "source-20261209-docx-T-61",
       "course": "latin1",
-      "unit": 7,
+      "unit": 4,
       "difficulty": "M",
       "scope": "review",
       "text": "In publicis cærimoniis imago solis a sacerdotibus ferebatur.",
       "tags": [
+        "Tercera declinación",
         "Imperfecto pasivo",
         "Agente",
         "Fero"
@@ -4120,46 +4377,6 @@
         "file": "frases sueltas/Frases por temas en latín.docx",
         "paragraph": 80,
         "originalText": "Verborum lenitate maestitia mitigatur.",
-        "adaptation": "normalización editorial: ligaduras, u/v, espacios, puntuación final y/o supresión de la abreviatura introductoria Ej.; sin cambio léxico"
-      }
-    },
-    {
-      "id": "source-20261209-docx-T-85",
-      "course": "latin1",
-      "unit": 4,
-      "difficulty": "M",
-      "scope": "exam",
-      "text": "Civitates Romæ vicinas Sabini oppugnaverant.",
-      "tags": [
-        "Pluscuamperfecto activo",
-        "Dativo de proximidad"
-      ],
-      "approved": false,
-      "source": {
-        "archive": "libros frases latin.zip",
-        "file": "frases sueltas/Frases por temas en latín.docx",
-        "paragraph": 85,
-        "originalText": "Civitates Romae vicinas Sabini oppugnaverant.",
-        "adaptation": "normalización editorial: ligaduras, u/v, espacios, puntuación final y/o supresión de la abreviatura introductoria Ej.; sin cambio léxico"
-      }
-    },
-    {
-      "id": "source-20261209-docx-T-89",
-      "course": "latin4",
-      "unit": 7,
-      "difficulty": "M",
-      "scope": "review",
-      "text": "Ira furor brevis est initiumque insaniæ.",
-      "tags": [
-        "Adjetivo de tercera",
-        "Copulativa"
-      ],
-      "approved": false,
-      "source": {
-        "archive": "libros frases latin.zip",
-        "file": "frases sueltas/Frases por temas en latín.docx",
-        "paragraph": 89,
-        "originalText": "Ira furor brevis est initiumque insaniae.",
         "adaptation": "normalización editorial: ligaduras, u/v, espacios, puntuación final y/o supresión de la abreviatura introductoria Ej.; sin cambio léxico"
       }
     },
@@ -4382,26 +4599,6 @@
         "file": "frases sueltas/frases pronombres.docx",
         "paragraph": 31,
         "originalText": "In Sagunti oppugnatione Hannibal ipse vulnus accepit.",
-        "adaptation": "ninguna"
-      }
-    },
-    {
-      "id": "source-20261209-docx-S-3",
-      "course": "latin1",
-      "unit": 3,
-      "difficulty": "M",
-      "scope": "exam",
-      "text": "Multi ex agris in oppidum veniunt.",
-      "tags": [
-        "Sustantivación",
-        "Preposiciones"
-      ],
-      "approved": false,
-      "source": {
-        "archive": "libros frases latin.zip",
-        "file": "frases sueltas/Frases sobrantes.docx",
-        "paragraph": 3,
-        "originalText": "Multi ex agris in oppidum veniunt.",
         "adaptation": "ninguna"
       }
     },
@@ -4869,7 +5066,8 @@
       "scope": "exam",
       "text": "Iucunda est memoria præteritorum malorum.",
       "tags": [
-        "Participio de perfecto sustantivado",
+        "Participio de perfecto con valor adjetival",
+        "Adjetivo sustantivado",
         "Genitivo"
       ],
       "approved": false,
@@ -5737,7 +5935,8 @@
       "text": "Firmissima est inter pares amicitia.",
       "tags": [
         "Superlativo",
-        "Adjetivo sustantivado"
+        "Adjetivo sustantivado",
+        "Preposición"
       ],
       "approved": false,
       "source": {
@@ -6484,5 +6683,21 @@
       "correctedText": "Ἡ δημοκρατία καὶ ἡ μοναρχία πολιτεῖαι εἰσίν.",
       "recordId": "source-20261209-ratified-3"
     }
-  ]
+  ],
+  "reservePolicy": {
+    "status": "pending-complete-source-extraction",
+    "documentCount": 3,
+    "courses": [
+      "latin4",
+      "latin1",
+      "greek1"
+    ],
+    "format": "DOCX; por unidad y dificultad, referencias de origen; latín en cursiva y ligaduras correctas; griego politónico en redonda; sin soluciones.",
+    "sections": [
+      "Oraciones aprovechables no seleccionadas",
+      "Anexo separado de variantes, coincidencias con materiales docentes y dudas pendientes, para que no se confundan con una reserva inédita."
+    ],
+    "provisionalSourceLocators": 68,
+    "additionalAuditExclusionLocators": 6
+  }
 }
