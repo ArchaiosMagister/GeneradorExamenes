@@ -1,6 +1,7 @@
 'use strict';
 // Un examen automático intervenido por el docente debe exportar el texto
 // vigente, incluso en el HTML autónomo sin acceso a otros recursos.
+const {clickExamDownload}=require('./exam-export-test-helpers.cjs');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
@@ -90,7 +91,7 @@ async function run(browser,file,courseId,scope){
 
  const prefix=scope==='review'?'ficha repaso':'ex';
  const wordWait=page.waitForEvent('download',{timeout:30000});
- await page.locator('#docx').click();
+ await clickExamDownload(page,'docx');
  const wordDownload=await wordWait;
  assert.equal(wordDownload.suggestedFilename(),prefix+' ud6 '+({latin1:'lat1',latin4:'lat4',greek1:'gr1'}[courseId])+'.docx');
  const wordBytes=fs.readFileSync(await wordDownload.path());
@@ -125,7 +126,7 @@ async function run(browser,file,courseId,scope){
   };
  });
  const [pdfDownload]=await Promise.all([
-  page.waitForEvent('download',{timeout:120000}),page.locator('#pdfDownload').click()
+  page.waitForEvent('download',{timeout:120000}),clickExamDownload(page,'pdfDownload')
  ]);
  assert.equal(pdfDownload.suggestedFilename(),prefix+' ud6 '+({latin1:'lat1',latin4:'lat4',greek1:'gr1'}[courseId])+'.pdf');
  const pdfBytes=fs.readFileSync(await pdfDownload.path());

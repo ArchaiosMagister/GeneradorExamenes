@@ -1,5 +1,6 @@
 'use strict';
 // Regresiones del espacio docente: sin despliegue ni mutación del banco.
+const {clickExamDownload}=require('./exam-export-test-helpers.cjs');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
@@ -150,6 +151,7 @@ async function main(){
      if(scoring)scoring.canExport=()=>true;
      downloadBlob=(name,blob)=>records.push({name,bytes:blob.size});
      document.getElementById('docx').click();
+     document.querySelector('#examGlossExportWarning[open] [data-confirm-export]')?.click();
     }finally{
      downloadBlob=original;
      if(review)review.evidenceMayExport=oldReview;
@@ -201,7 +203,7 @@ async function main(){
    assert.equal(await page.evaluate(()=>window.previewPrintInvoked),true,
     filename+': el acceso directo no abre la impresión del navegador');
    const downloadWait=page.waitForEvent('download',{timeout:90000});
-   await page.locator('#pdfDownload').click();
+   await clickExamDownload(page,'pdfDownload');
    const download=await downloadWait;
    assert.equal(await page.evaluate(()=>typeof window.html2pdf),'function',
     filename+': no se cargó el motor PDF al solicitar la exportación');
@@ -240,7 +242,7 @@ async function main(){
    assert.equal(fixture.rows,125);
    await page.locator('#examSettingsTab').click();
    const multiDownload=page.waitForEvent('download',{timeout:120000});
-   await page.locator('#pdfDownload').click();
+   await clickExamDownload(page,'pdfDownload');
    const multi=await multiDownload;
    const multiBytes=fs.readFileSync(await multi.path());
    const multiText=multiBytes.toString('latin1');
@@ -255,7 +257,7 @@ async function main(){
    // Un salto antes de la última línea debe mantenerse aunque ya quepa.
    await page.locator('#pdfPaginationRegression p').last().evaluate(el=>el.classList.add('exam-page-break'));
    const explicitDownload=page.waitForEvent('download',{timeout:120000});
-   await page.locator('#pdfDownload').click();
+   await clickExamDownload(page,'pdfDownload');
    const explicit=await explicitDownload;
    const explicitBytes=fs.readFileSync(await explicit.path());
    const explicitPages=(explicitBytes.toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length;
@@ -305,7 +307,7 @@ async function main(){
       filename+': los casos del PDF de Griego I deben estar en valenciano');
     }
     const pendingDownload=page.waitForEvent('download',{timeout:120000});
-    await page.locator('#pdfDownload').click();
+    await clickExamDownload(page,'pdfDownload');
     const sample=await pendingDownload;
     assert.equal(sample.suggestedFilename(),'ex ud7 '+code+(lang==='va'?' val':'')+'.pdf');
     const sampleBytes=fs.readFileSync(await sample.path());

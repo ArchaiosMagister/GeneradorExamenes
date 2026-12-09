@@ -1,5 +1,6 @@
 // Regression real en Chromium: instalación en subdirectorio de GitHub Pages,
 // uso totalmente sin red, datos/lematizador, actualización voluntaria y borrador.
+const {clickExamDownload}=require('./exam-export-test-helpers.cjs');
 const assert=require('node:assert/strict');
 const fs=require('node:fs/promises');
 const path=require('node:path');
@@ -400,7 +401,7 @@ const server=http.createServer(async(req,res)=>{
   assert(review,'El sorteo de repaso sin conexión ha mezclado los bancos o dejado huecos');
   // En el perfil escritorio de esta prueba las pestañas móviles están ocultas.
   const pdfWait=page.waitForEvent('download',{timeout:120000});
-  await page.locator('#pdfDownload').click();
+  await clickExamDownload(page,'pdfDownload');
   const pdfFile=await pdfWait;
   assert.match(pdfFile.suggestedFilename(),/\.pdf$/,'PDF sin conexión: extensión incorrecta');
   const pdfBytes=await fs.readFile(await pdfFile.path());

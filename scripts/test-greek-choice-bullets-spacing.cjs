@@ -1,4 +1,5 @@
 'use strict';
+const {clickExamDownload}=require('./exam-export-test-helpers.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {pathToFileURL}=require('node:url'),{chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
 const out=path.resolve('test-artifacts/greek1-bullets-spacing');fs.mkdirSync(out,{recursive:true});
@@ -161,7 +162,7 @@ for(const file of ['index.html','offline.html'])for(const model of ['complete'])
  const bytes=Buffer.from(await page.evaluate(async()=>{const old=downloadBlob;let b;try{downloadBlob=(_n,x)=>b=x;exportWord(false)}finally{downloadBlob=old}if(!b)throw Error('Word bloqueado');return [...new Uint8Array(await b.arrayBuffer())]}));
  const xml=entry(bytes,'word/document.xml');assert(!xml.includes('◦')&&xml.includes('i.')&&xml.includes('ii.'));assert(xml.includes('w:left="1437"')&&xml.includes('w:left="1069"'),'Word no respeta las sangrías docentes');assert(!/A (?:singular|plural):/.test(xml));assert(xml.includes('w:before="280"')&&xml.includes('w:before="180"'));assert(xml.includes('<w:u w:val="single"/>'));
  const stem=file.replace('.html','')+'-'+model+'-'+lang;fs.writeFileSync(path.join(out,stem+'.docx'),bytes);
- const pending=page.waitForEvent('download');await page.locator('#pdfDownload').click({force:true});await (await pending).saveAs(path.join(out,stem+'.pdf'));
+ const pending=page.waitForEvent('download');await clickExamDownload(page,'pdfDownload',{force:true});await (await pending).saveAs(path.join(out,stem+'.pdf'));
  assert.deepEqual(errors,[]);cases.push({file,model,lang,markers:after.markers.length,points:after.score,spacing:[14,9],draft:true,pdf:true,word:true});await ctx.close();
 }
 fs.writeFileSync(path.join(out,'feature-results.json'),JSON.stringify(cases,null,2));console.log('GRIEGO I: listas 1 / a / i–iv, sangría 1,25 / 1,9 cm, espaciados, edición, borradores, Word y PDF sin red: 4 contextos OK');

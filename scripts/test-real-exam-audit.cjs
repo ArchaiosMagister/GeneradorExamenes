@@ -253,6 +253,7 @@ async function word(page,file,course,model,unit,lang,cumulative=true){
    document.getElementById('examFinalMode').checked=true;
    downloadBlob=(filename,value)=>{name=filename;blob=value};
    document.getElementById('docx').click();
+   document.querySelector('#examGlossExportWarning[open] [data-confirm-export]')?.click();
   }finally{
    document.getElementById('examFinalMode').checked=false;
    downloadBlob=original;

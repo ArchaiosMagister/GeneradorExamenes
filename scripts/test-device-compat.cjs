@@ -1,6 +1,7 @@
 'use strict';
 // Revisión de integración V→VI: Safari/WebKit y Android/Chromium simulados.
 // No sustituye la inspección de un iPhone o iPad físicos.
+const {clickExamDownload}=require('./exam-export-test-helpers.cjs');
 const assert=require('node:assert/strict');
 const fs=require('node:fs/promises');
 const path=require('node:path');
@@ -316,7 +317,7 @@ async function checkProfile(browser,p,filename,origin){
      if(window.ExaminaScoring)window.ExaminaScoring.canExport=()=>true;
     });
     const pendingPdf=page.waitForEvent('download',{timeout:120000});
-    await page.locator('#pdfDownload').click();
+    await clickExamDownload(page,'pdfDownload');
     const pdf=await pendingPdf;
     const pdfBytes=await fs.readFile(await pdf.path());
     assert.equal(pdfBytes.subarray(0,5).toString('ascii'),'%PDF-',

@@ -42,10 +42,12 @@ function same(numbers,why){
        document.documentElement.dataset.appearance=appearance;
        const info=selector=>{
         const parent=document.querySelector(selector);
-        const children=Array.from(parent.querySelectorAll(':scope > button'));
+        const all=Array.from(parent.querySelectorAll(':scope > button'));
+        const children=all.filter(button=>!button.hidden);
         const bounds=parent.getBoundingClientRect();
         return {
-         total:children.length,
+         total:all.length,
+         ids:all.map(button=>button.id),
          widths:children.map(el=>el.getBoundingClientRect().width),
          heights:children.map(el=>el.getBoundingClientRect().height),
          within:children.every(el=>{
@@ -72,7 +74,9 @@ function same(numbers,why){
       },appearance);
       const where=file+'/'+width+'/'+appearance;
       assert.equal(result.nav.total,2,where+': deben existir dos espacios principales');
-      assert.equal(result.toolbar.total,9,where+': faltan acciones de edición y entrega');
+      assert.deepEqual(result.toolbar.ids.sort(),
+       ['docx','examRefinementReview','generate','pdfDownload','print','redoGeneration','restoreDraft','saveDraft','suiteExpand','undoGeneration'],
+       where+': faltan acciones de edición y entrega');
       same(result.nav.heights,where+' cabecera altura');
       same(result.toolbar.heights,where+' acciones altura');
       assert(result.nav.within&&result.navSameRow&&result.navOneLine,where+': pestañas recortadas o en filas distintas');

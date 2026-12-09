@@ -215,6 +215,15 @@
   margin:0;padding:4px 9px;white-space:normal;
  }
  #examPreviewActions :is(#draftStatus,#examinaPdfStatus,#exportValidationStatus) {margin:0;line-height:1.2}
+ #examRefinementReview {display:inline-flex;align-items:center;justify-content:center;gap:5px}
+ .exam-gloss-warning-icon {
+  display:inline-grid;place-items:center;flex:none;width:1em;height:1em;padding-top:.12em;
+  clip-path:polygon(50% 0,100% 96%,0 96%);background:#946319;color:#fff;
+  font:700 .95rem/1 system-ui,sans-serif;
+ }
+ :root:is([data-appearance="dark"],[data-appearance="oled"]) .exam-gloss-warning-icon {
+  background:#e8bc65;color:#181307;
+ }
  #examPreviewActions :is(#draftStatus[data-save-state="dirty"],#draftStatus[data-save-state="saving"]) {display:none}
  #suiteAutosaveStatus,#suitePointsTotal {color:var(--suite-muted);font-size:.9rem}
  #suitePointsTotal {margin-inline-start:auto;white-space:nowrap}
@@ -296,6 +305,8 @@
   margin:0;padding:8px 14px;border-bottom:1px solid var(--suite-border);
  }
  .exam-reading-tabs,.exam-reading-actions {display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+ #examGlossExportWarning {width:min(30rem,calc(100% - 24px))}
+ #examGlossExportWarning .exam-reading-actions {justify-content:flex-end}
  .exam-reading-tabs {padding:6px 14px;border-bottom:1px solid var(--suite-border)}
  #examGlossReviewDialog .exam-reading-tabs button[aria-pressed="true"] {
   background:var(--suite-tint);color:var(--suite-accent-ink);border-color:var(--suite-accent-ink);
@@ -491,4 +502,3 @@
 @media screen and (max-width:600px) {
  html body .suite-header .vocab-tabbar>button {flex:1}
 }
-@media print {.exam-reading-dialog {display:none!important}}

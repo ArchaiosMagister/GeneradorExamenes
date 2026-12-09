@@ -63,6 +63,31 @@
   text(el('examinaBackupExport'),tr('Descargar copia completa (.json)','Descarregar còpia completa (.json)'));
   text(el('examinaBackupChoose'),tr('Importar copia completa (.json)','Importar còpia completa (.json)'));
  }
+ function confirmGlossExport(button,warning,download){
+  const previous=el('examGlossExportWarning');
+  if(previous?.open)return;
+  previous?.remove();
+  const dialog=doc.createElement('dialog');
+  dialog.id='examGlossExportWarning';dialog.className='suite-dialog no-print';
+  dialog.setAttribute('aria-labelledby','examGlossExportTitle');
+  dialog.setAttribute('aria-describedby','examGlossExportMessage');
+  dialog.innerHTML='<h2 id="examGlossExportTitle"></h2><p id="examGlossExportMessage"></p>'+
+   '<div class="exam-reading-actions"><button type="button" class="secondary" autofocus></button>'+
+   '<button type="button" class="secondary"></button><button type="button" class="suite-primary" data-confirm-export></button></div>';
+  dialog.querySelector('h2').textContent=button.textContent;
+  dialog.querySelector('p').textContent=warning;
+  const [review,cancel,confirm]=dialog.querySelectorAll('button');
+  review.textContent=tr('Revisar lecturas','Revisa les lectures');
+  cancel.textContent=tr('Cancelar','Cancel·la');
+  confirm.textContent=tr('Descargar de todos modos','Descarrega igualment');
+  review.onclick=()=>{dialog.close();el('examRefinementReview').click()};
+  cancel.onclick=()=>dialog.close();
+  confirm.onclick=()=>{dialog.close();download()};
+  dialog.addEventListener('close',()=>dialog.remove(),{once:true});
+  doc.body.append(dialog);
+  button.focus({preventScroll:true});
+  dialog.showModal();
+ }
  function configureExport(){
   const exportGroup=el('group-export'),drafts=el('group-drafts');
   if(!exportGroup||!drafts)return;
@@ -82,6 +107,7 @@
   exportGroup.hidden=true;
   // El panel académico no está siempre visible: mostrar el motivo del bloqueo
   // junto a la acción solicitada, sin modificar la evidencia ni la puntuación.
+  let confirmedButton=null;
   for(const id of ['docx','print','pdfDownload']){
    el(id)?.addEventListener('click',event=>{
     const paper=el('paper'),course=el('course')?.value;
@@ -96,7 +122,14 @@
      message=tr('Exportación bloqueada por la puntuación. Revisa la distribución de puntos del examen.','Exportació bloquejada per la puntuació. Revisa la distribució de punts de l’examen.');
     }
     validation.textContent=message;
-    if(message){event.preventDefault();event.stopImmediatePropagation()}
+    const button=event.currentTarget;
+    const warning=!message&&id!=='print'&&button!==confirmedButton&&root.ExaminaGlossExportWarning?.();
+    if(!message&&!warning)return;
+    event.preventDefault();event.stopImmediatePropagation();
+    if(warning)confirmGlossExport(button,warning,()=>{
+     confirmedButton=button;
+     try{button.click()}finally{confirmedButton=null}
+    });
    },true);
   }
   const backup=el('examinaUnifiedBackup');

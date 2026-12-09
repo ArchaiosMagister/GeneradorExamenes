@@ -73,6 +73,7 @@ async function checkCulture(page,filename){
   try{
    downloadBlob=(_name,output)=>{blob=output};
    $('docx').click();
+   document.querySelector('#examGlossExportWarning[open] [data-confirm-export]')?.click();
   }finally{downloadBlob=previous}
   return Array.from(new Uint8Array(await blob.arrayBuffer()));
  });
@@ -570,6 +571,7 @@ async function checkFile(browser,filename){
     try{
      downloadBlob=(filename,output)=>{name=filename;blob=output};
      document.getElementById('docx').click();
+     document.querySelector('#examGlossExportWarning[open] [data-confirm-export]')?.click();
     }finally{downloadBlob=previous}
     if(!blob)throw new Error('El botón no generó ningún documento Word');
     return {filename:name,bytes:Array.from(new Uint8Array(await blob.arrayBuffer()))};
@@ -686,7 +688,7 @@ async function checkFile(browser,filename){
    const el=document.createElement('div');el.innerHTML=html;
    return {
     rows:[...el.querySelectorAll('.gloss-item')].map(x=>x.textContent),
-    warning:el.querySelector('.notice.no-print')?.textContent||'',
+    warning:document.querySelector('#examGlossPending .exam-gloss-unknown')?.textContent||'',
     printText:el.querySelector('.final-gloss')?.textContent||''
    };
   };

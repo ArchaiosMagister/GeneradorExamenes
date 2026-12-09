@@ -730,7 +730,10 @@ function updateExamDataNotice(){
 }
 updateExamDataNotice();
 </script>
-<button id="examRefinementReview" type="button" class="secondary no-print" aria-haspopup="dialog" aria-controls="examGlossReviewDialog" hidden>Lecturas</button>
+<button id="examRefinementReview" type="button" class="secondary no-print" aria-haspopup="dialog" aria-controls="examGlossReviewDialog" hidden>
+ <span class="exam-gloss-warning-icon" aria-hidden="true" hidden>!</span><span data-reading-label>Lecturas</span>
+</button>
+<span id="examGlossWarningText" hidden></span>
 <dialog id="examGlossReviewDialog" class="suite-dialog exam-reading-dialog no-print" aria-labelledby="examGlossReviewTitle">
  <header><h2 id="examGlossReviewTitle">Lecturas del glosario</h2><button type="button" class="secondary" data-close-review autofocus>Cerrar</button></header>
  <div class="exam-reading-tabs" role="group" aria-labelledby="examGlossReviewTitle">
@@ -2932,6 +2935,10 @@ async function openContextGlossLookup(automatic=false){
 }
 const glossReviewDialog=$('examGlossReviewDialog'),renderedGlossPanes=new WeakMap();
 const glossReviewButton=$('examRefinementReview');
+window.ExaminaGlossExportWarning=()=>{
+ refreshSentenceGlossary();
+ return $('examGlossWarningText').textContent;
+};
 function showExamGlossReadings(tab){
  $('examGlossPending').hidden=tab!=='pending';
  $('examGlossSelected').hidden=tab!=='selected';
@@ -3404,7 +3411,8 @@ function renderExamGlossReview({bank=[],course=currentCourse(),language=$('lang'
    (row.automatic?'<span class="exam-review-context">'+reader+t(' (automático)',' (automàtic)')+'</span>':'')+
    '</div>'+actions+'</div>';
  }).join(''));
- const pendingCount=pendingChoices.size+pending.length+pendingPassive.length+unresolved.size;
+ const pendingReadings=pendingChoices.size+pendingPassive.length+unresolved.size;
+ const pendingCount=pendingReadings+pending.length;
  const selectedCount=selectedChoices.length+chosenPassive.length;
  const empty='<p class="suite-status">'+t('Todas las lecturas están revisadas.','Totes les lectures estan revisades.')+'</p>';
  const panes=[
@@ -3423,7 +3431,18 @@ function renderExamGlossReview({bank=[],course=currentCourse(),language=$('lang'
   if(renderedGlossPanes.get(pane)!==html){pane.innerHTML=html;renderedGlossPanes.set(pane,html)}
  }
  glossReviewButton.hidden=!pendingCount&&!selectedCount;
- glossReviewButton.textContent=t('Lecturas','Lectures')+(pendingCount?' ('+pendingCount+')':'');
+ glossReviewButton.querySelector('[data-reading-label]').textContent=t('Lecturas','Lectures')+(pendingCount?' ('+pendingCount+')':'');
+ const warning=pendingReadings===1?t('Queda una lectura por resolver en el glosario.','Queda una lectura per resoldre en el glossari.'):
+  pendingReadings?t('Quedan '+pendingReadings+' lecturas por resolver en el glosario.','Queden '+pendingReadings+' lectures per resoldre en el glossari.'):'';
+ $('examGlossWarningText').textContent=warning;
+ glossReviewButton.querySelector('.exam-gloss-warning-icon').hidden=!warning;
+ if(warning){
+  glossReviewButton.title=warning;
+  glossReviewButton.setAttribute('aria-describedby','examGlossWarningText');
+ }else{
+  glossReviewButton.removeAttribute('title');
+  glossReviewButton.removeAttribute('aria-describedby');
+ }
  $('examGlossReviewTitle').textContent=t('Lecturas del glosario','Lectures del glossari');
  glossReviewDialog.querySelector('[data-close-review]').textContent=t('Cerrar','Tanca');
  if(identity&&!previous.isConnected)focusExamGlossReading(identity);

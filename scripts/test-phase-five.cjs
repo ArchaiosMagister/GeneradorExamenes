@@ -25,6 +25,7 @@ async function exportXml(page){
   try{
    downloadBlob=(_name,output)=>{blob=output;};
    document.getElementById('quickWord').click();
+   document.querySelector('#examGlossExportWarning[open] [data-confirm-export]')?.click();
   }finally{downloadBlob=original;}
   if(!blob)throw Error('No se generó Word');
   return Array.from(new Uint8Array(await blob.arrayBuffer()));

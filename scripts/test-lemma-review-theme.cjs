@@ -18,7 +18,7 @@ const server=http.createServer((req,res)=>{
  const browser=await engine.launch({headless:true});
  try{
   for(const file of ['index.html','offline.html']){
-   const page=await browser.newPage({viewport:{width:1280,height:900}});
+   const page=await browser.newPage({viewport:{width:1280,height:900},acceptDownloads:true});
    const errors=[];page.on('pageerror',e=>errors.push(e.message));
    try{
     await page.goto('http://127.0.0.1:'+server.address().port+'/'+file,{waitUntil:'load'});
@@ -31,9 +31,12 @@ const server=http.createServer((req,res)=>{
      input.dispatchEvent(new Event('input',{bubbles:true}));generate();
     });
     const trigger=page.locator('#examRefinementReview');
+    const indicator=trigger.locator('.exam-gloss-warning-icon');
     const dialog=page.locator('#examGlossReviewDialog');
     const pending=dialog.locator('#examGlossPending'),selected=dialog.locator('#examGlossSelected');
     const glossary=page.locator('#examSentenceGlossary');
+    assert(await indicator.isVisible());
+    assert.match(await trigger.getAttribute('title'),/2 lecturas por resolver/);
     for(const [width,height] of [[1280,900],[1180,820],[820,1180],[390,740],[360,720]]){
      await page.setViewportSize({width,height});
      if(width<=900)await page.locator('#examPreviewTab').click();
@@ -98,9 +101,47 @@ const server=http.createServer((req,res)=>{
     await trigger.click();
     assert.equal(await dialog.locator('h2').textContent(),'Lectures del glossari');
     assert.match(await dialog.locator('[data-reading-tab=selected]').textContent(),/^Triades/);
+    await dialog.locator('[data-close-review]').click();
+
+    let downloadCount=0;
+    page.on('download',()=>downloadCount++);
+    const warning=page.locator('#examGlossExportWarning');
+    const confirm=warning.getByRole('button',{name:'Descarrega igualment'});
+    await page.locator('#docx').click();
+    assert(await warning.isVisible());
+    assert.match(await warning.locator('p').textContent(),/Queden 2 lectures per resoldre en el glossari/);
+    assert.equal(downloadCount,0);
+    await warning.getByRole('button',{name:'Cancel·la',exact:true}).click();
+    assert(!(await warning.isVisible()));
+    assert.equal(downloadCount,0);
+    await page.locator('#pdfDownload').click();
+    assert(await warning.isVisible());
+    await warning.getByRole('button',{name:'Revisa les lectures'}).click();
+    assert(await pending.isVisible());
+    assert.equal(downloadCount,0);
+    await dialog.locator('[data-close-review]').click();
+    for(const [id,extension,signature] of [['docx','docx','PK'],['pdfDownload','pdf','%PDF-']]){
+     await page.locator('#'+id).click();
+     assert(await warning.isVisible());
+     if(captures&&file==='offline.html'&&id==='pdfDownload')
+      await page.screenshot({path:path.join(captures,engine.name()+'-aviso-exportacion.png')});
+     const [download]=await Promise.all([page.waitForEvent('download'),confirm.click()]);
+     assert(download.suggestedFilename().endsWith('.'+extension));
+     assert.equal(fs.readFileSync(await download.path()).subarray(0,signature.length).toString('ascii'),signature);
+    }
+    assert.equal(downloadCount,2);
+    await trigger.click();
+    await galli.locator('select').selectOption(noun);
+    assert.match(await trigger.getAttribute('title'),/Queda una lectura/);
+    await pending.locator('.exam-gloss-lemma').selectOption({index:1});
+    assert(!(await indicator.isVisible()));
+    assert.equal(await trigger.getAttribute('aria-describedby'),null);
+    await dialog.locator('[data-close-review]').click();
+    await Promise.all([page.waitForEvent('download'),page.locator('#docx').click()]);
+    assert(!(await warning.isVisible()));
     assert.deepEqual(errors,[],file+': error de JavaScript');
    }finally{await page.close();}
   }
-  console.log('Lecturas en diálogo, 5 anchuras y tres temas, cambio directo, persistencia y valenciano.');
+  console.log('Lecturas en diálogo, 5 anchuras y tres temas, persistencia, aviso y descarga Word/PDF.');
  }finally{await browser.close();await new Promise(ok=>server.close(ok));}
 })().catch(e=>{console.error(e);process.exitCode=1;});

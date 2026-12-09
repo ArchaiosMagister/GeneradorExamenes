@@ -43,7 +43,7 @@ El **nombre del modelo** (completo, morfología o traducción) no sustituye el t
 
 **Vocabulario de las oraciones:** el glosario se actualiza al escribir una oración en la vista previa o en el campo del apartado Oraciones. Por defecto incluye los enunciados de los lemas identificados, excepto las preposiciones, con traducción únicamente para el vocabulario ajeno a la lista exigible acumulada. El profesor puede revisar los términos no identificados, importar su vocabulario y modificar el glosario. No se asignan lemas o traducciones ficticios.
 
-Abre **Lecturas** desde la barra del generador. En **Pendientes**, puedes elegir cada lectura o consultar las propuestas de Collatinus en latín o de Eulexis en griego. Collatinus usa el contexto de cada aparición y Eulexis contrasta forma y diacríticos. Ambos permiten confirmar individualmente o en lote.
+Abre **Lecturas** desde la barra del generador. En **Pendientes**, puedes elegir cada lectura o consultar las propuestas de Collatinus en latín o de Eulexis en griego. Collatinus usa el contexto de cada aparición y Eulexis contrasta forma y diacríticos. Ambos permiten confirmar individualmente o en lote. Un triángulo junto a **Lecturas** indica que queda alguna por resolver. Al exportar Word o PDF puedes revisar las lecturas o descargar el documento igualmente.
 
 **Completar con Collatinus / Eulexis** aplica las lecturas que puede identificar, incluidas palabras ajenas al banco. En **Elegidas**, puedes seleccionar directamente otra interpretación del banco o dejarla pendiente. Para las glosas aceptadas de un lector, **Editar** abre su enunciado y traducción, y **Cambiar** devuelve la lectura a pendientes. Las oraciones conservan su texto.
 
