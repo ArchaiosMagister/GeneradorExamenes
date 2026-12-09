@@ -13,7 +13,8 @@
     "Nueva auditoría independiente: lectura completa del texto extraído de los tres cuadernos vigentes, 5.165 segmentos comparados. Se retiran cuatro coincidencias/variantes detectadas automáticamente, una variante de ablativo absoluto y una sentencia semánticamente redundante entre candidatas. Se conservan sus localizadores para la reserva y el anexo de exclusiones. Se corrige la falsa ligadura de poeta y se precisan etiquetas y una asignación curricular. Las cuatro consultas filológicas previas permanecen pendientes. Los ZIP se han recuperado en bruto, pero la ejecución necesaria para descomprimirlos y revisar su contenido volvió a fallar; no se añaden frases no verificadas ni se declara cerrada la reserva.",
     "Segunda tanda con los ZIP de continuidad abiertos correctamente: selección preliminar de nuevas oraciones de Método de Latín I, Cuadernillogriego I y páginas escaneadas de Hélade/Pragma 1. Se conservan las 293 anteriores sin editar. El cotejo local comprende 27 documentos docentes/repertorios y 51.239 segmentos; el cotejo remoto comprende 2.930 registros de banco y 293 candidatas anteriores. No se ha cerrado la auditoría semántica, léxica ni la extracción integral de todos los PDF.",
     "Tercera tanda: 54 candidatas griegas procedentes de la lectura directa de Hélade (escaneado) y dos fuentes con capa de texto. Cotejo docente local y remoto con los siete bancos y las 344 anteriores. Se conserva el borrador sin activar ni modificar los registros anteriores. El registro auxiliar privado conserva las exclusiones y casos retenidos.",
-    "Cuarta tanda: nueva lectura de fuentes latinas de 2021–2022, Segura Munguía y Hélade. Se conservan 398 candidatas anteriores sin modificar. El cotejo local comprende 27 documentos docentes/repertorios y 51.239 segmentos; el remoto comprende los siete bancos de referencia y el borrador anterior. Se mantiene la exclusión prudente de frases poco autónomas o con fenómenos no confirmados."
+    "Cuarta tanda: nueva lectura de fuentes latinas de 2021–2022, Segura Munguía y Hélade. Se conservan 398 candidatas anteriores sin modificar. El cotejo local comprende 27 documentos docentes/repertorios y 51.239 segmentos; el remoto comprende los siete bancos de referencia y el borrador anterior. Se mantiene la exclusión prudente de frases poco autónomas o con fenómenos no confirmados.",
+    "El cotejo complementario por cláusulas de la cuarta tanda retiró r4-048 por combinar dos predicaciones de Diana ya presentes. La cuarta tanda queda cerrada provisionalmente con 59 incorporaciones y 457 candidatas acumuladas."
   ],
   "bankAudit": {
     "files": [
@@ -580,7 +581,7 @@
     },
     "latestVerification": {
       "before": 398,
-      "after": 458,
+      "after": 457,
       "comparedOldRecords": 2930,
       "exactDuplicateCount": 0,
       "invalidRecords": 0,
@@ -630,11 +631,11 @@
         "unchangedFirst293": true,
         "unchangedFirst344": true
       },
-      "checkedNewRecords": 60,
+      "checkedNewRecords": 59,
       "semanticCertification": false,
-      "checkedRecords": 458,
+      "checkedRecords": 457,
       "nearMatchesNewRecords": 0,
-      "distinctIds": 458,
+      "distinctIds": 457,
       "unchangedFirst293": true,
       "unchangedFirst344": true,
       "unchangedFirst398": true
@@ -1483,8 +1484,8 @@
     "continuationRound4": {
       "status": "partial-not-certified",
       "before": 398,
-      "after": 458,
-      "added": 60,
+      "after": 457,
+      "added": 59,
       "sourceItemsExamined": 112,
       "sources": {
         "L": {
@@ -1720,6 +1721,22 @@
           "text": "Ingentibus nubibus sol celatur.",
           "path": "data/proposals/ampliacion-fuentes-20261209.json",
           "reason": "exact"
+        },
+        {
+          "sourceRow": 48,
+          "sourceKey": "S",
+          "pdfPage": 17,
+          "originalText": "Puellae deam Dianam amant, nam Diana lunae et silvarum est dea.",
+          "id": "source-20261209-007",
+          "text": "Diana est dea lunæ.",
+          "path": "data/proposals/ampliacion-fuentes-20261209.json",
+          "reason": "clause-variant-combination",
+          "additionalMatch": {
+            "id": "latin1-1.31",
+            "text": "Diana dea silvarum est.",
+            "path": "data/latin1-sentences.json"
+          },
+          "explanation": "La segunda cláusula reúne dos predicaciones de oraciones ya existentes. Se excluye la frase completa."
         }
       ],
       "additionalEditorialHolds": [
@@ -1771,11 +1788,11 @@
       "normalization": "Ligaduras, diacríticos, mayúsculas, u/v, i/j, sigma final, puntuación, orden de palabras, edición de 1 token o 2 a partir de 5, inclusión de cláusulas, coincidencia de prefijos normalizados en frases de igual longitud.",
       "summaryAdded": {
         "latin4": {
-          "exam": 17,
+          "exam": 16,
           "review": 18,
           "units": {
             "1": {
-              "exam": 1,
+              "exam": 0,
               "review": 1
             },
             "2": {
@@ -1809,7 +1826,7 @@
           },
           "difficulty": {
             "B": 13,
-            "M": 21,
+            "M": 20,
             "A": 1
           }
         },
@@ -1972,12 +1989,12 @@
       "teacherVocabularyBlob": "f210de714c7c17c9e4b09ab76f865c1b84f188ae",
       "remaining": "Fuentes no agotadas; especial prioridad Griego I UD1/2/6/10, Latín I UD3/4/7, Latín 4.º UD7. Cierre léxico, semántico y reserva íntegra pendientes.",
       "postWriteVerification": {
-        "checkedTotal": 458,
-        "checkedNew": 60,
+        "checkedTotal": 457,
+        "checkedNew": 59,
         "normalizedExactDuplicates": 0,
         "nearOrReorderOrClauseMatchesNew": 0,
         "invalidRecords": 0,
-        "distinctIds": 458,
+        "distinctIds": 457,
         "allSevenBankBlobsUnchanged": true,
         "previous398Preserved": true,
         "verifiedCommit": "ab73a4babcf6003d07e4f01c2aeab39687ae0f63",
@@ -1986,7 +2003,13 @@
         "generalVocabularyCurrentBlob": "62d6823bf5305bcb49f6b1f6f58b101ce6b5dcb7",
         "generalVocabularyPresenceChanges": [],
         "mainMovement": "main ha avanzado independientemente de esta rama. No se ha modificado ni fusionado main en la ampliación; los bancos cotejados y listas exigibles conservan sus blobs.",
-        "note": "El cotejo textual y de prefijos no certifica por sí solo similitud semántica, acepciones ni progresión."
+        "note": "El cotejo textual y de prefijos no certifica por sí solo similitud semántica, acepciones ni progresión.",
+        "additionalClauseReview": {
+          "flaggedPairs": 2,
+          "removedCandidates": 1,
+          "recordId": "source-20261209-r4-048",
+          "note": "Contraste por cláusulas delimitadas por puntuación, sin nexo inicial, y por distancia de edición de tokens reordenados: retirada preventiva de una combinación de frases existentes."
+        }
       },
       "generalVocabularyBlob": "62d6823bf5305bcb49f6b1f6f58b101ce6b5dcb7",
       "localRegister": "GeneradorExamenes_registro_continuidad_tanda_4.json"
@@ -1994,11 +2017,11 @@
   },
   "summary": {
     "latin4": {
-      "exam": 66,
+      "exam": 65,
       "review": 84,
       "units": {
         "1": {
-          "exam": 5,
+          "exam": 4,
           "review": 8
         },
         "2": {
@@ -2032,7 +2055,7 @@
       },
       "difficulty": {
         "B": 40,
-        "M": 87,
+        "M": 86,
         "A": 23
       }
     },
@@ -14911,85 +14934,6 @@
       }
     },
     {
-      "id": "source-20261209-r4-048",
-      "course": "latin4",
-      "unit": 1,
-      "difficulty": "M",
-      "scope": "exam",
-      "text": "Puellæ deam Dianam amant, nam Diana lunæ et silvarum est dea.",
-      "tags": [
-        "Primera declinación",
-        "Coordinación explicativa",
-        "Genitivo"
-      ],
-      "approved": false,
-      "source": {
-        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
-        "file": "método latín 1 2023-03-12 16_00_22.pdf",
-        "sourceFolder": "01_Fuentes_latin",
-        "pdfPage": 17,
-        "printedPage": 16,
-        "originalText": "Puellae deam Dianam amant, nam Diana lunae et silvarum est dea.",
-        "adaptation": "Capa de texto cotejada, normalización editorial de ligaduras, u/v consonántica y eliminación de tildes tipográficas; sin cambio léxico."
-      },
-      "lexicalReview": {
-        "status": "editorial-preliminary",
-        "basis": "Lemas de contenido contrastados con las listas exigibles del curso y sus bloques completos, índice docente de formas y presencia textual del lema; no certifica por sí solo la acepción ni la morfología.",
-        "supportGlosses": [
-          {
-            "lemma": "dea",
-            "glossEs": "diosa",
-            "requiredBlock": null,
-            "firstRequiredUnit": 7,
-            "teacherGeneralLemma": true,
-            "generalIndexExactLemma": false,
-            "status": "support"
-          },
-          {
-            "lemma": "Diana",
-            "glossEs": "Diana",
-            "requiredBlock": null,
-            "firstRequiredUnit": null,
-            "teacherGeneralLemma": true,
-            "generalIndexExactLemma": false,
-            "status": "support"
-          },
-          {
-            "lemma": "nam",
-            "glossEs": "pues",
-            "requiredBlock": null,
-            "firstRequiredUnit": null,
-            "teacherGeneralLemma": true,
-            "generalIndexExactLemma": false,
-            "status": "support"
-          },
-          {
-            "lemma": "luna",
-            "glossEs": "luna",
-            "requiredBlock": null,
-            "firstRequiredUnit": null,
-            "teacherGeneralLemma": false,
-            "generalIndexExactLemma": true,
-            "status": "support"
-          },
-          {
-            "lemma": "silva",
-            "glossEs": "bosque",
-            "requiredBlock": null,
-            "firstRequiredUnit": 6,
-            "teacherGeneralLemma": true,
-            "generalIndexExactLemma": false,
-            "status": "support"
-          }
-        ],
-        "requiredLemmas": [
-          "puella",
-          "amo",
-          "sum"
-        ]
-      }
-    },
-    {
       "id": "source-20261209-r4-050",
       "course": "latin4",
       "unit": 6,
@@ -16807,7 +16751,7 @@
     },
     "round4AnnexCandidates": {
       "workbookMatches": 18,
-      "bankOrCandidateMatches": 17,
+      "bankOrCandidateMatches": 18,
       "sourceMismatch": 1,
       "editorialHolds": 16,
       "notInMainReserve": true
