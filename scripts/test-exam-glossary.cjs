@@ -89,15 +89,15 @@ for(const [entry,course,kind] of [
  ['Galli, –orum','lat1','nouns'],
  ['hic, haec, hoc (pron.)','lat1','pronouns'],
  ['amo, amavi, amatum (1ª)','lat1','verbs'],
- ['bene (adv.)','lat1','other'],
- ['et (conj.)','lat1','other'],
- ['cum (conj.)','lat1','other'],
+ ['bene (adv.)','lat1','adverbs'],
+ ['et (conj.)','lat1','conjunctions'],
+ ['cum (conj.)','lat1','conjunctions'],
  ['cum (prep. + abl.)','lat1','prepositions'],
  ['ad (prep. + ac.)','lat1','prepositions'],
  ['ad','lat1','prepositions'],
  ['ἐν','gr1','prepositions'],
  ['ἐν (prep. + dat.)','gr1','prepositions'],
- ['καί (conj.)','gr1','other'],
+ ['καί (conj.)','gr1','conjunctions'],
  ['ὁ, ἡ, τό (art.)','gr1','articles'],
  ['μέν (part.)','gr1','particles'],
  ['ἐκεῖνος, –η, –ο (pron. dem.)','gr1','pronouns'],
@@ -114,7 +114,7 @@ const groupedRows=[
 const project={course:'lat1',lang:'es',groupTypes:true,count:1,
  units:[{title:'UD1',mode:'complete',text:'Bonus amo hic bene.',analyzed:true,rows:groupedRows}]};
 const xml=engine.documentXml(project);
-for(const heading of ['Sustantivos y adjetivos','Verbos','Pronombres','Adverbios, conjunciones y otras palabras'])
+for(const heading of ['Adjetivos','Verbos','Pronombres','Adverbios'])
  assert(xml.includes(heading),'Agrupación ausente: '+heading);
 assert(xml.indexOf('Sustantivos y adjetivos')<xml.indexOf('Verbos'));
 assert(xml.indexOf('Verbos')<xml.indexOf('Pronombres'));
@@ -231,20 +231,20 @@ assert(!engine.documentXml({...project,groupTypes:false}).includes('Sustantivos 
    lines.dispatchEvent(new Event('input',{bubbles:true}));
    generate();
   });
-  await page.waitForFunction(()=>document.querySelectorAll('#examSentenceGlossary select.exam-gloss-lemma').length>=2,
+  await page.waitForFunction(()=>document.querySelectorAll('#examGlossPending select.exam-gloss-lemma').length>=2,
    {timeout:30000});
-  const labels=await page.locator('#examSentenceGlossary .exam-gloss-review-choice').allTextContents();
+  const labels=await page.locator('#examGlossPending .exam-gloss-review-choice').allTextContents();
   assert(labels.some(x=>x.includes('Galli')));
   assert(labels.some(x=>x.includes('Bona')||x.includes('bona')));
-  const galli=page.locator('#examSentenceGlossary .exam-gloss-review-choice').filter({hasText:'Galli'}).first();
+  const galli=page.locator('#examGlossPending .exam-gloss-review-choice').filter({hasText:'Galli'}).first();
   assert((await galli.locator('option').allTextContents()).some(s=>s.includes('Gallus, –a, –um')));
   const gallusValue=await galli.locator('option').filter({hasText:'Gallus, –a, –um'}).first().getAttribute('value');
   await galli.locator('select').evaluate((el,value)=>{
    el.value=value;el.dispatchEvent(new Event('change',{bubbles:true}));
   },gallusValue);
-  assert.match(await page.locator('#examSentenceGlossary').innerText(),/Lecturas elegidas/);
+  assert.match(await page.locator('#examGlossSelected').textContent(),/Lecturas elegidas/);
   assert.match(await page.locator('#examSentenceGlossary .final-gloss').innerText(),/Gallus/);
-  const bona=page.locator('#examSentenceGlossary .exam-gloss-review-choice')
+  const bona=page.locator('#examGlossPending .exam-gloss-review-choice')
    .filter({has:page.locator('.exam-review-form').filter({hasText:/^Bona$/i})}).first();
   assert.equal(await bona.count(),1,'Debe existir exactamente una tarjeta para la forma Bona');
   const value=await bona.locator('option').filter({hasText:'bonus, –a, –um'}).first().getAttribute('value');
@@ -295,15 +295,17 @@ assert(!engine.documentXml({...project,groupTypes:false}).includes('Sustantivos 
    editor.dispatchEvent(new Event('input',{bubbles:true}));
    generate();
   });
-  await page.waitForFunction(()=>document.querySelector('#examSentenceGlossary .exam-gloss-selected'));
-  assert.equal(await page.locator('#examSentenceGlossary .exam-gloss-reset').count(),2);
-  await page.locator('#examSentenceGlossary .exam-gloss-reset').first().evaluate(el=>el.click());
-  assert.equal(await page.locator('#examSentenceGlossary .exam-gloss-lemma').count(),1);
+  await page.waitForFunction(()=>document.querySelector('#examGlossSelected .exam-gloss-selected'));
+  assert.equal(await page.locator('#examGlossSelected .exam-gloss-lemma').count(),2);
+  await page.locator('#examGlossSelected .exam-gloss-lemma').first().evaluate(el=>{
+   el.value='';el.dispatchEvent(new Event('change',{bubbles:true}));
+  });
+  assert.equal(await page.locator('#examGlossPending .exam-gloss-lemma').count(),1);
   for(const id of ['glossNouns','glossAdjectives','glossPronouns','glossArticles','glossParticles','glossOther','glossPrepositions','glossHideRequired'])
    assert.equal(await page.locator('#'+id).count(),1,id);
   const independent=await page.evaluate(()=>{
    const preps=document.getElementById('glossPrepositions');
-   const other=document.getElementById('glossOther');
+   const other=document.getElementById('glossConjunctions'),adverbs=document.getElementById('glossAdverbs');
    const scope=document.getElementById('glossScope');
    scope.value='all';
    const run=()=>({prep:glossAccept('ad (prep. + ac.)',['UD7']),
@@ -311,9 +313,9 @@ assert(!engine.documentXml({...project,groupTypes:false}).includes('Sustantivos 
     conj:glossAccept('cum (conj.)',['UD7']),
     adv:glossAccept('bene (adv.)',['UD7'])});
    const initial=run();
-   other.checked=false;other.dispatchEvent(new Event('change',{bubbles:true}));
+   other.checked=false;adverbs.checked=false;other.dispatchEvent(new Event('change',{bubbles:true}));
    const onlyPrepositions=run();
-   other.checked=true;other.dispatchEvent(new Event('change',{bubbles:true}));
+   other.checked=true;adverbs.checked=true;other.dispatchEvent(new Event('change',{bubbles:true}));
    preps.checked=false;preps.dispatchEvent(new Event('change',{bubbles:true}));
    const onlyOther=run();
    preps.checked=true;preps.dispatchEvent(new Event('change',{bubbles:true}));
@@ -330,22 +332,24 @@ assert(!engine.documentXml({...project,groupTypes:false}).includes('Sustantivos 
    document.getElementById('autoGloss').checked=true;
    document.getElementById('glossScope').value='all';
    const prep=document.getElementById('glossPrepositions');
-   const other=document.getElementById('glossOther');
-   const previous={prep:prep.checked,other:other.checked};
+   const other=document.getElementById('glossConjunctions'),adverbs=document.getElementById('glossAdverbs');
+   const previous={prep:prep.checked,other:other.checked,adverbs:adverbs.checked};
    const render=()=>{
     const root=document.createElement('div');
     root.innerHTML=buildFinalLexicon(['UD7'],
      [{text:'Ad urbem ambulat et bene laborat.'}]);
     return [...root.querySelectorAll('.gloss-item')].map(el=>el.textContent.trim());
    };
-   prep.checked=true;other.checked=true;
+   prep.checked=true;other.checked=true;adverbs.checked=true;
    const both=render();
    prep.checked=false;
    const withoutPrep=render();
    prep.checked=true;other.checked=false;
-   const withoutOther=render();
-   prep.checked=previous.prep;other.checked=previous.other;
-   return {both,withoutPrep,withoutOther};
+   const withoutConjunction=render();
+   other.checked=true;adverbs.checked=false;
+   const withoutAdverbs=render();
+   prep.checked=previous.prep;other.checked=previous.other;adverbs.checked=previous.adverbs;
+   return {both,withoutPrep,withoutConjunction,withoutAdverbs};
   });
   const hasPrep=rows=>rows.some(row=>/^ad\b/i.test(row)&&/prep/i.test(row));
   // El banco puede conservar una cita docente sin abreviatura POS; la
@@ -358,8 +362,10 @@ assert(!engine.documentXml({...project,groupTypes:false}).includes('Sustantivos 
    'Faltan adverbios o conjunciones: '+JSON.stringify(categories));
   assert(!hasPrep(categories.withoutPrep)&&hasConj(categories.withoutPrep)&&hasAdv(categories.withoutPrep),
    'Excluir preposiciones no debe ocultar adverbios ni conjunciones');
-  assert(hasPrep(categories.withoutOther)&&!hasConj(categories.withoutOther)&&!hasAdv(categories.withoutOther),
-   'Excluir otras invariables no debe ocultar las preposiciones');
+  assert(hasPrep(categories.withoutConjunction)&&!hasConj(categories.withoutConjunction)&&hasAdv(categories.withoutConjunction),
+   'Excluir conjunciones conserva preposiciones y adverbios');
+  assert(hasPrep(categories.withoutAdverbs)&&hasConj(categories.withoutAdverbs)&&!hasAdv(categories.withoutAdverbs),
+   'Excluir adverbios conserva preposiciones y conjunciones');
 
   // Tres palabras de oraciones de Latín de 4.º: no figuran en su
   // programación curricular, pero sí tienen análisis escolares verificables.
@@ -442,12 +448,14 @@ assert(!engine.documentXml({...project,groupTypes:false}).includes('Sustantivos 
   assert.equal(newGloss.forms.find(x=>x.form==='Doctusque').encliticQue,true,
    'No se separa el nexo copulativo -que');
   // No se elige automáticamente entre el adjetivo y el posible participio.
-  const doctusChoice=page.locator('#examSentenceGlossary .exam-gloss-review-choice')
+  const doctusChoice=page.locator('#examGlossPending .exam-gloss-review-choice')
    .filter({hasText:'Doctusque'}).first();
   const doctusOption=doctusChoice.locator('option').filter({hasText:'doctus, –a, –um'}).first();
   const doctusValue=await doctusOption.getAttribute('value');
   assert(doctusValue!==null,'No está disponible el adjetivo documentado');
+  await page.locator('#examRefinementReview').click();
   await doctusChoice.locator('select').selectOption(doctusValue);
+  await page.keyboard.press('Escape');
   const selectedGloss=await page.locator('#examSentenceGlossary').innerText();
   for(const term of ['aro','doctus','scribo','–que'])
    assert(selectedGloss.includes(term),'No aparece '+term+' en la vista previa');
@@ -593,7 +601,7 @@ assert(!engine.documentXml({...project,groupTypes:false}).includes('Sustantivos 
    editor.value='Latus.\nLatus.';
    editor.dispatchEvent(new Event('input',{bubbles:true}));
    generate();
-   const selects=[...document.querySelectorAll('#examSentenceGlossary .exam-gloss-lemma')]
+   const selects=[...document.querySelectorAll('#examGlossPending .exam-gloss-lemma')]
     .filter(s=>s.closest('label')?.textContent.includes('Latus'));
    return selects.map(s=>{
     const found=examGlossCandidates.get(s.dataset.identity);
@@ -606,16 +614,18 @@ assert(!engine.documentXml({...project,groupTypes:false}).includes('Sustantivos 
   assert.equal(homograph.length,2,'Las dos apariciones de latus deben permitir elección independiente');
   assert(homograph.every(row=>row.some(o=>o.kind==='nouns')&&row.some(o=>o.kind==='adjectives')),
    'No se ofrecen ambas clases en el selector de cada latus: '+JSON.stringify(homograph));
-  const firstLatus=page.locator('#examSentenceGlossary .exam-gloss-lemma').first();
+  await page.locator('#examRefinementReview').click();
+  const firstLatus=page.locator('#examGlossPending .exam-gloss-lemma').first();
   await firstLatus.selectOption(homograph[0].find(o=>o.kind==='nouns').value);
-  const secondLatus=page.locator('#examSentenceGlossary .exam-gloss-lemma').first();
+  const secondLatus=page.locator('#examGlossPending .exam-gloss-lemma').first();
   await secondLatus.selectOption(homograph[1].find(o=>o.kind==='adjectives').value);
+  await page.keyboard.press('Escape');
   const bothKinds=await page.evaluate(()=>{
    const items=[...document.querySelectorAll('#examSentenceGlossary .gloss-item')];
    return {matching:items.filter(el=>el.textContent.toLowerCase().includes('latus')||
     el.textContent.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().includes('latus'))
      .map(el=>el.textContent),
-    choices:[...document.querySelectorAll('#examSentenceGlossary .exam-gloss-selected')].map(e=>e.textContent)
+    choices:[...document.querySelectorAll('#examGlossSelected .exam-gloss-selected')].map(e=>e.textContent)
    };
   });
   assert.equal(bothKinds.matching.length,2,'El glosario colapsa dos clases de latus: '+JSON.stringify(bothKinds));

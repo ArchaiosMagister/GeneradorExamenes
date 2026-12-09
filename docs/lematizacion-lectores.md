@@ -29,6 +29,18 @@ extracto personal de Eulexis no se empaqueta ni se sube como artefacto.
 
 ## Verificación y ambigüedades
 
+Las cantidades del glosario latino se completan a partir de un extracto local
+de Collatinus distribuido con Examinator. El extracto conserva solo formas de
+cita y sus cantidades, bajo GPL v3. La cabecera de
+`data/lemmas/latin-gloss-quantity-data.js` identifica los archivos de origen
+por su huella SHA-256. Se puede reconstruir con
+`node scripts/import-latin-gloss-quantities.cjs /ruta/a/vendor/examinator`,
+usando el paquete de Examinator que incluye Scrinium en la revisión
+`23ef49569d0b99a99ca06a1634888d584b8672e6`. La aplicación consume
+el extracto versionado y conserva las marcas de la cita docente cuando
+discrepan de las del extracto. Si Collatinus anota a la vez macrón y breve,
+el extracto deja esa vocal sin marcar.
+
 - Fuentes 0, 1 y 5: UniMorph, paradigmas docentes y contraste individual previo.
 - Fuente 6: formas generadas a partir de modelos del léxico de Collatinus.
 - Fuente 7: formas explícitas del índice morfológico de Eulexis.

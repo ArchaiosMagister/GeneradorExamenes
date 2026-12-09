@@ -97,7 +97,8 @@ async function pick(page,course,model,unit){
    assert.equal(await page.locator('#examQuestionMenus [data-question="decl"] .exam-ui-extra select').count(),1);
    assert.equal(await page.locator('#examQuestionMenus [data-question="forms"] .exam-ui-categories input').count(),3);
    assert.equal(await page.locator('#exam-ui-bulk').isVisible(),true);
-   await page.locator('#examPanelShortcuts>[data-target="examScoring"]').click();
+   await page.locator('#examPanelShortcuts [data-target="examQuestionSettings"]').click();
+   await page.locator('#suiteScoringDetails').evaluate(node=>node.open=true);
    const score=page.locator('#examScoring .exam-scoring-row').first();
    const points=score.locator('input');
    const originalPoints=await points.inputValue();
@@ -125,8 +126,10 @@ async function pick(page,course,model,unit){
    await page.locator('#examQuestionMenus [data-question="forms"] [data-regenerate-question="forms"]').click();
    assert.equal(await page.locator('#paper .reference-verb-table').textContent(),untouched,
     file+': regenerar pregunta completa alteró la verbal');
+   await page.locator('#suiteSettings > summary').click();
    await page.locator('#vgShow').click();
    assert(await page.locator('#vocabularyGenerator.active').count(),file+': cambió la navegación del vocabulario');
+   await page.locator('#suiteSettings > summary').click();
    await page.locator('#vmShowList').click();
    assert(await page.locator('#vocabManager.active').count(),file+': cambió el vocabulario exigible');
    await page.locator('#vmShowExam').click();

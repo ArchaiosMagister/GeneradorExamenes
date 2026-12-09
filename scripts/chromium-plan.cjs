@@ -81,6 +81,7 @@ const browserTimings=[
  ['test-single-word-regeneration.cjs',38],
  ['test-sintagmas-aprobados-169.cjs',7],
  ['test-subquestion-scoring.cjs',5],
+ ['test-suite-teacher-bank-browser.cjs',14],
  ['test-syntagm-variation.cjs',2],
  ['test-toolbar-button-sizes.cjs',2],
  ['test-ui-refinement.cjs',6],

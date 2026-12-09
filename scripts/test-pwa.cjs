@@ -1,5 +1,6 @@
 // Regression real en Chromium: instalación en subdirectorio de GitHub Pages,
 // uso totalmente sin red, datos/lematizador, actualización voluntaria y borrador.
+const {clickExamDownload}=require('./exam-export-test-helpers.cjs');
 const assert=require('node:assert/strict');
 const fs=require('node:fs/promises');
 const path=require('node:path');
@@ -13,7 +14,7 @@ let site,tempSite;
 let release='test-one';
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8',
  '.json':'application/json; charset=utf-8','.webmanifest':'application/manifest+json; charset=utf-8',
- '.png':'image/png'};
+ '.png':'image/png','.css':'text/css','.woff2':'font/woff2'};
 const server=http.createServer(async(req,res)=>{
  const url=new URL(req.url,'http://localhost');
  if(!url.pathname.startsWith(PREFIX)){res.writeHead(404).end();return}
@@ -300,6 +301,7 @@ const server=http.createServer(async(req,res)=>{
   await context.setOffline(true);
   await page.reload({waitUntil:'load'});
   assert(await page.locator('#paper .exam-sheet').count()>0,'La vista previa no se carga sin red');
+  await page.locator('#suiteSettings > summary').click();
   await page.locator('#pwaStatus').waitFor({state:'visible'});
   const offlineStatus=await page.evaluate(async()=>{
    const connected=await fetch('./comprobar-conexion-pwa',{cache:'no-store'})
@@ -348,17 +350,16 @@ const server=http.createServer(async(req,res)=>{
    {course:'latin4',status:200,count:200,approved:true},
    {course:'latin1',status:200,count:750,approved:true}
   ],'Los dos bancos aprobados deben permanecer completos al desconectar la PWA');
-  await page.locator('#offlineLemmaPanel').waitFor({state:'attached'});
-  await page.locator('#academicNav').click();
-  assert(await page.locator('#academicWorkspace').isVisible(),
-   'Las consultas morfológicas deben permanecer accesibles sin conexión');
-  await page.selectOption('#offlineLemmaCourse','gr1');
-  await page.selectOption('#offlineLemmaMode','lemma');
-  await page.locator('#offlineLemmaInput').fill('λύω');
-  await page.locator('#offlineLemmaSearch').click();
-  await page.locator('#offlineLemmaResults .lemma-entry').first().waitFor({timeout:30000});
-  assert(await page.locator('#offlineLemmaResults .lemma-entry').count()>=5,
-   'Faltan las flexiones griegas offline');
+  const greekForms=await page.evaluate(()=>{
+   const lemmatizer=window.ExaminaOfflineLemmatizer;
+   return lemmatizer.query(lemmatizer.currentData(),{course:'gr1',mode:'lemma',text:'λύω'}).total;
+  });
+  assert(greekForms>=5,'Faltan las flexiones griegas offline');
+  await page.locator('#vmShowSentences').click();
+  assert(await page.locator('#sentenceBankWorkspace .sentence-bank-row').count()>0,
+   'El banco docente debe estar disponible sin red');
+  await page.locator('#vmShowExam').click();
+  await page.locator('#suiteSettings > summary').click();
   assert(requests.every(url=>url.startsWith(origin+PREFIX)),
    'La PWA contactó un servidor externo: '+JSON.stringify(requests));
   // Regresar online y simular publicación nueva: la app antigua no se recarga.
@@ -400,7 +401,7 @@ const server=http.createServer(async(req,res)=>{
   assert(review,'El sorteo de repaso sin conexión ha mezclado los bancos o dejado huecos');
   // En el perfil escritorio de esta prueba las pestañas móviles están ocultas.
   const pdfWait=page.waitForEvent('download',{timeout:120000});
-  await page.locator('#pdfDownload').click();
+  await clickExamDownload(page,'pdfDownload');
   const pdfFile=await pdfWait;
   assert.match(pdfFile.suggestedFilename(),/\.pdf$/,'PDF sin conexión: extensión incorrecta');
   const pdfBytes=await fs.readFile(await pdfFile.path());
@@ -424,8 +425,15 @@ const server=http.createServer(async(req,res)=>{
    'No funciona la regeneración griega en la PWA sin red');
   await context.setOffline(false);
   release='test-two';
-  await page.evaluate(()=>{window.__borradorSinGuardar=77});
+  const teacherId=await page.evaluate(async()=>{
+   window.__borradorSinGuardar=77;
+   await caches.open('schola-morphology-prueba-independiente');
+   sentenceBank.archive('latin1-1.01',true);
+   return sentenceBank.addOrEdit({course:'latin1',scope:'exam',unit:1,difficulty:'B',
+    text:'Æmilia chartam novam portat.',tags:[]}).row.id;
+  });
   await page.evaluate(async()=>{const reg=await navigator.serviceWorker.getRegistration();await reg.update()});
+  await page.locator('#suiteSettings > summary').click();
   await page.locator('#pwaUpdate').waitFor({state:'visible',timeout:45000});
   assert.equal(await page.evaluate(()=>window.__borradorSinGuardar),77,
    'Se recargó la página sin autorización al detectar la actualización');
@@ -445,11 +453,20 @@ const server=http.createServer(async(req,res)=>{
    const reg=await navigator.serviceWorker.getRegistration();
    return {active:reg.active?.state,waiting:reg.waiting?.state,controller:navigator.serviceWorker.controller?.state};
   });
-  assert(keys.length===1&&keys[0].includes('test-two'),
+  assert(keys.filter(key=>key.startsWith('examina-pwa-')).length===1&&keys.some(key=>key.includes('test-two'))&&
+   keys.includes('schola-morphology-prueba-independiente'),
    'Las cachés no se actualizaron de forma atómica: '+JSON.stringify({keys,worker}));
   await context.setOffline(true);
   await page.reload();
   assert(await page.locator('#paper .exam-sheet').count()>0,'La nueva versión no funciona offline');
+  await page.waitForFunction(()=>sentenceBanksLoaded);
+  assert(await page.evaluate(id=>sentenceBank.rows().find(row=>row.id===id)?.text==='Æmilia chartam novam portat.'&&
+   sentenceBank.rows().find(row=>row.id==='latin1-1.01')?.archived,teacherId),
+   'La actualización debe conservar altas y archivos del banco docente');
+  assert(await page.evaluate(async()=>{
+   await document.fonts.load('16px "Gentium Book Plus"','ἄνθρωπος');
+   return [...document.fonts].some(font=>font.family.includes('Gentium')&&font.status==='loaded');
+  }),'Gentium no se carga desde la caché sin red');
   assert.deepEqual(errors,[],'Errores JavaScript en la PWA');
   console.log('OK PWA: instalación, bancos aislados precargados, latín/griego sin Internet, borradores y actualización voluntaria.');
   await context.close();

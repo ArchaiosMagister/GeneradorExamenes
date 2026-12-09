@@ -332,7 +332,8 @@ async function checkFile(browser,filename){
  // Las oraciones deben conservar su sincronización previa en ambas direcciones.
  await configure(page,'latin1','mixto','UD6');
  await page.locator('#group-sentences').evaluate(el=>el.open=true);
- await page.locator('#newSentences').fill('Puella in villa laborat.\nNauta navigat.');
+ await page.locator('#sentenceBulk').evaluate(el=>el.open=true);
+  await page.locator('#newSentences').fill('Puella in villa laborat.\nNauta navigat.');
  const sentence=page.locator('#paper [data-sentence-slot="0"]');
  assert.equal(await sentence.textContent(),'Puella in villa laborat.');
  await sentence.fill('Puer amat.');
@@ -341,7 +342,8 @@ async function checkFile(browser,filename){
  // Fase 1: conservar las ediciones al alternar preguntas y restaurar borradores.
  for(const [course,model,unit] of [['latin1','tablas','UD7'],['latin1','morf','UD7'],['latin4','tablas','UD7'],['greek1','morphology','UD7'],['greek1','complete','UD7']]){
   await configure(page,course,model,unit);
-  const formToggle=page.locator('#examQuestionMenus [data-question="forms"] > summary input');
+  await page.locator('#examQuestionPicker').evaluate(node=>node.open=true);
+  const formToggle=page.locator('[data-question-choice="forms"] input');
   if(!await formToggle.isChecked())await formToggle.check();
   const word=page.locator('#paper [data-exam-editor-key*="/forms:"]').first();
   assert(await word.count(),course+'/'+model+': falta enlace estable de análisis');
@@ -360,7 +362,7 @@ async function checkFile(browser,filename){
    return row.key;
   });
   await word.evaluate(node=>window.examinaPhase1PreservedNode=node);
-  const toggle=page.locator('#examQuestionMenus [data-question="verb"] > summary input');
+  const toggle=page.locator('[data-question-choice="verb"] input');
   const was=await toggle.isChecked();
   await toggle.setChecked(!was);
   assert.equal(await word.textContent(),marker,course+'/'+model+': activar/desactivar verbo alteró análisis');
@@ -467,7 +469,8 @@ async function checkFile(browser,filename){
 
  await configure(page,'latin1','mixto','UD6');
  await page.locator('#group-sentences').evaluate(el=>el.open=true);
- await page.locator('#newSentences').fill('Puer amat.');
+ await page.locator('#sentenceBulk').evaluate(el=>el.open=true);
+  await page.locator('#newSentences').fill('Puer amat.');
 
  // Glosario real: resolver formas del banco y textos introducidos manualmente.
  await page.evaluate(()=>{
@@ -501,7 +504,8 @@ async function checkFile(browser,filename){
  });
  await page.waitForFunction(()=>window.__glossReaderCalls>=2&&
   [...document.querySelectorAll('#examSentenceGlossary .gloss-item')].some(node=>/margarita.*perla/i.test(node.textContent)),{},{timeout:20000});
- await page.locator('#newSentences').fill('Puer amat.');
+ await page.locator('#sentenceBulk').evaluate(el=>el.open=true);
+  await page.locator('#newSentences').fill('Puer amat.');
  // Word debe reflejar lo que está en la vista después de la edición.
  const pending=page.waitForEvent('download');
  await page.evaluate(()=>exportWord(false));

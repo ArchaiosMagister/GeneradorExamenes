@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Generador de Exámenes Latín y Griego · v21</title><meta name="theme-color" content="#16355d"><script>
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Generador de Exámenes Latín y Griego · v21</title><meta name="theme-color" content="#16355d"><script>
 /* Preferencia visual local, independiente del examen y disponible sin conexión. */
 try {
  const mode=localStorage.getItem('examina_appearance_v1');
@@ -305,12 +305,6 @@ html[data-course="greek1"] .paper .exam-sheet *{font-style:normal!important}
 .paper .exam-gloss-title{margin:4pt 0 3pt;font-size:10.5pt;break-after:avoid}
 .paper .exam-sheet .final-gloss{line-height:1.45;column-gap:24pt;font-size:10.5pt}
 .paper .exam-sheet .gloss-item{margin:0;break-inside:avoid}
-/* La elección filológica pertenece al editor, no al documento exportado. */
-#examSentenceGlossary .exam-passive-review{margin-top:12px}
-#examSentenceGlossary .exam-passive-label{display:grid;gap:5px;margin:9px 0}
-#examSentenceGlossary .exam-passive-label>span{overflow-wrap:anywhere;font-weight:400}
-#examSentenceGlossary .exam-passive-label>select{width:100%;max-width:100%;min-height:44px}
-
 .paper .exam-grade{font-size:10.5pt;margin:12pt 0}
 @media(max-width:500px){.paper .exam-header-line{grid-template-columns:minmax(0,1fr) 30%;gap:4pt;line-height:1.4;padding:3pt 0}.paper .exam-sheet th,.paper .exam-sheet td{padding:0 2pt;font-size:9pt}.paper .exam-nouns tbody th{white-space:normal}.paper .exam-item{margin-left:12pt}.paper .exam-etymology{margin-left:12pt}.paper .exam-sheet .final-gloss{columns:1}}
 /* Reference morphology sheet: same typographic treatment in Latin and Greek. */
@@ -602,8 +596,8 @@ html[data-appearance="oled"] #vocabularyGenerator #vgClearAll:hover{background:#
 #examScoring .exam-scoring-total{font-size:12.5px;margin:8px 0 0;font-weight:650;line-height:1.45}
 #examScoring .exam-scoring-warning{color:#9c2d1f}
 #examScoring .exam-scoring-correct{color:#175f45}
-.paper .exam-question-points{display:inline;white-space:nowrap;font-weight:700;
- outline-offset:2px;cursor:pointer;border-bottom:1px dotted currentColor}
+.paper .exam-question-points{display:inline;white-space:nowrap;font-weight:700}
+@media screen{#paper .exam-question-points{outline-offset:2px;cursor:pointer;border-bottom:1px dotted currentColor}}
 .paper .exam-question-points[hidden]{display:none!important}
 .paper .exam-score-inline-editor{font:700 10.5pt Palatino,"Palatino Linotype",serif;
  width:62px;max-width:80px;padding:1px 3px;border:1px solid #3566a2;border-radius:3px;
@@ -649,6 +643,8 @@ html[data-appearance="oled"] #examScoring .exam-subscore-row input{background:va
  color:var(--appearance-text);border-color:var(--appearance-border)}
 @media print{#paper [data-exam-subscore],#paper .exam-subscore-inline{display:none!important}}
 </style><style id="examina-2026-navigation">
+ #examDataNotice{margin:8px 12px;padding:8px 12px;border:1px solid var(--line,#d5dfed);color:var(--ink,#17243b);font-size:.95rem}
+ #examDataNotice a{color:inherit;text-decoration:underline}
 /* Jerarquía: título, tres acciones principales, asignatura y modelo. */
 .vocab-tabbar{justify-content:center;align-items:center;gap:12px;padding:18px 20px}
 .vocab-tabbar>button{flex:1 1 210px;max-width:315px;min-height:58px;padding:12px 18px;font-size:15px;font-weight:750;text-wrap:balance}
@@ -702,7 +698,7 @@ body:has(.vocab-manager.active) .exam-coursebar{display:none}
  #examLayout.layout>.paper{display:block!important;position:static!important;max-height:none!important;overflow:visible!important}
  #examLayout.layout>.panel{display:none!important}
 }
-</style><header class="top"><h1>Generador de exámenes · Latín y griego</h1><p>Genera, revisa y exporta exámenes y vocabulario de Latín y Griego · disponible sin conexión · borradores recuperables</p></header><nav class="vocab-tabbar no-print" aria-label="Secciones de la aplicación"><button id="vmShowExam" class="active" type="button">Generación de exámenes</button><button id="vgShow" type="button">Generación de vocabulario</button><button id="vmShowList" type="button">Vocabulario exigible por unidad</button><label class="appearance-picker" for="appearanceMode">Apariencia <select id="appearanceMode" aria-label="Modo de apariencia"><option value="light">Claro</option><option value="dark">Oscuro</option><option value="oled">Oscuro OLED</option></select></label></nav><div class="exam-coursebar no-print"><div id="exam-header-controls" role="region" aria-label="Elecciones principales del examen"></div></div><!-- EXAMINA_PWA_START --><section class="pwa-panel no-print" id="pwaPanel" aria-label="Aplicación sin conexión" hidden><span id="pwaStatus" class="pwa-status" role="status" aria-live="polite">Comprobando disponibilidad sin conexión…</span><span id="pwaNote" class="pwa-note">Guarda copias de tus datos y borradores para evitar pérdidas.</span><button id="pwaInstall" class="secondary" type="button" hidden>Instalar</button><button id="pwaDataBackup" class="secondary" type="button">Copia unificada</button><button id="pwaExamBackup" class="secondary" type="button">Exportar examen</button><button id="pwaPersist" class="secondary" type="button" hidden>Proteger almacenamiento</button><button id="pwaUpdate" class="pwa-update" type="button" hidden>Preparar actualización</button><button id="pwaReload" class="pwa-update" type="button" hidden>Recargar versión nueva</button></section><!-- EXAMINA_PWA_END --><script>
+</style><header class="top"><h1>Generador de exámenes</h1></header><nav class="vocab-tabbar no-print" aria-label="Secciones de la aplicación"><button id="vmShowExam" class="active" type="button">Generación de exámenes</button><button id="vgShow" type="button">Generación de vocabulario</button><button id="vmShowList" type="button">Vocabulario exigible por unidad</button><label class="appearance-picker" for="appearanceMode">Apariencia <select id="appearanceMode" aria-label="Modo de apariencia"><option value="light">Claro</option><option value="dark">Oscuro</option><option value="oled">Oscuro OLED</option></select></label></nav><div class="exam-coursebar no-print"><div id="exam-header-controls" role="region" aria-label="Elecciones principales del examen"></div></div><!-- EXAMINA_PWA_START --><section class="pwa-panel no-print" id="pwaPanel" aria-label="Aplicación sin conexión" hidden><span id="pwaStatus" class="pwa-status" role="status" aria-live="polite">Comprobando disponibilidad sin conexión…</span><span id="pwaNote" class="pwa-note">Guarda copias de tus datos y borradores para evitar pérdidas.</span><button id="pwaInstall" class="secondary" type="button" hidden>Instalar</button><button id="pwaDataBackup" class="secondary" type="button">Copia unificada</button><button id="pwaExamBackup" class="secondary" type="button">Exportar examen</button><button id="pwaPersist" class="secondary" type="button" hidden>Proteger almacenamiento</button><button id="pwaUpdate" class="pwa-update" type="button" hidden>Preparar actualización</button><button id="pwaReload" class="pwa-update" type="button" hidden>Recargar versión nueva</button></section><!-- EXAMINA_PWA_END --><script>
 (function(){
  const select=document.getElementById('appearanceMode');
  if(!select)return;
@@ -719,6 +715,36 @@ body:has(.vocab-manager.active) .exam-coursebar{display:none}
  if(meta)meta.content=select.value==='oled'?'#000000':select.value==='dark'?'#171d28':'#16355d';
 })();
 </script><div class="quick-actions no-print" aria-label="Acciones rápidas"><span class="quick-label">Examen</span><button type="button" id="quickGenerate">Generar</button><button type="button" id="quickWord" class="secondary">Descargar Word</button><span class="quick-tip">La vista previa se puede editar antes de exportar.</span></div>
+<p id="examDataNotice" class="no-print" role="status" hidden><span></span> <a href="./offline.html">offline.html</a></p>
+<script>
+function updateExamDataNotice(){
+ const notice=document.getElementById('examDataNotice');
+ const va=document.getElementById('lang')?.value==='va';
+ const localWebFile=location.protocol==='file:'&&!document.getElementById('examina-offline-assets');
+ const missingLexicon=window.ExaminaTeacherLexBankReady===false&&document.getElementById('course')?.value!=='greek1';
+ notice.hidden=!localWebFile&&!missingLexicon;
+ if(notice.hidden)return;
+ notice.querySelector('span').textContent=localWebFile?
+  (va?'Per a obrir el generador des del disc amb els bancs d’oracions i de lèxic, utilitza':'Para abrir el generador desde el disco con los bancos de oraciones y léxico, usa'):
+  (va?'No s’han pogut carregar tots els bancs de lèxic. Recarrega la pàgina o obri':'No se han podido cargar todos los bancos de léxico. Recarga la página o abre');
+}
+updateExamDataNotice();
+</script>
+<button id="examRefinementReview" type="button" class="secondary no-print" aria-haspopup="dialog" aria-controls="examGlossReviewDialog" hidden>
+ <span class="exam-gloss-warning-icon" aria-hidden="true" hidden>!</span><span data-reading-label>Lecturas</span>
+</button>
+<span id="examGlossWarningText" hidden></span>
+<dialog id="examGlossReviewDialog" class="suite-dialog exam-reading-dialog no-print" aria-labelledby="examGlossReviewTitle">
+ <header><h2 id="examGlossReviewTitle">Lecturas del glosario</h2><button type="button" class="secondary" data-close-review autofocus>Cerrar</button></header>
+ <div class="exam-reading-tabs" role="group" aria-labelledby="examGlossReviewTitle">
+  <button type="button" class="secondary" data-reading-tab="pending" aria-pressed="true" aria-controls="examGlossPending">Pendientes</button>
+  <button type="button" class="secondary" data-reading-tab="selected" aria-pressed="false" aria-controls="examGlossSelected">Elegidas</button>
+ </div>
+ <div class="exam-reading-scroll">
+  <div id="examGlossPending"></div>
+  <div id="examGlossSelected" hidden></div>
+ </div>
+</dialog>
 <section class="vocab-manager" id="vocabularyGenerator" aria-label="Generador de vocabulario independiente">
 <h2>Vocabulario de tus unidades</h2><p>Pega textos completos. Se usan únicamente los recursos locales disponibles; las formas desconocidas, ambiguas y candidatas requieren revisión. No se inventan traducciones. Las repeticiones se eliminan dentro de cada unidad.</p>
 <div class="vg-workspace"><div class="vg-editor"><div class="vm-grid vg-project-fields"><label>Banco docente<select id="vgCourse"><option value="lat1">Latín I</option><option value="lat4">Latín 4.º ESO</option><option value="gr1">Griego I</option></select></label><label>Número de unidades (1–100)<input id="vgCount" type="number" min="1" max="100"></label><label for="vgLang">Idioma del vocabulario <select id="vgLang"><option value="es">Castellano</option><option value="va">Valencià</option></select></label></div><div class="vg-unit-picker"><strong>Unidad</strong><p class="vm-help">Azul: seleccionada · Punto verde: contiene texto · Gris: sin texto</p><div id="vgUnitButtons" class="vg-unit-buttons" role="group" aria-label="Elegir unidad de vocabulario"></div><select id="vgUnit" hidden aria-label="Unidad (selección interna)"></select></div>
@@ -740,10 +766,10 @@ body:has(.vocab-manager.active) .exam-coursebar{display:none}
 <button type="button" role="tab" id="examSettingsTab" data-exam-tab="settings" aria-controls="examEditorPanel" aria-selected="true">Configuración</button>
 <button type="button" role="tab" id="examQuestionsTab" data-exam-tab="questions" aria-controls="examEditorPanel" aria-selected="false" tabindex="-1">Preguntas</button>
 <button type="button" role="tab" id="examPreviewTab" data-exam-tab="preview" aria-controls="paper" aria-selected="false" tabindex="-1">Vista previa</button>
-</div><section class="paper" id="paper" spellcheck="false" autocorrect="off" autocapitalize="none" aria-label="Vista previa editable del examen" role="region"></section><aside class="panel" id="examEditorPanel" aria-label="Configuración y exportación"><h2 data-i18n="config">Configurar examen</h2><h3 class="settings-section-caption">Preparar el examen</h3><details id="group-course" class="settings-group" open><summary>Curso y unidades</summary><div class="settings-group-body"><div class="field"><label for="course">Curso / Curs</label><select id="course"><option value="latin1">Latín I / Llatí I</option><option value="latin4">Latín 4.º ESO / Llatí 4t ESO</option><option value="greek1">Griego I / Grec I (ático)</option></select></div><div class="field"><label for="model" data-i18n="model">Modelo</label><select id="model"><option value="tablas" selected>1 · Examen completo</option><option value="morf">2 · Examen de morfología</option><option value="mixto">3 · Examen de traducción</option></select></div><div class="field"><label for="lang" data-i18n="language">Idioma del examen</label><select id="lang"><option value="es">Castellano</option><option value="va">Valencià</option></select></div><div class="field"><label for="term" data-i18n="term">Trimestre</label><select id="term"><option value="1">1.º trimestre</option><option value="2">2.º trimestre</option><option value="3">3.º trimestre</option></select></div><div class="field"><label data-i18n="units">Unidad o unidades del examen</label><div id="unitChoices" class="unit-grid"></div><details id="curriculumPreview" class="curriculum-preview"><summary>Consultar contenidos de las unidades</summary><p class="hint" id="curriculumIntro">Programación facilitada por el docente. Consulta el temario de cada unidad y el acumulado de las unidades seleccionadas.</p><div id="curriculumUnits"></div><div id="curriculumSelected" aria-live="polite"></div></details><div class="check"><input type="checkbox" id="cumulative" checked><label for="cumulative" data-i18n="cumulative">Incluir vocabulario acumulado hasta la última unidad marcada</label></div><div class="buttons"><button type="button" class="secondary" id="allUnits" data-i18n="all">Todas</button><button type="button" class="secondary" id="clearUnits" data-i18n="clear">Limpiar</button></div></div></div></details><details id="group-content" class="settings-group"><summary>Modelo y contenido</summary><div class="settings-group-body"><div class="field"><label for="sheetType">Tipo de documento</label><select id="sheetType"><option value="exam">Examen</option><option value="review">Ficha de repaso</option></select></div><div class="field"><label for="name" data-i18n="title">Título</label><input id="name" type="text" value="Examen de Latín I"></div><div class="field"><label data-i18n="blocks">Bloques (puedes combinar cualquiera)</label><div class="check"><input id="decl" type="checkbox" checked><label for="decl" data-i18n="decl">Declinación y concordancia</label></div><div class="check"><input id="verb" type="checkbox" checked><label for="verb" data-i18n="verb">Formas verbales</label></div><div class="check" id="lexOption"><input id="lex" type="checkbox"><label for="lex" data-i18n="lex">Léxico</label></div><div class="check"><input id="sent" type="checkbox"><label for="sent" data-i18n="sent">Oraciones (banco inicial)</label></div><div class="check" id="cultureOption"><input id="culture" type="checkbox"><label for="culture" data-i18n="culture">Cultura clásica</label></div></div></div></details><div id="sentenceQuestionFields"><div class="field"><label>Número de oraciones <input type="number" id="count-sent" min="1" max="15" value="5"></label></div><div class="field"><label for="newSentences">Oraciones del examen (una por línea)</label><p class="hint" id="sentenceInputHint">También puedes escribirlas en la vista previa. Cada línea corresponde a una letra, incluidas las líneas vacías.</p><textarea id="newSentences" rows="5" aria-describedby="sentenceInputHint"></textarea></div></div><details id="group-questions" class="settings-group"><summary>Preguntas y cantidades</summary><div class="settings-group-body"><div class="field" id="manualMorphField"><label>Palabras de los ejercicios (editables)</label><p class="hint">El banco propone las formas inicialmente. Puedes sustituirlas escribiendo aquí. Si cambias una forma, comprueba su enunciado: no se inventan análisis ni paradigmas.</p><div id="manualMorphWords"></div></div><div class="field"><label for="amount" data-i18n="amount">Elementos por bloque</label><input id="amount" type="number" min="1" max="12" value="5"></div><div class="field"><label>Elementos por pregunta / Elements per pregunta</label><div class="count-grid"><label>Declinación <input type="number" id="count-decl" min="1" max="30" value="5"></label><label>Verbos <input type="number" id="count-verb" min="1" max="30" value="10"></label><label>Léxico <input type="number" id="count-lex" min="1" max="30" value="5"></label><label data-i18n="culture">Cultura clásica</label><input type="number" id="count-culture" min="1" max="20" value="3"></div></div><div class="field"><label for="seed">Identificador de versión / Identificador de versió</label><input id="seed" type="text" placeholder="A, B, repaso..."></div></div></details><details id="group-vocab" class="settings-group"><summary>Glosario del examen</summary><div class="settings-group-body"><div class="field" id="lexiconSettings"><label class="check"><input type="checkbox" id="autoGloss" checked> Generar vocabulario con enunciados completos</label><p class="hint">Incluye por defecto los lemas identificados en las oraciones, más los añadidos manualmente. Los lemas exigibles figuran solo con su enunciado; los demás, con enunciado y traducción. Los términos no identificados se señalan para revisión, nunca se adivinan.</p><label for="glossScope">Qué vocabulario lematizar</label><select id="glossScope"><option value="all" selected>Todo el vocabulario</option><option value="outside">Solo palabras que no entran en el examen</option><option value="required">Solo vocabulario exigible</option></select><p class="hint">Combina el alcance con los tipos de palabras seleccionados. Las palabras exigibles pueden aparecer sin traducción.</p><label class="check"><input type="checkbox" id="glossHideRequired" checked> Omitir la traducción de las palabras exigibles para el examen (mostrar solo su enunciado)</label><div id="glossTypes"><label class="check"><input type="checkbox" id="glossNouns" checked> Sustantivos</label><label class="check"><input type="checkbox" id="glossVerbs" checked> Verbos</label><label class="check"><input type="checkbox" id="glossAdjectives" checked> Adjetivos</label><label class="check"><input type="checkbox" id="glossPronouns" checked> Pronombres</label><label class="check"><input type="checkbox" id="glossArticles" checked> Artículos (griego)</label><label class="check"><input type="checkbox" id="glossParticles" checked> Partículas (griego)</label><label class="check"><input type="checkbox" id="glossOther" checked> Adverbios, conjunciones y otros</label><label class="check"><input type="checkbox" id="glossPrepositions" checked> Preposiciones</label></div><label for="examVocabInput">Vocabulario exigible (unidad;lema o enunciado), una línea por palabra</label><textarea id="examVocabInput" rows="4" placeholder="UD1;puella, -ae
+</div><section class="paper" id="paper" spellcheck="false" autocorrect="off" autocapitalize="none" aria-label="Vista previa editable del examen" role="region"></section><aside class="panel" id="examEditorPanel" aria-label="Configuración y exportación"><h2 data-i18n="config">Configurar examen</h2><h3 class="settings-section-caption">Preparar el examen</h3><details id="group-course" class="settings-group" open><summary>Curso y unidades</summary><div class="settings-group-body"><div class="field"><label for="course">Curso / Curs</label><select id="course"><option value="latin1">Latín I / Llatí I</option><option value="latin4">Latín 4.º ESO / Llatí 4t ESO</option><option value="greek1">Griego I / Grec I (ático)</option></select></div><div class="field"><label for="model" data-i18n="model">Modelo</label><select id="model"><option value="tablas" selected>1 · Examen completo</option><option value="morf">2 · Examen de morfología</option><option value="mixto">3 · Examen de traducción</option></select></div><div class="field"><label for="lang" data-i18n="language">Idioma del examen</label><select id="lang"><option value="es">Castellano</option><option value="va">Valencià</option></select></div><div class="field"><label for="term" data-i18n="term">Trimestre</label><select id="term"><option value="1">1.º trimestre</option><option value="2">2.º trimestre</option><option value="3">3.º trimestre</option></select></div><div class="field"><label data-i18n="units">Unidad o unidades del examen</label><div id="unitChoices" class="unit-grid"></div><details id="curriculumPreview" class="curriculum-preview"><summary>Consultar contenidos de las unidades</summary><p class="hint" id="curriculumIntro">Programación facilitada por el docente. Consulta el temario de cada unidad y el acumulado de las unidades seleccionadas.</p><div id="curriculumUnits"></div><div id="curriculumSelected" aria-live="polite"></div></details><div class="check"><input type="checkbox" id="cumulative" checked><label for="cumulative" data-i18n="cumulative">Incluir vocabulario acumulado hasta la última unidad marcada</label></div><div class="buttons"><button type="button" class="secondary" id="allUnits" data-i18n="all">Todas</button><button type="button" class="secondary" id="clearUnits" data-i18n="clear">Limpiar</button></div></div></div></details><details id="group-content" class="settings-group"><summary>Modelo y contenido</summary><div class="settings-group-body"><div class="field"><label for="sheetType">Tipo de documento</label><select id="sheetType"><option value="exam">Examen</option><option value="review">Ficha de repaso</option></select></div><div class="field"><label for="name" data-i18n="title">Título</label><input id="name" type="text" value="Examen de Latín I"></div><div class="field"><label data-i18n="blocks">Bloques (puedes combinar cualquiera)</label><div class="check"><input id="decl" type="checkbox" checked><label for="decl" data-i18n="decl">Declinación y concordancia</label></div><div class="check"><input id="verb" type="checkbox" checked><label for="verb" data-i18n="verb">Formas verbales</label></div><div class="check" id="lexOption"><input id="lex" type="checkbox"><label for="lex" data-i18n="lex">Léxico</label></div><div class="check"><input id="sent" type="checkbox"><label for="sent" data-i18n="sent">Oraciones (banco inicial)</label></div><div class="check" id="cultureOption"><input id="culture" type="checkbox"><label for="culture" data-i18n="culture">Cultura clásica</label></div></div></div></details><div id="sentenceQuestionFields"><div class="field"><label>Número de oraciones <input type="number" id="count-sent" min="1" max="15" value="5"></label></div><div class="field"><label for="newSentences">Oraciones del examen (una por línea)</label><p class="hint" id="sentenceInputHint">También puedes escribirlas en la vista previa. Cada línea corresponde a una letra, incluidas las líneas vacías.</p><textarea id="newSentences" rows="5" aria-describedby="sentenceInputHint"></textarea></div></div><details id="group-questions" class="settings-group"><summary>Preguntas y cantidades</summary><div class="settings-group-body"><div class="field" id="manualMorphField"><label>Palabras de los ejercicios (editables)</label><p class="hint">El banco propone las formas inicialmente. Puedes sustituirlas escribiendo aquí. Si cambias una forma, comprueba su enunciado: no se inventan análisis ni paradigmas.</p><div id="manualMorphWords"></div></div><div class="field"><label for="amount" data-i18n="amount">Elementos por bloque</label><input id="amount" type="number" min="1" max="12" value="5"></div><div class="field"><label>Elementos por pregunta / Elements per pregunta</label><div class="count-grid"><label>Declinación <input type="number" id="count-decl" min="1" max="30" value="5"></label><label>Verbos <input type="number" id="count-verb" min="1" max="30" value="10"></label><label>Léxico <input type="number" id="count-lex" min="1" max="30" value="5"></label><label data-i18n="culture">Cultura clásica</label><input type="number" id="count-culture" min="1" max="20" value="3"></div></div><div class="field"><label for="seed">Identificador de versión / Identificador de versió</label><input id="seed" type="text" placeholder="A, B, repaso..."></div></div></details><details id="group-vocab" class="settings-group"><summary>Glosario del examen</summary><div class="settings-group-body"><div class="field" id="lexiconSettings"><label class="check"><input type="checkbox" id="autoGloss" checked> Generar vocabulario con enunciados completos</label><p class="hint">Incluye por defecto los lemas identificados en las oraciones, más los añadidos manualmente. Los lemas exigibles figuran solo con su enunciado; los demás, con enunciado y traducción. Los términos no identificados se señalan para revisión, nunca se adivinan.</p><label for="glossScope">Qué vocabulario lematizar</label><select id="glossScope"><option value="all" selected>Todo el vocabulario</option><option value="outside">Solo palabras que no entran en el examen</option><option value="required">Solo vocabulario exigible</option></select><div id="glossQuantityField"><label for="glossQuantity">Cantidades vocálicas</label><select id="glossQuantity"><option value="banco" selected>Según el banco</option><option value="modelo">Vocales en sílaba abierta</option><option value="todas">Todas las vocales</option><option value="largas">Solo las largas</option><option value="ninguna">Sin cantidades</option></select></div><p class="hint">Combina el alcance con los tipos de palabras seleccionados. Las palabras exigibles pueden aparecer sin traducción.</p><label class="check"><input type="checkbox" id="glossHideRequired" checked> Omitir la traducción de las palabras exigibles para el examen (mostrar solo su enunciado)</label><div id="glossTypes"><label class="check"><input type="checkbox" id="glossNouns" checked> Sustantivos</label><label class="check"><input type="checkbox" id="glossVerbs" checked> Verbos</label><label class="check"><input type="checkbox" id="glossAdjectives" checked> Adjetivos</label><label class="check"><input type="checkbox" id="glossPronouns" checked> Pronombres</label><label class="check"><input type="checkbox" id="glossArticles" checked> Artículos (griego)</label><label class="check"><input type="checkbox" id="glossParticles" checked> Partículas (griego)</label><label class="check"><input type="checkbox" id="glossOther" checked> Otras categorías</label><label class="check"><input type="checkbox" id="glossConjunctions" checked> Conjunciones</label><label class="check"><input type="checkbox" id="glossAdverbs" checked> Adverbios</label><label class="check"><input type="checkbox" id="glossInterjections" checked> Interjecciones</label><label class="check"><input type="checkbox" id="glossNumerals" checked> Numerales</label><label class="check"><input type="checkbox" id="glossPrepositions" checked> Preposiciones</label></div><label class="check"><input type="checkbox" id="glossGrouped" role="switch"> Agrupar por categoría</label><label for="examVocabInput">Vocabulario exigible (unidad;lema o enunciado), una línea por palabra</label><textarea id="examVocabInput" rows="4" placeholder="UD1;puella, -ae
 UD2;amicus, -i"></textarea><div class="buttons"><button type="button" class="secondary" id="importExamVocab">Importar vocabulario exigible</button><button type="button" class="secondary" id="clearExamVocab">Vaciar lista exigible del curso</button></div><p class="hint" id="examVocabStatus"></p><label for="examExtra">Lemas adicionales usados en el examen (uno por línea; se pueden añadir los de las oraciones)</label><textarea id="examExtra" rows="3" placeholder="silva
 puella"></textarea><p class="hint">Esta lista complementa la detección automática. Revisa siempre el vocabulario antes de imprimir.</p></div></div></details><div class="field" id="examReselect" hidden><button id="generate" type="button" class="secondary" aria-describedby="examReselectHint">Sortear otras preguntas</button><p class="hint" id="examReselectHint">Sustituye las preguntas del banco. Puedes recuperar el examen anterior desde Borradores.</p></div><details id="group-export" class="settings-group" open><summary>Descargar e imprimir</summary><div class="settings-group-body"><div class="buttons"><button class="secondary" id="docx" type="button">Descargar Word (.docx)</button><button class="secondary" id="print" data-i18n="print">Imprimir / PDF</button></div></div></details><details id="group-drafts" class="settings-group"><summary>Borradores del examen</summary><div class="settings-group-body"><div class="buttons"><button class="secondary" id="saveDraft" type="button">Guardar borrador</button><button class="secondary" id="restoreDraft" type="button">Recuperar borrador</button><button class="secondary" id="downloadDraft" type="button">Exportar borrador (.json)</button><button class="secondary" id="loadDraft" type="button">Importar borrador (.json)</button><input type="file" id="draftFile" accept=".json,application/json" hidden></div><p class="hint" id="draftStatus" role="status" aria-live="polite">Los borradores guardan las modificaciones manuales del examen. Recuperarlos no modifica los bancos de vocabulario.</p></div></details><h3 class="settings-section-caption">Bancos y herramientas</h3><details id="group-culture" class="settings-group"><summary>Cultura clásica</summary><div class="settings-group-body"><div class="field"><h2 data-i18n="culture">Cultura clásica</h2><p class="hint" id="cultureHint">Solo Latín de 4.º ESO. Banco de preguntas por las ocho unidades de Cultura de Latín 4.º; puedes añadir más preguntas.</p><label for="cultureType">Tipo de pregunta</label><select id="cultureType"><option value="all">Todos / Tots</option><option value="short">Respuesta breve / Resposta breu</option><option value="essay">Desarrollo / Desenvolupament</option><option value="tf">Verdadero/falso / Vertader/fals</option><option value="mc">Elección múltiple / Elecció múltiple</option></select><label for="newCulture">Añadir cultura (unidad;tipo;pregunta;respuesta;opciones separadas por |)</label><textarea id="newCulture" rows="4" placeholder="UD1;short;¿Quién era Júpiter?;El dios principal del panteón romano.
-UD1;mc;¿Qué lengua se hablaba en Roma?;B;Griego|Latín|Etrusco"></textarea><button type="button" class="secondary" id="importCulture">Importar preguntas de cultura</button><p class="hint" id="cultureStatus"></p></div></div></details><details id="group-import" class="settings-group"><summary>Importación y copias de datos</summary><div class="settings-group-body"><div class="field"><label for="newvocab">Añadir vocabulario al curso seleccionado (CSV: unidad;enunciado;significado)</label><textarea id="newvocab" rows="4" placeholder="UD13;puella, -ae;muchacha"></textarea><div class="buttons"><button class="secondary" id="importVocab" type="button">Importar léxico</button><button class="secondary" id="exportData" type="button">Copia de datos (.json)</button><button class="secondary" id="importData" type="button">Restaurar copia</button><input type="file" id="restoreFile" accept=".json" hidden></div><p class="hint" id="dataStatus"></p></div></div></details><details id="group-morph" class="settings-group"><summary>Herramientas morfológicas</summary><div class="settings-group-body"><div class="field" id="morphWorkbench"><div class="buttons"><button type="button" id="auditMorph" class="secondary">Auditar vocabulario de las unidades elegidas</button><button type="button" id="runMorphTests" class="secondary">Ejecutar pruebas morfológicas</button></div><div id="morphAudit" aria-live="polite"></div><h2>Laboratorio morfológico · offline</h2><label for="morphEntry">Lema del banco (o escribe un enunciado)</label><input id="morphEntry" list="morphEntries" placeholder="rex, regis (m.)"><datalist id="morphEntries"></datalist><div class="buttons"><button type="button" id="morphAnalyze" class="secondary">Generar paradigma</button><button type="button" id="morphCsv" class="secondary">Exportar tabla CSV</button></div><p class="hint">Paradigmas latinos generados por reglas internas conservadoras, con pruebas de regresión puntuales. Los lemas no reconocidos se bloquean; no se inventan formas. Griego ático: flexión limitada a paradigmas explícitos. Corpus externos pendientes.</p><div id="morphResult" aria-live="polite"></div></div></div></details></aside></main><footer class="footer">Prototipo local: no requiere conexión ni envía datos a ningún servidor. Revisa los lemas, las formas y las traducciones antes de utilizar cualquier examen en una evaluación real. <a href="https://github.com/ArchaiosMagister/GeneradorExamenes/blob/main/docs/lematizacion-lectores.md" target="_blank" rel="noopener noreferrer">Fuentes y licencias de lematización</a> (Collatinus, Eulexis, UniMorph y Wikcionario).</footer><script src="culture-lat4.js"></script><script src="lexicon-valenciano.js"></script><script src="required-latin-units.js"></script><script>const examQuestionChoiceState=Object.create(null);
+UD1;mc;¿Qué lengua se hablaba en Roma?;B;Griego|Latín|Etrusco"></textarea><button type="button" class="secondary" id="importCulture">Importar preguntas de cultura</button><p class="hint" id="cultureStatus"></p></div></div></details><details id="group-import" class="settings-group"><summary>Importación y copias de datos</summary><div class="settings-group-body"><div class="field"><label for="newvocab">Añadir vocabulario al curso seleccionado (CSV: unidad;enunciado;significado)</label><textarea id="newvocab" rows="4" placeholder="UD13;puella, -ae;muchacha"></textarea><div class="buttons"><button class="secondary" id="importVocab" type="button">Importar léxico</button><button class="secondary" id="exportData" type="button">Copia de datos (.json)</button><button class="secondary" id="importData" type="button">Restaurar copia</button><input type="file" id="restoreFile" accept=".json" hidden></div><p class="hint" id="dataStatus"></p></div></div></details><details id="group-morph" class="settings-group"><summary>Herramientas morfológicas</summary><div class="settings-group-body"><div class="field" id="morphWorkbench"><div class="buttons"><button type="button" id="auditMorph" class="secondary">Auditar vocabulario de las unidades elegidas</button><button type="button" id="runMorphTests" class="secondary">Ejecutar pruebas morfológicas</button></div><div id="morphAudit" aria-live="polite"></div><h2>Laboratorio morfológico · offline</h2><label for="morphEntry">Lema del banco (o escribe un enunciado)</label><input id="morphEntry" list="morphEntries" placeholder="rex, regis (m.)"><datalist id="morphEntries"></datalist><div class="buttons"><button type="button" id="morphAnalyze" class="secondary">Generar paradigma</button><button type="button" id="morphCsv" class="secondary">Exportar tabla CSV</button></div><p class="hint">Paradigmas latinos generados por reglas internas conservadoras, con pruebas de regresión puntuales. Los lemas no reconocidos se bloquean; no se inventan formas. Griego ático: flexión limitada a paradigmas explícitos. Corpus externos pendientes.</p><div id="morphResult" aria-live="polite"></div></div></div></details></aside></main><footer class="footer">Prototipo local: no requiere conexión ni envía datos a ningún servidor. Revisa los lemas, las formas y las traducciones antes de utilizar cualquier examen en una evaluación real. <a href="https://github.com/ArchaiosMagister/GeneradorExamenes/blob/main/docs/lematizacion-lectores.md" target="_blank" rel="noopener noreferrer">Fuentes y licencias de lematización</a> (Collatinus, Eulexis, UniMorph y Wikcionario).</footer><script src="culture-lat4.js"></script><script src="lexicon-valenciano.js"></script><script src="required-latin-units.js"></script><script src="sentence-bank.js"></script><script src="latin-gloss-quantities.js"></script><script src="data/lemmas/latin-gloss-quantity-data.js"></script><script>const examQuestionChoiceState=Object.create(null);
 const examSelectionCache=new Map();
 const examActivationCountIds=['count-decl','count-verb','count-forms','count-greek-forms','count-lex','count-sent',
  'morphOffer','morphDecline','morphVerbs','morphWords'];
@@ -932,11 +958,14 @@ function localizeExamEditorChrome(){
   greekSentenceTask:['Enunciado de las oraciones','Enunciat de les oracions'],
   autoGloss:['Generar vocabulario con enunciados completos','Generar vocabulari amb enunciats complets'],
   glossScope:['Qué vocabulario lematizar','Quin vocabulari lematitzar'],
+  glossQuantity:['Cantidades vocálicas','Quantitats vocàliques'],
   glossHideRequired:['Omitir la traducción de las palabras exigibles para el examen (mostrar solo su enunciado)','Ometre la traducció de les paraules exigibles per a l’examen (mostrar-ne només l’enunciat)'],
   glossNouns:['Sustantivos','Substantius'],glossVerbs:['Verbos','Verbs'],
   glossAdjectives:['Adjetivos','Adjectius'],glossPronouns:['Pronombres','Pronoms'],
   glossArticles:['Artículos (griego)','Articles (grec)'],glossParticles:['Partículas (griego)','Partícules (grec)'],
-  glossOther:['Adverbios, conjunciones y otros','Adverbis, conjuncions i altres'],
+  glossOther:['Otras categorías','Altres categories'],glossConjunctions:['Conjunciones','Conjuncions'],
+  glossAdverbs:['Adverbios','Adverbis'],glossInterjections:['Interjecciones','Interjeccions'],
+  glossNumerals:['Numerales','Numerals'],glossGrouped:['Agrupar por categoría','Agrupa per categoria'],
   glossPrepositions:['Preposiciones','Preposicions'],
   examVocabInput:['Vocabulario exigible (unidad;lema o enunciado), una línea por palabra','Vocabulari exigible (unitat;lema o enunciat), una línia per paraula'],
   examExtra:['Lemas adicionales usados en el examen (uno por línea; se pueden añadir los de las oraciones)','Lemes addicionals usats en l’examen (un per línia; es poden afegir els de les oracions)'],
@@ -979,6 +1008,8 @@ function localizeExamEditorChrome(){
   sheetType:{exam:['Examen','Examen'],review:['Ficha de repaso','Fitxa de repàs']},
   greekSentenceTask:{analyze:['Analiza y traduce','Analitza i traduïx'],translate:['Traduce','Traduïx']},
   glossScope:{all:['Todo el vocabulario','Tot el vocabulari'],outside:['Solo palabras que no entran en el examen','Només paraules que no entren en l’examen'],required:['Solo vocabulario exigible','Només vocabulari exigible']},
+  glossQuantity:{banco:['Según el banco','Segons el banc'],modelo:['Vocales en sílaba abierta','Vocals en síl·laba oberta'],
+   todas:['Todas las vocales','Totes les vocals'],largas:['Solo las largas','Només les llargues'],ninguna:['Sin cantidades','Sense quantitats']},
   cultureType:{all:['Todos','Tots'],short:['Respuesta breve','Resposta breu'],essay:['Desarrollo','Desenvolupament'],tf:['Verdadero/falso','Vertader/fals'],mc:['Elección múltiple','Elecció múltiple']}
  };
  for(const [id,values] of Object.entries(options))for(const option of $(id)?.options||[]){
@@ -1672,7 +1703,6 @@ function isRequired(entry,chosen){
 }
 // Reconocimiento del vocabulario final: formas documentadas por el enunciado del banco.
 // Las coincidencias múltiples entre lemas distintos siguen requiriendo revisión.
-function lexPos(entry){let m=String(entry).match(/\((adv\.?|conj\.?|adverbio|conjunción)\)/i);if(!m)return '';return /^adv/i.test(m[1])?'adv.':'conj.'}
 function localizedGloss(item){
  const course=({latin1:'lat1',latin4:'lat4',greek1:'gr1'})[currentCourse()];
  const lang=$('lang').value;
@@ -1689,12 +1719,13 @@ function glossType(entry){
  if(/\((?:pron\.?|pronombre)/i.test(e))return 'pronouns';
  return adjective({entry:e})?'adjectives':verb({entry:e})?'verbs':'nouns';
 }
+const examGlossFields={nouns:'Nouns',verbs:'Verbs',adjectives:'Adjectives',pronouns:'Pronouns',
+ articles:'Articles',particles:'Particles',prepositions:'Prepositions',conjunctions:'Conjunctions',
+ adverbs:'Adverbs',interjections:'Interjections',numerals:'Numerals',other:'Other'};
 function glossAccept(entry,chosen){
  const required=isRequired(entry,chosen),scope=$('glossScope').value;
  if(scope==='outside'&&required||scope==='required'&&!required)return false;
- const field={nouns:'Nouns',verbs:'Verbs',adjectives:'Adjectives',
-  pronouns:'Pronouns',articles:'Articles',particles:'Particles',prepositions:'Prepositions',other:'Other'}[glossType(entry)]||'Other';
- return $('gloss'+field).checked;
+ return $('gloss'+(examGlossFields[glossType(entry)]||'Other')).checked;
 }
 const emptyExamLemmaIndex={rows:{lat:[],grc:[]}};
 const sentenceDraftKey='examina_exam_sentences_v1';
@@ -1725,7 +1756,21 @@ const sentenceBankPaths=[sentenceBankPath,'data/latin1-sentences.json','data/gre
 const reviewSentenceBankPaths=['latin4','latin1','greek1'].map(course=>'data/review/'+course+'-sentences-draft.json');
 const reviewSentenceGlossPath='data/review/sentence-glosses.json';
 let approvedSentenceBank=[],approvedReviewSentenceBank=[],reviewSentenceGlosses={};
-const activeSentenceBank=()=>sentenceDocumentType()==='review'?approvedReviewSentenceBank:approvedSentenceBank;
+
+const sentenceBank=window.ExaminaSentenceBank.create({
+ getItem:key=>localStorage.getItem(key),setItem:(key,value)=>localStorage.setItem(key,value)
+},()=>[...approvedSentenceBank,...approvedReviewSentenceBank]);
+let sentenceBanksLoaded=false;
+function sentenceBankIssue(course=currentCourse(),scope=sentenceDocumentType()){
+ const text=sentenceControlText();
+ if(!sentenceBanksLoaded)return text.loading;
+ const source=scope==='review'?approvedReviewSentenceBank:approvedSentenceBank;
+ return source.some(row=>row.course===course)?'':text.unavailable;
+}
+function activeSentenceBank(){
+ try{return sentenceBank.rows().filter(row=>row.scope===sentenceDocumentType()&&!row.archived)}
+ catch{return []}
+}
 const sentenceSelectionKey='examina_sentence_selection_v1';
 const sentenceSelectionSettings=new Map();
 // Rotación de Latín I: independiente del modelo, del repaso y del borrador.
@@ -1733,16 +1778,17 @@ const latin1ExamRotationKey='examina_latin1_exam_sentence_rotation_v1';
 let latin1ExamRotation=[];
 try{
  const stored=JSON.parse(localStorage.getItem(latin1ExamRotationKey)||'[]');
- if(Array.isArray(stored))latin1ExamRotation=[...new Set(stored.filter(id=>typeof id==='string'&&/^latin1-\d+\.\d+$/.test(id)))];
+ if(Array.isArray(stored))latin1ExamRotation=[...new Set(stored.filter(id=>typeof id==='string'&&/^(?:latin1-\d+\.\d+|teacher-[0-9a-f-]{36})$/.test(id)))];
 }catch{}
-const sentenceLastUnit={latin4:8,latin1:10,greek1:14};
-function decodeSentenceSelection(value,course){
- const last=sentenceLastUnit[course];
+function saveLatin1ExamRotation(history){
+ latin1ExamRotation=history;
+ try{localStorage.setItem(latin1ExamRotationKey,JSON.stringify(history))}catch{}
+}
+function decodeSentenceSelection(value){
  return {
   mode:value?.mode==='automatic'?'automatic':'manual',
   difficulty:['B','M','A'].includes(value?.difficulty)?value.difficulty:'balanced',
   locked:new Set(Array.isArray(value?.locked)?value.locked.filter(i=>Number.isInteger(i)&&i>=0&&i<15):[]),
-  units:Array.isArray(value?.units)?[...new Set(value.units.filter(i=>Number.isInteger(i)&&i>=1&&i<=last))].sort((a,b)=>a-b):null,
   count:Number.isInteger(value?.count)&&value.count>=1&&value.count<=15?value.count:null,
   task:value?.task==='translate'?'translate':'analyze'
  };
@@ -1753,7 +1799,7 @@ function encodeSentenceSelection(state){
 try{
  for(const [key,value] of Object.entries(JSON.parse(localStorage.getItem(sentenceSelectionKey)||'{}')))
   if(/^(latin4|latin1|greek1)\/\w+\/(exam|review)$/.test(key))
-   sentenceSelectionSettings.set(key,decodeSentenceSelection(value,key.split('/')[0]));
+   sentenceSelectionSettings.set(key,decodeSentenceSelection(value));
 }catch{}
 function saveSentenceSelection(){
  try{
@@ -1835,7 +1881,7 @@ function eligibleSentenceRows(bank,course,units,difficulty){
  return bank.filter(row=>row.course===course&&row.approved===true&&row.unit<=ceiling&&
   (difficulty==='balanced'||row.difficulty===difficulty));
 }
-function selectApprovedSentences({bank,course,units,difficulty,lines,indices,random=Math.random,scope='exam',history=null}){
+function selectApprovedSentences({bank,course,units,difficulty,lines,indices,random=Math.random,scope='exam',history=null,recent=[]}){
  bank=bank.filter(row=>row.scope===scope||(scope==='exam'&&row.scope==null));
  const result=lines.slice(),recall=new Map(bank.filter(row=>row.course===course&&row.approved===true)
   .map(row=>[sentenceKey(row.text),row]));
@@ -1874,7 +1920,8 @@ function selectApprovedSentences({bank,course,units,difficulty,lines,indices,ran
  }
  for(const text of retained)record(text||'');
  const candidates=eligible.map(row=>({row,key:sentenceKey(row.text),...sentenceFeatures(row),topics:rowTopics(row)}));
- const shortage=[];
+ const shortage=[],used=[];
+ const recency=new Map(recent.map((id,index)=>[id,(recent.length-index)/recent.length]));
  for(const index of indices){
   const previous=recall.get(sentenceKey(result[index]||''));
   const preserveUnit=indices.length===1&&previous&&focus.has(previous.unit)&&!unitsCovered.has(previous.unit);
@@ -1891,7 +1938,7 @@ function selectApprovedSentences({bank,course,units,difficulty,lines,indices,ran
    const score=(focus.has(row.unit)?(unitsCovered.has(row.unit)?15:60):0)+
     (difficulty==='balanced'?-18*difficulties[row.difficulty]:0)+
     26*novel(candidate.topics,coveredTopics)+2*novel(features,seen.features)+novel(words,seen.words)+
-    6*novel(connectors,seen.connectors)+random();
+    6*novel(connectors,seen.connectors)-(rotating?0:90*(recency.get(row.id)||0))+random();
    // Al acercarse el último hueco se protege la cobertura imprescindible.
    // La rotación no debe sacrificar gramática ni la mezcla de dificultades.
    const priority=rotating?(
@@ -1908,6 +1955,7 @@ function selectApprovedSentences({bank,course,units,difficulty,lines,indices,ran
   }
   if(chosen){
    result[index]=chosen.row.text;
+   used.push(chosen.row.id);
    if(rotating)rotationAge.set(chosen.row.id,nextAge++);
   }else shortage.push(index);
   const text=result[index]||'';
@@ -1920,140 +1968,151 @@ function selectApprovedSentences({bank,course,units,difficulty,lines,indices,ran
  const originalKeys=lines.filter(Boolean).map(sentenceKey);
  if(new Set(populated).size<populated.length&&new Set(originalKeys).size===originalKeys.length){
   indices.forEach((index,i)=>{result[index]=original[i]});
-  return {lines:result,shortage:indices,missing:units.filter(unit=>!lines.some(text=>recall.get(sentenceKey(text||''))?.unit===unit)),unbalanced:false,missingTopics:[]};
+  return {lines:result,used:[],shortage:indices,missing:units.filter(unit=>!lines.some(text=>recall.get(sentenceKey(text||''))?.unit===unit)),unbalanced:false,missingTopics:[]};
  }
- return {lines:result,shortage,missing:units.filter(unit=>!unitsCovered.has(unit)),
+ return {lines:result,used,shortage,missing:units.filter(unit=>!unitsCovered.has(unit)),
   missingTopics:[...new Set(topics.filter(topic=>!coveredTopics.has(topic.id)).map(topic=>topic.name))],
   unbalanced:difficulty==='balanced'&&result.filter(Boolean).length>=3&&Object.values(difficulties).some(count=>count===0),
   ...(rotating?{history:rotationHistory()}:{})};
 }
 function sentenceSelection(){
  const key=sentenceContext();
- if(!sentenceSelectionSettings.has(key))sentenceSelectionSettings.set(key,decodeSentenceSelection(null,currentCourse()));
+ if(!sentenceSelectionSettings.has(key))sentenceSelectionSettings.set(key,decodeSentenceSelection(null));
  return sentenceSelectionSettings.get(key);
 }
 function sentenceExamUnits(){
- const course=currentCourse();
- if(sentenceDocumentType()==='review'||course==='latin1'||course==='greek1'){
-  const lastUnit=sentenceLastUnit[course];
-  const selected=sentenceSelection().units;
-  // Las unidades de las oraciones son gramaticales y no modifican el
-  // vocabulario exigible ni las unidades generales del examen.
-  return [...new Set((Array.isArray(selected)?selected:selectedUnits(false).flatMap(unit=>{
-   const numbers=(unit.match(/\d+/gu)||[]).map(Number);
-   const first=Math.max(1,numbers[0]),last=Math.min(lastUnit,numbers[1]);
-   return numbers.length===2?Array.from({length:Math.max(0,last-first+1)},(_,i)=>first+i):numbers;
-  })).filter(unit=>Number.isInteger(unit)&&unit>=1&&unit<=lastUnit))].sort((a,b)=>a-b);
- }
- return [...new Set(selectedUnits(false).map(unit=>Number(unit.match(/\d+/u)?.[0])).filter(Number.isInteger))];
+ return window.ExaminaSentenceBank.grammarUnits(currentCourse(),selectedUnits(false));
 }
-function sentenceBankAvailable(){
- return activeSentenceBank().some(row=>row.approved===true&&row.course===currentCourse()&&
-  (sentenceDocumentType()==='review'||currentCourse()!=='latin4'||sentenceExamUnits().includes(row.unit)));
+function currentSentenceCandidates(){
+ return eligibleSentenceRows(activeSentenceBank(),currentCourse(),sentenceExamUnits(),sentenceSelection().difficulty);
 }
 function sentenceControlText(){
- return $('lang').value==='va'?{
-  mode:'Oracions',manual:'Introducció manual',automatic:'Selecció automàtica',
-  difficulty:'Dificultat',balanced:'Equilibrada',B:'Bàsica',M:'Mitjana',A:'Avançada',
-  units:'Unitats del quadern per a les oracions',
-  unitHelp:'Gramàtica acumulativa fins a l’última unitat marcada. El vocabulari manté els seus blocs del selector general.',
-  follow:'Usar les unitats generals',following:'Seguint les unitats generals.',custom:'Selecció pròpia de les oracions.',
-  reroll:'Regenerar les no bloquejades',lock:'Bloquejar',another:'Una altra',sentence:'Oració',
-  allLocked:'Totes les oracions estan bloquejades.',chooseUnits:'Selecciona almenys una unitat del quadern per a les oracions.',
-  shortage:'No hi ha alternativa compatible per a ',missing:'Cobertura pendent de ',
-  missingTopics:'Queden continguts sense representar en ',unbalanced:'No s’han pogut combinar els tres nivells de dificultat.'
- }:{
-  mode:'Oraciones',manual:'Introducción manual',automatic:'Selección automática',
-  difficulty:'Dificultad',balanced:'Equilibrada',B:'Básica',M:'Media',A:'Avanzada',
-  units:'Unidades del cuaderno para las oraciones',
-  unitHelp:'Gramática acumulativa hasta la última unidad marcada. El vocabulario mantiene sus bloques del selector general.',
-  follow:'Usar las unidades generales',following:'Siguiendo las unidades generales.',custom:'Selección propia de las oraciones.',
-  reroll:'Regenerar las no bloqueadas',lock:'Bloquear',another:'Otra',sentence:'Oración',
-  allLocked:'Todas las oraciones están bloqueadas.',chooseUnits:'Selecciona al menos una unidad del cuaderno para las oraciones.',
-  shortage:'No hay alternativa compatible para ',missing:'Cobertura pendiente de ',
-  missingTopics:'Quedan contenidos sin representar en ',unbalanced:'No se han podido combinar los tres niveles de dificultad.'
+ const va=$('lang').value==='va';
+ return {
+  balanced:va?'Equilibrada':'Equilibrada',B:va?'Bàsica':'Básica',M:va?'Mitjana':'Media',A:va?'Alta':'Alta',
+  mode:va?'Oracions':'Oraciones',manual:va?'Edició manual':'Edición manual',automatic:va?'Selecció automàtica':'Selección automática',
+  difficulty:va?'Dificultat':'Dificultad',reroll:va?'Regenerar les no bloquejades':'Regenerar las no bloqueadas',
+  paste:va?'Pegar diverses oracions':'Pegar varias oraciones',
+  lock:va?'Bloquejar':'Bloquear',unlock:va?'Desbloquejar':'Desbloquear',another:va?'Una altra':'Otra',
+  sentence:va?'Oració':'Oración',choose:va?'Tria del banc':'Elegir del banco',save:va?'Guarda al banc':'Guardar en el banco',
+  eligible:va?'oracions disponibles':'oraciones disponibles',
+  loading:va?'Carregant el banc d’oracions…':'Cargando el banco de oraciones…',
+  unavailable:va?'No s’ha pogut carregar el banc d’oracions.':'No se ha podido cargar el banco de oraciones.',
+  allLocked:va?'Totes les oracions estan bloquejades.':'Todas las oraciones están bloqueadas.',
+  chooseUnits:va?'Selecciona una unitat gramatical en la configuració general.':'Selecciona una unidad gramatical en la configuración general.',
+  shortage:va?'No hi ha alternativa compatible per a ':'No hay alternativa compatible para '
  };
 }
 function updateApprovedSentenceControls(){
  const panel=$('approvedSentenceControls');
  if(!panel)return;
  const list=$('paper').querySelector('.exam-sentences');
- panel.hidden=!list||(sentenceDocumentType()==='exam'&&!sentenceBankAvailable());
- const bulk=configureExamClassicalField($('newSentences'));
- bulk.hidden=!panel.hidden&&sentenceSelection().mode==='automatic';
- const bulkLabel=document.querySelector('label[for="newSentences"]'),bulkHint=$('sentenceInputHint');
- if(bulkLabel){bulkLabel.hidden=bulk.hidden;bulkLabel.textContent=$('lang').value==='va'?'Oracions (una per línia)':'Oraciones (una por línea)'}
- if(bulkHint){bulkHint.hidden=bulk.hidden;bulkHint.textContent=$('lang').value==='va'?'També pots escriure-les en la vista prèvia. Cada línia correspon a una lletra, incloses les línies buides.':'También puedes escribirlas en la vista previa. Cada línea corresponde a una letra, incluidas las líneas vacías.'}
- if(!list||!['latin4','latin1','greek1'].includes(currentCourse()))return;
+ panel.hidden=!list;
+ if(!list)return;
  const state=sentenceSelection(),text=sentenceControlText();
  panel.querySelectorAll('[data-sentence-label]').forEach(node=>node.textContent=text[node.dataset.sentenceLabel]);
+ const paste=$('sentenceBulk');
+ if(paste){
+  paste.querySelector('summary').textContent=text.paste;
+  $('newSentences').setAttribute('aria-label',text.paste);
+ }
  panel.querySelectorAll('option').forEach(node=>node.textContent=text[node.value]);
  panel.querySelector('[data-mode]').value=state.mode;
  panel.querySelector('[data-difficulty]').value=state.difficulty;
- panel.querySelector('[data-options]').hidden=state.mode!=='automatic';
- const unitOptions=panel.querySelector('[data-sentence-unit-options]');
- unitOptions.hidden=currentCourse()==='latin4'&&sentenceDocumentType()==='exam';
- unitOptions.querySelectorAll('label').forEach(label=>
-  label.hidden=Number(label.querySelector('input').value)>sentenceLastUnit[currentCourse()]);
- const sentenceUnits=sentenceExamUnits();
- unitOptions.querySelectorAll('[data-sentence-unit]').forEach(input=>input.checked=sentenceUnits.includes(Number(input.value)));
- panel.querySelector('[data-follow-exam-units]').disabled=state.units==null;
- panel.querySelector('[data-unit-selection-status]').textContent=(state.units==null?text.following:text.custom)+
-  (sentenceUnits.length?' '+sentenceUnits.map(unit=>'UD'+unit).join(', ')+'.':' '+text.chooseUnits);
+ const reroll=$('sentenceReroll');
+ reroll.title=text.reroll;reroll.setAttribute('aria-label',text.reroll);
+ const available=currentSentenceCandidates().length;
+ const issue=sentenceBankIssue();
+ const availableText=available+' '+text.eligible;
+ panel.querySelector('[data-available]').textContent=issue?(available?availableText+' · '+issue:issue):availableText;
+ reroll.disabled=Boolean(issue&&!available);
  list.dataset.sentenceMode=state.mode;
  list.dataset.sentenceDifficulty=state.difficulty;
- if(!unitOptions.hidden&&Array.isArray(state.units))list.dataset.sentenceUnits=JSON.stringify(sentenceUnits);
- else delete list.dataset.sentenceUnits;
- list.querySelectorAll('[data-sentence-slot]').forEach((slot,index)=>
-  slot.toggleAttribute('data-sentence-locked',state.locked.has(index)));
- if(panel.hidden)return;
+ delete list.dataset.sentenceUnits;
  const rows=panel.querySelector('[data-rows]');
  rows.replaceChildren();
- if(state.mode!=='automatic'){fitExamSentenceField(bulk);return}
  list.querySelectorAll('[data-sentence-slot]').forEach((slot,index)=>{
-  const row=document.createElement('div'),label=document.createElement('label');
-  const lock=document.createElement('input');
-  lock.type='checkbox';lock.checked=state.locked.has(index);
-  label.append(lock,' '+text.lock+' '+String.fromCharCode(97+index));
-  lock.onchange=()=>{
-   if(lock.checked)state.locked.add(index);else state.locked.delete(index);
-   saveSentenceSelection();
-   updateApprovedSentenceControls();
-   rows.children[index]?.querySelector('input')?.focus();
-  };
-  const button=document.createElement('button');
-  button.type='button';button.textContent=text.another;button.className='secondary';
-  button.setAttribute('aria-label',text.another+' '+text.sentence.toLowerCase()+' '+String.fromCharCode(97+index));
-  button.disabled=lock.checked;button.onclick=()=>replaceApprovedSentences([index]);
+  const row=document.createElement('div'),letter=String.fromCharCode(97+index);
+  const marker=document.createElement('span');marker.textContent=letter+')';
+  marker.setAttribute('aria-hidden','true');
   const field=configureExamClassicalField(document.createElement('textarea'));
-  field.rows=2;field.dataset.sentenceEditor=String(index);field.value=slot.textContent;
-  field.setAttribute('aria-label',text.sentence+' '+String.fromCharCode(97+index));
+  field.rows=1;field.dataset.sentenceEditor=String(index);field.value=slot.textContent;
+  field.setAttribute('aria-label',text.sentence+' '+letter);
   field.oninput=()=>{
-   // Una oración ocupa una posición, también cuando se pega desde varias líneas.
    const value=field.value.replace(/[\r\n]+/g,' ');
    if(value!==field.value)field.value=value;
-   slot.textContent=value;
-   slot.dispatchEvent(new Event('input',{bubbles:true}));
+   const target=$('paper').querySelector('[data-sentence-slot="'+index+'"]');
+   if(!target)return;
+   target.textContent=value;
+   target.dispatchEvent(new Event('input',{bubbles:true}));
   };
-  row.append(field,label,button);rows.append(row);
+  const button=(icon,label,action)=>{
+   const node=document.createElement('button');
+   node.type='button';node.className='secondary suite-icon';node.textContent=icon;
+   node.title=label+' '+letter;node.setAttribute('aria-label',node.title);node.onclick=action;
+   return node;
+  };
+  const actions=document.createElement('div');actions.className='sentence-row-actions';
+  const lock=button('',text.lock,()=>{
+   window.ExaminaSavePreviousExam?.();
+   if(state.locked.has(index))state.locked.delete(index);else state.locked.add(index);
+   saveSentenceSelection();
+   renderLock();
+  });
+  lock.classList.add('sentence-lock');
+  const another=button('↻',text.another+' '+text.sentence.toLowerCase(),()=>replaceApprovedSentences([index]));
+  another.classList.add('sentence-regenerate');
+  const choose=button('≡',text.choose,()=>window.ExaminaSentenceBankUI?.choose(index));
+  const save=button('+',text.save,()=>window.ExaminaSentenceBankUI?.save(field.value));
+  save.classList.add('sentence-save');
+  field.addEventListener('input',()=>{save.disabled=!field.value.trim()});
+  save.disabled=!field.value.trim();
+  function renderLock(){
+   const locked=state.locked.has(index);
+   lock.setAttribute('aria-pressed',String(locked));
+   lock.title=(locked?text.unlock:text.lock)+' '+letter;
+   lock.setAttribute('aria-label',lock.title);
+   slot.toggleAttribute('data-sentence-locked',locked);
+   another.disabled=locked||!available;
+   choose.disabled=locked||!available;
+  }
+  renderLock();
+  actions.append(lock,another,choose,save);
+  row.append(marker,field,actions);
+  rows.append(row);
   fitExamSentenceField(field);
  });
+}
+function applyBankSentence(index,row){
+ const slot=$('paper').querySelector('[data-sentence-slot="'+index+'"]');
+ if(!slot||sentenceSelection().locked.has(index)||!currentSentenceCandidates().some(item=>item.id===row.id&&item.text===row.text))return false;
+ const duplicate=[...$('paper').querySelectorAll('[data-sentence-slot]')].some(other=>
+  other!==slot&&window.ExaminaSentenceBank.normalize(other.textContent)===window.ExaminaSentenceBank.normalize(row.text));
+ if(duplicate)return false;
+ window.ExaminaSavePreviousExam?.();
+ slot.textContent=row.text;
+ slot.dispatchEvent(new Event('input',{bubbles:true}));
+ if(row.course==='latin1'&&row.scope==='exam')
+  saveLatin1ExamRotation([...latin1ExamRotation.filter(id=>id!==row.id),row.id]);
+ try{sentenceBank.remember(row.course,row.scope,[row.id])}catch{}
+ updateApprovedSentenceControls();
+ return true;
 }
 function replaceApprovedSentences(indices){
  const slots=[...$('paper').querySelectorAll('[data-sentence-slot]')];
  const state=sentenceSelection(),status=$('approvedSentenceStatus'),text=sentenceControlText();
- if(state.mode!=='automatic'||!slots.length)return;
+ if(!slots.length)return;
+ if(sentenceBankIssue()&&!currentSentenceCandidates().length)return;
  if(!sentenceExamUnits().length){status.textContent=text.chooseUnits;return}
  const targets=(indices||slots.map((_,index)=>index)).filter(index=>slots[index]&&!state.locked.has(index));
  if(!targets.length){status.textContent=text.allLocked;return}
  const lines=slots.map(slot=>slot.textContent);
- const result=selectApprovedSentences({bank:activeSentenceBank(),scope:sentenceDocumentType(),course:currentCourse(),
+ let recent=[];
+ try{recent=sentenceBank.recent(currentCourse(),sentenceDocumentType())}catch{}
+ const result=selectApprovedSentences({recent,bank:activeSentenceBank(),scope:sentenceDocumentType(),course:currentCourse(),
   units:sentenceExamUnits(),difficulty:state.difficulty,lines,indices:targets,
   history:currentCourse()==='latin1'&&sentenceDocumentType()==='exam'?latin1ExamRotation:null});
- if(Array.isArray(result.history)){
-  latin1ExamRotation=result.history;
-  try{localStorage.setItem(latin1ExamRotationKey,JSON.stringify(latin1ExamRotation))}catch{}
- }
+ if(Array.isArray(result.history))saveLatin1ExamRotation(result.history);
  if(targets.some(index=>lines[index]!==result.lines[index]))window.ExaminaSavePreviousExam?.();
  for(const index of targets){
   if(slots[index].textContent!==result.lines[index])slots[index].textContent=result.lines[index];
@@ -2065,28 +2124,35 @@ function replaceApprovedSentences(indices){
  saveSentenceLines(saved);
  $('newSentences').value=saved.join('\n');
  refreshSentenceGlossary();
- status.textContent=[
-  result.shortage.length?text.shortage+result.shortage.map(i=>String.fromCharCode(97+i)).join(', ')+'.':'',
-  result.missing.length?text.missing+result.missing.map(unit=>'UD'+unit).join(', ')+'.':'',
-  result.missingTopics.length?text.missingTopics+result.missingTopics.join(', ')+'.':'',
-  result.unbalanced?text.unbalanced:''
- ].filter(Boolean).join(' ');
+ try{sentenceBank.remember(currentCourse(),sentenceDocumentType(),result.used)}catch{}
+ updateApprovedSentenceControls();
+ status.textContent=result.shortage.length?text.shortage+result.shortage.map(i=>String.fromCharCode(97+i)).join(', ')+'.':'';
 }
 function mountApprovedSentenceControls(){
  const panel=document.createElement('div');
  panel.id='approvedSentenceControls';panel.hidden=true;
- panel.innerHTML='<label><span data-sentence-label="mode">Oraciones</span> <select data-mode><option value="manual">Introducción manual</option><option value="automatic">Selección automática</option></select></label>'+
-  '<div data-options hidden><div data-sentence-unit-options hidden role="group" aria-labelledby="sentenceUnitsLabel">'+
-  '<p id="sentenceUnitsLabel" data-sentence-label="units"></p><p class="hint" data-sentence-label="unitHelp"></p>'+
-  '<div class="unit-grid">'+Array.from({length:14},(_,i)=>'<label><input type="checkbox" data-sentence-unit="'+(i+1)+'" value="'+(i+1)+'"> UD'+(i+1)+'</label>').join('')+'</div>'+
-  '<button type="button" class="secondary" data-follow-exam-units data-sentence-label="follow"></button>'+
-  '<p class="hint" data-unit-selection-status role="status"></p></div>'+
-  '<label><span data-sentence-label="difficulty">Dificultad</span> <select data-difficulty><option value="balanced">Equilibrada</option><option value="B">Básica</option><option value="M">Media</option><option value="A">Avanzada</option></select></label>'+
-  '<button type="button" class="secondary" data-reroll data-sentence-label="reroll">Regenerar las no bloqueadas</button><div data-rows></div>'+
-  '<p id="approvedSentenceStatus" role="status"></p></div>';
- $('newSentences').closest('label')?.before(panel);
- if(!panel.isConnected)$('newSentences').before(panel);
+ panel.innerHTML='<div class="sentence-options"><label><span data-sentence-label="mode"></span> <select data-mode><option value="manual"></option><option value="automatic"></option></select></label>'+
+  '<label><span data-sentence-label="difficulty"></span> <select data-difficulty><option value="balanced"></option><option value="B"></option><option value="M"></option><option value="A"></option></select></label></div>'+
+  '<div data-rows></div><p data-available class="hint"></p><p id="approvedSentenceStatus" role="status"></p>';
+ const reroll=document.createElement('button');
+ reroll.type='button';reroll.className='secondary suite-icon';reroll.dataset.reroll='';reroll.textContent='↻';
+ reroll.id='sentenceReroll';
+ reroll.onclick=event=>{event.preventDefault();event.stopPropagation();replaceApprovedSentences()};
+ panel.prepend(reroll);
+ const bulk=$('newSentences');
+ bulk.before(panel);
+ const bulkTools=document.createElement('details');
+ bulkTools.id='sentenceBulk';
+ const bulkSummary=document.createElement('summary');
+ bulkSummary.textContent=sentenceControlText().paste;
+ bulk.before(bulkTools);
+ bulkTools.append(bulkSummary,bulk);
+ bulk.hidden=false;
+ const bulkLabel=document.querySelector('label[for="newSentences"]');
+ if(bulkLabel)bulkLabel.hidden=true;
+ if($('sentenceInputHint'))$('sentenceInputHint').hidden=true;
  panel.querySelector('[data-mode]').onchange=event=>{
+  window.ExaminaSavePreviousExam?.();
   const mode=event.target.value;
   sentenceSelection().mode=mode;
   saveSentenceSelection();
@@ -2097,17 +2163,12 @@ function mountApprovedSentenceControls(){
    if(empty.some(index=>!sentenceSelection().locked.has(index)))replaceApprovedSentences(empty);
   }
  };
- panel.querySelector('[data-difficulty]').onchange=event=>{sentenceSelection().difficulty=event.target.value;saveSentenceSelection();updateApprovedSentenceControls()};
- panel.querySelectorAll('[data-sentence-unit]').forEach(input=>input.onchange=()=>{
-  sentenceSelection().units=[...panel.querySelectorAll('[data-sentence-unit]:checked')].map(node=>Number(node.value));
+ panel.querySelector('[data-difficulty]').onchange=event=>{
+  window.ExaminaSavePreviousExam?.();
+  sentenceSelection().difficulty=event.target.value;
   saveSentenceSelection();
-  $('approvedSentenceStatus').textContent='';
   updateApprovedSentenceControls();
- });
- panel.querySelector('[data-follow-exam-units]').onclick=()=>{
-  sentenceSelection().units=null;saveSentenceSelection();$('approvedSentenceStatus').textContent='';updateApprovedSentenceControls();
  };
- panel.querySelector('[data-reroll]').onclick=()=>replaceApprovedSentences();
  Promise.resolve().then(async()=>{
   async function loadAsset(path){
    try{
@@ -2123,7 +2184,9 @@ function mountApprovedSentenceControls(){
    loadBank(sentenceBankPaths,'exam'),loadBank(reviewSentenceBankPaths,'review'),
    loadAsset(reviewSentenceGlossPath).then(value=>value||{})
   ]);
+  sentenceBanksLoaded=true;
   updateApprovedSentenceControls();
+  document.dispatchEvent(new Event('examina-sentence-bank-ready'));
   if(sentenceDocumentType()==='review'||currentCourse()==='latin1')refreshSentenceGlossary();
  }).catch(()=>{});
 }
@@ -2142,7 +2205,7 @@ let sentenceGlossTimer=null;
 function refreshSentenceGlossary(){
  if(sentenceGlossTimer!==null){clearTimeout(sentenceGlossTimer);sentenceGlossTimer=null}
  const panel=$('examSentenceGlossary');
- if(!panel)return;
+ if(!panel){renderExamGlossReview();return}
  const chosen=currentCourse()==='greek1'?greekMarkedUnits():selectedUnits();
  const updated=buildFinalLexicon(chosen,[...$('paper').querySelectorAll('[data-sentence-slot]')]
   .map(node=>({text:node.textContent})));
@@ -2406,12 +2469,23 @@ function greekEulexisCitation(value){
 }
 window.ExaminaGreekEulexisCitation=greekEulexisCitation;
 function validExternalGloss(choice){
- return ['collatinus','eulexis','review','exam-bank'].includes(choice?.source)&&
+ return ['collatinus','eulexis','review','exam-bank','teacher'].includes(choice?.source)&&
   typeof choice.entry==='string'&&choice.entry.length<=240&&examKey(choice.entry)&&
   ['meaning','meaning_va'].every(key=>typeof choice[key]==='string'&&choice[key].length<=500);
 }
+function validGlossReading(choice){
+ return choice&&typeof choice.lemma==='string'&&choice.lemma.length<=160&&choice.lemma&&
+  typeof choice.entry==='string'&&choice.entry.length<=240&&examKey(choice.entry);
+}
+function storedGlossReading(choice){
+ const reading={lemma:choice.lemma,entry:choice.entry};
+ for(const field of ['meaning','meaning_va'])
+  if(typeof choice[field]==='string'&&choice[field].length<=500)reading[field]=choice[field];
+ return reading;
+}
 function saveExamGlossDecisions(){
  try{localStorage.setItem(examGlossDecisionsKey,JSON.stringify(examGlossDecisions))}catch{}
+ document.dispatchEvent(new Event('examina-gloss-decision-change'));
 }
 function shortExternalVerbCitation(course,chosen){
  const firstPerfect=course==='latin4'?LATIN4_PERFECT_FROM_UNIT:4;
@@ -2440,7 +2514,7 @@ async function openExternalGlossLookup(identity){
  const lang=$('lang').value;
  const t=(es,va)=>lang==='va'?va:es;
  const dialog=document.createElement('dialog');
- dialog.id='examExternalGlossDialog';
+ dialog.id='examExternalGlossDialog';dialog.className='suite-dialog exam-reading-dialog no-print';
  dialog.setAttribute('aria-labelledby','externalGlossTitle');
  dialog.innerHTML=`<h2 id="externalGlossTitle">${reader} · ${esc(row.form)}</h2>
   <p role="status">${t('Cargando el léxico de ','Carregant el lèxic de ')}${reader}…</p>
@@ -2518,14 +2592,13 @@ async function openExternalGlossLookup(identity){
     return;
    }
    const known=examKey(row.entry)===examKey(citation);
+   window.ExaminaSavePreviousExam?.();
    examGlossDecisions[identity]={source:reader.toLowerCase(),lemma:examKey(citation),entry:citation,
     meaning:lang==='es'?meaning:known?row.meaning||'':'',
     meaning_va:lang==='va'?meaning:known?row.meaning_va||'':''};
    saveExamGlossDecisions();
    dialog.close();
    refreshSentenceGlossary();
-   [...$('paper').querySelectorAll('.exam-gloss-reset')].find(button=>button.dataset.identity===identity)
-    ?.focus({preventScroll:true});
   };
  }catch{
   if(dialog.open)status.textContent=t('No se pudo cargar '+reader+'. Comprueba la conexión y vuelve a intentarlo.',
@@ -2536,12 +2609,12 @@ async function openExternalGlossLookup(identity){
 // impreso sigue siendo texto protegido; se abre un formulario real, con los
 // datos persistidos, incluso sin red y desde el teclado/táctil de Safari.
 function openAcceptedGlossEditor(identity){
- const currentChoice=()=>examGlossDecisions[identity]||reviewGlossRows.get(identity);
+ const currentChoice=()=>examGlossDecisions[identity]||reviewGlossRows.get(identity)||documentedGlossRows.get(identity);
  const row=examGlossCandidates.get(identity),saved=currentChoice();
  if(!row||!validExternalGloss(saved)||$('examExternalGlossDialog')||$('examContextGlossDialog'))return;
  const context=sentenceContext(),lang=$('lang').value,t=(es,va)=>lang==='va'?va:es;
  const dialog=document.createElement('dialog');
- dialog.id='examExternalGlossDialog';dialog.className='no-print';
+ dialog.id='examExternalGlossDialog';dialog.className='suite-dialog exam-reading-dialog no-print';
  dialog.setAttribute('aria-labelledby','externalGlossTitle');
  dialog.innerHTML='<h2 id="externalGlossTitle">'+t('Editar vocabulario','Edita el vocabulari')+
   ' · '+esc(row.form)+'</h2><p role="status">'+
@@ -2564,7 +2637,7 @@ function openAcceptedGlossEditor(identity){
  dialog.querySelector('form').onsubmit=event=>{
   event.preventDefault();
   const citation=entry.value.trim(),translation=meaning.value.trim();
-  const next={...saved,entry:citation,lemma:examKey(citation),automatic:false,teacherEdited:true,
+  const next={...saved,entry:citation,lemma:examKey(citation),category:glossType(citation),automatic:false,teacherEdited:true,
    [lang==='va'?'meaning_va':'meaning']:translation};
   // Evitar aplicar una edición a otra oración, curso o idioma.
   if(context!==sentenceContext()||lang!==$('lang').value||
@@ -2577,7 +2650,8 @@ function openAcceptedGlossEditor(identity){
   examGlossDecisions[identity]=next;
   saveExamGlossDecisions();
   dialog.close();refreshSentenceGlossary();
-  [...$('paper').querySelectorAll('[data-exam-gloss-edit]')]
+  const editor=glossReviewDialog.open?$('examGlossSelected'):$('paper');
+  [...editor.querySelectorAll('[data-exam-gloss-edit]')]
    .find(node=>node.dataset.examGlossEdit===identity)?.focus({preventScroll:true});
  };
  // Abrir el formulario durante el gesto del usuario. En iOS no delegar
@@ -2635,7 +2709,7 @@ window.ExaminaCollatinus={
  choice:automaticExamGlossChoice
 };
 function currentExamGlossTargets(automatic){
- return new Set([...$('paper').querySelectorAll(automatic?
+ return new Set([...$('examGlossPending').querySelectorAll(automatic?
   '.exam-gloss-lemma,.exam-gloss-unknown .exam-reader-lookup':'.exam-gloss-lemma')]
   .map(node=>node.dataset.identity));
 }
@@ -2781,7 +2855,7 @@ async function openContextGlossLookup(automatic=false){
  if(!pending.length)return;
  const dialog=document.createElement('dialog');
  dialog.id='examContextGlossDialog';
- dialog.className='no-print';
+ dialog.className='suite-dialog exam-reading-dialog no-print';
  dialog.setAttribute('aria-labelledby','examContextGlossTitle');
  dialog.innerHTML='<h2 id="examContextGlossTitle">'+reader+'</h2><p role="status"></p><form>'+
   '<div class="exam-context-readings"></div><div class="buttons">'+
@@ -2802,6 +2876,7 @@ async function openContextGlossLookup(automatic=false){
    const current=currentExamGlossTargets(true);
    const bank=greek?vocab.filter(row=>courseOf(row)===course):latinSentenceGlossaryBank(course);
    let applied=0,left=0;
+   window.ExaminaSavePreviousExam?.();
    for(const {identity,job} of pending){
     if(!current.has(identity)||examGlossDecisions[identity])continue;
     const result=job&&examContextReadings.get(reader+JSON.stringify(job));
@@ -2843,7 +2918,8 @@ async function openContextGlossLookup(automatic=false){
    event.preventDefault();
    if(course!==currentCourse()||lang!==$('lang').value)return dialog.close();
    refreshSentenceGlossary();
-   const current=new Set([...$('paper').querySelectorAll('.exam-gloss-lemma')].map(node=>node.dataset.identity));
+   const current=currentExamGlossTargets(false);
+   window.ExaminaSavePreviousExam?.();
    for(const {identity,row,select} of selections){
     if(!current.has(identity)||select.value==='')continue;
     const candidate=row.candidates[Number(select.value)];
@@ -2860,21 +2936,46 @@ async function openContextGlossLookup(automatic=false){
    'No s’ha pogut carregar '+reader+'. Pots continuar triant des del glossari.');
  }
 }
-// Resolver las ambigüedades en la propia vista previa actualiza el Word,
-// pero nunca altera el banco acreditado ni regenera las preguntas.
-$('paper').addEventListener('change',event=>{
+const glossReviewDialog=$('examGlossReviewDialog'),renderedGlossPanes=new WeakMap();
+const glossReviewButton=$('examRefinementReview');
+window.ExaminaGlossExportWarning=()=>{
+ refreshSentenceGlossary();
+ return $('examGlossWarningText').textContent;
+};
+function showExamGlossReadings(tab){
+ $('examGlossPending').hidden=tab!=='pending';
+ $('examGlossSelected').hidden=tab!=='selected';
+ for(const button of glossReviewDialog.querySelectorAll('[data-reading-tab]'))
+  button.setAttribute('aria-pressed',String(button.dataset.readingTab===tab));
+ glossReviewDialog.querySelector('.exam-reading-scroll').scrollTop=0;
+}
+glossReviewButton.onclick=()=>{
+ refreshSentenceGlossary();
+ showExamGlossReadings(Number($('examGlossPending').dataset.count)?'pending':'selected');
+ glossReviewDialog.showModal();
+};
+glossReviewDialog.addEventListener('close',()=>glossReviewButton.focus({preventScroll:true}));
+glossReviewDialog.querySelector('[data-close-review]').onclick=()=>glossReviewDialog.close();
+for(const button of glossReviewDialog.querySelectorAll('[data-reading-tab]'))
+ button.onclick=()=>showExamGlossReadings(button.dataset.readingTab);
+// Cada decisión actualiza el glosario sin regenerar las preguntas.
+glossReviewDialog.addEventListener('change',event=>{
  const select=event.target.closest('.exam-gloss-lemma');
  if(!select)return;
  const identity=select.dataset.identity,row=examGlossCandidates.get(identity);
- if(select.value==='')return;
- const candidate=row?.candidates?.[Number(select.value)];
- if(!candidate)return;
- examGlossDecisions[identity]={lemma:candidate.lemma,entry:candidate.entry,
+ const candidate=select.value===''?null:row?.candidates?.[Number(select.value)];
+ if(!row||select.value!==''&&!candidate)return;
+ window.ExaminaSavePreviousExam?.();
+ if(candidate)examGlossDecisions[identity]={lemma:candidate.lemma,entry:candidate.entry,
   meaning:candidate.meaning||'',meaning_va:candidate.meaning_va||''};
+ else{
+  automaticGlossManualReview.add(identity);
+  delete examGlossDecisions[identity];
+ }
  saveExamGlossDecisions();
  refreshSentenceGlossary();
 });
-$('paper').addEventListener('click',event=>{
+function handleExamGlossAction(event){
  const accepted=event.target.closest('[data-exam-gloss-edit]');
  if(accepted){event.preventDefault();openAcceptedGlossEditor(accepted.dataset.examGlossEdit);return}
  if(event.target.closest('.exam-reader-auto')){openContextGlossLookup(true);return}
@@ -2883,10 +2984,17 @@ $('paper').addEventListener('click',event=>{
  if(lookup){openExternalGlossLookup(lookup.dataset.identity);return}
  const button=event.target.closest('.exam-gloss-reset');
  if(!button)return;
+ window.ExaminaSavePreviousExam?.();
  automaticGlossManualReview.add(button.dataset.identity);
  delete examGlossDecisions[button.dataset.identity];
  saveExamGlossDecisions();
  refreshSentenceGlossary();
+ showExamGlossReadings('pending');
+ focusExamGlossReading(button.dataset.identity);
+}
+glossReviewDialog.addEventListener('click',handleExamGlossAction);
+$('paper').addEventListener('click',event=>{
+ if(event.target.closest('[data-exam-gloss-edit]'))handleExamGlossAction(event);
 });
 function syncSentenceEditor(updateControls=true){
  $('newSentences').value=sentenceLines().join('\n');
@@ -2897,8 +3005,14 @@ $('newSentences').addEventListener('input',()=>{
  const lines=$('newSentences').value.split('\n');
  saveSentenceLines(lines);
  $('paper').querySelectorAll('[data-sentence-slot]').forEach(node=>{
-  const next=lines[Number(node.dataset.sentenceSlot)]||'';
+  const index=Number(node.dataset.sentenceSlot),next=lines[index]||'';
   if(node.textContent!==next)node.textContent=next;
+  const editor=$('approvedSentenceControls')?.querySelector('[data-sentence-editor="'+index+'"]');
+  if(editor&&editor.value!==next){
+   editor.value=next;
+   editor.parentElement.querySelector('.sentence-save').disabled=!next.trim();
+   fitExamSentenceField(editor);
+  }
  });
  scheduleSentenceGlossaryRefresh();
 });
@@ -2911,7 +3025,11 @@ $('paper').addEventListener('input',event=>{
  saveSentenceLines(lines);
  syncSentenceEditor(false);
  const field=$('approvedSentenceControls')?.querySelector('[data-rows]')?.children[index]?.querySelector('[data-sentence-editor]');
- if(field&&field.value!==slot.textContent){field.value=slot.textContent;fitExamSentenceField(field)}
+ if(field&&field.value!==slot.textContent){
+  field.value=slot.textContent;
+  field.parentElement.querySelector('.sentence-save').disabled=!field.value.trim();
+  fitExamSentenceField(field);
+ }
  scheduleSentenceGlossaryRefresh();
 });
 $('paper').addEventListener('keydown',event=>{
@@ -2936,7 +3054,7 @@ try{
  const saved=JSON.parse(localStorage.getItem(examGlossDecisionsKey)||'{}');
  if(saved&&typeof saved==='object'&&!Array.isArray(saved))examGlossDecisions=saved;
 }catch{}
-let examGlossCandidates=new Map(),externalGlossRows=new Set(),reviewGlossRows=new Map();
+let examGlossCandidates=new Map(),externalGlossRows=new Set(),reviewGlossRows=new Map(),documentedGlossRows=new Map();
 const examGlossPrefix=course=>course+'|'+(sentenceDocumentType()==='review'?'review|':'');
 const examGlossIdentity=(course,identity)=>examGlossPrefix(course)+identity;
 const examPassiveChoiceKey='examina_exam_passive_choices_v1';
@@ -2947,11 +3065,12 @@ try{
 }catch{}
 let examPassiveChoicesShown=new Map();
 const examPassiveIdentity=(course,identity)=>examGlossPrefix(course)+'passive|'+identity;
-$('paper').addEventListener('change',event=>{
+glossReviewDialog.addEventListener('change',event=>{
  const control=event.target.closest('.exam-passive-choice');
  if(!control)return;
  const row=examPassiveChoicesShown.get(control.dataset.identity);
  if(!row)return;
+ window.ExaminaSavePreviousExam?.();
  const value=control.value;
  if(value==='separate')examPassiveChoices[control.dataset.identity]={mode:'separate'};
  else if(/^compound:\d+$/.test(value)){
@@ -2961,11 +3080,18 @@ $('paper').addEventListener('change',event=>{
  }else delete examPassiveChoices[control.dataset.identity];
  try{localStorage.setItem(examPassiveChoiceKey,JSON.stringify(examPassiveChoices))}
  catch{console.warn('No se pudo guardar la lectura verbal compuesta')}
+ document.dispatchEvent(new Event('examina-gloss-decision-change'));
  refreshSentenceGlossary(); // nunca regenera otras preguntas
 });
 
-function latinGlossCitation(entry){
- const raw=latinDisplayEnunciation(latinExamSurface(entry,entry)),notes=[...raw.matchAll(/\([^)]*\)/g)];
+function latinGlossCitation(entry,source=entry,category=glossType(source)){
+ const mode=$('glossQuantity').value;
+ const formatter=window.ExaminaLatinGlossQuantity;
+ const display=mode==='banco'||!formatter?latinExamSurface(entry,entry):formatter.format(entry,{
+  source,category,mode,evidence:window.ExaminaLatinGlossQuantityData,
+  ligate:text=>latinExamSurface(text,source)
+ });
+ const raw=latinDisplayEnunciation(display),notes=[...raw.matchAll(/\([^)]*\)/g)];
  let html='',offset=0;
  for(const note of notes){
   if(note.index>offset)html+='<i>'+esc(raw.slice(offset,note.index))+'</i>';
@@ -3049,6 +3175,7 @@ function analyzeExamVocabulary(text,course,bank,phraseChoices=[],reviewContexts=
   const selected=examGlossDecisions[examGlossIdentity(course,row.identity||row.form)];
   if(!selected)return applyReviewGloss(row,reviewContexts.get(row.context),course);
   if((selected.source===examReader(course).toLowerCase()||
+    selected.source==='teacher'||
     (selected.source==='review'&&sentenceDocumentType()==='review'||
      selected.source==='exam-bank'&&course==='latin1'&&sentenceDocumentType()==='exam'))&&validExternalGloss(selected))return {
    ...row,source:selected.source,automatic:selected.automatic===true,teacherEdited:selected.teacherEdited===true,entry:selected.entry,lemma:examKey(selected.entry),
@@ -3160,18 +3287,18 @@ function examReaderButton(course,row){
   esc(label+examReader(course))+'</button>';
 }
 function buildFinalLexicon(chosen,sentences){
- if(!$('autoGloss').checked)return '';
+ if(!$('autoGloss').checked){renderExamGlossReview();return ''}
  const course=currentCourse(),greek=course==='greek1';
  const bank=greek?vocab.filter(row=>courseOf(row)===course):latinSentenceGlossaryBank(course);
  const found=new Map(),unresolved=new Set(),pendingChoices=new Map(),selectedChoices=[];
  const passiveChoices=[],unknownRows=[];
- examGlossCandidates=new Map();examPassiveChoicesShown=new Map();externalGlossRows=new Set();reviewGlossRows=new Map();
+ examGlossCandidates=new Map();examPassiveChoicesShown=new Map();externalGlossRows=new Set();reviewGlossRows=new Map();documentedGlossRows=new Map();
  // Variantes de un mismo lema y clase siguen siendo una sola ficha;
  // sustantivo/adjetivo o adjetivo/preposición son lecturas léxicas distintas.
  // Respetar en el glosario las elecciones que conserva el lematizador.
  const add=row=>{
   const head=examKey(row.entry);
-  const identity=head+(greek?'':'|'+glossType(row.entry));
+  const identity=head+'|'+glossType(row.entry);
   const previous=found.get(identity);
   // Una lectura retocada por el docente prevalece sobre otra aparición
   // del mismo lema completada automáticamente.
@@ -3194,100 +3321,140 @@ function buildFinalLexicon(chosen,sentences){
  // Las categorías seleccionadas también incluyen preposiciones.
  const rows=[...found.values()].filter(x=>glossAccept(x.entry,chosen))
   .sort((a,b)=>headLex(a.entry).localeCompare(headLex(b.entry),'es'));
- if(!rows.length&&!unresolved.size&&!pendingChoices.size&&!passiveChoices.length)return '';
  const hideRequired=$('glossHideRequired').checked;
  const missingTranslation=x=>!localizedGloss(x).ready||/\[TRADUCCI[ÓO]N PENDIENTE/i.test(x.meaning);
  const pending=rows.filter(x=>!(isRequired(x.entry,chosen)&&hideRequired)&&missingTranslation(x));
- let out=rows.length?'<p class="exam-gloss-title"><strong>'+($('lang').value==='va'?'Vocabulari':'Vocabulario')+'</strong></p><div class="final-gloss">'+rows.map(x=>{
-  const entry=x.entry,localized=localizedGloss(x),verified=!missingTranslation(x);
-  const gloss=!verified||(isRequired(entry,chosen)&&hideRequired)?'':': '+esc(window.ExaminaVocabulary.quoteVocabularyGloss(localized.value,entry,greek?'gr1':'lat1'));
-  const visible=x.source==='collatinus'?externalCitationForExam(entry,course,chosen):
+ const engine=window.ExaminaVocabulary,language=$('lang').value;
+ const glossItem=x=>{
+  const entry=x.entry,category=glossType(entry),localized=localizedGloss(x),verified=!missingTranslation(x);
+  const gloss=!verified||(isRequired(entry,chosen)&&hideRequired)?'':': '+esc(engine.quoteVocabularyGloss(localized.value,entry,greek?'gr1':'lat1'));
+  const citation=x.source==='collatinus'?externalCitationForExam(entry,course,chosen):
    greek&&x.source==='eulexis'?greekEulexisCitation(entry):latinExamGlossEntry(entry,course,chosen);
+  const visible=engine.vocabularyTypeCitation(citation,category);
   const identity=examGlossIdentity(course,x.identity||x.form);
-  const editable=validExternalGloss(examGlossDecisions[identity]||reviewGlossRows.get(identity));
-  const editLabel=$('lang').value==='va'?'Edita el vocabulari':'Editar vocabulario';
+  if(x.status==='documented'&&examGlossCandidates.has(identity)){
+   const suggested={source:'teacher',entry:visible,meaning:x.meaning||'',meaning_va:window.ExaminaVocabulary.localizedVocabularyGloss(x,greek?'gr1':'lat1','va').value||''};
+   if(validExternalGloss(suggested))documentedGlossRows.set(identity,suggested);
+  }
+  const editable=validExternalGloss(examGlossDecisions[identity]||reviewGlossRows.get(identity)||documentedGlossRows.get(identity));
+  const editLabel=language==='va'?'Edita el vocabulari':'Editar vocabulario';
   const attrs=editable?' contenteditable="false" role="button" tabindex="0" data-exam-gloss-edit="'+
    esc(identity)+'" title="'+esc(editLabel)+'" aria-label="'+esc(editLabel+': '+visible)+'"':'';
-  return '<div class="gloss-item"'+attrs+'>'+(greek?esc(visible):latinGlossCitation(visible))+gloss+'</div>';
- }).join('')+'</div>':'';
- const needsReview=!!(pending.length||passiveChoices.length||pendingChoices.size||selectedChoices.length||unresolved.size);
- if(needsReview)out+='<section class="exam-gloss-review-workspace no-print" aria-label="'+
-  ($('lang').value==='va'?'Revisió del vocabulari':'Revisión del vocabulario')+'">'+
-  '<h4 class="exam-review-title">'+($('lang').value==='va'?'Revisió del vocabulari':'Revisión del vocabulario')+'</h4>';
- if(pendingChoices.size||unknownRows.length)out+='<button type="button" class="secondary exam-reader-auto">'+
-  ($('lang').value==='va'?'Completa el glossari amb ':'Completar glosario con ')+examReader(course)+'</button>';
- if(pending.length)out+='<div class="notice no-print exam-gloss-pending"><strong>'+
-  ($('lang').value==='va'?'Traduccions pendents de revisar:':'Traducciones pendientes de revisar:')+'</strong>'+
-  '<p class="exam-review-help">'+($('lang').value==='va'?'Es mostren els enunciats sense inventar significats.':
-   'El examen muestra sus enunciados sin inventar significados.')+'</p>'+
-  pending.map(row=>'<div class="exam-review-line"><span><i>'+esc(headLex(row.entry))+'</i></span>'+
-   (!bank.some(item=>examKey(item.entry)===examKey(row.entry))?examReaderButton(course,row):'')+
-   '</div>').join('')+'</div>';
- if(passiveChoices.length){
-  const va=$('lang').value==='va';
-  out+='<div class="notice no-print exam-passive-review"><strong>'+
-   (va?'Lectura de formes verbals compostes (tria cada aparició):':
-       'Lectura de formas verbales compuestas (elige cada aparición):')+'</strong>';
-  for(const phrase of passiveChoices){
-   const tenseText=va?({
+  return '<div class="gloss-item" data-gloss-category="'+category+'"'+attrs+'>'+(greek?esc(visible):latinGlossCitation(visible,entry,category))+gloss+'</div>';
+ };
+ const grouped=$('glossGrouped').checked;
+ const content=grouped?engine.vocabularyGroups(rows,greek?'gr1':'lat1',language).map(group=>
+  '<div class="gloss-item gloss-category-heading"><strong>'+esc(group.label)+'</strong></div>'+
+  group.rows.map(glossItem).join('')).join(''):rows.map(glossItem).join('');
+ renderExamGlossReview({bank,course,language,pending,passiveChoices,pendingChoices,selectedChoices,unresolved,unknownRows});
+ return rows.length?'<p class="exam-gloss-title"><strong>'+(language==='va'?'Vocabulari':'Vocabulario')+
+  '</strong></p><div class="final-gloss">'+content+'</div>':'';
+}
+function focusExamGlossReading(identity){
+ if(!glossReviewDialog.open||!identity)return;
+ const visible=glossReviewDialog.querySelector('.exam-reading-scroll > div:not([hidden])');
+ const controls=[...visible.querySelectorAll('select[data-identity],button[data-identity]')];
+ (controls.find(control=>control.dataset.identity===identity)||controls[0]||
+  glossReviewDialog.querySelector('[data-reading-tab][aria-pressed="true"]')).focus({preventScroll:true});
+}
+function renderExamGlossReview({bank=[],course=currentCourse(),language=$('lang').value,pending=[],passiveChoices=[],
+ pendingChoices=new Map(),selectedChoices=[],unresolved=new Set(),unknownRows=[]}={}){
+ const va=language==='va',greek=course==='greek1',reader=examReader(course),t=(es,vaText)=>va?vaText:es;
+ const classical=text=>greek?'<span lang="grc">'+esc(text)+'</span>':'<i lang="la">'+esc(text)+'</i>';
+ const decision=(row,identity,selected=-1)=>{
+  const label='Lectura de '+row.form+(row.context?' · '+row.context:'');
+  return '<select class="exam-gloss-lemma" aria-label="'+esc(label)+'" data-identity="'+esc(identity)+'">'+
+   '<option value="">'+(selected<0?t('Selecciona una lectura…','Tria una lectura…'):t('Dejar pendiente','Deixa pendent'))+'</option>'+
+   row.candidates.map((candidate,i)=>{
+    const gloss=localizedGloss(candidate).value||t('Sin traducción registrada','Sense traducció registrada');
+    return '<option value="'+i+'"'+(i===selected?' selected':'')+'>'+esc(candidate.entry+' — '+gloss)+
+     (candidate.attested?'':t(' (propuesta por revisar)',' (proposta per revisar)'))+'</option>';
+   }).join('')+'</select>';
+ };
+ const context=row=>'<span class="exam-review-form">'+classical(row.form)+'</span>'+
+  (row.context?'<span class="exam-review-context">'+classical(row.context)+'</span>':'');
+ const section=(kind,title,body)=>body?'<section class="'+kind+'"><h3>'+title+'</h3>'+body+'</section>':'';
+ const passive=rows=>section('exam-passive-review',t('Formas verbales compuestas','Formes verbals compostes'),
+  rows.map(phrase=>{
+   const tense=va?({
     'perfecto de indicativo pasivo':'perfet d’indicatiu passiu',
     'pluscuamperfecto de indicativo pasivo':'plusquamperfet d’indicatiu passiu',
     'futuro perfecto de indicativo pasivo':'futur perfet d’indicatiu passiu'
    }[phrase.tense]||phrase.tense):phrase.tense;
-   out+='<label class="exam-passive-label"><span><i>'+esc(phrase.form)+'</i> · '+
-    esc(phrase.context)+'</span><select class="exam-passive-choice" data-identity="'+
-    esc(phrase.identity)+'" aria-label="'+esc(phrase.form)+'">'+
-    '<option value=""'+(!phrase.selected?' selected':'')+'>'+
-     (va?'Sense decidir (es mostren separades provisionalment)':
-         'Sin decidir (se muestran separadas provisionalmente)')+'</option>'+
+   return '<label class="exam-reading-row exam-passive-label"><span class="exam-reading-context">'+context(phrase)+'</span>'+
+    '<select class="exam-passive-choice" data-identity="'+esc(phrase.identity)+'" aria-label="'+esc(phrase.form)+'">'+
+    '<option value="">'+t('Sin decidir','Sense decidir')+'</option>'+
     '<option value="separate"'+(phrase.selected==='separate'?' selected':'')+'>'+
-     (va?'Dues paraules independents':'Dos palabras independientes')+'</option>'+
+     t('Dos palabras independientes','Dues paraules independents')+'</option>'+
     phrase.candidates.map((candidate,i)=>'<option value="compound:'+i+'"'+
-     (phrase.selected==='compound:'+i?' selected':'')+'>'+
-     esc(tenseText+' · '+candidate.entry)+
-     (candidate.verifiedParticiple?'':va?' (paradigma deduït; revisa)':' (paradigma deducido; revisar)')+
-     '</option>').join('')+'</select></label>';
-  }
-  out+='</div>';
- }
- if(pendingChoices.size){
-  const va=$('lang').value==='va';
-  out+='<div class="notice no-print exam-gloss-review"><strong>'+
-   (va?'Tria el lema de cada forma ambigua:':'Elige el lema de cada forma ambigua:')+'</strong>'+
-   ' <button type="button" class="secondary exam-reader-context">'+
-   (va?'Proposa lectures amb ':'Proponer lecturas con ')+examReader(course)+'</button>';
-  for(const [identity,row] of pendingChoices){
-   out+='<label class="exam-gloss-review-choice exam-review-line"><span class="exam-review-form"><i>'+esc(row.form)+'</i></span>'+
-    (row.context?'<span class="exam-review-context">'+esc(row.context)+'</span>':'')+
-    '<span class="exam-review-source">'+(va?'Lectures del banc':'Lecturas del banco')+'</span>'+
-    '<select class="exam-gloss-lemma" data-identity="'+esc(identity)+'" aria-label="Lema de '+esc(row.form)+'">'+
-    '<option value="">'+(va?'Tria una lectura…':'Selecciona una lectura…')+'</option>'+
-    row.candidates.map((candidate,i)=>'<option value="'+i+'">'+
-     esc(candidate.entry)+' — '+esc(candidate.meaning||'Sin traducción registrada')+
-     (candidate.attested?'':' (propuesta por revisar)')+'</option>').join('')+
+     (phrase.selected==='compound:'+i?' selected':'')+'>'+esc(tense+' · '+candidate.entry)+
+     (candidate.verifiedParticiple?'':t(' (paradigma deducido; revisar)',' (paradigma deduït; revisa)'))+'</option>').join('')+
     '</select></label>';
-  }
-  out+='</div>';
+  }).join(''));
+ const chosenPassive=passiveChoices.filter(phrase=>phrase.selected);
+ const pendingPassive=passiveChoices.filter(phrase=>!phrase.selected);
+ const readerActions=(pendingChoices.size||unknownRows.length)?'<div class="exam-reading-actions">'+
+  '<button type="button" class="secondary exam-reader-auto">'+t('Completar con ','Completa amb ')+reader+'</button>'+
+  (pendingChoices.size?'<button type="button" class="secondary exam-reader-context">'+
+   t('Proponer lecturas con ','Proposa lectures amb ')+reader+'</button>':'')+'</div>':'';
+ const choices=section('exam-gloss-review',t('Formas ambiguas','Formes ambigües'),[...pendingChoices].map(([identity,row])=>
+  '<label class="exam-reading-row exam-gloss-review-choice"><span class="exam-reading-context">'+context(row)+'</span>'+
+  decision(row,identity)+'</label>').join(''));
+ const translations=section('exam-gloss-pending',t('Traducciones pendientes','Traduccions pendents'),
+  pending.map(row=>'<div class="exam-reading-row exam-review-line"><span>'+classical(headLex(row.entry))+'</span>'+
+   (!bank.some(item=>examKey(item.entry)===examKey(row.entry))?examReaderButton(course,row):'')+'</div>').join(''));
+ const unknown=section('exam-gloss-unknown',t('Sin candidatos','Sense candidats'),
+  [...unresolved].map(word=>'<div class="exam-reading-row exam-review-line"><span>'+classical(word)+'</span><div class="exam-reading-actions">'+
+   unknownRows.filter(row=>row.form===word).map(row=>examReaderButton(course,row)).join('')+'</div></div>').join(''));
+ const chosen=section('exam-gloss-selected',t('Lecturas elegidas','Lectures triades'),selectedChoices.map(row=>{
+  const identity=examGlossIdentity(course,row.identity||row.form);
+  const saved=examGlossDecisions[identity],source=examGlossCandidates.get(identity);
+  const external=validExternalGloss(saved);
+  const index=external?-1:source?.candidates.findIndex(candidate=>candidate.lemma===saved?.lemma&&candidate.entry===saved?.entry)??-1;
+  const gloss=localizedGloss(row).value;
+  const actions=index>=0?decision(source,identity,index):'<div class="exam-reading-actions">'+
+   (external?'<button type="button" class="secondary exam-gloss-edit" data-exam-gloss-edit="'+esc(identity)+'">'+t('Editar','Edita')+'</button>':'')+
+   '<button type="button" class="secondary exam-gloss-reset" data-identity="'+esc(identity)+'">'+t('Cambiar','Canvia')+'</button></div>';
+  return '<div class="exam-reading-row exam-review-line"><div class="exam-reading-context">'+context(row)+
+   '<span>'+(greek?classical(row.entry):latinGlossCitation(row.entry))+(gloss?' — '+esc(gloss):'')+'</span>'+
+   (row.automatic?'<span class="exam-review-context">'+reader+t(' (automático)',' (automàtic)')+'</span>':'')+
+   '</div>'+actions+'</div>';
+ }).join(''));
+ const pendingReadings=pendingChoices.size+pendingPassive.length+unresolved.size;
+ const pendingCount=pendingReadings+pending.length;
+ const selectedCount=selectedChoices.length+chosenPassive.length;
+ const empty='<p class="suite-status">'+t('Todas las lecturas están revisadas.','Totes les lectures estan revisades.')+'</p>';
+ const panes=[
+  ['pending', $('examGlossPending'), pendingCount, t('Pendientes','Pendents'),
+   readerActions+choices+passive(pendingPassive)+translations+unknown||empty],
+  ['selected', $('examGlossSelected'), selectedCount, t('Elegidas','Triades'),
+   chosen+passive(chosenPassive)||'<p class="suite-status">'+t('Aún no hay lecturas elegidas.','Encara no hi ha lectures triades.')+'</p>']
+ ];
+ const previous=document.activeElement;
+ const identity=glossReviewDialog.contains(previous)?previous.dataset.identity:null;
+ for(const [tab,pane,count,label,html] of panes){
+  const button=glossReviewDialog.querySelector('[data-reading-tab="'+tab+'"]');
+  const text=label+' ('+count+')';
+  if(button.textContent!==text)button.textContent=text;
+  pane.dataset.count=String(count);
+  if(renderedGlossPanes.get(pane)!==html){pane.innerHTML=html;renderedGlossPanes.set(pane,html)}
  }
- if(selectedChoices.length){
-  out+='<div class="notice no-print exam-gloss-selected"><strong>'+
-   ($('lang').value==='va'?'Lectures triades:':'Lecturas elegidas:')+'</strong>'+
-   selectedChoices.map(row=>'<div class="exam-review-line"><span><i>'+esc(row.form)+'</i> → '+esc(row.entry)+'</span>'+
-    (row.automatic?' · '+examReader(course)+($('lang').value==='va'?' (automàtic)':' (automático)'):'')+
-    (validExternalGloss(examGlossDecisions[examGlossIdentity(course,row.identity||row.form)])?
-     ' <button type="button" class="secondary exam-gloss-edit" data-exam-gloss-edit="'+
-     esc(examGlossIdentity(course,row.identity||row.form))+'">'+($('lang').value==='va'?'Edita':'Editar')+'</button>':'')+
-    ' <button type="button" class="secondary exam-gloss-reset" data-identity="'+
-    esc(examGlossIdentity(course,row.identity||row.form))+'">'+($('lang').value==='va'?'Canviar':'Cambiar')+
-    '</button></div>').join('')+'</div>';
+ glossReviewButton.hidden=!pendingCount&&!selectedCount;
+ glossReviewButton.querySelector('[data-reading-label]').textContent=t('Lecturas','Lectures')+(pendingCount?' ('+pendingCount+')':'');
+ const warning=pendingReadings===1?t('Queda una lectura por resolver en el glosario.','Queda una lectura per resoldre en el glossari.'):
+  pendingReadings?t('Quedan '+pendingReadings+' lecturas por resolver en el glosario.','Queden '+pendingReadings+' lectures per resoldre en el glossari.'):'';
+ $('examGlossWarningText').textContent=warning;
+ glossReviewButton.querySelector('.exam-gloss-warning-icon').hidden=!warning;
+ if(warning){
+  glossReviewButton.title=warning;
+  glossReviewButton.setAttribute('aria-describedby','examGlossWarningText');
+ }else{
+  glossReviewButton.removeAttribute('title');
+  glossReviewButton.removeAttribute('aria-describedby');
  }
- if(unresolved.size)out+='<div class="notice no-print exam-gloss-unknown"><strong>'+
-  ($('lang').value==='va'?'Revisió necessària (sense candidats):':'Revisión necesaria (sin candidatos):')+
-  '</strong>'+[...unresolved].map(word=>'<div class="exam-review-line"><span><i>'+esc(word)+
-   '</i></span>'+unknownRows.filter(row=>row.form===word).map(row=>examReaderButton(course,row)).join('')+
-   '</div>').join('')+'</div>';
- if(needsReview)out+='</section>';
- return out;
+ $('examGlossReviewTitle').textContent=t('Lecturas del glosario','Lectures del glossari');
+ glossReviewDialog.querySelector('[data-close-review]').textContent=t('Cerrar','Tanca');
+ if(identity&&!previous.isConnected)focusExamGlossReading(identity);
 }
 
 /* v19: paradigmas áticos explícitos; no se generan formas para lemas desconocidos. */
@@ -3485,11 +3652,6 @@ const latinSharedBank=(()=>{
    .filter(row=>row.length>=5&&row[3]<=unitLimit&&allowedProperNounForm(row[0],row[2])&&row[2].split(';').some(t=>['NOM','VOC','ACC','GEN','DAT','ABL'].includes(t)));
   return [];
  };
- const exercises=(course,selectedUnits=null)=>[
-  ...paradigms(course,selectedUnits,'nominal').map(({x,p})=>({kind:'declension',entry:x.entry,unit:x.unit,paradigm:p,verified:false,generatedByRule:true,evidenceStatus:'derivada curricular',source:'regla interna sin contraste individual'})),
-  ...paradigms(course,selectedUnits,'verb').map(({x,p})=>({kind:'conjugation',entry:x.entry,unit:x.unit,paradigm:p,verified:false,generatedByRule:true,evidenceStatus:'derivada curricular',source:'regla interna sin contraste individual'})),
-  ...sentencesFor(course,selectedUnits).filter(x=>x.text&&x.sol).map(x=>({kind:'sentence',entry:x.text,unit:x.units||[],answer:x.sol,verified:true,source:'oración del banco'}))
- ];
  return {
   get entries(){return build()},
   lookup:(lemma,course=null)=>{
@@ -3497,7 +3659,7 @@ const latinSharedBank=(()=>{
    if(!item)return null;
    return course?item.courses.has(course)?item:null:item;
   },
-  vocabulary,paradigms,sentences:sentencesFor,morphologyRows,exercises,
+  vocabulary,paradigms,sentences:sentencesFor,morphologyRows,
   units:course=>[...new Set(vocabulary(course).map(x=>x.unit).filter(Boolean))]
  };
 })();
@@ -4596,12 +4758,7 @@ function restoreLatin4NominalQuestions(saved){
   const body=paper.querySelector('[data-latin4-nominal-body="'+kind+'"]');
   const included=!!body&&examQuestionAvailable(kind);
   examQuestionChoiceState['latin4/tablas/'+kind]=included;
-  const panel=document.querySelector('#examQuestionMenus [data-question="'+kind+'"]');
-  if(panel){
-   panel.dataset.included=String(included);
-   panel.querySelector('.exam-question-toggle').checked=included;
-   panel.querySelector('.exam-question-status').textContent=included?'Incluida':'Omitida';
-  }
+  syncExamQuestionToggle(kind,included);
   if(kind==='latin4-nominal-table'){
    if(included)latinThirdDeclensionRemember();
    continue;
@@ -4913,12 +5070,7 @@ function restoreLatinThirdDeclensionQuestion(saved){
  latinThirdDeclensionSettings={...latinThirdDeclensionDefaults,enabled,adjectives:saved?.adjectives===true};
  const count=saved?.count??table?.querySelectorAll('tbody tr').length;
  if(Number.isInteger(count)&&count>=1&&count<=20)latinThirdDeclensionSettings.count=count;
- const panel=document.querySelector('[data-question="latin-third-declension"]');
- if(panel){
-  panel.dataset.included=String(enabled);
-  panel.querySelector('.exam-question-toggle').checked=enabled;
-  panel.querySelector('.exam-question-status').textContent=enabled?'Incluida':'Omitida';
- }
+ syncExamQuestionToggle('latin-third-declension',enabled);
  if(!table)return;
  const sheet=table.closest('.exam-sheet');
  const key=sheet.querySelector('[data-third-declension-key]');
@@ -5910,8 +6062,17 @@ $('auditMorph').onclick=()=>{const chosen=selectedUnits(),entries=latinSharedBan
  $('morphAudit').innerHTML='<p class="notice notice-info"><strong>Auditoría de '+esc(chosen.join(', '))+'</strong>: '+entries.length+' entradas distintas; '+nouns.length+' sustantivos y '+verbs.length+' verbos aceptados por las reglas conservadoras; '+blocked.length+' entradas no reconocidas o excluidas (incluidos adjetivos y palabras invariables). No significa que sean incorrectas.</p><p class="hint">Ejemplos excluidos: '+sampleBlocked+'</p>';
 };
 $('examExtra').addEventListener('input',refreshSentenceGlossary);$('autoGloss').addEventListener('change',refreshSentenceGlossary);
+const glossQuantityPreference='examina_gloss_quantity_v1';
+try{
+ const mode=localStorage.getItem(glossQuantityPreference);
+ if([...$('glossQuantity').options].some(option=>option.value===mode))$('glossQuantity').value=mode;
+}catch{}
+$('glossQuantity').addEventListener('change',event=>{
+ try{localStorage.setItem(glossQuantityPreference,event.target.value)}catch{}
+ refreshSentenceGlossary();
+});
  // El alcance y las clases del glosario actualizan la vista previa y el Word.
- for(const id of ['glossScope','glossNouns','glossVerbs','glossAdjectives','glossPronouns','glossArticles','glossParticles','glossOther','glossPrepositions','glossHideRequired'])$(id).addEventListener('change',refreshSentenceGlossary);$('course').addEventListener('change',updateRequiredStatus);$('lang').addEventListener('change',updateRequiredStatus);updateRequiredStatus();refreshCourse();
+ for(const id of ['glossScope','glossGrouped','glossHideRequired',...Object.values(examGlossFields).map(field=>'gloss'+field)])$(id).addEventListener('change',refreshSentenceGlossary);$('course').addEventListener('change',updateRequiredStatus);$('lang').addEventListener('change',updateRequiredStatus);updateRequiredStatus();refreshCourse();
 
 // Gestor editable del vocabulario exigible, con almacenamiento local y exportación.
 (function(){
@@ -5997,7 +6158,7 @@ function feedback(t){$v('vmFeedback').textContent=t}
 function add(unit,entry,meaning){let c=$v('vmCourse').value,key=examKey(entry);if(!unit||!key)return false;if(examRequired.some(x=>x.course===c&&x.unit===unit&&x.key===key))return false;examRequired.push({course:c,unit,entry,key,meaning:meaning||''});return true}
 function download(name,contents,type){let blob=new Blob([contents],{type});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 $v('vmShowList').onclick=()=>{$v('examLayout').hidden=true;$v('examLayout').style.display='none';$v('vocabManager').classList.add('active');$v('vmShowList').classList.add('active');$v('vmShowExam').classList.remove('active');$v('vmCourse').value=currentCourse();refreshUnits()};
-$v('vmShowExam').onclick=()=>{$v('examLayout').hidden=false;$v('examLayout').style.display='';$v('vocabManager').classList.remove('active');$v('vmShowExam').classList.add('active');$v('vmShowList').classList.remove('active');$v('course').value=$v('vmCourse').value;$v('course').dispatchEvent(new Event('change'))};
+$v('vmShowExam').onclick=()=>{$v('examLayout').hidden=false;$v('examLayout').style.display='';$v('vocabManager').classList.remove('active');$v('vmShowExam').classList.add('active');$v('vmShowList').classList.remove('active')};
 $v('vmCourse').onchange=refreshUnits;$v('vmUnit').onchange=()=>{paintUnitButtons();render()};$v('vmSearch').oninput=render;
 const suggest=document.createElement('button');suggest.id='vmSuggestUnit';suggest.type='button';suggest.className='secondary';
 suggest.textContent='Importar léxico de esta unidad como exigible (revisar)';
@@ -6056,6 +6217,8 @@ renderReview();
 // Borradores del examen: contenido editable y análisis internos separados.
 // La copia automática antes de regenerar protege las modificaciones manuales accidentales.
 const DRAFT_KEY='examina_draft_v14', PREVIOUS_KEY='examina_previous_v14';
+const glossaryPreferenceIds=['autoGloss','glossScope','glossGrouped','glossHideRequired','glossQuantity',
+ ...Object.values(examGlossFields).map(field=>'gloss'+field)];
 function snapshotExam(){
  window.ExaminaFlushSentenceGlossary?.();
  return {
@@ -6063,6 +6226,8 @@ function snapshotExam(){
  language:$('lang').value,created:new Date().toISOString(),title:$('name').value,
  term:$('term').value,seed:$('seed').value,cultureType:$('cultureType')?.value||'all',
  selectionFilters:snapshotExamSelectionFilters(),
+ glossary:Object.fromEntries(glossaryPreferenceIds.map(id=>[id,$(id).type==='checkbox'?$(id).checked:$(id).value])),
+ questionOrder:window.ExaminaSuite?.questionOrder?.()||[],
   ...(typeof snapshotExamActivation==='function'?{questionActivation:snapshotExamActivation()}:{}),
  ...(currentCourse()==='latin1'&&$('model').value==='morf'?{latinThirdDeclension:{...latinThirdDeclensionSettings}}:{}),
  ...(currentCourse()==='latin4'?{latin4Third:{...latin4ThirdSettings}}:{}),
@@ -6078,6 +6243,12 @@ function snapshotExam(){
  sentenceState:{...encodeSentenceSelection(sentenceSelection()),lines:sentenceLines()},
  externalGloss:Object.fromEntries([...examGlossCandidates.keys()].filter(identity=>validExternalGloss(examGlossDecisions[identity]))
   .map(identity=>[identity,examGlossDecisions[identity]])),
+ glossReadings:Object.fromEntries([...examGlossCandidates.keys()].flatMap(identity=>{
+  const choice=examGlossDecisions[identity];
+  return validGlossReading(choice)&&!validExternalGloss(choice)?[[identity,storedGlossReading(choice)]]:[];
+ })),
+ passiveReadings:Object.fromEntries([...examPassiveChoicesShown.keys()].filter(identity=>examPassiveChoices[identity])
+  .map(identity=>[identity,examPassiveChoices[identity]])),
  scores:window.ExaminaScoring?.snapshot?.({includeOmitted:true})||null,
  units:[...document.querySelectorAll('#unitChoices .unit-choice:checked')].map(el=>units[Number(el.value)]).filter(Boolean),
  cumulative:$('cumulative')?.checked===true
@@ -6088,10 +6259,18 @@ function cleanDraftHtml(raw){
  const doc=new DOMParser().parseFromString('<div id="root">'+raw+'</div>','text/html');const root=doc.getElementById('root');
  if(!root)throw Error('Borrador incorrecto');
  root.querySelectorAll('script,iframe,object,embed,form,link,meta,base,svg,math').forEach(e=>e.remove());
+ root.querySelectorAll('.exam-gloss-review-workspace').forEach(node=>node.remove());
  root.querySelectorAll('*').forEach(el=>{for(const attr of [...el.attributes]){if(/^on/i.test(attr.name)||['src','srcdoc','href','style'].includes(attr.name))el.removeAttribute(attr.name)}});
  return root.innerHTML;
 }
-function saveDraftTo(key){try{window.ExaminaFlushSentenceGlossary?.();localStorage.setItem(key,JSON.stringify(snapshotExam()));return true}catch(e){$('draftStatus').textContent='No se pudo guardar localmente. Exporta el borrador JSON.';return false}}
+function saveDraftTo(key){
+ try{
+  const draft=snapshotExam();
+  if(key===PREVIOUS_KEY)window.ExaminaSuite?.checkpoint?.(draft);
+  localStorage.setItem(key,JSON.stringify(draft));
+  return true;
+ }catch(e){$('draftStatus').textContent='No se pudo guardar localmente. Exporta el borrador JSON.';return false}
+}
 const examLexDraftFields=['lex-prefix','lex-parity','lex-from','lex-to'];
 function snapshotExamSelectionFilters(){
  const morph=['morf','morphology'].includes($('model').value);
@@ -6134,7 +6313,7 @@ function restoreExamSelectionFilters(data){
  }
 }
 function restoreDraft(...args){return withInternalAnswers(()=>restoreDraftCore(...args))}
-function restoreDraftCore(d){
+function restoreDraftCore(d,{template=false,exact=false}={}){
  if(!validDraft(d))throw Error('Formato de borrador no reconocido');
  const oldGreekTranslation=d.course==='greek1'&&d.model==='translation';
  const targetModel=oldGreekTranslation?'complete':d.model;
@@ -6168,6 +6347,26 @@ function restoreDraftCore(d){
   $('count-sent').value=String(d.sentenceCount);
  restoreExamSelectionFilters(d.selectionFilters);
  if(typeof restoreExamActivationFlags==='function')restoreExamActivationFlags(d.questionActivation);
+ for(const id of glossaryPreferenceIds){
+  const field=$(id),value=d.glossary?.[id];
+  if(field.type==='checkbox'&&typeof value==='boolean')field.checked=value;
+  else if(field.tagName==='SELECT'&&[...field.options].some(option=>option.value===value))field.value=value;
+ }
+ if(![...$('glossQuantity').options].some(option=>option.value===d.glossary?.glossQuantity))$('glossQuantity').value='banco';
+ window.ExaminaSuite?.restoreOrder?.(d.questionOrder);
+ if(template){
+  examSelectionCache.clear();
+  if(d.course==='greek1')greekExamState=null;
+  saveSentenceLines([]);
+  restoreSentenceState({...d.sentenceState,lines:[],locked:[]},[]);
+  $('name').value=d.title||examAutoTitle();
+  window.ExaminaGreekChoiceGroups?.restoreTemplate?.(d);
+  window.ExaminaVisualFormat?.restore?.(d.visualFormat);
+  generate();
+  window.ExaminaRefreshQuestionMenus?.();
+  if(d.scores)window.ExaminaScoring?.restore?.(d.scores);
+  return;
+ }
  $('paper').innerHTML=cleanDraftHtml(d.html);
  const restoredSheet=$('paper').querySelector('.exam-sheet');if(restoredSheet){restoredSheet.examinaTeacherEdited=true;restoredSheet.dataset.examLanguage=$('lang').value}
  if(typeof d.answerData==='string'&&d.answerData.length<200000){
@@ -6196,26 +6395,39 @@ function restoreDraftCore(d){
   // También para borradores antiguos, la cantidad real de huecos manda.
   if(restoredSlots.length<=15)$('count-sent').value=String(restoredSlots.length);
   const sentenceListNode=restoredSlots[0].closest('.exam-sentences');
-  let legacyUnits=null;
-  try{legacyUnits=JSON.parse(sentenceListNode?.dataset.sentenceUnits||'null')}catch{}
   const savedState=d.sentenceState||{
    mode:sentenceListNode?.dataset.sentenceMode,
    difficulty:sentenceListNode?.dataset.sentenceDifficulty,
-   units:legacyUnits,
    locked:restoredSlots.flatMap((node,index)=>node.hasAttribute('data-sentence-locked')?[index]:[])
   };
   restoreSentenceState(savedState,restoredSlots);
+  if(exact)for(const identity of examGlossCandidates.keys()){
+   if(d.glossReadings||validExternalGloss(examGlossDecisions[identity]))delete examGlossDecisions[identity];
+  }
+  const prefix=examGlossPrefix(d.course);
+  if(d.glossReadings&&typeof d.glossReadings==='object')
+   for(const [identity,choice] of Object.entries(d.glossReadings))
+    if(identity.startsWith(prefix)&&identity.length<=2200&&validGlossReading(choice))
+     examGlossDecisions[identity]=storedGlossReading(choice);
   if(d.externalGloss&&typeof d.externalGloss==='object'){
    for(const [identity,choice] of Object.entries(d.externalGloss)){
-    const prefix=examGlossPrefix(d.course),legacyPrefix=d.course+'|';
+    const legacyPrefix=d.course+'|';
     const scoped=identity.startsWith(prefix)?identity:!d.sentenceState&&identity.startsWith(legacyPrefix)?
      prefix+identity.slice(legacyPrefix.length):'';
     if(scoped&&scoped.length<=2200&&validExternalGloss(choice)&&
      (choice.source!=='review'||sentenceDocumentType()==='review')&&
      (choice.source!=='exam-bank'||d.course==='latin1'&&sentenceDocumentType()==='exam'))
-     examGlossDecisions[scoped]={source:choice.source,entry:choice.entry,meaning:choice.meaning,meaning_va:choice.meaning_va,automatic:choice.automatic===true,teacherEdited:choice.teacherEdited===true};
+     examGlossDecisions[scoped]={source:choice.source,entry:choice.entry,category:glossType(choice.entry),meaning:choice.meaning,meaning_va:choice.meaning_va,automatic:choice.automatic===true,teacherEdited:choice.teacherEdited===true};
    }
-   saveExamGlossDecisions();
+  }
+  saveExamGlossDecisions();
+  if(d.passiveReadings&&typeof d.passiveReadings==='object'){
+   if(exact)for(const identity of examPassiveChoicesShown.keys())delete examPassiveChoices[identity];
+   for(const [identity,choice] of Object.entries(d.passiveReadings))
+    if(identity.startsWith(prefix+'passive|')&&identity.length<=2200&&
+     (choice?.mode==='separate'||choice?.mode==='compound'&&typeof choice.lemma==='string'&&choice.lemma.length<=160))
+     examPassiveChoices[identity]={mode:choice.mode,lemma:choice.lemma};
+   try{localStorage.setItem(examPassiveChoiceKey,JSON.stringify(examPassiveChoices))}catch{}
   }
  }
  if(!restoredSlots.length&&d.sentenceState)restoreSentenceState(d.sentenceState,[]);
@@ -6238,17 +6450,20 @@ function restoreDraftCore(d){
  // alternativas. Restaurarlas ahora, sin esperar al MutationObserver ni sortear.
  if(d.course==='greek1')window.ExaminaGreekChoiceGroups?.ensureMenu?.();
  syncExamItemLockControls();
+ refreshSentenceGlossary();
  $('draftStatus').textContent='Borrador recuperado ('+d.course+', '+new Date(d.created).toLocaleString()+'). Campos editables y puntuaciones restaurados.';
 }
 function restoreSentenceState(state,slots){
  const lines=Array.isArray(state.lines)&&state.lines.every(line=>typeof line==='string')?state.lines.slice():[];
  slots.forEach((node,index)=>lines[index]=node.textContent);
  saveSentenceLines(lines);
- sentenceSelectionSettings.set(sentenceContext(),decodeSentenceSelection({...state,count:countFor('sent'),task:$('greekSentenceTask')?.value},currentCourse()));
+ sentenceSelectionSettings.set(sentenceContext(),decodeSentenceSelection({...state,count:countFor('sent'),task:$('greekSentenceTask')?.value}));
  saveSentenceSelection();
  syncSentenceEditor();
 }
 window.ExaminaUnifiedRestoreDraft=restoreDraft;
+window.ExaminaRestoreTemplate=draft=>restoreDraft(draft,{template:true});
+window.ExaminaApplyExamHistory=draft=>restoreDraft(draft,{exact:true});
 $('saveDraft').onclick=()=>{if(saveDraftTo(DRAFT_KEY))$('draftStatus').textContent='Borrador guardado en este navegador. Incluye tus cambios manuales.'};
 $('restoreDraft').onclick=()=>{try{const d=JSON.parse(localStorage.getItem(DRAFT_KEY)||'null');if(!d)throw Error('No hay borrador guardado');restoreDraft(d)}catch(e){$('draftStatus').textContent=e.message}};
 $('downloadDraft').onclick=()=>downloadBlob('examen_borrador_'+currentCourse()+'.json',new Blob([JSON.stringify(snapshotExam(),null,2)],{type:'application/json'}));
@@ -6261,6 +6476,7 @@ const originalGenerate=generate;
 function localizeExamPreview(){
  const sheet=$('paper').querySelector('.exam-sheet');if(sheet)sheet.dataset.examLanguage=$('lang').value;
  syncSentenceEditor();
+ if(!$('examSentenceGlossary'))renderExamGlossReview();
  queueAutomaticSentenceGloss();
  const paper=$('paper');
  window.ExaminaValencianGloss?.translateDom?.(paper,$('lang').value);
@@ -6270,6 +6486,7 @@ function localizeExamPreview(){
 generate=function(){
  window.ExaminaSavePreviousExam();
  originalGenerate();
+ window.ExaminaSuite?.applyQuestionOrder?.();
  localizeExamPreview();
  applyExamVisualFormat();
  window.ExaminaVisualFormat?.render?.();
@@ -7925,12 +8142,14 @@ refreshCourse=function(){
  }
  legacyRefreshCourse();
  syncExamModelControls();
+ updateExamDataNotice();
 };
 $('model').onchange=()=>{if(currentCourse()==='greek1')greekApplyMode();else latinApplyMode()};
 $('course').onchange=()=>{document.querySelectorAll('.unit-choice').forEach(e=>e.checked=false);refreshCourse()};
 const legacyTranslateUI=translateUI;
 translateUI=function(){
  legacyTranslateUI();
+ updateExamDataNotice();
  const modes=currentCourse()==='greek1'?greekModes:latinModes;
  for(const option of $('model').options)if(modes[option.value])option.textContent=modes[option.value][$('lang').value];
  const va=$('lang').value==='va';
@@ -8050,6 +8269,7 @@ async function loadTeacherLatinLexBanks(){
   loaded++;
  }
  window.ExaminaTeacherLexBankReady=loaded===sources.length;
+ updateExamDataNotice();
  window.ExaminaTeacherLexBankCount={
   latinisms:latinLexBanks.latin1.latinisms.length,
   prefixes:latinLexBanks.latin1.prefixes.length,
@@ -8343,9 +8563,8 @@ function examHasProtectedStimuli(){
 function regenerateUnlockedExamQuestions(){
  // Recoger solo las preguntas incluidas. Cada ruta conserva la hoja,
  // la cabecera, las puntuaciones y los apartados ajenos a la operación.
- const kinds=new Set([...document.querySelectorAll('#examQuestionMenus > [data-question]')]
-  .filter(panel=>panel.querySelector(':scope > summary .exam-question-toggle')?.checked)
-  .map(panel=>panel.dataset.question));
+ const kinds=new Set([...document.querySelectorAll('#examQuestionPicker [data-question-choice]')]
+  .filter(option=>option.querySelector('input').checked).map(option=>option.dataset.questionChoice));
  for(const kind of kinds){
   if(kind==='sent')continue; // El sorteo general siempre conserva las oraciones.
   if(['change-number','retroversion','roots'].includes(kind)){
@@ -8353,6 +8572,12 @@ function regenerateUnlockedExamQuestions(){
   }else regenerateExamQuestion(kind);
  }
  syncExamItemLockControls();
+}
+function syncExamQuestionToggle(kind,included){
+ const panel=document.querySelector('#examQuestionMenus [data-question="'+kind+'"]');
+ const toggle=document.querySelector('#examQuestionPicker [data-question-choice="'+kind+'"] input');
+ if(panel){panel.dataset.included=String(included);panel.hidden=!included}
+ if(toggle)toggle.checked=included;
 }
 function examQuestionHasLocks(kind){return examItemPositions(kind).some(index=>examItemLocked(kind,index))}
 function rejectExamLockedChange(field,previous){return rejectExamNumber(field,previous,examUiText('Desbloquea los elementos antes de cambiar esta selección.','Desbloqueja els elements abans de canviar esta selecció.'))}
@@ -9677,6 +9902,7 @@ function preserveGreekActivationItems(fresh,prior,kind){
  }
 }
 function syncExamActivationEditors(){
+ window.ExaminaSuite?.applyQuestionOrder?.();
  if(currentCourse()==='greek1'&&$('model').value==='complete'){
   restoreGreekCompleteSelection();
   if(window.greekLastExam&&greekExamState){
@@ -10017,6 +10243,27 @@ function updateExamActivation(render=generate,{preserveHeader=true,changedKind=n
    Object.fromEntries(['lex-prefix','lex-parity','lex-from','lex-to']
     .map(id=>[id,$(id)?.value]).filter(([,value])=>value!==undefined)):{};
   lexMenuCourse=currentCourse();
+  const previousPicker=$('examQuestionPicker');
+  const picker=document.createElement('details');picker.id='examQuestionPicker';
+  picker.open=previousPicker?.open||false;
+  const pickerTitle=document.createElement('summary');
+  pickerTitle.textContent=examUiText('Seleccionar preguntas','Selecciona preguntes');
+  picker.append(pickerTitle);
+  const groups=new Map();
+  function group(kind){
+   const names=kind==='sent'?['Oraciones','Oracions']:
+    ['culture','lex','etymology','roots'].includes(kind)?['Léxico y cultura','Lèxic i cultura']:
+    ['Morfología y sintaxis','Morfologia i sintaxi'];
+   if(!groups.has(names[0])){
+    const section=document.createElement('fieldset'),heading=document.createElement('legend');
+    heading.textContent=examUiText(...names);section.append(heading);picker.append(section);
+    groups.set(names[0],section);
+   }
+   return groups.get(names[0]);
+  }
+  if(previousPicker)previousPicker.replaceWith(picker);else questionHost.before(picker);
+  const sentenceReroll=$('sentenceReroll');
+  if(sentenceReroll)sentenceFields.prepend(sentenceReroll);
   sentenceFields.hidden=true;
   questions.append(sentenceFields,glossarySettings);
   questionHost.replaceChildren();
@@ -10029,19 +10276,26 @@ function updateExamActivation(render=generate,{preserveHeader=true,changedKind=n
    const body=document.createElement('div');body.className='exam-question-config';detail.append(body);
    const on=examQuestionEnabled(kind);
    detail.dataset.available='true';detail.dataset.included=String(on);
+   detail.hidden=!on;
    const check=document.createElement('input');check.type='checkbox';check.className='exam-question-toggle';
    check.checked=on;check.setAttribute('aria-label',examUiText('Incluir ','Incloure ')+questionTitle(kind));
    check.addEventListener('click',event=>event.stopPropagation());
-   const statusLabel=document.createElement('span');statusLabel.className='exam-question-status';
-   statusLabel.textContent=on?examUiText('Incluida','Inclosa'):examUiText('Omitida','Omesa');
+   const option=document.createElement('label');
+   option.className='check suite-switch';option.dataset.questionChoice=kind;check.setAttribute('role','switch');
+   const optionName=document.createElement('span');optionName.textContent=questionTitle(kind);
+   option.append(check,optionName);group(kind).append(option);
    check.onchange=()=>{window.ExaminaSavePreviousExam?.();examQuestionChoiceState[currentCourse()+'/'+$('model').value+'/'+kind]=check.checked;
-    detail.dataset.included=String(check.checked);statusLabel.textContent=check.checked?examUiText('Incluida','Inclosa'):examUiText('Omitida','Omesa');
+    detail.dataset.included=String(check.checked);detail.hidden=!check.checked;
     if(kind==='latin-third-declension')latinThirdDeclensionSettings.enabled=check.checked;
     if(currentCourse()==='greek1')greekExamState=null;
     updateExamActivation()};
    const name=document.createElement('span');name.className='exam-question-name';name.textContent=questionTitle(kind);
-   summary.append(check,name,statusLabel);
-   if(kind==='sent'){sentenceFields.hidden=false;body.append(sentenceFields);updateApprovedSentenceControls()}
+   summary.append(name);
+   if(kind==='sent'){
+    sentenceFields.hidden=false;body.append(sentenceFields);
+    if(sentenceReroll)summary.append(sentenceReroll);
+    updateApprovedSentenceControls();
+   }
    if(kind==='lex')lexConfig(body,previousFilters);
    if(kind==='forms')quotaConfig(body);
    countControl(body,kind,morph);
@@ -10600,7 +10854,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 (function examinaMobileTabs(){
  const layout=$('examLayout'),nav=$('examMobileTabs'),paper=$('paper'),editor=$('examEditorPanel');
  const tabs=[...nav.querySelectorAll('[role="tab"]')];
- const mobile=matchMedia('screen and (max-width:900px), screen and (max-width:950px) and (max-height:500px) and (pointer:coarse)');
+ const mobile=matchMedia('screen and (max-width:950px)');
+ const positions=new Map();
  let selected=tabs[0];
  function sync(){
   editor.removeAttribute('aria-labelledby');
@@ -10618,7 +10873,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   panel.setAttribute('aria-labelledby',selected.id);
  }
  function select(tab){
+  if(mobile.matches&&tab!==selected)positions.set(selected.dataset.examTab,window.scrollY);
   selected=tab;
+  if(mobile.matches){
+   const actions=$('examPanelShortcuts');
+   const section=tab.dataset.examTab==='settings'?'exam-ui-core':'examQuestionSettings';
+   if(tab.dataset.examTab!=='preview')actions?.querySelector('[data-target="'+section+'"]')?.click();
+   requestAnimationFrame(()=>window.scrollTo(0,positions.get(tab.dataset.examTab)||0));
+  }
   // El apartado debe estar desplegado al navegar a Preguntas en pantallas pequeñas.
   if(mobile.matches&&tab.dataset.examTab==='questions'){
    const questions=$('examQuestionSettings');
@@ -10634,7 +10896,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   const tab=event.target.closest('[role="tab"]');
   if(!tab)return;
   select(tab);
-  if(nav.getBoundingClientRect().top<=0)nav.scrollIntoView({block:'start'});
+
  });
  nav.addEventListener('keydown',event=>{
   const index=tabs.indexOf(event.target);
@@ -10747,14 +11009,6 @@ html[data-appearance="oled"] body.exam-redesign #exam-ui-shell :is(#exam-ui-core
 .exam-score-stepper{display:inline-flex;align-items:center;gap:4px}
 #examLayout .exam-score-stepper input{width:3.6rem;text-align:right}
 #examLayout .exam-score-stepper button{margin:0;padding:0;min-width:44px;min-height:44px}
-:is(#examExternalGlossDialog,#examContextGlossDialog){width:min(32rem,calc(100% - 24px));max-height:90vh;border:1px solid var(--line);
- border-radius:12px;background:var(--surface);color:var(--ink);padding:20px}
-:is(#examExternalGlossDialog,#examContextGlossDialog)::backdrop{background:#0008}
-:is(#examExternalGlossDialog,#examContextGlossDialog) h2{margin-top:0}
-.exam-context-readings label{display:grid;gap:4px;margin-block:10px;overflow-wrap:anywhere}
-.exam-context-readings select{width:100%}
-#examExternalGlossDialog label:not(:first-child){margin-top:10px}
-@media print{:is(#examExternalGlossDialog,#examContextGlossDialog){display:none!important}}
 </style>
 <script id="examina-exam-redesign-js">
 (function(){
@@ -10834,9 +11088,7 @@ html[data-appearance="oled"] body.exam-redesign #exam-ui-shell :is(#exam-ui-core
   mounted=true;
   const shell=document.createElement('section');shell.id='exam-ui-shell';
   const heading=document.createElement('h2');heading.id='exam-ui-shell-title';heading.textContent='Preparar el examen';
-  const tip=document.createElement('p');tip.id='exam-ui-shell-note';
-  tip.textContent='Una configuración por pregunta. Los cambios se reflejan en el examen y en Word.';
-  shell.append(heading,tip);
+  shell.append(heading);
   // La navegación anterior ocultaba los selectores reales porque usaba
   // botones superiores. Deshacer ese estado sin crear nuevos controles.
   for(const id of ['primaryCoursePicker','primaryModelPicker']){
@@ -11592,142 +11844,6 @@ html[data-appearance="oled"] body.exam-redesign #exam-ui-shell :is(#exam-ui-core
  }
 }
 </style>
-<style id="examina-lemma-review-theme">
-/* Revisión filológica: tarjetas de interfaz, nunca parte del examen imprimible. */
-@media screen {
- #examSentenceGlossary .exam-gloss-review-workspace {
-  --review-bg:#f5f9f8;--review-card:#fffefa;--review-ink:#24383b;
-  --review-muted:#566970;--review-line:#b9ced0;--review-focus:#1d5466;
-  box-sizing:border-box;max-width:100%;min-width:0;margin:13px 0 5px;padding:13px;
-  display:grid;gap:10px;border:1px solid var(--review-line);border-radius:10px;
-  background:var(--review-bg);color:var(--review-ink);
-  font:13px/1.45 "Segoe UI",system-ui,-apple-system,sans-serif;
-  overflow-wrap:anywhere;
- }
- :root:is([data-appearance="dark"],[data-appearance="oled"]) #examSentenceGlossary .exam-gloss-review-workspace {
-  --review-bg:#1d3034;--review-card:#253e42;--review-ink:#e6f4f3;
-  --review-muted:#b8d2d1;--review-line:#5c8587;--review-focus:#96d5ce;
- }
- #examSentenceGlossary .exam-review-title {
-  margin:0;padding:0 0 7px;
-  border-bottom:1px solid var(--review-line);
-  color:var(--review-ink);font-size:14px;font-weight:750;line-height:1.35;
-  letter-spacing:.01em;
- }
- #examSentenceGlossary .exam-gloss-review-workspace :is(.exam-gloss-review,.exam-passive-review,.exam-gloss-selected,.exam-gloss-unknown,.exam-gloss-pending) {
-  box-sizing:border-box;min-width:0;max-width:100%;margin:0;padding:11px;
-  background:var(--review-card);color:var(--review-ink);
-  border:1px solid var(--review-line);border-radius:8px;box-shadow:none;
- }
- #examSentenceGlossary .exam-gloss-review-workspace :is(.exam-gloss-review,.exam-passive-review) {
-  display:grid;gap:9px;
- }
- #examSentenceGlossary .exam-gloss-review-workspace :is(.exam-gloss-review,.exam-passive-review)>strong {
-  display:block;margin:0;color:var(--review-ink);font-size:13px;line-height:1.4;
- }
- #examSentenceGlossary .exam-gloss-review-choice,
- #examSentenceGlossary .exam-passive-label {
-  box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr);gap:5px;
-  min-width:0;max-width:100%;margin:0;padding:10px;
-  border:1px solid var(--review-line);border-radius:7px;
-  background:var(--review-bg);color:var(--review-ink);
-  font-weight:500;
- }
- #examSentenceGlossary .exam-review-form {
-  font-size:15px;font-weight:700;color:var(--review-ink);
- }
- #examSentenceGlossary .exam-review-context,
- #examSentenceGlossary .exam-review-source {
-  color:var(--review-muted);font-size:12px;line-height:1.35;
- }
- #examSentenceGlossary .exam-review-source {
-  font-weight:650;
- }
- #examSentenceGlossary .exam-gloss-review-workspace select {
-  box-sizing:border-box;display:block;width:100%;max-width:100%;min-width:0;
-  min-height:44px;margin:3px 0 0;padding:8px 30px 8px 10px;
-  border:1px solid var(--review-line);border-radius:7px;
-  background:var(--review-card);color:var(--review-ink);font:inherit;
- }
- #examSentenceGlossary .exam-gloss-review-workspace :is(select,button):focus-visible {
-  outline:2px solid var(--review-focus);outline-offset:2px;
- }
- #examSentenceGlossary .exam-gloss-review-workspace button {
-  box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;
-  min-height:31px;max-width:100%;margin:0;padding:4px 8px;
-  border:1px solid var(--review-line);border-radius:7px;
-  font:650 11.5px/1.25 "Segoe UI",system-ui,-apple-system,sans-serif;
-  white-space:normal;overflow-wrap:anywhere;cursor:pointer;
- }
- #examSentenceGlossary .exam-review-help{margin:4px 0 6px;color:var(--review-muted);font-size:12px}
- #examSentenceGlossary .exam-review-line{
-  position:relative;box-sizing:border-box;display:flex;align-items:center;
-  justify-content:flex-start;flex-wrap:wrap;gap:6px;min-width:0;
-  margin:4px 0;padding:4px 4px 4px 18px;line-height:1.35;
- }
- #examSentenceGlossary .exam-review-line::before{
-  content:"–";position:absolute;left:3px;top:5px;font-weight:700;color:var(--review-muted);
- }
- #examSentenceGlossary label.exam-review-line{display:grid;padding-left:21px}
- #examSentenceGlossary .exam-review-line :is(i,span){overflow-wrap:anywhere}
- #examSentenceGlossary .exam-review-line button{margin:0 0 0 3px;flex:0 0 auto}
- #examSentenceGlossary .exam-gloss-review-workspace .exam-reader-lookup {
-  background:#1d5466;color:#fff;border-color:#1d5466;
- }
- #examSentenceGlossary .exam-gloss-review-workspace .exam-gloss-reset {
-  background:var(--review-bg);color:var(--review-ink);
- }
- #examSentenceGlossary .exam-gloss-review-workspace button:hover:not(:disabled) {
-  filter:brightness(.94);
- }
- #examSentenceGlossary .exam-gloss-selected {line-height:1.8}
- #examSentenceGlossary .exam-gloss-selected strong {color:var(--review-ink)}
- #examSentenceGlossary .exam-gloss-pending,
- #examSentenceGlossary .exam-gloss-unknown {line-height:1.55}
- #examExternalGlossDialog {
-  box-sizing:border-box;width:min(36rem,calc(100vw - 28px));max-height:90dvh;
-  padding:0;overflow-y:auto;border:1px solid var(--line);border-radius:11px;
-  background:var(--surface);color:var(--ink);
-  box-shadow:0 14px 46px #0005;
-  font:13px/1.45 "Segoe UI",system-ui,-apple-system,sans-serif;
- }
- #examExternalGlossDialog::backdrop {background:rgba(12,18,22,.55)}
- #examExternalGlossDialog>h2 {
-  margin:0;padding:15px 17px;border-bottom:1px solid var(--line);
-  background:var(--soft);color:var(--soft-ink);font-size:17px;font-weight:700;
- }
- #examExternalGlossDialog>[role="status"] {
-  display:block;min-height:42px;margin:0;padding:12px 17px;
-  color:var(--muted);background:var(--surface);
-  border-bottom:1px solid var(--line);
- }
- #examExternalGlossDialog form {padding:15px 17px}
- #examExternalGlossDialog .field:not([hidden]) {display:grid;gap:7px;margin:0 0 12px}
- #examExternalGlossDialog .field label {margin:4px 0 0;color:var(--muted);font-weight:650}
- #examSentenceGlossary .gloss-item[data-exam-gloss-edit]{cursor:pointer;touch-action:manipulation}
- #examSentenceGlossary .gloss-item[data-exam-gloss-edit]:focus-visible{outline:2px solid var(--review-focus,#527d91);outline-offset:2px}
- #examExternalGlossDialog .field :is(input,select) {
-  box-sizing:border-box;width:100%;max-width:100%;min-height:44px;
-  padding:8px 10px;border:1px solid var(--secondary-border);border-radius:7px;
-  background:var(--field-bg);color:var(--field-text);font:inherit;font-size:16px;
- }
- #examExternalGlossDialog :is(input,select,button):focus-visible {
-  outline:2px solid var(--focus-course);outline-offset:2px;
- }
- #examExternalGlossDialog .buttons {display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
- #examExternalGlossDialog .buttons>button:not([hidden]) {
-  box-sizing:border-box;min-height:42px;margin:0;padding:7px 12px;
-  border:1px solid var(--secondary-border);border-radius:7px;
-  font-weight:650;font-size:13px;
- }
- #examExternalGlossDialog button[type="submit"] {background:#1d5466;color:#fff;border-color:#1d5466}
- #examExternalGlossDialog button[type="button"] {background:var(--secondary-bg);color:var(--secondary-ink)}
- @media (pointer:coarse) {
-  #examSentenceGlossary .exam-gloss-review-workspace button {min-height:40px}
- }
-}
-</style>
-
 <style id="examina-compact-main-navigation">
 /* Pestañas principales compactas: solo presentación, sin alterar su navegación. */
 @media screen {
@@ -11898,4 +12014,6 @@ html[data-appearance="oled"] body.exam-redesign #exam-ui-shell :is(#exam-ui-core
  .vocab-tabbar>button {min-height:44px;padding-block:6px}
 }
 </style>
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="suite.css">
+<script src="sentence-bank-ui.js" defer></script><script src="suite.js" defer></script>
 </html>

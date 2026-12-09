@@ -40,12 +40,12 @@ async function inspect(browser,file,label){
  const portrait=await page.evaluate(()=>{
   const toolbar=document.getElementById('examPreviewActions');
   return {scroll:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth,
-   buttons:[...toolbar.querySelectorAll(':scope>button')].map(button=>({
+   buttons:[...toolbar.querySelectorAll(':scope>button:not([hidden])')].map(button=>({
     label:button.textContent.trim(),height:button.getBoundingClientRect().height,
     width:button.getBoundingClientRect().width}))};
  });
  assert(portrait.scroll<=portrait.viewport+8,label+': desbordamiento horizontal en iPad vertical');
- assert(portrait.buttons.every(x=>x.height>=43&&x.width>50),label+': botones demasiado pequeños');
+ assert(portrait.buttons.every(x=>x.height>=43&&x.width>=43),label+': botones demasiado pequeños');
  await page.screenshot({path:path.join(output,label+'-portrait.png')});
  await context.close();
  return metadata;
@@ -56,7 +56,7 @@ async function verify(browser,file,label){
  const errors=[];
  page.on('pageerror',err=>errors.push(err.message));
  await page.goto(pathToFileURL(file).href);
- await page.waitForSelector('#examRefinementReview',{state:'attached',timeout:30000});
+ await page.waitForSelector('#examPreviewActions > #examRefinementReview',{state:'attached',timeout:30000});
  const nav=page.locator('#examPanelShortcuts [data-target="examQuestionSettings"]');
  if(await nav.count())await nav.click();
  const menu=page.locator('#examQuestionMenus details[data-question="decl"]');
@@ -92,9 +92,9 @@ async function verify(browser,file,label){
   assert.notEqual(colors.docx,colors.pdf,label+': Word/PDF indistinguibles en '+theme);
  }
  await page.setViewportSize({width:834,height:1194});
- const buttons=await page.locator('#examPreviewActions>button').evaluateAll(nodes=>
+ const buttons=await page.locator('#examPreviewActions>button:visible').evaluateAll(nodes=>
   nodes.map(node=>({height:node.getBoundingClientRect().height,width:node.getBoundingClientRect().width})));
- assert(buttons.every(x=>x.height>=43&&x.width>50),label+': botones inaccesibles en iPad');
+ assert(buttons.every(x=>x.height>=43&&x.width>=43),label+': botones inaccesibles en iPad');
  assert(errors.length===0,label+': errores JavaScript: '+errors.join('; '));
  await page.screenshot({path:path.join(output,label+'-verified.png')});
  await context.close();

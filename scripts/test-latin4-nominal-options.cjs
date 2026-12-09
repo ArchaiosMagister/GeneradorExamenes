@@ -23,7 +23,7 @@ async function check(browser,file){
   for(const input of boxes)input.checked=units[+input.value]==='UD'+number;
   boxes.find(input=>input.checked).dispatchEvent(new Event('change',{bubbles:true}));
  },number);
- const toggle=(kind,checked)=>page.locator(menu(kind)+' .exam-question-toggle').evaluate((el,checked)=>{
+ const toggle=(kind,checked)=>page.locator('[data-question-choice="'+kind+'"] input').evaluate((el,checked)=>{
   el.checked=checked;el.dispatchEvent(new Event('change',{bubbles:true}));
  },checked);
  const prompts=kind=>page.locator(body(kind)+' [data-latin4-noun] > i').allTextContents();
@@ -46,7 +46,7 @@ async function check(browser,file){
   for(const kind of kinds){
    assert.equal(await page.locator(menu(kind)).count(),1);
    assert.equal(await page.locator(body(kind)).count(),0);
-   assert(!await page.locator(menu(kind)+' .exam-question-toggle').isChecked());
+   assert(!await page.locator('[data-question-choice="'+kind+'"] input').isChecked());
   }
   await page.evaluate(()=>{
    const paper=$('paper');
@@ -145,14 +145,18 @@ async function check(browser,file){
   const draft=await page.evaluate(()=>window.ExaminaUnifiedCurrentExam());
   await toggle(table,false);
   await page.evaluate(draft=>{examSelectionCache.clear();window.ExaminaUnifiedRestoreDraft(draft)},draft);
-  assert(await page.locator(menu(table)+' .exam-question-toggle').isChecked());
+  assert(await page.locator('[data-question-choice="'+table+'"] input').isChecked());
   assert.deepEqual(await rows(),savedRows);
   await assertIndent();
   const exported=await page.evaluate(async()=>{
    const read=async id=>{
     const previous=downloadBlob;
     let blob;
-    try{downloadBlob=(_name,file)=>{blob=file};$(id).click()}
+    try{
+     downloadBlob=(_name,file)=>{blob=file};
+     $(id).click();
+     document.querySelector('#examGlossExportWarning[open] [data-confirm-export]')?.click();
+    }
     finally{downloadBlob=previous}
     return blob.text();
    };

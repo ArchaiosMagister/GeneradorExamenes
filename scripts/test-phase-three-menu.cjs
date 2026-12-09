@@ -45,7 +45,7 @@ async function latin(page){
  assert.equal(lex.header,'Análisis morfológico de palabras sueltas');
  const manual='æquōra pœtæ ācu\u0304s';
  const key=await page.evaluate(value=>{
-  const toggle=document.querySelector('#examQuestionMenus [data-question="forms"] > summary input');
+  const toggle=document.querySelector('[data-question-choice="forms"] input');
   if(!toggle.checked)toggle.click();
   const field=document.querySelector('#examQuestionMenus [data-question="forms"] input[data-exam-editor-link]');
   if(!field)throw Error('Falta el editor de formas');
@@ -57,15 +57,15 @@ async function latin(page){
   const p=document.querySelector('#examQuestionMenus [data-question="forms"]');
   const field=[...p.querySelectorAll('input[data-exam-editor-key]')].find(x=>x.dataset.examEditorKey===key);
   const target=[...$('paper').querySelectorAll('[data-exam-editor-key]')].find(x=>x.dataset.examEditorKey===key);
-  return {title:p.querySelector('.exam-question-name').textContent,status:p.querySelector('.exam-question-status').textContent,
-   include:p.querySelector('.exam-question-toggle').getAttribute('aria-label'),
+  return {title:p.querySelector('.exam-question-name').textContent,included:!p.hidden,
+   include:document.querySelector('[data-question-choice="forms"] input').getAttribute('aria-label'),
    field:field?.value,preview:target?.textContent,
    course:$('course').selectedOptions[0].textContent,
    scope:$('glossScope').querySelector('[value=all]').textContent,
    filter:$('lex-parity').querySelector('[value=odd]').textContent,
    link:[...document.querySelectorAll('#examPanelShortcuts button')].every(b=>b.getAttribute('aria-controls')===b.dataset.target)};
  },key);
- assert.deepEqual(va,{title:'Anàlisi morfològica de paraules soltes',status:'Inclosa',
+ assert.deepEqual(va,{title:'Anàlisi morfològica de paraules soltes',included:true,
   include:'Incloure Anàlisi morfològica de paraules soltes',field:manual,preview:manual,course:'Llatí I',
   scope:'Tot el vocabulari',filter:'Senars',link:true});
  const nav=await page.evaluate(()=>{
@@ -95,14 +95,14 @@ async function greek(page){
     const p=document.querySelector('#examQuestionMenus [data-question="'+kind+'"]');
     return [p?.querySelectorAll('[data-regenerate-question="'+kind+'"]').length,p?.querySelectorAll('.greek-question-actions [data-regenerate-question="'+kind+'"]').length];
    }),
-   extra:[...document.querySelectorAll('#examQuestionMenus [data-greek-custom]')].map(p=>[p.dataset.greekCustom,p.querySelector('.exam-question-name').textContent,p.querySelector('.exam-question-status').textContent]),
+   extra:[...document.querySelectorAll('#examQuestionMenus [data-greek-custom]')].map(p=>[p.dataset.greekCustom,p.querySelector('.exam-question-name').textContent,!p.hidden]),
    task:$('greekSentenceTask').querySelector('[value=analyze]').textContent};
   });
   assert(report.buttons.every(([n,m])=>n===1&&m===1),'Hay regeneraciones duplicadas o falta la especializada');
   const titles={es:{number:'1.c · Cambio de número',retro:'1.d · Retroversión',roots:'2.b · Étimos de palabras subrayadas'},
    va:{number:'1.c · Canvi de nombre',retro:'1.d · Retroversió',roots:'2.b · Ètims de paraules subratllades'}};
   assert.equal(report.extra.length,3);
-  assert(report.extra.every(([key,title,status])=>title===titles[language][key]&&(language==='va'?['Inclosa','Omesa']:['Incluida','Omitida']).includes(status)));
+  assert(report.extra.every(([key,title,status])=>title===titles[language][key]&&typeof status==='boolean'));
   assert.equal(report.task,language==='va'?'Analitza i traduïx':'Analiza y traduce');
  }
 }

@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict');
 const path=require('node:path');
 const {pathToFileURL}=require('node:url');
-const {chromium,webkit}=require('playwright');
+const {chromium,webkit,devices}=require(process.env.PLAYWRIGHT_PATH||'playwright');
 
 async function configure(page,course,model,text,count){
  await page.evaluate(({course,model,text,count})=>{
@@ -28,12 +28,14 @@ async function configure(page,course,model,text,count){
  const browser=await engine.launch({headless:true});
  const live=process.env.EXAM_LIVE_READERS==='1';
  try{
-  const page=await browser.newPage({viewport:{width:1180,height:880}});
+  const phone=process.env.EXAM_GLOSS_PHONE==='1';
+  const page=await browser.newPage(phone?devices[engine===webkit?'iPhone 13':'Pixel 7']:{viewport:{width:1180,height:880}});
   const seen=[],failures=[];
   page.on('request',request=>{if(/^https?:/.test(request.url()))seen.push(request.url())});
   page.on('requestfailed',request=>{if(/^https?:/.test(request.url()))failures.push(request.failure()?.errorText)});
   await page.goto(pathToFileURL(path.resolve(__dirname,'../offline.html')).href);
   await page.waitForFunction(()=>!!document.getElementById('examPreviewActions')&&!!window.ExaminaOfflineLemmatizer.currentData());
+  if(phone)await page.locator('#examPreviewTab').click();
   const initialNetwork=seen.length;
 
   if(live){
@@ -62,12 +64,13 @@ async function configure(page,course,model,text,count){
       readings:[{lid:1,lemme:'sum'},{lid:2,lemme:'edō'}]}));
     };
    });
-   const glossary=page.locator('#examSentenceGlossary');
-   const trigger=glossary.getByRole('button',{name:'Proponer lecturas con Collatinus'});
+   const review=page.locator('#examGlossReviewDialog');
+   await page.locator('#examRefinementReview').click();
+   const trigger=review.getByRole('button',{name:'Proponer lecturas con Collatinus'});
    const dialog=page.locator('#examContextGlossDialog');
    await trigger.click();
    await dialog.getByRole('status').filter({hasText:'2 propuestas'}).waitFor();
-   assert.equal(await glossary.locator('.exam-gloss-selected').count(),0);
+   assert.equal(await page.locator('#examGlossSelected .exam-gloss-selected').count(),0);
    for(const [context,prefix] of [['Puella laeta est','sum'],['Panem est','edō']]){
     const selected=dialog.locator('label').filter({hasText:context}).locator(':checked');
     assert.match(await selected.textContent(),new RegExp('^'+prefix,'iu'));
@@ -77,17 +80,18 @@ async function configure(page,course,model,text,count){
    await dialog.getByRole('status').filter({hasText:'2 propuestas'}).waitFor();
    assert.equal(await page.evaluate(()=>window.contextQueries),1,'Reabrir debe reutilizar el análisis');
    await dialog.getByRole('button',{name:'Aplicar lecturas seleccionadas'}).click();
-   assert.equal(await glossary.locator('.exam-gloss-selected .exam-review-line').count(),2);
-   assert.equal(await glossary.locator('.exam-gloss-lemma').count(),1,'Est sin contexto debe quedar pendiente');
+   assert.equal(await page.locator('#examGlossSelected .exam-gloss-selected .exam-review-line').count(),2);
+   assert.equal(await page.locator('#examGlossPending .exam-gloss-lemma').count(),1,'Est sin contexto debe quedar pendiente');
    const targets=await page.evaluate(()=>currentExamGlossTargets(true).size);
    assert(targets>0,'El est ambiguo debe estar disponible para revisión');
-   await glossary.getByRole('button',{name:'Completar glosario con Collatinus'}).click();
+   await review.getByRole('button',{name:'Completar con Collatinus'}).click();
    await dialog.getByRole('status').filter({hasText:'0 lecturas aplicadas · '+targets+' pendientes'}).waitFor();
    await dialog.getByRole('button',{name:'Cerrar'}).click();
-   assert.equal(await glossary.locator('.exam-gloss-selected .exam-review-line').count(),2,
+   assert.equal(await page.locator('#examGlossSelected .exam-gloss-selected .exam-review-line').count(),2,
     'Completar automáticamente debe conservar ambas decisiones manuales');
-   assert.equal(await glossary.locator('.exam-gloss-lemma').count(),1,
+   assert.equal(await page.locator('#examGlossPending .exam-gloss-lemma').count(),1,
     'El primer candidato sin evidencia contextual debe seguir pendiente');
+   await review.locator('[data-close-review]').click();
 
    await page.evaluate(()=>{
     const candidate={entry:'τίς, τί',lemma:'τίς'};
@@ -110,11 +114,14 @@ async function configure(page,course,model,text,count){
     ]});
     window.queryExamReader=async()=>{throw Error('La copia instalada debe evitar la red')};
    });
-   await page.getByRole('button',{name:'Proponer lecturas con Eulexis'}).click();
+   const review=page.locator('#examGlossReviewDialog');
+   await page.locator('#examRefinementReview').click();
+   await review.getByRole('button',{name:'Proponer lecturas con Eulexis'}).click();
    const dialog=page.locator('#examContextGlossDialog');
    await dialog.getByRole('status').filter({hasText:'0 propuestas'}).waitFor();
    assert(await dialog.getByRole('button',{name:'Aplicar lecturas seleccionadas'}).isDisabled());
    await dialog.getByRole('button',{name:'Cerrar'}).click();
+   await review.locator('[data-close-review]').click();
    await page.evaluate(()=>{
     window.queryExamReader=async reader=>reader==='Collatinus'?
      [{lemme:'lupus',school:{entry:'lupus, –i',category:'noun',complete:true},trad:'lobo',lang:'es'}]:
@@ -128,15 +135,17 @@ async function configure(page,course,model,text,count){
   ]){
    await configure(page,course,model,text);
    const glossary=page.locator('#examSentenceGlossary');
-   const lookup=glossary.getByRole('button',{name:`Consultar ${word} en ${reader}`,exact:true});
-   assert.equal(await glossary.getByRole('button',{name:/Consultar Puella/}).count(),0);
+   const review=page.locator('#examGlossReviewDialog');
+   await page.locator('#examRefinementReview').click();
+   const lookup=review.getByRole('button',{name:`Consultar ${word} en ${reader}`,exact:true});
+   assert.equal(await review.getByRole('button',{name:/Consultar Puella/}).count(),0);
    const before=await glossary.locator('.gloss-item').filter({hasText:translation}).count();
    assert.equal(before,0);
    if(course==='latin1'&&!live)assert.equal(seen.length,initialNetwork,'El arranque y el análisis local no consultan en línea');
    assert.equal(await lookup.count(),1,`${reader}: falta consulta para ${word} ·
     ${await glossary.count()?await glossary.textContent():'No se generó glosario'}`);
    await lookup.click();
-   const dialog=page.getByRole('dialog');
+   const dialog=page.locator('#examExternalGlossDialog');
    await dialog.getByRole('status').filter({hasText:'Cargando el léxico'}).waitFor({state:'hidden',timeout:30000});
    const options=await dialog.locator('option').allTextContents();
    const index=options.findIndex(text=>choice.test(text));
@@ -156,7 +165,14 @@ async function configure(page,course,model,text,count){
    assert.equal(await glossary.locator('.gloss-item').filter({hasText:translation}).count(),1);
    const saved=await page.evaluate(()=>window.ExaminaUnifiedCurrentExam());
    assert.equal(Object.values(saved.externalGloss)[0].source,reader.toLowerCase());
-   await glossary.getByRole('button',{name:'Cambiar',exact:true}).click();
+   await review.locator('[data-reading-tab=selected]').click();
+   await review.getByRole('button',{name:'Editar',exact:true}).click();
+   await dialog.locator('#externalGlossEntry').waitFor();
+   assert(await dialog.locator('#externalGlossEntry').evaluate(field=>field===document.activeElement));
+   assert.equal(await dialog.locator('#externalGlossMeaning').inputValue(),translation);
+   await dialog.getByRole('button',{name:'Cancelar',exact:true}).click();
+   await review.getByRole('button',{name:'Cambiar',exact:true}).click();
+   await review.locator('[data-close-review]').click();
    assert.equal(await glossary.locator('.gloss-item').filter({hasText:translation}).count(),0);
    await page.evaluate(data=>{
     window.ExaminaUnifiedRestoreDraft(data);refreshSentenceGlossary();
@@ -184,12 +200,15 @@ async function configure(page,course,model,text,count){
    $('newSentences').value='κροκόδειλον βλέπει καί.';
    $('newSentences').dispatchEvent(new Event('input',{bubbles:true}));
   });
-  await page.getByRole('button',{name:'Consulta κροκόδειλον en Eulexis',exact:true}).click();
-  const dialog=page.getByRole('dialog');
+  const review=page.locator('#examGlossReviewDialog');
+  await page.locator('#examRefinementReview').click();
+  await review.getByRole('button',{name:'Consulta κροκόδειλον en Eulexis',exact:true}).click();
+  const dialog=page.locator('#examExternalGlossDialog');
   await dialog.getByLabel('Traducció (valencià)',{exact:true}).waitFor();
   assert(await dialog.locator('#externalGlossMeaning').inputValue(),
    'La glosa de Eulexis debe aparecer en el campo editable');
   await dialog.getByRole('button',{name:'Tancar',exact:true}).click();
+  await review.locator('[data-close-review]').click();
   const short=await page.evaluate(()=>[
    externalCitationForExam('duco, duxi, ductum (3ª)','latin4',['UD5']),
    externalCitationForExam('duco, duxi, ductum (3ª)','latin4',['UD6']),
@@ -216,7 +235,9 @@ async function configure(page,course,model,text,count){
     const applied=await page.evaluate(()=>{examGlossDecisions={};refreshSentenceGlossary();
      return currentExamGlossTargets(true).size});
     assert(applied>0);
-    await page.getByRole('button',{name:'Completar glosario con '+reader}).click();
+    const review=page.locator('#examGlossReviewDialog');
+    await page.locator('#examRefinementReview').click();
+    await review.getByRole('button',{name:'Completar con '+reader}).click();
     const dialog=page.locator('#examContextGlossDialog');
     const status=dialog.getByRole('status').filter({hasText:/lecturas aplicadas|No se pudo cargar/});
     await status.waitFor({timeout:35000});
@@ -225,9 +246,10 @@ async function configure(page,course,model,text,count){
     assert.equal(Number(totals[1])+Number(totals[2]),applied,
      'El resumen debe incluir todas las apariciones pendientes iniciales');
     await dialog.getByRole('button',{name:'Cerrar'}).click();
+    await review.locator('[data-close-review]').click();
     const glossary=page.locator('#examSentenceGlossary');
     assert.match(await glossary.locator('.gloss-item').allTextContents().then(rows=>rows.join(' ')),citation);
-    assert(await glossary.locator('.exam-gloss-selected .exam-review-line').filter({hasText:'(automático)'}).count()>0);
+    assert(await page.locator('#examGlossSelected .exam-gloss-selected .exam-review-line').filter({hasText:'(automático)'}).count()>0);
     if(course==='latin1'){
      const readings=await page.evaluate(()=>Object.entries(examGlossDecisions)
       .filter(([identity])=>identity.includes(',"est",'))

@@ -1,6 +1,7 @@
 'use strict';
 // Revisión de integración V→VI: Safari/WebKit y Android/Chromium simulados.
 // No sustituye la inspección de un iPhone o iPad físicos.
+const {clickExamDownload}=require('./exam-export-test-helpers.cjs');
 const assert=require('node:assert/strict');
 const fs=require('node:fs/promises');
 const path=require('node:path');
@@ -130,7 +131,7 @@ async function checkQuestionLayout(page,p,filename){
   }
   await cards.evaluateAll(items=>items.forEach(el=>el.open=el.dataset.included==='true'));
   for(const theme of ['light','dark','oled']){
-   await page.locator('#appearanceMode').selectOption(theme);
+   await page.locator('#suiteSettings').evaluate(node=>node.open=true);await page.locator('#appearanceMode').selectOption(theme);await page.locator('#suiteSettings').evaluate(node=>node.open=false);
    const issues=await menu.evaluate(el=>{
     const errors=[];
     const box=el.getBoundingClientRect();
@@ -231,14 +232,15 @@ async function checkProfile(browser,p,filename,origin){
   await page.emulateMedia({media:'screen'});
   if(p.mobile){
    // En WebKit la apariencia OLED y los botones deben mantener la paleta oscura.
-   await page.locator('#appearanceMode').selectOption('dark');
+   await page.locator('#suiteSettings').evaluate(node=>node.open=true);await page.locator('#appearanceMode').selectOption('dark');await page.locator('#suiteSettings').evaluate(node=>node.open=false);
    const dark=await page.evaluate(()=>getComputedStyle(document.querySelector('.vocab-tabbar button:not(.active)')).backgroundColor);
-   await page.locator('#appearanceMode').selectOption('oled');
+   await page.locator('#suiteSettings').evaluate(node=>node.open=true);await page.locator('#appearanceMode').selectOption('oled');await page.locator('#suiteSettings').evaluate(node=>node.open=false);
    const oled=await page.evaluate(()=>({
     button:getComputedStyle(document.querySelector('.vocab-tabbar button:not(.active)')).backgroundColor,
     bg:getComputedStyle(document.body).backgroundColor
    }));
-   assert.equal(oled.button,dark,filename+' '+p.name+': OLED alteró el color de los botones');
+   assert.equal(oled.button,'rgb(0, 0, 0)',filename+' '+p.name+': los controles OLED no son negros');
+   assert.notEqual(dark,oled.button,filename+' '+p.name+': modo oscuro indistinguible del OLED');
    assert.equal(oled.bg,'rgb(0, 0, 0)',filename+' '+p.name+': OLED sin negro puro');
   }
   if(p.name==='Safari iPhone vertical'||p.name==='Android vertical'){
@@ -315,7 +317,7 @@ async function checkProfile(browser,p,filename,origin){
      if(window.ExaminaScoring)window.ExaminaScoring.canExport=()=>true;
     });
     const pendingPdf=page.waitForEvent('download',{timeout:120000});
-    await page.locator('#pdfDownload').click();
+    await clickExamDownload(page,'pdfDownload');
     const pdf=await pendingPdf;
     const pdfBytes=await fs.readFile(await pdf.path());
     assert.equal(pdfBytes.subarray(0,5).toString('ascii'),'%PDF-',

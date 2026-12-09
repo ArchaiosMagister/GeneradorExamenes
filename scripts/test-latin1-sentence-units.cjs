@@ -2,6 +2,8 @@
 // La gramática de las oraciones sigue UD1–10 sin desdoblar los bloques léxicos.
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),http=require('node:http'),path=require('node:path');
+const os=require('node:os');
+const {pathToFileURL}=require('node:url');
 const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
 const root=path.resolve(__dirname,'..');
 const server=http.createServer((request,response)=>{
@@ -63,16 +65,6 @@ async function outsideSentences(page){
   };
  });
 }
-async function chooseSentenceUnits(page,wanted){
- await page.evaluate(wanted=>{
-  // Cada clic puede reconstruir los controles: consultar el nodo vigente.
-  for(let unit=1;unit<=10;unit++){
-   const input=$('approvedSentenceControls').querySelector('[data-sentence-unit="'+unit+'"]');
-   if(!input)throw Error('Falta la casilla de gramática UD'+unit);
-   if(input.checked!==wanted.includes(unit))input.click();
-  }
- },wanted);
-}
 async function chooseGeneralBlock(page,first){
  await page.evaluate(first=>{
   const label=units.find(unit=>new RegExp('^UD'+first+'\\D+'+(first+1)+'$','u').test(unit));
@@ -87,6 +79,63 @@ function assertGenerated(state,ceiling,label){
  assert.equal(new Set(state.lines).size,5,label+': oraciones repetidas');
  assert(state.records.every(row=>row&&row.unit<=ceiling),label+': una oración supera la unidad gramatical seleccionada');
  assert(state.records.some(row=>row.unit===ceiling),label+': no se representa la unidad seleccionada');
+}
+
+async function checkUnitFour(page,{missing=false}={}){
+ await page.waitForFunction(()=>sentenceBanksLoaded&&window.ExaminaTeacherLexBankReady!==undefined);
+ await page.locator('#course').selectOption('latin1');
+ await page.locator('#model').selectOption('tablas');
+ const unit=await page.evaluate(()=>units.indexOf('UD4'));
+ assert(unit>=0);
+ await page.locator('#unitChoices input[value="'+unit+'"]').check();
+ assert.deepEqual(await page.evaluate(()=>selectedUnits(false)),['UD4']);
+ assert.deepEqual((await sentenceState(page)).resolved,[4]);
+ const notice=page.locator('#examDataNotice');
+ await page.locator('#examPanelShortcuts button[data-target="examQuestionSettings"]').click();
+ if(missing){
+  assert.match(await notice.textContent(),/No se han podido cargar todos los bancos de léxico/);
+  assert(await notice.isVisible());
+  assert(await page.locator('#sentenceReroll').isDisabled());
+  assert.equal(await page.locator('#approvedSentenceControls [data-available]').textContent(),
+   'No se ha podido cargar el banco de oraciones.');
+  return;
+ }
+ assert(!(await notice.isVisible()));
+ assert.equal(await page.locator('#approvedSentenceControls [data-available]').textContent(),'300 oraciones disponibles');
+ const words=await page.locator('#paper [data-lex-slot]').allTextContents();
+ assert(words.length>0&&words.every(word=>word.trim()),'UD4: la pregunta de léxico debe contener términos');
+ await page.locator('#sentenceReroll').click();
+ assertGenerated(await sentenceState(page),4,'Latín I/UD4');
+ assert.deepEqual(await page.locator('#paper [data-lex-slot]').allTextContents(),words);
+}
+
+async function checkDistributions(browser,base){
+ const newPage=()=>browser.newPage({viewport:{width:1440,height:1000},serviceWorkers:'block'});
+ const pages=[];
+ const directory=fs.mkdtempSync(path.join(os.tmpdir(),'examina-ud4-'));
+ try{
+  const web=await newPage();pages.push(web);
+  await web.goto(base+'/index.html');
+  await checkUnitFour(web);
+
+  const incomplete=await newPage();pages.push(incomplete);
+  await incomplete.route(url=>['/data/latin1-sentences.json','/data/latinismos-docente.json'].includes(url.pathname),
+   route=>route.fulfill({status:404}));
+  await incomplete.goto(base+'/index.html');
+  await checkUnitFour(incomplete,{missing:true});
+  for(const name of ['index.html','offline.html'])fs.copyFileSync(path.join(root,name),path.join(directory,name));
+  const local=await newPage();pages.push(local);
+  await local.goto(pathToFileURL(path.join(directory,'index.html')).href);
+  const standalone=local.locator('#examDataNotice a');
+  assert(await standalone.isVisible(),'index.html desde el disco debe indicar qué archivo abrir');
+  await standalone.click();
+  await local.waitForURL(pathToFileURL(path.join(directory,'offline.html')).href);
+  await checkUnitFour(local);
+  console.log('UD4: oraciones y léxico en la web y el HTML autónomo, aviso con archivos ausentes.');
+ }finally{
+  await Promise.all(pages.map(page=>page.close()));
+  fs.rmSync(directory,{recursive:true,force:true});
+ }
 }
 
 async function check(browser,file,language){
@@ -108,105 +157,33 @@ async function check(browser,file,language){
   },language);
   await chooseGeneralBlock(page,9);
   const inherited=await sentenceState(page);
-  assert.equal(inherited.hidden,false,label+': falta el selector de Latín I');
-  assert.equal(inherited.override,null,label+': las unidades deben seguir inicialmente al examen');
+  assert.equal(inherited.hidden,false,label+': faltan los controles de oraciones');
+  assert.equal(inherited.override,undefined,label+': se conserva un selector independiente');
   assert.deepEqual(inherited.resolved,[9,10],label+': UD9–10 debe representar ambas unidades gramaticales');
-  assert.deepEqual(inherited.checked,[9,10],label+': casillas iniciales incorrectas');
+  assert.deepEqual(inherited.checked,[]);
   const baseline=await outsideSentences(page);
-  assert(baseline.questions.length>=2,label+': faltan otras preguntas para comprobar aislamiento');
-
-  await chooseSentenceUnits(page,[9]);
-  let state=await sentenceState(page);
-  assert.deepEqual(state.override,[9]);
-  assert.deepEqual(state.resolved,[9]);
-  assert.deepEqual(state.lines,inherited.lines,label+': elegir unidades ha modificado los textos');
-  assert.deepEqual(await outsideSentences(page),baseline,label+': elegir UD9 ha alterado el examen o su léxico');
+  assert(baseline.questions.length>=2);
   await page.evaluate(()=>{
    const mode=$('approvedSentenceControls').querySelector('[data-mode]');
    mode.value='automatic';mode.dispatchEvent(new Event('change',{bubbles:true}));
   });
-  const ninth=await sentenceState(page);
-  assertGenerated(ninth,9,label+'/UD9');
-  assert.deepEqual(await outsideSentences(page),baseline,label+': generar UD9 ha modificado otras preguntas');
-
-  await chooseSentenceUnits(page,[10]);
-  state=await sentenceState(page);
-  assert.deepEqual(state.override,[10]);
-  assert.deepEqual(state.resolved,[10]);
-  assert.deepEqual(state.lines,ninth.lines,label+': elegir UD10 ha regenerado antes de solicitarlo');
-  assert.deepEqual(await outsideSentences(page),baseline,label+': elegir UD10 ha alterado los bloques léxicos');
-  await page.evaluate(()=>$('approvedSentenceControls').querySelector('[data-reroll]').click());
   const tenth=await sentenceState(page);
-  assertGenerated(tenth,10,label+'/UD10');
-  assert.deepEqual(JSON.parse(tenth.stored),[10],label+': falta la selección gramatical en el borrador');
-  assert.deepEqual(await outsideSentences(page),baseline,label+': regenerar UD10 ha modificado otras preguntas');
-
-  // Verificar restauración real: guardar, cambiar configuración/textos y recargar.
+  assertGenerated(tenth,10,label+'/UD9–10');
+  assert.equal(tenth.stored,null);
+  assert.deepEqual(await outsideSentences(page),baseline,label+': regenerar ha modificado otras preguntas');
   await page.evaluate(()=>$('saveDraft').click());
-  await chooseSentenceUnits(page,[9]);
-  await page.evaluate(()=>$('approvedSentenceControls').querySelector('[data-reroll]').click());
-  state=await sentenceState(page);
-  assertGenerated(state,9,label+'/antes de restaurar');
-  assert.notDeepEqual(state.lines,tenth.lines,label+': no se alteró el examen antes de restaurar');
-  await page.reload({waitUntil:'load'});
-  await ready(page);
-  await page.evaluate(()=>$('restoreDraft').click());
-  state=await sentenceState(page);
-  assert.deepEqual(state,tenth,label+': el borrador no restaura unidades, modo y textos tras recargar');
-  assert.deepEqual(await outsideSentences(page),baseline,label+': restaurar cambia los bloques léxicos u otras preguntas');
-
-  await page.evaluate(()=>$('approvedSentenceControls').querySelector('[data-follow-exam-units]').click());
-  state=await sentenceState(page);
-  assert.equal(state.override,null,label+': no se ha restablecido el seguimiento del examen');
-  assert.deepEqual(state.resolved,[9,10]);
-  assert.equal(state.stored,null,label+': queda guardada una selección específica ya desactivada');
-  assert.deepEqual(state.lines,tenth.lines,label+': restablecer seguimiento ha alterado textos');
-  assert.deepEqual(await outsideSentences(page),baseline);
-
-  // Un borrador anterior no tenía atributo de unidades gramaticales.
-  await chooseSentenceUnits(page,[9]);
-  await page.evaluate(()=>{
-   const draft=window.ExaminaUnifiedCurrentExam();
-   delete draft.sentenceState;
-   const holder=document.createElement('div');holder.innerHTML=draft.html;
-   holder.querySelectorAll('[data-sentence-units]').forEach(node=>node.removeAttribute('data-sentence-units'));
-   draft.html=holder.innerHTML;window.ExaminaUnifiedRestoreDraft(draft);
-  });
-  state=await sentenceState(page);
-  assert.equal(state.override,null,label+': el borrador antiguo hereda una selección específica ajena');
-  assert.deepEqual(state.resolved,[9,10]);
-  assert.deepEqual(state.lines,tenth.lines,label+': migrar el borrador antiguo cambia sus textos');
-
-  // UD11–12 es un bloque léxico: no implica por sí mismo la UD10 gramatical.
   await chooseGeneralBlock(page,11);
-  const eleventh=await sentenceState(page),lastBaseline=await outsideSentences(page);
-  assert.equal(eleventh.hidden,false,label+': con UD11–12 debe poder escogerse una unidad gramatical');
-  assert.equal(eleventh.override,null);
-  assert.deepEqual(eleventh.resolved,[],label+': UD11–12 se ha convertido implícitamente en una unidad del cuaderno');
-  assert.deepEqual(eleventh.checked,[]);
-  await page.evaluate(()=>$('approvedSentenceControls').querySelector('[data-reroll]').click());
-  assert.deepEqual((await sentenceState(page)).lines,eleventh.lines,label+': se ha sorteado sin unidad gramatical');
-  assert.deepEqual(await outsideSentences(page),lastBaseline);
-
-  await chooseSentenceUnits(page,[10]);
-  assert.deepEqual((await sentenceState(page)).lines,eleventh.lines,label+': elegir una unidad modifica textos sin solicitarlo');
-  assert.deepEqual(await outsideSentences(page),lastBaseline,label+': el ámbito gramatical modifica UD11–12 léxica');
-  await page.evaluate(()=>$('approvedSentenceControls').querySelector('[data-reroll]').click());
-  const explicit=await sentenceState(page);
-  assertGenerated(explicit,10,label+'/UD10 explícita');
-  assert.deepEqual(await outsideSentences(page),lastBaseline);
-  await page.evaluate(()=>$('approvedSentenceControls').querySelector('[data-follow-exam-units]').click());
-  state=await sentenceState(page);
-  assert.equal(state.override,null);assert.deepEqual(state.resolved,[]);
-  assert.deepEqual(state.lines,explicit.lines,label+': restablecer seguimiento ha perdido textos');
-  // Rotación local persistente, sin incorporar identificadores de repaso.
-  const rotation=await page.evaluate(()=>JSON.parse(localStorage.getItem('examina_latin1_exam_sentence_rotation_v1')||'[]'));
-  assert(rotation.length>=5,label+': no se guarda el historial de rotación');
-  assert(rotation.every(id=>/^latin1-\d+\.\d+$/.test(id)),label+': historial contaminado');
-  await page.reload();await page.waitForFunction(()=>approvedSentenceBank.filter(row=>row.course==='latin1').length===750);
-  assert.deepEqual(await page.evaluate(()=>latin1ExamRotation.slice()),rotation,label+': se pierde el historial al recargar');
-  assert.deepEqual(errors,[],label+': errores JavaScript');
-  console.log(label+': UD9/UD10 independientes, léxico intacto, selección explícita con UD11–12 y borradores nuevos/anteriores OK');
+  const lexical=await sentenceState(page);
+  assert.deepEqual(lexical.resolved,[],label+': UD11–12 es un bloque léxico');
+  await page.evaluate(()=>$('sentenceReroll').click());
+  assert.deepEqual((await sentenceState(page)).lines,lexical.lines,label+': sorteo sin unidad gramatical');
+  await page.reload();await ready(page);
+  await page.evaluate(()=>$('restoreDraft').click());
+  const restored=await sentenceState(page);
+  assert.deepEqual(restored.lines,tenth.lines);
+  assert.deepEqual(restored.resolved,[9,10]);
+  assert.deepEqual(errors,[]);
+  console.log(label+': unidades generales, bloques léxicos, selección acumulativa y borrador compatibles.');
  }finally{await context.close()}
 }
 
@@ -215,6 +192,7 @@ async function check(browser,file,language){
  let browser;
  try{
   browser=await chromium.launch({headless:true});
+  await checkDistributions(browser,'http://127.0.0.1:'+server.address().port);
   for(const file of ['index.html','offline.html'])for(const language of ['es','va'])
    await check(browser,file,language);
  }finally{

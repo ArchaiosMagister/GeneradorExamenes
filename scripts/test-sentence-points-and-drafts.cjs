@@ -86,7 +86,8 @@ async function run(browser,file){
    assert.equal(resized.slots,count-1);
    assert.equal(resized.sentCents,600);
    assert.equal(resized.total,1000);
-   await page.locator('#examPanelShortcuts button').nth(2).click();
+   await page.locator('#examPanelShortcuts [data-target="examQuestionSettings"]').click();
+   await page.locator('#suiteScoringDetails').evaluate(node=>node.open=true);
    const score=page.locator('#examScoring .exam-scoring-rows input[data-scoring-key="greek1/'+model+'/sent"]');
    await score.fill('7');await score.dispatchEvent('input');
    const edited=await report(page);
@@ -174,7 +175,7 @@ async function checkApprovedBank(browser,file,courseId){
   mode.value='automatic';mode.dispatchEvent(new Event('change'));
   const picked=text();
   const valid=picked.every(value=>approvedSentenceBank.some(row=>row.course===courseId&&row.text===value&&row.unit===1&&row.difficulty==='B'));
-  panel.querySelector('[data-rows] input[type=checkbox]').click();
+  panel.querySelector('[data-rows] .sentence-lock').click();
   slots[0].textContent='Puella rosam portat.';
   slots[0].dispatchEvent(new InputEvent('input',{bubbles:true}));
   const field=panel.querySelector('[data-rows] [data-sentence-editor]');
@@ -183,9 +184,9 @@ async function checkApprovedBank(browser,file,courseId){
   field.dispatchEvent(new InputEvent('input',{bubbles:true}));
   const glossary=$('examSentenceGlossary')?.textContent;
   const before=text();
-  panel.querySelectorAll('[data-rows] button')[1].click();
+  panel.querySelector('[data-rows] button[aria-label$=" b"]:nth-child(2)').click();
   const after=text();
-  panel.querySelector('[data-reroll]').click();
+  $('sentenceReroll').click();
   const locked=text()[0];
   $('saveDraft').click();
   $('restoreDraft').click();

@@ -1,7 +1,21 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const root=path.resolve(__dirname,'..'),ctx={window:{},document:{readyState:'loading',addEventListener(){}}};
-for(const file of ['offline-lemmas.js','vocabulary-generator.js'])vm.runInNewContext(fs.readFileSync(path.join(root,file),'utf8'),ctx);
+for(const file of ['offline-lemmas.js','vocabulary-generator.js','latin-gloss-quantities.js','data/lemmas/latin-gloss-quantity-data.js'])
+ vm.runInNewContext(fs.readFileSync(path.join(root,file),'utf8'),ctx);
 const api=ctx.window.ExaminaVocabulary,data=JSON.parse(fs.readFileSync(path.join(root,'data/lemmas/teacher-forms.json')));
+const quantities=ctx.window.ExaminaLatinGlossQuantity;
+const quantity=(entry,mode,category='nouns')=>quantities.format(entry,{
+ mode,category,evidence:ctx.window.ExaminaLatinGlossQuantityData,
+ ligate:text=>text.replace(/ae/gu,'æ').replace(/oe/gu,'œ')
+});
+assert.equal(quantity('poeta, –æ (m.)','todas'),'pŏēta, –æ (m.)');
+assert.equal(quantity('pŏēta, –æ (m.)','ninguna'),'poeta, –æ (m.)');
+assert.equal(quantity('prœlium, –i','todas'),'prœlĭŭm, –ī');
+assert.equal(quantity('pūella, –æ','todas'),'pūella, –æ','Una marca docente en desacuerdo debe conservarse');
+assert.equal(quantity('aqua, –æ','modelo'),'ăqua, –æ','La u de qu no forma una sílaba');
+assert.equal(quantity('cōllēctŭm','modelo','verbs'),'collectum','No se marcan vocales de sílabas trabadas');
+assert.equal(quantity('xima, –i (m.)','todas'),'xima, –i (m.)','Sin evidencia no se añaden cantidades');
+assert.equal(quantity('cū̆stōs','largas'),'custōs','Una cantidad variable no se ofrece como larga segura');
  // Filtro del glosario: todas las preposiciones de la UD4 deben quedar
  // clasificadas en su categoría propia; εἷς no debe confundirse con εἰς.
  for(const lemma of ['ἀμφί','ἀνά','ἀντί','ἀπό','διά','εἰς','ἐκ','ἐξ',
@@ -12,10 +26,10 @@ const api=ctx.window.ExaminaVocabulary,data=JSON.parse(fs.readFileSync(path.join
  for(const form of ['μετὰ','παρὰ','κατὰ','περὶ','ἐπὶ','ὑπὸ'])
   assert.equal(api.classifyVocabularyEntry(form,'gr1'),'prepositions',
    'La variante contextual ha de obedecer al filtro: '+form);
- assert.equal(api.classifyVocabularyEntry('εἷς','gr1'),'pronouns');
+ assert.equal(api.classifyVocabularyEntry('εἷς','gr1'),'numerals');
  assert.equal(api.classifyVocabularyEntry('ἀγαθός, -ή, -όν','gr1'),'adjectives');
  assert.equal(api.classifyVocabularyEntry('ad (prep. + ac.)','lat1'),'prepositions');
- assert.equal(api.classifyVocabularyEntry('cum (conj.)','lat1'),'other');
+ assert.equal(api.classifyVocabularyEntry('cum (conj.)','lat1'),'conjunctions');
 
 // Decisiones docentes aprobadas: una sola ficha en el índice, dos unidades
 // que comparten adjetivo, y una sola oración de UD10 que debe corregirse.
@@ -453,7 +467,7 @@ console.log('Vocabulario: prioridad docente, deduplicación por UD, ambigüedad,
  const browser=await chromium.launch({headless:true,...(process.env.BROWSER_PATH?{executablePath:process.env.BROWSER_PATH}:{})});
  try{
  const page=await browser.newPage({acceptDownloads:true});const errors=[];page.on('pageerror',e=>errors.push(e.message));
- await page.goto('file://'+root+'/offline.html');await page.click('#vgShow');
+ await page.goto('file://'+root+'/offline.html');await page.locator('#suiteSettings').evaluate(node=>node.open=true);await page.click('#vgShow');
  const importChecks=await page.evaluate(async()=>{
   const morphology=window.ExaminaMorphology;
   await morphology.importText('lat','lemmaoriginal\tformaoriginal\tN;NOM;SG');
@@ -545,7 +559,7 @@ console.log('Vocabulario: prioridad docente, deduplicación por UD, ambigüedad,
  const analyzeAll=page.locator('#vgAnalyzeAll');
  assert.equal(await analyzeAll.innerText(),'Analizar y revisar vocabulario');
  assert.equal(await page.locator('#vgAnalyze').count(),0);
- assert.equal(await analyzeAll.evaluate(el=>getComputedStyle(el).fontWeight),'800');
+ assert(await analyzeAll.evaluate(el=>el.getBoundingClientRect().height>=34));
 
  // Mismo lector y criterio contextual que el glosario del examen.
  await page.fill('#vgText','Gallia. In schola. Romanus. Psittacum. Xyzabc. Xyzxyz.');
@@ -592,7 +606,7 @@ console.log('Vocabulario: prioridad docente, deduplicación por UD, ambigüedad,
  assert.equal(saved.rows.find(row=>row.form==='Xyzxyz').status,'unknown');
  assert.equal(saved.decisions.lat1.find(row=>row.form==='Psittacum').meaning,'loro');
  assert.equal(saved.decisions.lat1.find(row=>row.form==='Xyzabc').source,'collatinus');
- await page.reload();await page.click('#vgShow');
+ await page.reload();await page.locator('#suiteSettings').evaluate(node=>node.open=true);await page.click('#vgShow');
  const missingTranslation=page.locator('#vgResults section').filter({hasText:'testlemma, –æ · Traducción pendiente'});
  await missingTranslation.waitFor();
  const wordPending=await page.evaluate(()=>{
@@ -635,7 +649,7 @@ console.log('Vocabulario: prioridad docente, deduplicación por UD, ambigüedad,
  await page.fill('#vgText','Puella');await page.click('#vgAnalyzeAll');await page.waitForFunction(()=>document.querySelector('#vgStatus').textContent.includes('pendientes'));
  await page.locator('#vgUnitButtons .vg-unit-button').first().click();assert.match(await page.inputValue('#vgText'),/amamus/);
  const downloadPromise=page.waitForEvent('download');await page.click('#vgWord');const dl=await downloadPromise;const file=await dl.path();assert.equal(fs.readFileSync(file).readUInt32LE(0),0x04034b50);
- await page.reload();await page.click('#vgShow');assert.equal(await page.inputValue('#vgCount'),'2');
+ await page.reload();await page.locator('#suiteSettings').evaluate(node=>node.open=true);await page.click('#vgShow');assert.equal(await page.inputValue('#vgCount'),'2');
  assert.equal(await page.locator('#vgUnitButtons .vg-unit-button').count(),2,'Unidades en botones');
  const units=await page.locator('#vgUnitButtons .vg-unit-button').evaluateAll(nodes=>
   nodes.map(el=>({filled:el.dataset.filled,selected:el.getAttribute('aria-pressed')})));
@@ -703,7 +717,7 @@ console.log('Vocabulario: prioridad docente, deduplicación por UD, ambigüedad,
   assert.equal(rows.filter(r=>r.form===word&&['unknown','review'].includes(r.status)).length,1);
   assert(rows.some(r=>r.form.toLowerCase()===basic&&r.status==='documented'&&r.lemma===lemma));
   if(course!=='gr1')assert(rows.some(r=>r.form==='Servae'&&['serva','serua'].includes(r.lemma)&&r.status==='documented'));
-  await page.reload();await page.click('#vgShow');
+  await page.reload();await page.locator('#suiteSettings').evaluate(node=>node.open=true);await page.click('#vgShow');
   const backup=page.waitForEvent('download');await page.click('#vgBackup');
   const copy=await backup;
   await page.locator('#vgImport').setInputFiles(await copy.path());
@@ -740,7 +754,7 @@ console.log('Vocabulario: prioridad docente, deduplicación por UD, ambigüedad,
  const altWord=fs.readFileSync(await (await downloadAlternatives).path(),'utf8');
  assert.match(altWord,/Pendientes de revisión/);
  assert.match(altWord,/edō/);assert.match(altWord,/sum/);
- await page.reload();await page.click('#vgShow');
+ await page.reload();await page.locator('#suiteSettings').evaluate(node=>node.open=true);await page.click('#vgShow');
  assert.equal(await alternatives.isChecked(),true);
  const altCopy=page.waitForEvent('download');await page.click('#vgBackup');
  const altFile=await (await altCopy).path();
@@ -793,11 +807,11 @@ console.log('Vocabulario: prioridad docente, deduplicación por UD, ambigüedad,
 
  // Regresión iPhone: la pestaña de vocabulario no debe mostrar papel ni panel del examen.
   await page.setViewportSize({width:390,height:844});
-  await page.click('#vgShow');
+  await page.locator('#suiteSettings').evaluate(node=>node.open=true);await page.click('#vgShow');
   assert.equal(await page.locator('#examLayout').isVisible(),false,'Se ve el examen en el generador de vocabulario móvil');
   assert.equal(await page.locator('#exam-header-controls').isVisible(),false,'Se ven los menús del examen en vocabulario móvil');
   assert.equal(await page.locator('#vocabularyGenerator').isVisible(),true);
-  await page.click('#vmShowList');
+  await page.locator('#suiteSettings').evaluate(node=>node.open=true);await page.click('#vmShowList');
   assert.equal(await page.locator('#examLayout').isVisible(),false,'Se ve el examen en el gestor exigible móvil');
   assert.equal(await page.locator('#vmSuggestUnit').count(),1,'Falta importación docente revisable');
   // Las listas latinas exigibles ya se han importado una sola vez desde el

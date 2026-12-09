@@ -32,7 +32,7 @@ async function checkLock(page,kind,options={}){
   const field=()=>document.querySelector('#examQuestionMenus '+selector);
   const slot=()=>examLockSlot(kind,0);
   const question=options.question||kind;
-  const toggle=document.querySelector('#examQuestionMenus [data-question="'+question+'"] > summary input');
+  const toggle=document.querySelector('[data-question-choice="'+question+'"] input');
   if(toggle&&!toggle.checked)toggle.click();
   const lock=field();
   if(!lock||lock.disabled||!slot())throw Error('Falta bloqueo '+kind);
@@ -199,7 +199,7 @@ async function checkTouchControls(page){
     // Ocultar/mostrar una pregunta y cambiar ES/VA no deben alterar su estímulo.
     const preserved=await page.evaluate(()=>{
      const kind='latin4-nominal-decl',row=examLockSlot(kind,0),text=row.textContent;
-     const toggle=()=>document.querySelector('#examQuestionMenus [data-question="'+kind+'"] .exam-question-toggle');
+     const toggle=()=>document.querySelector('[data-question-choice="'+kind+'"] input');
      toggle().click();toggle().click();
      const restored=examLockSlot(kind,0);
      const omitted=!!restored&&restored.textContent===text&&examItemLocked(kind,0);

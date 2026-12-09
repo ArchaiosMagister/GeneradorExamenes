@@ -7,6 +7,12 @@ const CORE_FILES=[
  './index.html','./offline.html','./offline-lemmas.js','./verification-review.js','./greek-review.js','./eulexis-local.js',
  './culture-lat4.js','./lexicon-valenciano.js','./required-latin-units.js','./vocabulary-quality.js','./vocabulary-generator.js','./greek-choice-number.js','./greek-choice-retroversion.js','./greek-choice-etymology.js','./greek-choice-groups.js','./exam-scoring.js','./unified-backup.js','./exam-selection-summary.js','./pwa.js',
  './vendor/html2pdf.bundle.min.js','./pdf-export.js','./export-workspace.js','./manifest.webmanifest',
+ './suite.css','./fonts.css','./sentence-bank.js','./sentence-bank-ui.js','./suite.js',
+ './latin-gloss-quantities.js','./data/lemmas/latin-gloss-quantity-data.js',
+ ...['latin','latin-ext'].flatMap(subset=>[400,700].flatMap(weight=>['normal','italic'].map(style=>
+  './fonts/gentium-book-plus-'+subset+'-'+weight+'-'+style+'.woff2'))),
+ ...['greek','greek-ext'].flatMap(subset=>[400,700].map(weight=>
+  './fonts/gentium-book-plus-'+subset+'-'+weight+'-normal.woff2')),
  './icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png',
  './icons/apple-touch-icon-180.png','./icons/favicon-48.png',
  './data/latin4-sentences.json','./data/latin1-sentences.json','./data/greek1-sentences.json','./data/unimorph/lat-v.json','./data/lemmas/teacher-forms.json',

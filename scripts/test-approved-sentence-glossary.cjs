@@ -19,7 +19,7 @@ const server=http.createServer((request,response)=>{
 async function snapshot(page){
  return page.evaluate(()=>({
   entries:[...document.querySelectorAll('#examSentenceGlossary .gloss-item')].map(node=>node.textContent),
-  selected:[...document.querySelectorAll('#examSentenceGlossary .exam-gloss-selected .exam-review-line')].map(node=>node.textContent),
+  selected:[...document.querySelectorAll('#examGlossSelected .exam-gloss-selected .exam-review-line')].map(node=>node.textContent),
   choices:JSON.stringify(examGlossDecisions),
   sentences:[...document.querySelectorAll('[data-sentence-slot]')].map(node=>node.textContent)
  }));
@@ -60,13 +60,13 @@ async function run(browser,file,courseId){
    $('glossHideRequired').checked=false;
    $('glossHideRequired').dispatchEvent(new Event('change',{bubbles:true}));
    $('examExtra').value='aurum';$('examExtra').dispatchEvent(new InputEvent('input',{bubbles:true}));
-   $('approvedSentenceControls').querySelectorAll('[data-rows] input[type=checkbox]')[0].click();
-   $('approvedSentenceControls').querySelectorAll('[data-rows] input[type=checkbox]')[2].click();
+   $('approvedSentenceControls').querySelectorAll('[data-rows] .sentence-lock')[0].click();
+   $('approvedSentenceControls').querySelectorAll('[data-rows] .sentence-lock')[2].click();
   });
-  const galli=page.locator('#examSentenceGlossary .exam-gloss-review-choice').filter({
+  const galli=page.locator('#examGlossPending .exam-gloss-review-choice').filter({
    has:page.locator('.exam-review-form').filter({hasText:/^Galli$/})
   });
-  await galli.waitFor();
+  await galli.waitFor({state:'attached'});
   const noun=await galli.locator('option').filter({hasText:/Galli,.*orum/}).getAttribute('value');
   assert.notEqual(noun,null,label+': falta la lectura nominal docente de Galli');
   await galli.locator('select').evaluate((node,value)=>{
@@ -89,7 +89,7 @@ async function run(browser,file,courseId){
   assert.equal(edited.choices,before.choices,label+': editar otra oración cambió una elección docente');
   assert.deepEqual(edited.selected,before.selected,label+': se pierde la lectura elegida');
 
-  await page.evaluate(()=>$('approvedSentenceControls').querySelectorAll('[data-rows] button')[1].click());
+  await page.evaluate(()=>$('approvedSentenceControls').querySelectorAll('[data-rows] .sentence-regenerate')[1].click());
   const replaced=await snapshot(page);
   assert.notEqual(replaced.sentences[1],edited.sentences[1],label+': «Otra» no sustituyó la oración');
   const replacementUnit=await page.evaluate(text=>approvedSentenceBank.find(row=>row.course===currentCourse()&&row.text===text)?.unit,replaced.sentences[1]);
@@ -100,7 +100,7 @@ async function run(browser,file,courseId){
   assert.deepEqual(replaced.selected,before.selected,label+': «Otra» perdió la lectura docente visible');
 
   await page.evaluate(()=>$('saveDraft').click());
-  await page.evaluate(()=>$('approvedSentenceControls').querySelector('[data-reroll]').click());
+  await page.evaluate(()=>$('sentenceReroll').click());
   const regenerated=await snapshot(page);
   assert.equal(regenerated.sentences[0],'Galli pugnant.');
   assert.equal(regenerated.sentences[2],'Puer librum legit.');

@@ -1,4 +1,5 @@
 'use strict';
+const {clickExamDownload}=require('./exam-export-test-helpers.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {pathToFileURL}=require('node:url');
 const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
@@ -104,7 +105,7 @@ async function select(page,model,unit,lang='es'){
     fs.writeFileSync(path.join(out,stem+(solutions?'-soluciones':'')+'.docx'),bytes);
    }
    const waiting=page.waitForEvent('download');
-   await page.locator('#pdfDownload').click({force:true});const pdf=await waiting;
+   await clickExamDownload(page,'pdfDownload',{force:true});const pdf=await waiting;
    await pdf.saveAs(path.join(out,stem+'.pdf'));
    assert.equal(fs.readFileSync(path.join(out,stem+'.pdf')).subarray(0,5).toString(),'%PDF-');
   }

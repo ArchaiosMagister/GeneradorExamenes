@@ -145,6 +145,7 @@ async function actualWord(page,filename){
   row.value=score.format(original);row.dispatchEvent(new Event('input',{bubbles:true}));
   const corrected=score.preflight();
   document.getElementById('docx').click();
+  document.querySelector('#examGlossExportWarning[open] [data-confirm-export]')?.click();
   return {invalid,blocked,corrected,downloaded:window.__phaseSixDownloads.length};
  });
  assert.equal(first.invalid.ok,false,filename+': definitivo mal puntuado permitido');

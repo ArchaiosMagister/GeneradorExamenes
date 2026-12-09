@@ -1,6 +1,7 @@
 'use strict';
 // Un examen automático intervenido por el docente debe exportar el texto
 // vigente, incluso en el HTML autónomo sin acceso a otros recursos.
+const {clickExamDownload}=require('./exam-export-test-helpers.cjs');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
@@ -72,9 +73,9 @@ async function run(browser,file,courseId,scope){
   const panel=$('approvedSentenceControls');
   const fields=panel.querySelectorAll('[data-rows] [data-sentence-editor]');
   fields[0].value=edited;fields[0].dispatchEvent(new InputEvent('input',{bubbles:true}));
-  panel.querySelectorAll('[data-rows] input[type=checkbox]')[1].click();
+  panel.querySelectorAll('[data-rows] .sentence-lock')[1].click();
   const oldThird=$('paper').querySelectorAll('[data-sentence-slot]')[2].textContent;
-  panel.querySelectorAll('[data-rows] button')[2].click();
+  panel.querySelectorAll('[data-rows] .sentence-regenerate')[2].click();
   $('saveDraft').click();$('restoreDraft').click();
   window.ExaminaFlushSentenceGlossary();
   const sentences=[...$('paper').querySelectorAll('[data-sentence-slot]')].map(slot=>slot.textContent);
@@ -90,7 +91,7 @@ async function run(browser,file,courseId,scope){
 
  const prefix=scope==='review'?'ficha repaso':'ex';
  const wordWait=page.waitForEvent('download',{timeout:30000});
- await page.locator('#docx').click();
+ await clickExamDownload(page,'docx');
  const wordDownload=await wordWait;
  assert.equal(wordDownload.suggestedFilename(),prefix+' ud6 '+({latin1:'lat1',latin4:'lat4',greek1:'gr1'}[courseId])+'.docx');
  const wordBytes=fs.readFileSync(await wordDownload.path());
@@ -124,9 +125,9 @@ async function run(browser,file,courseId,scope){
    return original.call(this,source,...other);
   };
  });
- const pdfWait=page.waitForEvent('download',{timeout:120000});
- await page.locator('#pdfDownload').click();
- const pdfDownload=await pdfWait;
+ const [pdfDownload]=await Promise.all([
+  page.waitForEvent('download',{timeout:120000}),clickExamDownload(page,'pdfDownload')
+ ]);
  assert.equal(pdfDownload.suggestedFilename(),prefix+' ud6 '+({latin1:'lat1',latin4:'lat4',greek1:'gr1'}[courseId])+'.pdf');
  const pdfBytes=fs.readFileSync(await pdfDownload.path());
  assert.equal(pdfBytes.subarray(0,5).toString('ascii'),'%PDF-',label+': descarga PDF inválida');

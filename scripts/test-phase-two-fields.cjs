@@ -29,7 +29,7 @@ async function configure(page,course,model){
 async function morph(page,course,model,value){
  await configure(page,course,model);
  const result=await page.evaluate(value=>{
-  const toggle=document.querySelector('#examQuestionMenus [data-question="forms"] > summary input');
+  const toggle=document.querySelector('[data-question-choice="forms"] input');
   if(toggle&&!toggle.checked)toggle.click();
   const target=document.querySelector('#paper [data-exam-editor-key*="/forms:"]');
   if(!target)throw Error('Falta el estímulo de análisis');
@@ -104,7 +104,7 @@ async function sentences(page,course,model,text){
    count.value=invalid;change(count);
    rejected.push({value:count.value,same:list===slots()[0]?.closest('ol'),sameText:JSON.stringify(current)===JSON.stringify(slots().map(n=>n.textContent))});
   }
-  return {manual,manualActual,attrs,snapshot,multiline,cleared,reverse,rejected,bulkHidden:bulk.hidden};
+  return {manual,manualActual,attrs,snapshot,multiline,cleared,reverse,rejected,bulkHidden:!bulk.closest('details').open};
  },text);
  assert.deepEqual(result.manualActual,result.manual,'El editor manual perdió un hueco o alteró caracteres');
  assert.deepEqual(result.attrs,{tag:'TEXTAREA',lang:course==='greek1'?'grc':'la',spellcheck:'false',autocorrect:'off',autocapitalize:'none'});

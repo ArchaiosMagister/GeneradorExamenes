@@ -20,7 +20,7 @@ const snapshot=page=>page.evaluate(()=>({
  ids:[...document.querySelectorAll('#paper [data-sentence-slot]')].map(x=>
   approvedSentenceBank.find(row=>row.course==='greek1'&&row.text===x.textContent)?.id||null),
  units:sentenceExamUnits(),mode:sentenceSelection().mode,difficulty:sentenceSelection().difficulty,
- custom:sentenceSelection().units,
+ custom:sentenceExamUnits(),
  locked:[...document.querySelectorAll('#paper [data-sentence-slot]')].map(x=>x.hasAttribute('data-sentence-locked')),
  glossary:document.querySelector('#examSentenceGlossary')?.textContent||'',
  points:window.ExaminaScoring.rows().map(({key,points})=>[key,points])
@@ -47,12 +47,12 @@ async function test(browser,file,lang){
   },lang);
   assert.equal(loaded.bank,350,label+': no hay 350 oraciones cargadas');
   assert.equal(loaded.controls,false,label+': los controles no aparecen en Griego I');
-  assert.deepEqual(loaded.unitOptions,Array.from({length:14},(_,i)=>i+1),label+': faltan UD1-14');
+  assert.deepEqual(loaded.unitOptions,[],label+': se duplican las unidades generales');
   assert.deepEqual(loaded.units,[8]);
   await page.evaluate(()=>{
    const mode=$('approvedSentenceControls').querySelector('[data-mode]');
    mode.value='automatic';mode.dispatchEvent(new Event('change',{bubbles:true}));
-   $('approvedSentenceControls').querySelector('[data-reroll]').click();
+   $('sentenceReroll').click();
    window.ExaminaFlushSentenceGlossary?.();
   });
   const first=await snapshot(page);
@@ -67,16 +67,16 @@ async function test(browser,file,lang){
    other:JSON.stringify(window.ExaminaScoring.rows().map(({key,points})=>[key,points]))
   }));
   await page.evaluate(()=>{
-   const inputs=$('approvedSentenceControls').querySelectorAll('[data-sentence-unit]');
-   for(const input of inputs)input.checked=[9,14].includes(Number(input.value));
+   const inputs=[...document.querySelectorAll('#unitChoices .unit-choice')];
+   for(const input of inputs)input.checked=['UD9','UD14'].includes(units[Number(input.value)]);
    inputs[0].dispatchEvent(new Event('change',{bubbles:true}));
   });
   const selected=await snapshot(page);
   assert.deepEqual(selected.units,[9,14],label+': selección gramatical');
   assert.deepEqual(selected.lines,first.lines,label+': cambiar unidades regeneró textos');
   assert.equal(await page.evaluate(()=>JSON.stringify(examRequired.filter(x=>x.course==='greek1'))),baseline.required,label+': cambió exigibilidad');
-  assert.equal(await page.evaluate(()=>JSON.stringify(selectedUnits(false))),baseline.selected,label+': cambió selección léxica');
-  await page.evaluate(()=>$('approvedSentenceControls').querySelector('[data-reroll]').click());
+  assert.deepEqual(await page.evaluate(()=>selectedUnits(false)),['UD9','UD14'],label+': no usa las unidades generales');
+  await page.evaluate(()=>$('sentenceReroll').click());
   const later=await snapshot(page);
   assert(later.ids.some(id=>id.startsWith('greek1-14.')),label+': no se representan UD14');
   assert(later.ids.every(Boolean),label+': frase ajena al banco tras regenerar');
@@ -85,12 +85,12 @@ async function test(browser,file,lang){
   await page.evaluate(manual=>{
    const panel=$('approvedSentenceControls'),field=panel.querySelector('[data-rows] [data-sentence-editor]');
    field.value=manual;field.dispatchEvent(new InputEvent('input',{bubbles:true}));
-   panel.querySelectorAll('[data-rows] input[type="checkbox"]')[1].click();
+   panel.querySelectorAll('[data-rows] .sentence-lock')[1].click();
   },manual);
   const prepared=await snapshot(page);
   assert.equal(prepared.lines[0],manual,label+': edición manual no reflejada');
   assert(prepared.locked[1],label+': no se bloquea la segunda');
-  await page.evaluate(()=>$('approvedSentenceControls').querySelectorAll('[data-rows] button')[2].click());
+  await page.evaluate(()=>$('approvedSentenceControls').querySelector('[data-rows] button[aria-label$=" c"]:nth-child(2)').click());
   const replaced=await snapshot(page);
   assert.equal(replaced.lines[0],manual,label+': sustitución altera edición manual');
   assert.equal(replaced.lines[1],prepared.lines[1],label+': sustitución altera bloqueada');

@@ -93,8 +93,8 @@ async function check(browser,file,selected,courseId){
    const field=rows.children[0].querySelector('[data-sentence-editor]');
    field.value='Puella rosam portat.';
    field.dispatchEvent(new InputEvent('input',{bubbles:true}));
-   rows.children[0].querySelector('input[type="checkbox"]').click();
-   rows.children[2].querySelector('input[type="checkbox"]').click();
+   rows.children[0].querySelector('.sentence-lock').click();
+   rows.children[2].querySelector('.sentence-lock').click();
    window.ExaminaFlushSentenceGlossary?.();
    return {word:document.querySelector('#paper .exam-nouns thead th[colspan]')?.textContent,
     points:window.ExaminaScoring.rows().find(row=>row.key===courseId+'/tablas/decl')?.points};
@@ -108,7 +108,7 @@ async function check(browser,file,selected,courseId){
   assert.deepEqual(before.locks,[true,false,true,false,false]);
 
   await page.evaluate(()=>{
-   document.querySelector('#approvedSentenceControls [data-rows]').children[1].querySelector('button').click();
+   document.querySelector('#approvedSentenceControls [data-rows]').children[1].querySelector('.sentence-regenerate').click();
    window.ExaminaFlushSentenceGlossary?.();
   });
   const another=await sentenceState(page);
@@ -118,7 +118,7 @@ async function check(browser,file,selected,courseId){
   assert.deepEqual(await outsideSentences(page),baseline,label+': Otra modificó otra pregunta, subapartado o puntuación');
 
   await page.evaluate(()=>{
-   document.querySelector('#approvedSentenceControls [data-reroll]').click();
+   document.getElementById('sentenceReroll').click();
    window.ExaminaFlushSentenceGlossary?.();
   });
   const rerolled=await sentenceState(page);

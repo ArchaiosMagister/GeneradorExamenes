@@ -4,7 +4,8 @@
  const SCHEMA='examina-unified-backup/v1', ARCHIVE='examina_unified_archive_v1';
  const SCORES='examina_question_points_v1', AUTO_SCORES='examina_question_points_auto_v1';
  const GROUPS={
-  'examina_draft_v14':'draft','examina_previous_v14':'draft',
+  'examina_draft_v14':'draft','examina_previous_v14':'draft','examina_autosaved_draft_v1':'draft',
+  'examina_teacher_sentence_bank_v1':'data','examina_document_library_v1':'data',
   'examina_exam_sentences_v1':'map','examina_sentence_selection_v1':'map','examina_exam_gloss_choices_v1':'map',
   'examina_exam_passive_choices_v1':'map','examina_exam_visual_format_v1':'data',
   'examina-morph-review-v1':'map','examina-greek-discrepancy-v1':'map',
@@ -39,6 +40,10 @@
   if((kind==='map'||kind==='evidence')&&Object.keys(value).some(k=>unsafe(k)))throw Error('Identificador inseguro: '+key);
   if(kind==='autoScores'&&(!Array.isArray(value)||!value.every(id=>typeof id==='string'&&!unsafe(id))))
    throw Error('Marcas de puntuación automática no válidas');
+  if(key==='examina_teacher_sentence_bank_v1')root.ExaminaSentenceBank?.decode(value);
+  if(key==='examina_document_library_v1'&&(value.version!==1||!Array.isArray(value.items)||
+   !value.items.every(item=>typeof item.name==='string'&&typeof item.id==='string'&&typeof item.template==='boolean'&&validateDraft(item.draft))))
+   throw Error('Biblioteca de documentos no válida');
   if(key==='examina_vocabulary_project_v1'&&!root.ExaminaVocabulary?.validateProject(value))
    throw Error('Proyecto de vocabulario no válido');
   if(key==='examina_extra'&&own(value,'culture')){

@@ -1,5 +1,6 @@
 'use strict';
 // Regresiones del espacio docente: sin despliegue ni mutación del banco.
+const {clickExamDownload}=require('./exam-export-test-helpers.cjs');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
@@ -9,7 +10,7 @@ const root=path.resolve(__dirname,'..');
 const artifacts=path.join(root,'test-artifacts','pdf');
 const engineName=process.env.PDF_TEST_BROWSER==='webkit'?'webkit':'chromium';
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8',
- '.json':'application/json; charset=utf-8'};
+ '.json':'application/json; charset=utf-8','.css':'text/css','.woff2':'font/woff2'};
 const server=http.createServer((req,res)=>{
  const name=decodeURIComponent(new URL(req.url,'http://localhost').pathname).replace(/^\/+/, '')||'index.html';
  const file=path.resolve(root,name);
@@ -30,7 +31,7 @@ async function main(){
    const page=await browser.newPage({viewport:{width:820,height:1180},acceptDownloads:true});
    const errors=[];page.on('pageerror',e=>errors.push(e.message));
    await page.goto('http://127.0.0.1:'+server.address().port+'/'+filename,{waitUntil:'load'});
-   await page.waitForFunction(()=>!!window.ExaminaPdfExport&&!!document.getElementById('academicNav'));
+   await page.waitForFunction(()=>!!window.ExaminaPdfExport&&!!document.getElementById('suiteExpand'));
    const structure=await page.evaluate(isStandalone=>{
     const exam=document.getElementById('exam-ui-shell');
     const editor=document.getElementById('examEditorPanel');
@@ -38,9 +39,10 @@ async function main(){
      one:[...['docx','print','pdfDownload','saveDraft','downloadDraft','examinaBackupExport']].every(id=>document.querySelectorAll('#'+id).length===1)&&
       !document.querySelector('#docxAnswers,#quickWordAnswers,#solutions'),
      exportPlace:!!document.querySelector('#examPreviewActions #docx')&&!!document.querySelector('#examPreviewActions #saveDraft')&&!!exam.querySelector('#examinaBackupExport'),
-     oldOut:!editor.contains(document.getElementById('group-morph'))&&!editor.contains(document.getElementById('offlineLemmaPanel')),
-     academic:['group-morph','offlineLemmaPanel','morphTeacherReview','academicEvidenceReview','greekDiscrepancyReview','group-import'].every(id=>document.querySelector('#academicWorkspace #'+id)),
-     pwaShortcutsHidden:['pwaDataBackup','pwaExamBackup'].every(id=>!document.getElementById(id)||document.getElementById(id).hidden),
+     academicServices:['group-morph','offlineLemmaPanel','morphTeacherReview','academicEvidenceReview','greekDiscrepancyReview'].every(id=>
+      document.getElementById(id)&&document.getElementById(id).getBoundingClientRect().width===0),
+     legacyImports:!!editor.querySelector('#group-drafts #group-import'),
+     noAcademicSection:!document.querySelector('#academicNav,#academicWorkspace'),     pwaShortcutsHidden:['pwaDataBackup','pwaExamBackup'].every(id=>!document.getElementById(id)||document.getElementById(id).hidden),
      expectedEngineState:isStandalone?typeof window.html2pdf==='function':typeof window.html2pdf==='undefined',
      unchangedQuestions:!!document.getElementById('examQuestionMenus')
     };
@@ -60,24 +62,20 @@ async function main(){
     filename+': consultar análisis internos ensució el borrador');
    if(filename==='index.html')assert.equal(await page.locator('script[src*="html2pdf.bundle.min.js"]').count(),0,
     'El motor PDF se descarga al abrir la webapp');
-   // La consulta académica no ejecuta generación ni mueve las preguntas.
    const before=await page.locator('#paper').innerHTML();
-   await page.locator('#academicNav').click();
-   assert(await page.locator('#academicWorkspace').isVisible(),filename+': falta apartado independiente');
-   assert(!(await page.locator('#examLayout').isVisible()),filename+': la configuración sigue visible en herramientas académicas');
+   await page.locator('#vmShowSentences').click();
+   assert(await page.locator('#sentenceBankWorkspace').isVisible(),filename+': falta banco');
+   assert(!(await page.locator('#examLayout').isVisible()),filename+': el generador sigue visible en el banco');
    await page.locator('#vmShowExam').click();
-   assert.equal(await page.locator('#paper').innerHTML(),before,filename+': volver de herramientas cambió el examen');
+   assert.equal(await page.locator('#paper').innerHTML(),before,filename+': volver del banco cambió el examen');
    assert(await page.locator('#docx').isVisible(),filename+': Word oculto en Configuración de iPad');
    assert(await page.locator('#pdfDownload').isVisible(),filename+': PDF oculto en Configuración de iPad');
-   assert.equal(await page.locator('#docx').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(25, 89, 158)');
-   assert.equal(await page.locator('#pdfDownload').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(163, 34, 43)');
+   assert.equal(await page.locator('#docx').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(49, 92, 73)');
    const print=page.locator('#print');
    assert(await print.isVisible(),filename+': acceso directo a imprimir oculto');
-   assert.equal(await print.evaluate(el=>el.previousElementSibling.id),'pdfDownload');
-   assert.equal(await print.evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(163, 34, 43)');
    assert(!(await page.locator('#solutions').isVisible()));
    assert(!(await page.locator('#docxAnswers').isVisible()));
-   assert(!(await page.locator('#generate').isVisible()));
+   assert(await page.locator('#generate').isVisible());
    const restore=page.locator('#restoreDraft');
    assert(await restore.isVisible());
    assert.equal(await restore.evaluate(el=>el.previousElementSibling.id),'saveDraft');
@@ -153,6 +151,7 @@ async function main(){
      if(scoring)scoring.canExport=()=>true;
      downloadBlob=(name,blob)=>records.push({name,bytes:blob.size});
      document.getElementById('docx').click();
+     document.querySelector('#examGlossExportWarning[open] [data-confirm-export]')?.click();
     }finally{
      downloadBlob=original;
      if(review)review.evidenceMayExport=oldReview;
@@ -204,7 +203,7 @@ async function main(){
    assert.equal(await page.evaluate(()=>window.previewPrintInvoked),true,
     filename+': el acceso directo no abre la impresión del navegador');
    const downloadWait=page.waitForEvent('download',{timeout:90000});
-   await page.locator('#pdfDownload').click();
+   await clickExamDownload(page,'pdfDownload');
    const download=await downloadWait;
    assert.equal(await page.evaluate(()=>typeof window.html2pdf),'function',
     filename+': no se cargó el motor PDF al solicitar la exportación');
@@ -243,7 +242,7 @@ async function main(){
    assert.equal(fixture.rows,125);
    await page.locator('#examSettingsTab').click();
    const multiDownload=page.waitForEvent('download',{timeout:120000});
-   await page.locator('#pdfDownload').click();
+   await clickExamDownload(page,'pdfDownload');
    const multi=await multiDownload;
    const multiBytes=fs.readFileSync(await multi.path());
    const multiText=multiBytes.toString('latin1');
@@ -258,7 +257,7 @@ async function main(){
    // Un salto antes de la última línea debe mantenerse aunque ya quepa.
    await page.locator('#pdfPaginationRegression p').last().evaluate(el=>el.classList.add('exam-page-break'));
    const explicitDownload=page.waitForEvent('download',{timeout:120000});
-   await page.locator('#pdfDownload').click();
+   await clickExamDownload(page,'pdfDownload');
    const explicit=await explicitDownload;
    const explicitBytes=fs.readFileSync(await explicit.path());
    const explicitPages=(explicitBytes.toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length;
@@ -308,7 +307,7 @@ async function main(){
       filename+': los casos del PDF de Griego I deben estar en valenciano');
     }
     const pendingDownload=page.waitForEvent('download',{timeout:120000});
-    await page.locator('#pdfDownload').click();
+    await clickExamDownload(page,'pdfDownload');
     const sample=await pendingDownload;
     assert.equal(sample.suggestedFilename(),'ex ud7 '+code+(lang==='va'?' val':'')+'.pdf');
     const sampleBytes=fs.readFileSync(await sample.path());

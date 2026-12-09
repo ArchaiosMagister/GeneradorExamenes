@@ -5,32 +5,10 @@ const path=require('node:path');
 const http=require('node:http');
 const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
 const root=path.resolve(__dirname,'..');
-const marker='<style id="examina-equal-toolbar-buttons">';
-const source=['index.html','offline.html'].map(name=>fs.readFileSync(path.join(root,name),'utf8'));
-function extract(html){
- assert.equal(html.split(marker).length,2,'Falta CSS único de igualdad de botones');
- const pos=html.indexOf(marker),end=html.indexOf('</style>',pos);
- assert(end>pos,'Sin cierre CSS');
- return html.slice(pos,end+8);
-}
-const styles=source.map(extract);
-const compactMarker='<style id="examina-compact-main-navigation">';
-function compactStyle(html){
- assert.equal(html.split(compactMarker).length,2,'Falta la navegación compacta');
- const start=html.indexOf(compactMarker),end=html.indexOf('</style>',start);
- assert(end>start,'Estilo compacto sin cierre');
- return html.slice(start,end+8);
-}
-const compactStyles=source.map(compactStyle);
-assert.equal(compactStyles[0],compactStyles[1],'Navegación compacta distinta en web y autónoma');
-assert(compactStyles[0].includes('@media screen {'),'La navegación compacta no debe afectar a impresión');
-assert(compactStyles[0].includes('white-space:nowrap'),'Las pestañas deben conservar una sola línea');
-assert.equal(styles[0],styles[1],'Tema distinto entre web y autónoma');
-assert(styles[0].includes('@media screen {'),'No alterar impresión');
-assert(!styles[0].includes('@media print'),'El papel no debe modificarse');
-for(const selector of ['.vocab-tabbar > button','#examPreviewActions > button']){
- assert(styles[0].includes(selector),'Falta selector: '+selector);
-}
+const source=fs.readFileSync(path.join(root,'suite.css'),'utf8');
+const offline=fs.readFileSync(path.join(root,'offline.html'),'utf8');
+assert(offline.includes('<style>'+source+'</style>'),'La hoja responsive del HTML autónomo debe ser la misma');
+assert(!source.includes('@media print'),'La interfaz no debe modificar el papel al imprimir');
 const server=http.createServer((request,response)=>{
  const pathname=decodeURIComponent(new URL(request.url,'http://localhost').pathname).replace(/^\/+/,'')||'index.html';
  const file=path.resolve(root,pathname);
@@ -39,7 +17,7 @@ const server=http.createServer((request,response)=>{
   if(error){response.writeHead(404).end();return;}
   response.setHeader('Content-Type',file.endsWith('.html')?'text/html; charset=utf-8':
    file.endsWith('.js')?'text/javascript; charset=utf-8':
-   file.endsWith('.json')?'application/json; charset=utf-8':'application/octet-stream');
+   file.endsWith('.json')?'application/json; charset=utf-8':file.endsWith('.css')?'text/css':'application/octet-stream');
   response.end(data);
  });
 });
@@ -56,7 +34,7 @@ function same(numbers,why){
    const errors=[];page.on('pageerror',e=>errors.push(e.message));
    try {
     await page.goto('http://127.0.0.1:'+server.address().port+'/'+file,{waitUntil:'load'});
-    await page.waitForFunction(()=>!!document.getElementById('academicNav')&&!!document.getElementById('examPreviewActions'));
+    await page.waitForFunction(()=>!!document.getElementById('suiteExpand')&&!!document.getElementById('examPreviewActions'));
     for(const width of [1440,1024,820,390,320]){
      await page.setViewportSize({width,height:850});
      for(const appearance of ['light','dark','oled']){
@@ -64,10 +42,12 @@ function same(numbers,why){
        document.documentElement.dataset.appearance=appearance;
        const info=selector=>{
         const parent=document.querySelector(selector);
-        const children=Array.from(parent.querySelectorAll(':scope > button'));
+        const all=Array.from(parent.querySelectorAll(':scope > button'));
+        const children=all.filter(button=>!button.hidden);
         const bounds=parent.getBoundingClientRect();
         return {
-         total:children.length,
+         total:all.length,
+         ids:all.map(button=>button.id),
          widths:children.map(el=>el.getBoundingClientRect().width),
          heights:children.map(el=>el.getBoundingClientRect().height),
          within:children.every(el=>{
@@ -93,18 +73,16 @@ function same(numbers,why){
        return {nav:info('.vocab-tabbar'),toolbar:info('#examPreviewActions'),docx,pdf,navOneLine,navSameRow,navDistinct};
       },appearance);
       const where=file+'/'+width+'/'+appearance;
-      assert.equal(result.nav.total,4,where+': deben existir cuatro pestañas');
-      assert.equal(result.toolbar.total,5,where+': deben existir cinco acciones');
+      assert.equal(result.nav.total,2,where+': deben existir dos espacios principales');
+      assert.deepEqual(result.toolbar.ids.sort(),
+       ['docx','examRefinementReview','generate','pdfDownload','print','redoGeneration','restoreDraft','saveDraft','suiteExpand','undoGeneration'],
+       where+': faltan acciones de edición y entrega');
       same(result.nav.heights,where+' cabecera altura');
       same(result.toolbar.heights,where+' acciones altura');
-      same(result.toolbar.widths,where+' acciones anchura');
-      assert(result.nav.within,where+': algún botón de cabecera desborda o recorta su texto');
-      assert(result.navOneLine,where+': una pestaña parte o recorta el texto');
+      assert(result.nav.within&&result.navSameRow&&result.navOneLine,where+': pestañas recortadas o en filas distintas');
       assert(result.navDistinct,where+': la pestaña activa no destaca');
-      if(width===1440)assert(result.navSameRow,where+': cuatro pestañas deben compartir fila');
-      assert(result.toolbar.within,where+': alguna acción desborda o recorta su texto');
-      assert.equal(result.docx,'rgb(25, 89, 158)',where+': Word pierde su color');
-      assert.equal(result.pdf,'rgb(163, 34, 43)',where+': PDF pierde su color');
+      assert(result.toolbar.within,where+': una acción desborda o recorta su texto');
+      assert.notEqual(result.docx,result.pdf,where+': falta jerarquía entre acciones');
      }
     }
     assert.deepEqual(errors,[],file+': errores de JavaScript');
