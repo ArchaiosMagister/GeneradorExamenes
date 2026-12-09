@@ -40,7 +40,7 @@ async function inspect(browser,file,label){
  const portrait=await page.evaluate(()=>{
   const toolbar=document.getElementById('examPreviewActions');
   return {scroll:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth,
-   buttons:[...toolbar.querySelectorAll(':scope>button')].map(button=>({
+   buttons:[...toolbar.querySelectorAll(':scope>button:not([hidden])')].map(button=>({
     label:button.textContent.trim(),height:button.getBoundingClientRect().height,
     width:button.getBoundingClientRect().width}))};
  });
@@ -92,7 +92,7 @@ async function verify(browser,file,label){
   assert.notEqual(colors.docx,colors.pdf,label+': Word/PDF indistinguibles en '+theme);
  }
  await page.setViewportSize({width:834,height:1194});
- const buttons=await page.locator('#examPreviewActions>button').evaluateAll(nodes=>
+ const buttons=await page.locator('#examPreviewActions>button:visible').evaluateAll(nodes=>
   nodes.map(node=>({height:node.getBoundingClientRect().height,width:node.getBoundingClientRect().width})));
  assert(buttons.every(x=>x.height>=43&&x.width>=43),label+': botones inaccesibles en iPad');
  assert(errors.length===0,label+': errores JavaScript: '+errors.join('; '));

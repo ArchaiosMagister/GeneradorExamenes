@@ -5,7 +5,7 @@ const fs=require('node:fs');
 const http=require('node:http');
 const path=require('node:path');
 const vm=require('node:vm');
-const {chromium}=require('playwright');
+const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
 const root=path.resolve(__dirname,'..');
 const read=name=>fs.readFileSync(path.join(root,name),'utf8');
 const noQuantities=value=>String(value).normalize('NFD').replace(/\p{M}/gu,'').replace(/æ/gi,'ae').replace(/œ/gi,'oe');
@@ -121,7 +121,7 @@ async function main(){
      '<div id="examSentenceGlossary"></div></div>';
     refreshSentenceGlossary();
     return {
-     selects:[...paper.querySelectorAll('.exam-passive-choice')].map(x=>({
+     selects:[...document.querySelectorAll('#examGlossReviewDialog .exam-passive-choice')].map(x=>({
       options:[...x.options].map(o=>o.textContent),value:x.value
      })),
      html:paper.querySelector('#examSentenceGlossary').innerHTML,
@@ -132,6 +132,9 @@ async function main(){
    assert(initial.selects[0].options.some(v=>v.includes('perfecto de indicativo pasivo')));
    assert(initial.selects[1].options.some(v=>v.includes('pluscuamperfecto')));
    assert(initial.selects.every(s=>s.value===''),'el profesor debe decidir cada lectura');
+   await page.locator('#examRefinementReview').click();
+   const review=page.locator('#examGlossReviewDialog');
+   const pending=review.locator('[data-reading-tab=pending]'),chosen=review.locator('[data-reading-tab=selected]');
    const before=await page.locator('[data-sentence-slot="0"]').textContent();
    await page.locator('.exam-passive-choice').nth(0).selectOption('compound:0');
    let state=await page.evaluate(()=>({
@@ -139,15 +142,14 @@ async function main(){
     text:document.querySelector('#examSentenceGlossary').textContent,
     stored:JSON.parse(localStorage.getItem('examina_exam_passive_choices_v1')||'{}')
    }));
-   assert.equal(state.selected[0],'compound:0');
-   assert.equal(state.selected[1],'');
+   assert.deepEqual(state.selected,['','compound:0']);
    assert(state.text.includes('occido, occidi, occisum'),filename+': no se agrupó el perfecto pasivo: '+JSON.stringify(state));
    // La segunda frase aún sin elegir conserva su auxiliar independiente.
    assert(state.text.includes('sum, fui'),filename+': se alteró una frase aún no resuelta');
    assert.equal(Object.keys(state.stored).length,1,'la elección no se guarda individualmente');
    assert.equal(await page.locator('[data-sentence-slot="0"]').textContent(),before,
     'la elección modificó el texto de la oración');
-   await page.locator('.exam-passive-choice').nth(1).selectOption('compound:0');
+   await page.locator('#examGlossPending .exam-passive-choice').selectOption('compound:0');
    state=await page.evaluate(()=>({
     text:document.querySelector('#examSentenceGlossary').textContent,
     selected:[...document.querySelectorAll('.exam-passive-choice')].map(x=>x.value)
@@ -192,7 +194,8 @@ async function main(){
    assert(valencian.text.includes('Vocabulari'),filename+': falta título valenciano');
    assert(valencian.options.some(x=>x.includes('plusquamperfet d’indicatiu passiu')),
     filename+': falta traducir el tiempo en el selector valenciano');
-   await page.locator('.exam-passive-choice').nth(0).selectOption('separate');
+   await chosen.click();
+   await page.locator('#examGlossSelected .exam-passive-choice').nth(0).selectOption('separate');
    assert.equal(await page.locator('.exam-passive-choice').nth(1).inputValue(),'compound:0',
     'cambiar la primera frase alteró la segunda');
    await page.reload({waitUntil:'load'});
@@ -224,8 +227,8 @@ async function main(){
       '<i data-sentence-slot="0" contenteditable="plaintext-only">Pugnatum est.</i>'+
       '<div id="examSentenceGlossary"></div></div>';
      refreshSentenceGlossary();
-     const select=paper.querySelector('.exam-passive-choice');
-     return {count:paper.querySelectorAll('.exam-passive-choice').length,
+     const select=document.querySelector('#examGlossReviewDialog .exam-passive-choice');
+     return {count:document.querySelectorAll('#examGlossReviewDialog .exam-passive-choice').length,
       options:select?[...select.options].map(x=>x.textContent):[],
       selected:select?.value,
       before:paper.querySelector('[data-sentence-slot="0"]').textContent};
@@ -236,7 +239,10 @@ async function main(){
     assert(impersonal.options.some(x=>x.includes('paradigma deducido')),
      filename+' '+course+': se omitió aviso de forma inferida');
     assert.equal(impersonal.selected,'',filename+' '+course+': selección automática indebida');
+    if(!await review.isVisible())await page.locator('#examRefinementReview').click();
+    await pending.click();
     await page.locator('.exam-passive-choice').selectOption('compound:0');
+    await chosen.click();
     const combined=await page.locator('#examSentenceGlossary').innerText();
     assert(noQuantities(combined).includes('pugno'),filename+' '+course+': no se sustituyó por lema pugno');
     assert(!combined.includes('sum, fui'),filename+' '+course+': auxiliar duplicado');
@@ -256,8 +262,8 @@ async function main(){
      '<i data-sentence-slot="0" contenteditable="plaintext-only">Transportatus est.</i>'+
      '<div id="examSentenceGlossary"></div></div>';
     refreshSentenceGlossary();
-    const choice=paper.querySelector('.exam-passive-choice');
-    return {count:paper.querySelectorAll('.exam-passive-choice').length,
+    const choice=document.querySelector('#examGlossReviewDialog .exam-passive-choice');
+    return {count:document.querySelectorAll('#examGlossReviewDialog .exam-passive-choice').length,
      options:choice?[...choice.options].map(x=>x.textContent):[],
      selected:choice?.value||''};
    });
@@ -266,7 +272,9 @@ async function main(){
     x.includes('paradigma deducido')),filename+': falta la hipótesis y su advertencia');
    assert.equal(abbreviated.selected,'',filename+': no se debe decidir automáticamente');
    const original=await page.locator('[data-sentence-slot="0"]').textContent();
+   await pending.click();
    await page.locator('.exam-passive-choice').selectOption('compound:0');
+   await chosen.click();
    assert(noQuantities(await page.locator('#examSentenceGlossary').innerText()).includes('transporto'),
     filename+': no se conserva el lema docente al agrupar');
    assert.equal(await page.locator('[data-sentence-slot="0"]').textContent(),original,

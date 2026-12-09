@@ -19,7 +19,7 @@ const server=http.createServer((request,response)=>{
 async function snapshot(page){
  return page.evaluate(()=>({
   entries:[...document.querySelectorAll('#examSentenceGlossary .gloss-item')].map(node=>node.textContent),
-  selected:[...document.querySelectorAll('#examSentenceGlossary .exam-gloss-selected .exam-review-line')].map(node=>node.textContent),
+  selected:[...document.querySelectorAll('#examGlossSelected .exam-gloss-selected .exam-review-line')].map(node=>node.textContent),
   choices:JSON.stringify(examGlossDecisions),
   sentences:[...document.querySelectorAll('[data-sentence-slot]')].map(node=>node.textContent)
  }));
@@ -63,10 +63,10 @@ async function run(browser,file,courseId){
    $('approvedSentenceControls').querySelectorAll('[data-rows] .sentence-lock')[0].click();
    $('approvedSentenceControls').querySelectorAll('[data-rows] .sentence-lock')[2].click();
   });
-  const galli=page.locator('#examSentenceGlossary .exam-gloss-review-choice').filter({
+  const galli=page.locator('#examGlossPending .exam-gloss-review-choice').filter({
    has:page.locator('.exam-review-form').filter({hasText:/^Galli$/})
   });
-  await galli.waitFor();
+  await galli.waitFor({state:'attached'});
   const noun=await galli.locator('option').filter({hasText:/Galli,.*orum/}).getAttribute('value');
   assert.notEqual(noun,null,label+': falta la lectura nominal docente de Galli');
   await galli.locator('select').evaluate((node,value)=>{

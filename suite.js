@@ -281,7 +281,7 @@
   const generateButton=el('generate');
   generateButton.removeAttribute('aria-describedby');
   toolbar.prepend(generateButton);
-  toolbar.append(undo,redo,expanded);
+  toolbar.append(undo,redo,expanded,el('examRefinementReview'));
   const autosave=document.createElement('span');autosave.id='suiteAutosaveStatus';autosave.setAttribute('role','status');
   toolbar.append(autosave);
   const total=document.createElement('span');total.id='suitePointsTotal';toolbar.append(total);
@@ -306,6 +306,7 @@
    try{restore(historyRestored)}catch{commit({record:false})}
   }else commit({record:false});
   setupLibrary();localize();updateHistoryControls();
+  document.addEventListener('examina-gloss-decision-change',schedule);
   new MutationObserver(()=>{
    schedule();
    if(el('sheetType').value==='review')renderMoveButtons();
