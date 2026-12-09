@@ -5,7 +5,8 @@
     "Primera tanda: extracción comprobada en las páginas y párrafos indicados, cotejo normalizado con los tres DOCX actuales y los 24 documentos del paquete ratificado, incluyendo tablas y materiales complementarios; las coincidencias exactas y proximidades detectadas se excluyeron antes de este fichero.",
     "Los registros no se cargan en el generador ni se marcan aprobados. Faltan ampliar cobertura de unidades escasas, cotejo léxico por unidad, revisar formas y acentos y comprobar variantes semánticas. El cotejo automático no certifica por sí solo la filología.",
     "Se ha conservado la distribución vigente de 8, 10 y 14 unidades. B/M/A es relativa a la unidad. Las referencias PDF indican página física, no la numeración impresa.",
-    "El cotejo independiente tras guardar confirmó los 141 registros, sin coincidencias exactas normalizadas y con los mismos blobs de bancos. Los dos registros descartados por proximidad conservan ahora el texto de la candidata y el texto confrontado."
+    "El cotejo independiente tras guardar confirmó los 141 registros, sin coincidencias exactas normalizadas y con los mismos blobs de bancos. Los dos registros descartados por proximidad conservan ahora el texto de la candidata y el texto confrontado.",
+    "Segunda tanda centrada en Griego I, a partir de lectura visual de Hélade y de la transcripción del texto codificado de inma.pdf. Se repitió el filtro de cuadernos antes de cotejar bancos y nuevas candidatas. Se añadió una cópula explícita en un ejemplo elíptico, debidamente identificada; no se construyeron frases nuevas."
   ],
   "bankAudit": {
     "files": [
@@ -45,8 +46,8 @@
         "count": 350
       }
     ],
-    "candidateCount": 143,
-    "rejectedCount": 2,
+    "candidateCount": 166,
+    "rejectedCount": 4,
     "rejected": [
       {
         "id": "source-20261209-055",
@@ -63,17 +64,33 @@
         "against": "source-20261209-105",
         "path": "candidatos de la ampliación",
         "againstText": "Οἱ νόμοι φυλάττουσι τὸν βίον τῶν πολιτῶν."
+      },
+      {
+        "id": "source-20261209-193",
+        "text": "Ὁ ἄνθρωπος τὸν θάνατον φεύγει.",
+        "against": "review-greek1-5.05",
+        "againstText": "ὁ θνητὸς τὸν θάνατον φεύγει.",
+        "path": "data/review/greek1-sentences-draft.json",
+        "reason": "edición 1"
+      },
+      {
+        "id": "source-20261209-194",
+        "text": "Ὁ δοῦλος τοὺς ἵππους ἄγει.",
+        "against": "greek1-12.15",
+        "againstText": "ὁ δοῦλος τοὺς ἵππους ἔλυσεν.",
+        "path": "data/greek1-sentences.json",
+        "reason": "edición 1"
       }
     ],
     "postWriteVerification": {
-      "checkedRecords": 141,
+      "checkedRecords": 162,
       "comparedRecords": 2930,
       "activeRecords": 2580,
       "mirrorRecords": 350,
       "exactNormalizedDuplicates": 0,
-      "sourceNormalizationMismatches": 0,
       "invalidRecords": 0,
-      "bankBlobsMatch": true
+      "bankBlobsMatch": true,
+      "note": "Comprobación antes de guardar segunda tanda; la primera fue reabierta y verificada."
     }
   },
   "summary": {
@@ -172,15 +189,19 @@
       }
     },
     "greek1": {
-      "exam": 18,
-      "review": 21,
+      "exam": 28,
+      "review": 32,
       "units": {
         "1": {
           "exam": 0,
-          "review": 1
+          "review": 2
+        },
+        "2": {
+          "exam": 3,
+          "review": 3
         },
         "3": {
-          "exam": 1,
+          "exam": 2,
           "review": 2
         },
         "4": {
@@ -188,8 +209,8 @@
           "review": 2
         },
         "5": {
-          "exam": 1,
-          "review": 2
+          "exam": 2,
+          "review": 4
         },
         "6": {
           "exam": 0,
@@ -203,17 +224,25 @@
           "exam": 5,
           "review": 6
         },
+        "9": {
+          "exam": 2,
+          "review": 2
+        },
         "10": {
           "exam": 1,
           "review": 0
         },
         "11": {
-          "exam": 4,
-          "review": 3
+          "exam": 5,
+          "review": 5
         },
         "12": {
           "exam": 2,
           "review": 2
+        },
+        "13": {
+          "exam": 2,
+          "review": 1
         },
         "14": {
           "exam": 1,
@@ -221,9 +250,9 @@
         }
       },
       "difficulty": {
-        "B": 1,
-        "M": 27,
-        "A": 11
+        "B": 8,
+        "M": 40,
+        "A": 12
       }
     }
   },
@@ -3040,6 +3069,465 @@
         "pdfPage": 49,
         "originalText": "Δημήτηρ ἐδίδαξε τοὺς ἀνθρώπους τὴν φυτείαν τοῦ σίτου.",
         "adaptation": "normalización editorial: Unicode, ligaduras y/o u/v; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-171",
+      "course": "greek1",
+      "unit": 3,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Οἱ Πέρσαι θύουσιν ἵππους τῷ ἡλίῳ.",
+      "tags": [
+        "Dativo",
+        "Primera y segunda declinaciones"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "pdfPage": 11,
+        "originalText": "Οἱ Πέρσαι θύουσιν ἵππους τῷ ἡλίῳ.",
+        "transcribedFromScan": true,
+        "printedPage": 22,
+        "adaptation": "Transcripción visual de la edición impresa."
+      }
+    },
+    {
+      "id": "source-20261209-172",
+      "course": "greek1",
+      "unit": 1,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ὁ χρόνος πόνων ἰατρός ἐστιν.",
+      "tags": [
+        "Copulativa",
+        "Genitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "pdfPage": 11,
+        "originalText": "Ὁ χρόνος πόνων ἰατρός.",
+        "transcribedFromScan": true,
+        "printedPage": 22,
+        "adaptation": "Se explicita la cópula elíptica ἐστιν, sin alterar el contenido semántico."
+      }
+    },
+    {
+      "id": "source-20261209-174",
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ἀρετῆς μὲν μισθός ἐστιν ἔπαινος, κακίας δὲ ψόγος.",
+      "tags": [
+        "Coordinación",
+        "Genitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "pdfPage": 11,
+        "originalText": "Ἀρετῆς μὲν μισθός ἐστιν ἔπαινος, κακίας δὲ ψόγος.",
+        "transcribedFromScan": true,
+        "printedPage": 22,
+        "adaptation": "Transcripción visual de la edición impresa."
+      }
+    },
+    {
+      "id": "source-20261209-175",
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Τὰ φύλλα τῶν δένδρων χλωρά ἐστιν.",
+      "tags": [
+        "Neutro plural",
+        "Adjetivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "pdfPage": 12,
+        "originalText": "Τὰ φύλλα τῶν δένδρων χλωρά ἐστιν.",
+        "transcribedFromScan": true,
+        "printedPage": 24,
+        "adaptation": "Transcripción visual de la edición impresa."
+      }
+    },
+    {
+      "id": "source-20261209-176",
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Δένδρα ἀγαθὰ καρπὸν καλὸν φέρει.",
+      "tags": [
+        "Neutro plural",
+        "Adjetivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "pdfPage": 12,
+        "originalText": "Δένδρα ἀγαθὰ καρπὸν καλὸν φέρει.",
+        "transcribedFromScan": true,
+        "printedPage": 24,
+        "adaptation": "Transcripción visual de la edición impresa."
+      }
+    },
+    {
+      "id": "source-20261209-177",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Τὰ θηρία ἔτρεχε διὰ τοῦ πεδίου.",
+      "tags": [
+        "Imperfecto",
+        "Neutro plural"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "pdfPage": 12,
+        "originalText": "Τὰ θηρία ἔτρεχε διὰ τοῦ πεδίου.",
+        "transcribedFromScan": true,
+        "printedPage": 24,
+        "adaptation": "Transcripción visual de la edición impresa."
+      }
+    },
+    {
+      "id": "source-20261209-178",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Τὰ τῶν πολεμίων τόξα ἦν φαρμάκου μεστά.",
+      "tags": [
+        "Imperfecto de εἰμί",
+        "Neutro plural"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "pdfPage": 12,
+        "originalText": "Τὰ τῶν πολεμίων τόξα ἦν φαρμάκου μεστά.",
+        "transcribedFromScan": true,
+        "printedPage": 24,
+        "adaptation": "Transcripción visual de la edición impresa."
+      }
+    },
+    {
+      "id": "source-20261209-179",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Χαλεπὰ ἦν τὰ τῶν δούλων ἔργα.",
+      "tags": [
+        "Imperfecto de εἰμί",
+        "Adjetivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "pdfPage": 12,
+        "originalText": "Χαλεπὰ ἦν τὰ τῶν δούλων ἔργα.",
+        "transcribedFromScan": true,
+        "printedPage": 24,
+        "adaptation": "Transcripción visual de la edición impresa."
+      }
+    },
+    {
+      "id": "source-20261209-180",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Ἐκεῖνος ὁ παῖς, ὃς σφαίρᾳ παίζει, ἐμὸς ἀδελφός ἐστιν.",
+      "tags": [
+        "Relativa",
+        "Demostrativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "pdfPage": 32,
+        "originalText": "Ἐκεῖνος ὁ παῖς, ὃς σφαίρᾳ παίζει, ἐμὸς ἀδελφός ἐστιν.",
+        "transcribedFromScan": true,
+        "printedPage": 64,
+        "adaptation": "Transcripción visual de la edición impresa."
+      }
+    },
+    {
+      "id": "source-20261209-181",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Ὅστις τούσδε τοὺς παῖδας παιδεύει, οὗτος ἄξιός ἐστιν ἐπαίνου.",
+      "tags": [
+        "Relativo indefinido",
+        "Demostrativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "pdfPage": 32,
+        "originalText": "Ὅστις τούσδε τοὺς παῖδας παιδεύει, οὗτος ἄξιός ἐστιν ἐπαίνου.",
+        "transcribedFromScan": true,
+        "printedPage": 64,
+        "adaptation": "Transcripción visual de la edición impresa."
+      }
+    },
+    {
+      "id": "source-20261209-182",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Καὶ ἡ μουσική, ἥνπερ σὺ νῦν μανθάνεις, με τέρπει.",
+      "tags": [
+        "Relativa",
+        "Pronombres personales"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "pdfPage": 32,
+        "originalText": "Καὶ ἡ μουσική, ἥνπερ σὺ νῦν μανθάνεις, με τέρπει.",
+        "transcribedFromScan": true,
+        "printedPage": 64,
+        "adaptation": "Transcripción visual de la edición impresa."
+      }
+    },
+    {
+      "id": "source-20261209-183",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Ἃ ἔχεις, παρὰ θεῶν ἔχεις.",
+      "tags": [
+        "Relativa sustantivada"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "pdfPage": 31,
+        "originalText": "Ἃ ἔχεις, παρὰ θεῶν ἔχεις.",
+        "transcribedFromScan": true,
+        "printedPage": 63,
+        "adaptation": "Transcripción visual de la edición impresa."
+      }
+    },
+    {
+      "id": "source-20261209-184",
+      "course": "greek1",
+      "unit": 13,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Τὴν Ἑλλάδα πεπαίδευκεν Ὅμηρος.",
+      "tags": [
+        "Perfecto activo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "pdfPage": 42,
+        "originalText": "Τὴν Ἑλλάδα πεπαίδευκεν Ὅμηρος.",
+        "transcribedFromScan": true,
+        "printedPage": 84,
+        "adaptation": "Transcripción visual de la edición impresa."
+      }
+    },
+    {
+      "id": "source-20261209-187",
+      "course": "greek1",
+      "unit": 13,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ἔλαφον μὲν τεθηρεύκαμεν, νῦν δὲ θηρεύομεν κάπρον.",
+      "tags": [
+        "Perfecto activo",
+        "Coordinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "pdfPage": 42,
+        "originalText": "Ἔλαφον μὲν τεθηρεύκαμεν, νῦν δὲ θηρεύομεν κάπρον.",
+        "transcribedFromScan": true,
+        "printedPage": 85,
+        "adaptation": "Transcripción visual de la edición impresa."
+      }
+    },
+    {
+      "id": "source-20261209-188",
+      "course": "greek1",
+      "unit": 13,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Οἱ πολέμιοι τὰς σπονδὰς παρὰ τοὺς ὅρκους λελύκασι.",
+      "tags": [
+        "Perfecto activo",
+        "Preposición"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "pdfPage": 42,
+        "originalText": "Οἱ πολέμιοι τὰς σπονδὰς παρὰ τοὺς ὅρκους λελύκασι.",
+        "transcribedFromScan": true,
+        "printedPage": 84,
+        "adaptation": "Transcripción visual de la edición impresa."
+      }
+    },
+    {
+      "id": "source-20261209-191",
+      "course": "greek1",
+      "unit": 2,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Οἱ ἄνθρωποι διώκουσι τὸν ἵππον.",
+      "tags": [
+        "Presente",
+        "CD"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/inma.pdf",
+        "pdfPage": 14,
+        "originalText": "Οἱ ἄνθρωποι διώκουσι τὸν ἵππον.",
+        "originalEncoding": "Beta Code",
+        "originalEncodedText": "Oi( a)/nqrwpoi diw/kousi to/n i(/ppon.",
+        "adaptation": "Transcripción de la codificación original a griego politónico."
+      }
+    },
+    {
+      "id": "source-20261209-192",
+      "course": "greek1",
+      "unit": 2,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Ὁ τύραννος δούλους ἔχει.",
+      "tags": [
+        "Presente",
+        "CD"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/inma.pdf",
+        "pdfPage": 14,
+        "originalText": "Ὁ τύραννος δούλους ἔχει.",
+        "originalEncoding": "Beta Code",
+        "originalEncodedText": "(O tu/rannoj dou/louj e)/xei.",
+        "adaptation": "Transcripción de la codificación original a griego politónico."
+      }
+    },
+    {
+      "id": "source-20261209-195",
+      "course": "greek1",
+      "unit": 2,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ὁ τοῦ δούλου ἵππος τὸν ἄνθρωπον φέρει.",
+      "tags": [
+        "Genitivo",
+        "CD"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/inma.pdf",
+        "pdfPage": 14,
+        "originalText": "Ὁ τοῦ δούλου ἵππος τὸν ἄνθρωπον φέρει.",
+        "originalEncoding": "Beta Code",
+        "originalEncodedText": "(O tou= dou/lou i(/ppoj to\\n a/)nqrwpon fe/rei.",
+        "adaptation": "Transcripción de la codificación original a griego politónico."
+      }
+    },
+    {
+      "id": "source-20261209-196",
+      "course": "greek1",
+      "unit": 2,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Οἱ Ἀθηναῖοι διώκουσι τοὺς ἵππους τοῦ τυράννου.",
+      "tags": [
+        "Genitivo",
+        "CD"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/inma.pdf",
+        "pdfPage": 14,
+        "originalText": "Οἱ Ἀθηναῖοι διώκουσι τοὺς ἵππους τοῦ τυράννου.",
+        "originalEncoding": "Beta Code",
+        "originalEncodedText": "Oi( )Aqhnai=oi diw/kousi tou\\j i(/ppouj tou= tura/nnou.",
+        "adaptation": "Transcripción de la codificación original a griego politónico."
+      }
+    },
+    {
+      "id": "source-20261209-197",
+      "course": "greek1",
+      "unit": 2,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Ὁ ἄνθρωπος τὰ ὅπλα φέρει.",
+      "tags": [
+        "Neutro plural"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/inma.pdf",
+        "pdfPage": 16,
+        "originalText": "Ὁ ἄνθρωπος τὰ ὅπλα φέρει.",
+        "originalEncoding": "Beta Code",
+        "originalEncodedText": "(O a)/nqrwpoj ta\\ o(/pla fe/rei.",
+        "adaptation": "Transcripción de la codificación original a griego politónico."
+      }
+    },
+    {
+      "id": "source-20261209-198",
+      "course": "greek1",
+      "unit": 2,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Τὰ ζῷα τὰ ξύλα φέρει.",
+      "tags": [
+        "Sujeto neutro plural",
+        "Verbo singular"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/inma.pdf",
+        "pdfPage": 16,
+        "originalText": "Τὰ ζῷα τὰ ξύλα φέρει.",
+        "originalEncoding": "Beta Code",
+        "originalEncodedText": "Ta\\ zw=a ta\\ cu/la fe/rei.",
+        "adaptation": "Transcripción de la codificación original a griego politónico."
       }
     }
   ]
