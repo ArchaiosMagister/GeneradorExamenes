@@ -553,9 +553,23 @@ async function checkFile(browser,filename){
    title:document.querySelector('#paper .exam-header-line:first-child span:first-child')?.textContent||'',
    xml:wordExamHeader(document.querySelector('#paper .exam-header'))
   }));
-  if(headerWord.title.length>32)
-   assert(!headerWord.xml.includes('<w:tab/>')&&headerWord.xml.includes(headerWord.title),
-    filename+': cabecera Word larga expuesta a recorte por tabulación');
+  assert.equal((headerWord.xml.match(/<w:tab\/>/g)||[]).length,2,filename+': faltan las tabulaciones de la cabecera');
+  const headerStops=[...headerWord.xml.matchAll(/<w:tabs>(.*?)<\/w:tabs>/g)].map(([,tabs])=>
+   [...tabs.matchAll(/<w:tab w:val="left" w:pos="(\d+)"\/>/g)].map(match=>Number(match[1])));
+  assert.deepEqual(headerStops,[[6400,8743],[6400,8743]],filename+': topes para alinear trimestre y fecha con espacio de escritura');
+  assert(headerWord.xml.includes(headerWord.title),filename+': falta el título editable');
+  assert.match(await page.evaluate(()=>wordRun('Título\t2.º trimestre')),/<\/w:t><w:tab\/><w:t xml:space="preserve">2.º trimestre/);
+  const lexicalTabs=await page.evaluate(()=>[...$('paper').querySelectorAll('p.lex-subquestion')].map(part=>{
+   const copy=part.cloneNode(true),letter=copy.querySelector('.exam-letter');
+   letter.textContent=letter.textContent.trim();
+   letter.after(' '); // Borradores generados antes de corregir el espacio.
+   const afterTab=xml=>xml.split('<w:r><w:tab/></w:r>')[1];
+   return [afterTab(wordExamParagraph(part)),afterTab(wordExamParagraph(copy))];
+  }));
+  for(const [newParagraph,oldParagraph] of lexicalTabs){
+   assert.match(newParagraph,/^<w:r><w:t xml:space="preserve">\S/,filename+': hay un espacio tras la letra de léxico');
+   assert.equal(oldParagraph,newParagraph,filename+': el borrador antiguo conserva un espacio de más');
+  }
   const listXml=await page.evaluate(()=>{const ol=document.createElement('ol');ol.type='a';ol.innerHTML='<li>Primera línea y continuación</li>';return wordBlock(ol)});
   assert(listXml.includes('w:left="'+(course==='greek1'?'720':'1080')+'" w:hanging="360"')&&listXml.includes('<w:tab/>'),filename+': lista Word sin sangría y tabulación');
 

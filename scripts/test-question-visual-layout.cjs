@@ -168,7 +168,7 @@ function validateXml(xml,questions,before,gap){
     const vaXml=await wordXml(page);
     const vaParas=[...vaXml.matchAll(/<w:p(?:\s[^>]*)?>[\s\S]*?<\/w:p>/g)].map(x=>x[0]);
     assert(vaParas.some(p=>p.includes('Cultura clàssica')),'Falta título valenciano de cultura en Word');
-    assert(vaParas.some(p=>p.includes('Conjuga en present')&&p.includes('w:before="360"')),
+    assert(vaParas.some(p=>p.includes('Conjuga en el temps indicat, en indicatiu actiu.')&&p.includes('w:before="360"')),
      'La separación no llega al enunciado valenciano');
     assert.deepEqual(errors,[],file+': errores JS tras configuración de formato');
    }finally{await context.close()}
