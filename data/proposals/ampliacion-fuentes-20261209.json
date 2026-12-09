@@ -11,7 +11,8 @@
     "Nueva tanda procedente exclusivamente de párrafos de DOCX contenidos en el ZIP latino. Se cotejaron 27 documentos y repertorios del curso actual y 2027-2028 (49.539 párrafos y celdas). Se descartaron marcas explícitas de uso previo en materiales con código cromático. Se reservan 68 candidatas preseleccionadas para valorar posteriormente, sin activar. El conjunto no está cerrado; quedan pendientes los PDF, la reserva completa y el control filológico y léxico final. Los documentos de reserva no se incorporan a este repositorio público.",
     "El cotejo post-escritura de las 299 candidatas no detectó duplicados normalizados, IDs repetidos, registros inválidos ni divergencias de normalización en las 134 fuentes DOCX. La reserva provisional conserva localizadores para reconstruirla sin publicar sus textos. Cuatro nuevos pasajes con problemas de lectura quedan fuera hasta decisión docente. Los PDF todavía no se han reextraído: la lectura de los ZIP funciona, pero el entorno de ejecución PDF/DOCX de producción falla.",
     "Nueva auditoría independiente: lectura completa del texto extraído de los tres cuadernos vigentes, 5.165 segmentos comparados. Se retiran cuatro coincidencias/variantes detectadas automáticamente, una variante de ablativo absoluto y una sentencia semánticamente redundante entre candidatas. Se conservan sus localizadores para la reserva y el anexo de exclusiones. Se corrige la falsa ligadura de poeta y se precisan etiquetas y una asignación curricular. Las cuatro consultas filológicas previas permanecen pendientes. Los ZIP se han recuperado en bruto, pero la ejecución necesaria para descomprimirlos y revisar su contenido volvió a fallar; no se añaden frases no verificadas ni se declara cerrada la reserva.",
-    "Segunda tanda con los ZIP de continuidad abiertos correctamente: selección preliminar de nuevas oraciones de Método de Latín I, Cuadernillogriego I y páginas escaneadas de Hélade/Pragma 1. Se conservan las 293 anteriores sin editar. El cotejo local comprende 27 documentos docentes/repertorios y 51.239 segmentos; el cotejo remoto comprende 2.930 registros de banco y 293 candidatas anteriores. No se ha cerrado la auditoría semántica, léxica ni la extracción integral de todos los PDF."
+    "Segunda tanda con los ZIP de continuidad abiertos correctamente: selección preliminar de nuevas oraciones de Método de Latín I, Cuadernillogriego I y páginas escaneadas de Hélade/Pragma 1. Se conservan las 293 anteriores sin editar. El cotejo local comprende 27 documentos docentes/repertorios y 51.239 segmentos; el cotejo remoto comprende 2.930 registros de banco y 293 candidatas anteriores. No se ha cerrado la auditoría semántica, léxica ni la extracción integral de todos los PDF.",
+    "Tercera tanda: 54 candidatas griegas procedentes de la lectura directa de Hélade (escaneado) y dos fuentes con capa de texto. Cotejo docente local y remoto con los siete bancos y las 344 anteriores. Se conserva el borrador sin activar ni modificar los registros anteriores. El registro auxiliar privado conserva las exclusiones y casos retenidos."
   ],
   "bankAudit": {
     "files": [
@@ -577,8 +578,8 @@
       "excludedCorpus": "Solo cuadernos vigentes abiertos de nuevo en esta sesión; ZIP ratificado del próximo curso no reabierto en contenido por fallo del entorno de ejecución."
     },
     "latestVerification": {
-      "before": 293,
-      "after": 344,
+      "before": 344,
+      "after": 398,
       "comparedOldRecords": 2930,
       "exactDuplicateCount": 0,
       "invalidRecords": 0,
@@ -586,21 +587,38 @@
       "bankBlobsMatch": true,
       "noActivation": true,
       "priorRound": {
-        "before": 299,
-        "after": 293,
+        "before": 293,
+        "after": 344,
         "comparedOldRecords": 2930,
         "exactDuplicateCount": 0,
         "invalidRecords": 0,
         "poetaFalseLigatureCount": 0,
         "bankBlobsMatch": true,
-        "noActivation": true
+        "noActivation": true,
+        "priorRound": {
+          "before": 299,
+          "after": 293,
+          "comparedOldRecords": 2930,
+          "exactDuplicateCount": 0,
+          "invalidRecords": 0,
+          "poetaFalseLigatureCount": 0,
+          "bankBlobsMatch": true,
+          "noActivation": true
+        },
+        "checkedNewRecords": 51,
+        "semanticCertification": false,
+        "checkedRecords": 344,
+        "nearMatchesNewRecords": 0,
+        "distinctIds": 344,
+        "unchangedFirst293": true
       },
-      "checkedNewRecords": 51,
+      "checkedNewRecords": 54,
       "semanticCertification": false,
-      "checkedRecords": 344,
+      "checkedRecords": 398,
       "nearMatchesNewRecords": 0,
-      "distinctIds": 344,
-      "unchangedFirst293": true
+      "distinctIds": 398,
+      "unchangedFirst293": true,
+      "unchangedFirst344": true
     },
     "continuationRound2": {
       "status": "partial-not-certified",
@@ -1180,6 +1198,268 @@
         "note": "Relectura del borrador y nuevos cotejos con los siete bancos de main y las 293 candidatas anteriores; las proximidades semánticas y el corpus docente completo siguen sujetos a auditoría final."
       },
       "localExclusionDetailsPreservedSeparately": true
+    },
+    "continuationRound3": {
+      "status": "partial-not-certified",
+      "before": 344,
+      "after": 398,
+      "added": 54,
+      "sourceItemsExamined": 91,
+      "sources": {
+        "H": {
+          "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+          "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf"
+        },
+        "I": {
+          "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+          "file": "frases griego/ORACIONES CON IMPERFECTO.pdf"
+        },
+        "C": {
+          "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+          "file": "frases griego/libros y cuadernillos/CUADERNO-DE-GRIEGO-I-copia-2.pdf"
+        }
+      },
+      "workbookDocumentsAndRepertories": 27,
+      "workbookSegments": 51239,
+      "workbookMatches": 9,
+      "sourceMismatch": 1,
+      "heldForReview": 6,
+      "localPass": 75,
+      "remoteExclusions": [
+        {
+          "sourceRow": 13,
+          "against": "source-20261209-174",
+          "reason": "exact"
+        },
+        {
+          "sourceRow": 17,
+          "against": "source-20261209-171",
+          "reason": "exact"
+        },
+        {
+          "sourceRow": 18,
+          "against": "source-20261209-172",
+          "reason": "edit1"
+        },
+        {
+          "sourceRow": 19,
+          "against": "source-20261209-177",
+          "reason": "exact"
+        },
+        {
+          "sourceRow": 20,
+          "against": "source-20261209-178",
+          "reason": "exact"
+        },
+        {
+          "sourceRow": 22,
+          "against": "source-20261209-175",
+          "reason": "exact"
+        },
+        {
+          "sourceRow": 23,
+          "against": "source-20261209-179",
+          "reason": "exact"
+        },
+        {
+          "sourceRow": 25,
+          "against": "source-20261209-176",
+          "reason": "exact"
+        },
+        {
+          "sourceRow": 29,
+          "against": "source-20261209-161",
+          "reason": "exact"
+        },
+        {
+          "sourceRow": 34,
+          "against": "source-20261209-163",
+          "reason": "exact"
+        },
+        {
+          "sourceRow": 38,
+          "against": "review-greek1-2.11",
+          "reason": "reorder2"
+        },
+        {
+          "sourceRow": 46,
+          "against": "source-20261209-167",
+          "reason": "exact"
+        },
+        {
+          "sourceRow": 58,
+          "against": "source-20261209-164",
+          "reason": "exact"
+        },
+        {
+          "sourceRow": 59,
+          "against": "source-20261209-183",
+          "reason": "exact"
+        },
+        {
+          "sourceRow": 62,
+          "against": "source-20261209-181",
+          "reason": "exact"
+        },
+        {
+          "sourceRow": 63,
+          "against": "source-20261209-180",
+          "reason": "exact"
+        },
+        {
+          "sourceRow": 79,
+          "against": "source-20261209-127",
+          "reason": "exact"
+        },
+        {
+          "sourceRow": 81,
+          "against": "source-20261209-114",
+          "reason": "exact"
+        },
+        {
+          "sourceRow": 82,
+          "against": "source-20261209-115",
+          "reason": "exact"
+        },
+        {
+          "sourceRow": 84,
+          "against": "source-20261209-136",
+          "reason": "exact"
+        },
+        {
+          "sourceRow": 86,
+          "against": "source-20261209-126",
+          "reason": "exact"
+        }
+      ],
+      "remoteReferenceRecords": 2930,
+      "greekReferenceRecordsIncludingExistingCandidates": 1330,
+      "normalization": "Unicode sin diacríticos, mayúsculas, sigma final, puntuación, orden de palabras, edición de 1 token o 2 a partir de 5, inclusión de cláusulas; prefijos iguales de tokens para señal adicional.",
+      "summaryAdded": {
+        "exam": 28,
+        "review": 26,
+        "units": {
+          "1": {
+            "exam": 0,
+            "review": 0
+          },
+          "2": {
+            "exam": 0,
+            "review": 0
+          },
+          "3": {
+            "exam": 3,
+            "review": 2
+          },
+          "4": {
+            "exam": 2,
+            "review": 0
+          },
+          "5": {
+            "exam": 3,
+            "review": 5
+          },
+          "6": {
+            "exam": 1,
+            "review": 0
+          },
+          "7": {
+            "exam": 7,
+            "review": 6
+          },
+          "8": {
+            "exam": 4,
+            "review": 3
+          },
+          "9": {
+            "exam": 0,
+            "review": 1
+          },
+          "10": {
+            "exam": 0,
+            "review": 1
+          },
+          "11": {
+            "exam": 5,
+            "review": 3
+          },
+          "12": {
+            "exam": 0,
+            "review": 0
+          },
+          "13": {
+            "exam": 1,
+            "review": 1
+          },
+          "14": {
+            "exam": 2,
+            "review": 4
+          }
+        },
+        "difficulty": {
+          "B": 12,
+          "M": 36,
+          "A": 6
+        }
+      },
+      "sourcePagesRead": {
+        "H": [
+          6,
+          7,
+          8,
+          11,
+          12,
+          28,
+          29,
+          30,
+          31,
+          32,
+          34,
+          47,
+          48,
+          49
+        ],
+        "I": [
+          1,
+          2
+        ],
+        "C": [
+          54,
+          68,
+          72,
+          83
+        ]
+      },
+      "localExclusionRows": [
+        5,
+        15,
+        26,
+        27,
+        28,
+        85,
+        89,
+        90,
+        91
+      ],
+      "sourceMismatchRows": [
+        83
+      ],
+      "editorialHoldRows": [
+        60,
+        65,
+        66,
+        69,
+        76,
+        77
+      ],
+      "curricularDecisions": [
+        "Posesivos con flexión adjetival de primera clase, no un paradigma pronominal nuevo; se mantienen en UD7 o superior.",
+        "Futuro de verbos contractos de C:72 se pospone prudentemente a UD14, aunque el tiempo futuro se estudia en UD11.",
+        "Se excluyen imperativos, comparativos y superlativos, optativo, subjuntivo, subordinadas no previstas, poesía y frases incompletas."
+      ],
+      "requiredVocabularyBlob": "6b6330c8311b6b29e8d3981c2f1cef5491502a2e",
+      "teacherVocabularyBlob": "f210de714c7c17c9e4b09ab76f865c1b84f188ae",
+      "remaining": "Agotar otros PDF, las unidades iniciales de Griego I, UD6/10, y revisión léxica, semántica y reserva final; no activación."
     }
   },
   "summary": {
@@ -1278,8 +1558,8 @@
       }
     },
     "greek1": {
-      "exam": 30,
-      "review": 40,
+      "exam": 58,
+      "review": 66,
       "units": {
         "1": {
           "exam": 0,
@@ -1290,58 +1570,58 @@
           "review": 3
         },
         "3": {
-          "exam": 3,
-          "review": 4
+          "exam": 6,
+          "review": 6
         },
         "4": {
-          "exam": 1,
+          "exam": 3,
           "review": 2
         },
         "5": {
-          "exam": 3,
-          "review": 7
+          "exam": 6,
+          "review": 12
         },
         "6": {
-          "exam": 0,
+          "exam": 1,
           "review": 1
         },
         "7": {
-          "exam": 2,
-          "review": 0
+          "exam": 9,
+          "review": 6
         },
         "8": {
-          "exam": 5,
-          "review": 8
+          "exam": 9,
+          "review": 11
         },
         "9": {
           "exam": 2,
-          "review": 2
+          "review": 3
         },
         "10": {
           "exam": 1,
-          "review": 0
+          "review": 1
         },
         "11": {
-          "exam": 5,
-          "review": 6
+          "exam": 10,
+          "review": 9
         },
         "12": {
           "exam": 2,
           "review": 2
         },
         "13": {
-          "exam": 2,
-          "review": 1
+          "exam": 3,
+          "review": 2
         },
         "14": {
-          "exam": 1,
-          "review": 2
+          "exam": 3,
+          "review": 6
         }
       },
       "difficulty": {
-        "B": 8,
-        "M": 48,
-        "A": 14
+        "B": 20,
+        "M": 84,
+        "A": 20
       }
     }
   },
@@ -9836,6 +10116,2792 @@
           "ἀγαθός"
         ]
       }
+    },
+    {
+      "id": "source-20261209-r3-001",
+      "course": "greek1",
+      "unit": 4,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Ἐν τῇ ἀγορᾷ εἰσιν οἰκίαι.",
+      "tags": [
+        "Primera declinación",
+        "Preposición",
+        "Existencial"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 6,
+        "printedPage": 13,
+        "exercise": "1",
+        "originalText": "Ἐν τῇ ἀγορᾷ εἰσιν οἰκίαι.",
+        "adaptation": "Transcripción visual de la oración numerada; normalización Unicode y del signo de elisión; sin cambios de léxico ni de sintaxis."
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido identificados contextualmente, contrastados con data/greek1-materials.json (bloques exigibles completos), teacher-forms.json y presencia textual del lema en vocabulary-generator.js; coincidencia de lema no certifica acepción ni morfología.",
+        "supportGlosses": [],
+        "requiredLemmas": [
+          "ἀγορά",
+          "οἰκία"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r3-002",
+      "course": "greek1",
+      "unit": 3,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ἡ ἀνδρεία φέρει σωτηρίαν ταῖς στρατιαῖς.",
+      "tags": [
+        "Primera declinación",
+        "Dativo",
+        "Presente activo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 6,
+        "printedPage": 13,
+        "exercise": "2",
+        "originalText": "Ἡ ἀνδρεία φέρει σωτηρίαν ταῖς στρατιαῖς.",
+        "adaptation": "Transcripción visual de la oración numerada; normalización Unicode y del signo de elisión; sin cambios de léxico ni de sintaxis."
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido identificados contextualmente, contrastados con data/greek1-materials.json (bloques exigibles completos), teacher-forms.json y presencia textual del lema en vocabulary-generator.js; coincidencia de lema no certifica acepción ni morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "ἀνδρεία",
+            "glossEs": "valor",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "φέρω",
+            "glossEs": "proporcionar",
+            "requiredBlock": "UD5",
+            "firstRequiredUnit": 5,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          },
+          {
+            "lemma": "σωτηρία",
+            "glossEs": "salvación",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          },
+          {
+            "lemma": "στρατιά",
+            "glossEs": "ejército",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r3-003",
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ἡ ἀνδρεία ἐστὶ τῇ στρατιᾷ ἀναγκαία.",
+      "tags": [
+        "Adjetivo",
+        "Dativo",
+        "Atributo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 6,
+        "printedPage": 13,
+        "exercise": "3",
+        "originalText": "Ἡ ἀνδρεία ἐστὶ τῇ στρατιᾷ ἀναγκαία.",
+        "adaptation": "Transcripción visual de la oración numerada; normalización Unicode y del signo de elisión; sin cambios de léxico ni de sintaxis."
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido identificados contextualmente, contrastados con data/greek1-materials.json (bloques exigibles completos), teacher-forms.json y presencia textual del lema en vocabulary-generator.js; coincidencia de lema no certifica acepción ni morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "ἀνδρεία",
+            "glossEs": "valor",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "στρατιά",
+            "glossEs": "ejército",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "ἀναγκαῖος",
+            "glossEs": "necesario",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r3-004",
+      "course": "greek1",
+      "unit": 4,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Ἡ ἑσπέρα φέρει ἡσυχίαν ἐν τῇ ἀγορᾷ καὶ ἐν ταῖς ἀγυιαῖς.",
+      "tags": [
+        "Primera declinación",
+        "Preposición"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 6,
+        "printedPage": 13,
+        "exercise": "4",
+        "originalText": "Ἡ ἑσπέρα φέρει ἡσυχίαν ἐν τῇ ἀγορᾷ καὶ ἐν ταῖς ἀγυιαῖς.",
+        "adaptation": "Transcripción visual de la oración numerada; normalización Unicode y del signo de elisión; sin cambios de léxico ni de sintaxis."
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido identificados contextualmente, contrastados con data/greek1-materials.json (bloques exigibles completos), teacher-forms.json y presencia textual del lema en vocabulary-generator.js; coincidencia de lema no certifica acepción ni morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "ἑσπέρα",
+            "glossEs": "tarde",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "φέρω",
+            "glossEs": "traer",
+            "requiredBlock": "UD5",
+            "firstRequiredUnit": 5,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          },
+          {
+            "lemma": "ἡσυχία",
+            "glossEs": "tranquilidad",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "ἀγυιά",
+            "glossEs": "calle",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "ἀγορά"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r3-006",
+      "course": "greek1",
+      "unit": 3,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Ἡ ἡσυχία φέρει εὐδαιμονίαν.",
+      "tags": [
+        "Primera declinación",
+        "Presente activo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 6,
+        "printedPage": 13,
+        "exercise": "6",
+        "originalText": "Ἡ ἡσυχία φέρει εὐδαιμονίαν.",
+        "adaptation": "Transcripción visual de la oración numerada; normalización Unicode y del signo de elisión; sin cambios de léxico ni de sintaxis."
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido identificados contextualmente, contrastados con data/greek1-materials.json (bloques exigibles completos), teacher-forms.json y presencia textual del lema en vocabulary-generator.js; coincidencia de lema no certifica acepción ni morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "ἡσυχία",
+            "glossEs": "tranquilidad",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "φέρω",
+            "glossEs": "proporcionar",
+            "requiredBlock": "UD5",
+            "firstRequiredUnit": 5,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          },
+          {
+            "lemma": "εὐδαιμονία",
+            "glossEs": "felicidad",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r3-007",
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ἡ ὑγίεια ἔστιν ἀναγκαία τῇ ἡσυχίᾳ.",
+      "tags": [
+        "Adjetivo",
+        "Dativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 6,
+        "printedPage": 13,
+        "exercise": "8",
+        "originalText": "Ἡ ὑγίεια ἔστιν ἀναγκαία τῇ ἡσυχίᾳ.",
+        "adaptation": "Transcripción visual de la oración numerada; normalización Unicode y del signo de elisión; sin cambios de léxico ni de sintaxis."
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido identificados contextualmente, contrastados con data/greek1-materials.json (bloques exigibles completos), teacher-forms.json y presencia textual del lema en vocabulary-generator.js; coincidencia de lema no certifica acepción ni morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "ὑγίεια",
+            "glossEs": "salud",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "ἀναγκαῖος",
+            "glossEs": "necesario",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "ἡσυχία",
+            "glossEs": "tranquilidad",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r3-008",
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ἐν τῇ θαλάττῃ πολλαί εἰσι νῆσοι.",
+      "tags": [
+        "Adjetivo",
+        "Preposición",
+        "Existencial"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 7,
+        "printedPage": 15,
+        "exercise": "5",
+        "originalText": "Ἐν τῇ θαλάττῃ πολλαί εἰσι νῆσοι.",
+        "adaptation": "Transcripción visual de la oración numerada; normalización Unicode y del signo de elisión; sin cambios de léxico ni de sintaxis."
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido identificados contextualmente, contrastados con data/greek1-materials.json (bloques exigibles completos), teacher-forms.json y presencia textual del lema en vocabulary-generator.js; coincidencia de lema no certifica acepción ni morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "νῆσος",
+            "glossEs": "isla",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "θάλαττα",
+          "πολύς"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r3-009",
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Ἡ δικαιοσύνη μεγάλη ἀρετή.",
+      "tags": [
+        "Primera declinación",
+        "Adjetivo",
+        "Elipsis de cópula"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 8,
+        "printedPage": 16,
+        "exercise": "2",
+        "originalText": "Ἡ δικαιοσύνη μεγάλη ἀρετή.",
+        "adaptation": "Transcripción visual de la oración numerada; normalización Unicode y del signo de elisión; sin cambios de léxico ni de sintaxis."
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido identificados contextualmente, contrastados con data/greek1-materials.json (bloques exigibles completos), teacher-forms.json y presencia textual del lema en vocabulary-generator.js; coincidencia de lema no certifica acepción ni morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "δικαιοσύνη",
+            "glossEs": "justicia",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "μέγας",
+          "ἀρετή"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r3-010",
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Ἡ τῆς μάχης ἀρχὴ δεινή ἐστιν.",
+      "tags": [
+        "Adjetivo",
+        "Genitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 8,
+        "printedPage": 16,
+        "exercise": "6",
+        "originalText": "Ἡ τῆς μάχης ἀρχὴ δεινή ἐστιν.",
+        "adaptation": "Transcripción visual de la oración numerada; normalización Unicode y del signo de elisión; sin cambios de léxico ni de sintaxis."
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido identificados contextualmente, contrastados con data/greek1-materials.json (bloques exigibles completos), teacher-forms.json y presencia textual del lema en vocabulary-generator.js; coincidencia de lema no certifica acepción ni morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "μάχη",
+            "glossEs": "batalla",
+            "requiredBlock": "UDs 6–7",
+            "firstRequiredUnit": 7,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          },
+          {
+            "lemma": "δεινός",
+            "glossEs": "terrible",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "ἀρχή"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r3-011",
+      "course": "greek1",
+      "unit": 3,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Ἡ ἡσυχία τίκτει τῆς ψυχῆς εἰρήνην.",
+      "tags": [
+        "Primera declinación",
+        "Genitivo",
+        "Presente activo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 8,
+        "printedPage": 16,
+        "exercise": "8",
+        "originalText": "Ἡ ἡσυχία τίκτει τῆς ψυχῆς εἰρήνην.",
+        "adaptation": "Transcripción visual de la oración numerada; normalización Unicode y del signo de elisión; sin cambios de léxico ni de sintaxis."
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido identificados contextualmente, contrastados con data/greek1-materials.json (bloques exigibles completos), teacher-forms.json y presencia textual del lema en vocabulary-generator.js; coincidencia de lema no certifica acepción ni morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "ἡσυχία",
+            "glossEs": "tranquilidad",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "τίκτω",
+            "glossEs": "engendrar",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "ψυχή",
+            "glossEs": "alma",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          },
+          {
+            "lemma": "εἰρήνη",
+            "glossEs": "paz",
+            "requiredBlock": "UDs 6–7",
+            "firstRequiredUnit": 7,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r3-012",
+      "course": "greek1",
+      "unit": 3,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Ἡ ἀρετὴ ὑγίεια τῆς ψυχῆς ἐστιν.",
+      "tags": [
+        "Primera declinación",
+        "Genitivo",
+        "Copulativa"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 8,
+        "printedPage": 16,
+        "exercise": "9",
+        "originalText": "Ἡ ἀρετὴ ὑγίεια τῆς ψυχῆς ἐστιν.",
+        "adaptation": "Transcripción visual de la oración numerada; normalización Unicode y del signo de elisión; sin cambios de léxico ni de sintaxis."
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido identificados contextualmente, contrastados con data/greek1-materials.json (bloques exigibles completos), teacher-forms.json y presencia textual del lema en vocabulary-generator.js; coincidencia de lema no certifica acepción ni morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "ἀρετή",
+            "glossEs": "virtud",
+            "requiredBlock": "UDs 1–4",
+            "firstRequiredUnit": 4,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "ὑγίεια",
+            "glossEs": "salud",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "ψυχή",
+            "glossEs": "alma",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r3-014",
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Οἱ σοφοὶ διδάσκουσι τὴν ἀρετήν.",
+      "tags": [
+        "Adjetivo sustantivado",
+        "Presente activo",
+        "Acusativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 11,
+        "printedPage": 22,
+        "exercise": "4",
+        "originalText": "Οἱ σοφοὶ διδάσκουσι τὴν ἀρετήν.",
+        "adaptation": "Transcripción visual de la oración numerada; normalización Unicode y del signo de elisión; sin cambios de léxico ni de sintaxis."
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido identificados contextualmente, contrastados con data/greek1-materials.json (bloques exigibles completos), teacher-forms.json y presencia textual del lema en vocabulary-generator.js; coincidencia de lema no certifica acepción ni morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "διδάσκω",
+            "glossEs": "enseñar",
+            "requiredBlock": "UD9",
+            "firstRequiredUnit": 9,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "σοφός",
+          "ἀρετή"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r3-016",
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Γῆν καὶ οὐρανὸν λέγομεν κόσμον.",
+      "tags": [
+        "Primera y segunda declinaciones",
+        "Coordinación",
+        "Predicativo del complemento directo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 11,
+        "printedPage": 22,
+        "exercise": "6",
+        "originalText": "Γῆν καὶ οὐρανὸν λέγομεν κόσμον.",
+        "adaptation": "Transcripción visual de la oración numerada; normalización Unicode y del signo de elisión; sin cambios de léxico ni de sintaxis."
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido identificados contextualmente, contrastados con data/greek1-materials.json (bloques exigibles completos), teacher-forms.json y presencia textual del lema en vocabulary-generator.js; coincidencia de lema no certifica acepción ni morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "οὐρανός",
+            "glossEs": "cielo",
+            "requiredBlock": "UD9",
+            "firstRequiredUnit": 9,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "κόσμος",
+            "glossEs": "mundo",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "γῆ",
+          "λέγω"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r3-021",
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ὁ ἔπαινος τῶν πολιτῶν τοῖς ἀγαθοῖς ἔργοις ἆθλόν ἐστιν.",
+      "tags": [
+        "Adjetivo",
+        "Dativo",
+        "Copulativa"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 12,
+        "printedPage": 24,
+        "exercise": "5",
+        "originalText": "Ὁ ἔπαινος τῶν πολιτῶν τοῖς ἀγαθοῖς ἔργοις ἆθλόν ἐστιν.",
+        "adaptation": "Transcripción visual de la oración numerada; normalización Unicode y del signo de elisión; sin cambios de léxico ni de sintaxis."
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido identificados contextualmente, contrastados con data/greek1-materials.json (bloques exigibles completos), teacher-forms.json y presencia textual del lema en vocabulary-generator.js; coincidencia de lema no certifica acepción ni morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "ἔπαινος",
+            "glossEs": "elogio",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "ἔργον",
+            "glossEs": "obra",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "ἆθλον",
+            "glossEs": "premio",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "πολίτης",
+          "ἀγαθός"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r3-024",
+      "course": "greek1",
+      "unit": 3,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Ἡ Αἴγυπτός ἐστι δῶρον τοῦ Νείλου ποταμοῦ.",
+      "tags": [
+        "Segunda declinación femenina",
+        "Genitivo",
+        "Copulativa"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 12,
+        "printedPage": 24,
+        "exercise": "9",
+        "originalText": "Ἡ Αἴγυπτός ἐστι δῶρον τοῦ Νείλου ποταμοῦ.",
+        "adaptation": "Transcripción visual de la oración numerada; normalización Unicode y del signo de elisión; sin cambios de léxico ni de sintaxis."
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido identificados contextualmente, contrastados con data/greek1-materials.json (bloques exigibles completos), teacher-forms.json y presencia textual del lema en vocabulary-generator.js; coincidencia de lema no certifica acepción ni morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "Αἴγυπτος",
+            "glossEs": "Egipto",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          },
+          {
+            "lemma": "δῶρον",
+            "glossEs": "regalo",
+            "requiredBlock": "UDs 6–7",
+            "firstRequiredUnit": 7,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "Νεῖλος",
+            "glossEs": "Nilo",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          },
+          {
+            "lemma": "ποταμός",
+            "glossEs": "río",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r3-030",
+      "course": "greek1",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Μεγάλη ἡ τῶν ὑμετέρων στρατιωτῶν ἀρετή.",
+      "tags": [
+        "Adjetivo posesivo de primera clase",
+        "Elipsis de cópula",
+        "Genitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 28,
+        "printedPage": 57,
+        "exercise": "2",
+        "originalText": "Μεγάλη ἡ τῶν ὑμετέρων στρατιωτῶν ἀρετή.",
+        "adaptation": "Transcripción visual de la oración numerada; normalización Unicode y del signo de elisión; sin cambios de léxico ni de sintaxis."
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido identificados contextualmente, contrastados con data/greek1-materials.json (bloques exigibles completos), teacher-forms.json y presencia textual del lema en vocabulary-generator.js; coincidencia de lema no certifica acepción ni morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "ὑμέτερος",
+            "glossEs": "vuestro",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "μέγας",
+          "στρατιώτης",
+          "ἀρετή"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r3-031",
+      "course": "greek1",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Τοῖς τοῦ ἐμοῦ ἑταίρου λόγοις ἀεὶ πιστεύω.",
+      "tags": [
+        "Adjetivo posesivo de primera clase",
+        "Dativo de régimen"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 28,
+        "printedPage": 57,
+        "exercise": "3",
+        "originalText": "Τοῖς τοῦ ἐμοῦ ἑταίρου λόγοις ἀεὶ πιστεύω.",
+        "adaptation": "Transcripción visual de la oración numerada; normalización Unicode y del signo de elisión; sin cambios de léxico ni de sintaxis."
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido identificados contextualmente, contrastados con data/greek1-materials.json (bloques exigibles completos), teacher-forms.json y presencia textual del lema en vocabulary-generator.js; coincidencia de lema no certifica acepción ni morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "ἐμός",
+            "glossEs": "mío",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "ἑταῖρος",
+            "glossEs": "compañero",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "πιστεύω",
+            "glossEs": "creer",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "λόγος",
+          "ἀεί"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r3-032",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Περὶ τῆς ὑμετέρας σωτηρίας ὁ ἀγών ἐστι.",
+      "tags": [
+        "Adjetivo posesivo de primera clase",
+        "Preposición",
+        "Tercera declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 28,
+        "printedPage": 57,
+        "exercise": "4",
+        "originalText": "Περὶ τῆς ὑμετέρας σωτηρίας ὁ ἀγών ἐστι.",
+        "adaptation": "Transcripción visual de la oración numerada; normalización Unicode y del signo de elisión; sin cambios de léxico ni de sintaxis."
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido identificados contextualmente, contrastados con data/greek1-materials.json (bloques exigibles completos), teacher-forms.json y presencia textual del lema en vocabulary-generator.js; coincidencia de lema no certifica acepción ni morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "ὑμέτερος",
+            "glossEs": "vuestro",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "σωτηρία",
+            "glossEs": "salvación",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          },
+          {
+            "lemma": "ἀγών",
+            "glossEs": "lucha",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r3-033",
+      "course": "greek1",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Τῶν ἡμετέρων προγόνων λαμπρά ἐστιν ἡ δόξα.",
+      "tags": [
+        "Adjetivo posesivo de primera clase",
+        "Genitivo",
+        "Atributo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 28,
+        "printedPage": 57,
+        "exercise": "7",
+        "originalText": "Τῶν ἡμετέρων προγόνων λαμπρά ἐστιν ἡ δόξα.",
+        "adaptation": "Transcripción visual de la oración numerada; normalización Unicode y del signo de elisión; sin cambios de léxico ni de sintaxis."
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido identificados contextualmente, contrastados con data/greek1-materials.json (bloques exigibles completos), teacher-forms.json y presencia textual del lema en vocabulary-generator.js; coincidencia de lema no certifica acepción ni morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "πρόγονος",
+            "glossEs": "antepasado",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "λαμπρός",
+            "glossEs": "ilustre",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          },
+          {
+            "lemma": "δόξα",
+            "glossEs": "fama",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "ἡμέτερος"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r3-035",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ταῦτα θαυμάζω ἐν τῷ ἀνδρί.",
+      "tags": [
+        "Demostrativo",
+        "Tercera declinación",
+        "Preposición"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 29,
+        "printedPage": 58,
+        "exercise": "2a",
+        "originalText": "Ταῦτα θαυμάζω ἐν τῷ ἀνδρί.",
+        "adaptation": "Transcripción visual de la oración numerada; normalización Unicode y del signo de elisión; sin cambios de léxico ni de sintaxis."
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido identificados contextualmente, contrastados con data/greek1-materials.json (bloques exigibles completos), teacher-forms.json y presencia textual del lema en vocabulary-generator.js; coincidencia de lema no certifica acepción ni morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "θαυμάζω",
+            "glossEs": "admirar",
+            "requiredBlock": "UD9",
+            "firstRequiredUnit": 9,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "ἀνήρ"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r3-036",
+      "course": "greek1",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Ταῦτα μὲν λέγεις· τάδε δὲ λέγω.",
+      "tags": [
+        "Demostrativos",
+        "Coordinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 29,
+        "printedPage": 58,
+        "exercise": "2c",
+        "originalText": "Ταῦτα μὲν λέγεις· τάδε δὲ λέγω.",
+        "adaptation": "Transcripción visual de la oración numerada; normalización Unicode y del signo de elisión; sin cambios de léxico ni de sintaxis."
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido identificados contextualmente, contrastados con data/greek1-materials.json (bloques exigibles completos), teacher-forms.json y presencia textual del lema en vocabulary-generator.js; coincidencia de lema no certifica acepción ni morfología.",
+        "supportGlosses": [],
+        "requiredLemmas": [
+          "λέγω"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r3-037",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ἥδε ἡ ἡμέρα τοῖς Ἕλλησι μεγάλων κακῶν αἰτία ἐστίν.",
+      "tags": [
+        "Demostrativo",
+        "Tercera declinación",
+        "Genitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 29,
+        "printedPage": 58,
+        "exercise": "2d",
+        "originalText": "Ἥδε ἡ ἡμέρα τοῖς Ἕλλησι μεγάλων κακῶν αἰτία ἐστίν.",
+        "adaptation": "Transcripción visual de la oración numerada; normalización Unicode y del signo de elisión; sin cambios de léxico ni de sintaxis."
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido identificados contextualmente, contrastados con data/greek1-materials.json (bloques exigibles completos), teacher-forms.json y presencia textual del lema en vocabulary-generator.js; coincidencia de lema no certifica acepción ni morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "αἴτιος",
+            "glossEs": "causante",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "ἡμέρα",
+          "Ἕλλην",
+          "μέγας",
+          "κακός"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r3-039",
+      "course": "greek1",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Τοῦτο τὸ βιβλίον ἐμόν ἐστιν, σὸν δ᾽ ἐκεῖνο.",
+      "tags": [
+        "Demostrativos",
+        "Adjetivos posesivos de primera clase",
+        "Elipsis de cópula"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 29,
+        "printedPage": 58,
+        "exercise": "2g",
+        "originalText": "Τοῦτο τὸ βιβλίον ἐμόν ἐστιν, σὸν δ᾽ ἐκεῖνο.",
+        "adaptation": "Transcripción visual de la oración numerada; normalización Unicode y del signo de elisión; sin cambios de léxico ni de sintaxis."
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido identificados contextualmente, contrastados con data/greek1-materials.json (bloques exigibles completos), teacher-forms.json y presencia textual del lema en vocabulary-generator.js; coincidencia de lema no certifica acepción ni morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "ἐμός",
+            "glossEs": "mío",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "σός",
+            "glossEs": "tuyo",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "βιβλίον"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r3-040",
+      "course": "greek1",
+      "unit": 7,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Ῥώμη μετὰ διανοίας χρηστή, ἄνευ δὲ ταύτης βλαβερά ἐστιν.",
+      "tags": [
+        "Demostrativo",
+        "Preposiciones",
+        "Coordinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 29,
+        "printedPage": 59,
+        "exercise": "2",
+        "originalText": "Ῥώμη μετὰ διανοίας χρηστή, ἄνευ δὲ ταύτης βλαβερά ἐστιν.",
+        "adaptation": "Transcripción visual de la oración numerada; normalización Unicode y del signo de elisión; sin cambios de léxico ni de sintaxis."
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido identificados contextualmente, contrastados con data/greek1-materials.json (bloques exigibles completos), teacher-forms.json y presencia textual del lema en vocabulary-generator.js; coincidencia de lema no certifica acepción ni morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "ῥώμη",
+            "glossEs": "fuerza",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "διάνοια",
+            "glossEs": "entendimiento",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "χρηστός",
+            "glossEs": "útil",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "βλαβερός",
+            "glossEs": "perjudicial",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r3-041",
+      "course": "greek1",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ὅδε ὁ βίος σκιᾶς πάροδός ἐστι.",
+      "tags": [
+        "Demostrativo",
+        "Genitivo",
+        "Copulativa"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 29,
+        "printedPage": 59,
+        "exercise": "3",
+        "originalText": "Ὅδε ὁ βίος σκιᾶς πάροδός ἐστι.",
+        "adaptation": "Transcripción visual de la oración numerada; normalización Unicode y del signo de elisión; sin cambios de léxico ni de sintaxis."
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido identificados contextualmente, contrastados con data/greek1-materials.json (bloques exigibles completos), teacher-forms.json y presencia textual del lema en vocabulary-generator.js; coincidencia de lema no certifica acepción ni morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "σκιά",
+            "glossEs": "sombra",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "πάροδος",
+            "glossEs": "paso",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "βίος"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r3-042",
+      "course": "greek1",
+      "unit": 14,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Ταῦτα τὰ ἔθνη ἐστὶ βάρβαρα καὶ οἱ ὁδοιπόροι φεύγουσιν ἀεὶ ταύτην τὴν γῆν.",
+      "tags": [
+        "Demostrativos",
+        "Tema en silbante",
+        "Coordinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 29,
+        "printedPage": 59,
+        "exercise": "7",
+        "originalText": "Ταῦτα τὰ ἔθνη ἐστὶ βάρβαρα καὶ οἱ ὁδοιπόροι φεύγουσιν ἀεὶ ταύτην τὴν γῆν.",
+        "adaptation": "Transcripción visual de la oración numerada; normalización Unicode y del signo de elisión; sin cambios de léxico ni de sintaxis."
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido identificados contextualmente, contrastados con data/greek1-materials.json (bloques exigibles completos), teacher-forms.json y presencia textual del lema en vocabulary-generator.js; coincidencia de lema no certifica acepción ni morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "ἔθνος",
+            "glossEs": "pueblo",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "ὁδοιπόρος",
+            "glossEs": "viajero",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "βάρβαρος",
+          "φεύγω",
+          "ἀεί",
+          "γῆ"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r3-043",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "A",
+      "scope": "exam",
+      "text": "Οὔτε ἡμεῖς ἐκείνου θεράποντές ἐσμεν, οὔτε ἐκεῖνος ἡμέτερος κύριός ἐστιν.",
+      "tags": [
+        "Demostrativos",
+        "Pronombres personales",
+        "Tercera declinación",
+        "Coordinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 29,
+        "printedPage": 59,
+        "exercise": "9",
+        "originalText": "Οὔτε ἡμεῖς ἐκείνου θεράποντές ἐσμεν, οὔτε ἐκεῖνος ἡμέτερος κύριός ἐστιν.",
+        "adaptation": "Transcripción visual de la oración numerada; normalización Unicode y del signo de elisión; sin cambios de léxico ni de sintaxis."
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido identificados contextualmente, contrastados con data/greek1-materials.json (bloques exigibles completos), teacher-forms.json y presencia textual del lema en vocabulary-generator.js; coincidencia de lema no certifica acepción ni morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "θεράπων",
+            "glossEs": "servidor",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "κύριος",
+            "glossEs": "señor",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "ἡμέτερος"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r3-044",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Ἦσαν καὶ ἄλλαι κῶμαι ἐν τούτῳ τῷ πεδίῳ.",
+      "tags": [
+        "Imperfecto de εἰμί",
+        "Demostrativo",
+        "Preposición"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 29,
+        "printedPage": 59,
+        "exercise": "11",
+        "originalText": "Ἦσαν καὶ ἄλλαι κῶμαι ἐν τούτῳ τῷ πεδίῳ.",
+        "adaptation": "Transcripción visual de la oración numerada; normalización Unicode y del signo de elisión; sin cambios de léxico ni de sintaxis."
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido identificados contextualmente, contrastados con data/greek1-materials.json (bloques exigibles completos), teacher-forms.json y presencia textual del lema en vocabulary-generator.js; coincidencia de lema no certifica acepción ni morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "ἄλλος",
+            "glossEs": "otro",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          },
+          {
+            "lemma": "κώμη",
+            "glossEs": "aldea",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "πεδίον",
+            "glossEs": "llanura",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r3-045",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Λέγω τοῦτο πρὸς πάντας ὑμᾶς.",
+      "tags": [
+        "Demostrativo",
+        "Pronombre personal",
+        "Preposición"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 29,
+        "printedPage": 59,
+        "exercise": "14",
+        "originalText": "Λέγω τοῦτο πρὸς πάντας ὑμᾶς.",
+        "adaptation": "Transcripción visual de la oración numerada; normalización Unicode y del signo de elisión; sin cambios de léxico ni de sintaxis."
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido identificados contextualmente, contrastados con data/greek1-materials.json (bloques exigibles completos), teacher-forms.json y presencia textual del lema en vocabulary-generator.js; coincidencia de lema no certifica acepción ni morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "πᾶς",
+            "glossEs": "todo",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "λέγω"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r3-047",
+      "course": "greek1",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Ταύτης τῆς νίκης ὅδε ὁ στρατηγὸς αἴτιός ἐστιν.",
+      "tags": [
+        "Demostrativos",
+        "Genitivo regido por αἴτιος"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 29,
+        "printedPage": 59,
+        "exercise": "16",
+        "originalText": "Ταύτης τῆς νίκης ὅδε ὁ στρατηγὸς αἴτιός ἐστιν.",
+        "adaptation": "Transcripción visual de la oración numerada; normalización Unicode y del signo de elisión; sin cambios de léxico ni de sintaxis."
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido identificados contextualmente, contrastados con data/greek1-materials.json (bloques exigibles completos), teacher-forms.json y presencia textual del lema en vocabulary-generator.js; coincidencia de lema no certifica acepción ni morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "αἴτιος",
+            "glossEs": "responsable",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "νίκη",
+          "στρατηγός"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r3-048",
+      "course": "greek1",
+      "unit": 7,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Αὐτῷ φίλος εἶ.",
+      "tags": [
+        "Anafórico",
+        "Dativo",
+        "Copulativa"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 30,
+        "printedPage": 61,
+        "exercise": "3a",
+        "originalText": "Αὐτῷ φίλος εἶ.",
+        "adaptation": "Transcripción visual de la oración numerada; normalización Unicode y del signo de elisión; sin cambios de léxico ni de sintaxis."
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido identificados contextualmente, contrastados con data/greek1-materials.json (bloques exigibles completos), teacher-forms.json y presencia textual del lema en vocabulary-generator.js; coincidencia de lema no certifica acepción ni morfología.",
+        "supportGlosses": [],
+        "requiredLemmas": [
+          "φίλος"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r3-049",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Αὕτη πρόφασις ἦν αὐτοῖς.",
+      "tags": [
+        "Imperfecto",
+        "Anafórico",
+        "Demostrativo",
+        "Tercera declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 30,
+        "printedPage": 61,
+        "exercise": "3b",
+        "originalText": "Αὕτη πρόφασις ἦν αὐτοῖς.",
+        "adaptation": "Transcripción visual de la oración numerada; normalización Unicode y del signo de elisión; sin cambios de léxico ni de sintaxis."
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido identificados contextualmente, contrastados con data/greek1-materials.json (bloques exigibles completos), teacher-forms.json y presencia textual del lema en vocabulary-generator.js; coincidencia de lema no certifica acepción ni morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "πρόφασις",
+            "glossEs": "pretexto",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r3-050",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Ἔλεγε αὐτῷ τάδε.",
+      "tags": [
+        "Imperfecto",
+        "Anafórico",
+        "Demostrativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 30,
+        "printedPage": 61,
+        "exercise": "3c",
+        "originalText": "Ἔλεγε αὐτῷ τάδε.",
+        "adaptation": "Transcripción visual de la oración numerada; normalización Unicode y del signo de elisión; sin cambios de léxico ni de sintaxis."
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido identificados contextualmente, contrastados con data/greek1-materials.json (bloques exigibles completos), teacher-forms.json y presencia textual del lema en vocabulary-generator.js; coincidencia de lema no certifica acepción ni morfología.",
+        "supportGlosses": [],
+        "requiredLemmas": [
+          "λέγω"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r3-051",
+      "course": "greek1",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Θαυμάζομεν τὴν ἀνδρείαν τοῦ Λεωνίδου καὶ τῶν στρατιωτῶν αὐτοῦ.",
+      "tags": [
+        "Anafórico",
+        "Genitivo",
+        "Coordinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 30,
+        "printedPage": 61,
+        "exercise": "3d",
+        "originalText": "Θαυμάζομεν τὴν ἀνδρείαν τοῦ Λεωνίδου καὶ τῶν στρατιωτῶν αὐτοῦ.",
+        "adaptation": "Transcripción visual de la oración numerada; normalización Unicode y del signo de elisión; sin cambios de léxico ni de sintaxis."
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido identificados contextualmente, contrastados con data/greek1-materials.json (bloques exigibles completos), teacher-forms.json y presencia textual del lema en vocabulary-generator.js; coincidencia de lema no certifica acepción ni morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "θαυμάζω",
+            "glossEs": "admirar",
+            "requiredBlock": "UD9",
+            "firstRequiredUnit": 9,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          },
+          {
+            "lemma": "ἀνδρεία",
+            "glossEs": "valor",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "Λεωνίδας",
+            "glossEs": "Leónidas",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "στρατιώτης"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r3-052",
+      "course": "greek1",
+      "unit": 14,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Λέγω περὶ Σωκράτους καὶ ἐπαινῶ αὐτόν.",
+      "tags": [
+        "Verbo contracto",
+        "Tema en silbante",
+        "Anafórico"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 30,
+        "printedPage": 61,
+        "exercise": "3e",
+        "originalText": "Λέγω περὶ Σωκράτους καὶ ἐπαινῶ αὐτόν.",
+        "adaptation": "Transcripción visual de la oración numerada; normalización Unicode y del signo de elisión; sin cambios de léxico ni de sintaxis."
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido identificados contextualmente, contrastados con data/greek1-materials.json (bloques exigibles completos), teacher-forms.json y presencia textual del lema en vocabulary-generator.js; coincidencia de lema no certifica acepción ni morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "Σωκράτης",
+            "glossEs": "Sócrates",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          },
+          {
+            "lemma": "ἐπαινέω",
+            "glossEs": "elogiar",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "λέγω"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r3-053",
+      "course": "greek1",
+      "unit": 7,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Ἐγὼ αὐτὸς ἐκεῖνός εἰμι.",
+      "tags": [
+        "Pronombre personal",
+        "Intensivo",
+        "Demostrativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 30,
+        "printedPage": 61,
+        "exercise": "2",
+        "originalText": "Ἐγὼ αὐτὸς ἐκεῖνός εἰμι.",
+        "adaptation": "Transcripción visual de la oración numerada; normalización Unicode y del signo de elisión; sin cambios de léxico ni de sintaxis."
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido identificados contextualmente, contrastados con data/greek1-materials.json (bloques exigibles completos), teacher-forms.json y presencia textual del lema en vocabulary-generator.js; coincidencia de lema no certifica acepción ni morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "αὐτός",
+            "glossEs": "mismo",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          },
+          {
+            "lemma": "ἐκεῖνος",
+            "glossEs": "aquel",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r3-054",
+      "course": "greek1",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Ἐγὼ μὲν ὁ αὐτός εἰμι, σὺ δὲ μεταβάλλεις.",
+      "tags": [
+        "Identidad",
+        "Pronombres personales",
+        "Coordinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 30,
+        "printedPage": 61,
+        "exercise": "5",
+        "originalText": "Ἐγὼ μὲν ὁ αὐτός εἰμι, σὺ δὲ μεταβάλλεις.",
+        "adaptation": "Transcripción visual de la oración numerada; normalización Unicode y del signo de elisión; sin cambios de léxico ni de sintaxis."
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido identificados contextualmente, contrastados con data/greek1-materials.json (bloques exigibles completos), teacher-forms.json y presencia textual del lema en vocabulary-generator.js; coincidencia de lema no certifica acepción ni morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "μεταβάλλω",
+            "glossEs": "cambiar",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r3-055",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Πρωτεὺς οὐκ ἦν ἀεὶ ἐν τῇ αὐτῇ μορφῇ.",
+      "tags": [
+        "Imperfecto",
+        "Identidad",
+        "Preposición",
+        "Tercera declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 30,
+        "printedPage": 61,
+        "exercise": "6",
+        "originalText": "Πρωτεὺς οὐκ ἦν ἀεὶ ἐν τῇ αὐτῇ μορφῇ.",
+        "adaptation": "Transcripción visual de la oración numerada; normalización Unicode y del signo de elisión; sin cambios de léxico ni de sintaxis."
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido identificados contextualmente, contrastados con data/greek1-materials.json (bloques exigibles completos), teacher-forms.json y presencia textual del lema en vocabulary-generator.js; coincidencia de lema no certifica acepción ni morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "Πρωτεύς",
+            "glossEs": "Proteo",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "μορφή",
+            "glossEs": "forma",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "ἀεί"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r3-056",
+      "course": "greek1",
+      "unit": 7,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Ἐγὼ μὲν οὐ μόνον ἀεὶ τὰ αὐτὰ λέγω, ἀλλὰ καὶ περὶ τῶν αὐτῶν· σὺ δ᾽ ἴσως περὶ τῶν αὐτῶν οὐδέποτε τὰ αὐτὰ λέγεις.",
+      "tags": [
+        "Identidad",
+        "Pronombres personales",
+        "Coordinación adversativa"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 30,
+        "printedPage": 61,
+        "exercise": "7",
+        "originalText": "Ἐγὼ μὲν οὐ μόνον ἀεὶ τὰ αὐτὰ λέγω, ἀλλὰ καὶ περὶ τῶν αὐτῶν· σὺ δ᾽ ἴσως περὶ τῶν αὐτῶν οὐδέποτε τὰ αὐτὰ λέγεις.",
+        "adaptation": "Transcripción visual de la oración numerada; normalización Unicode y del signo de elisión; sin cambios de léxico ni de sintaxis."
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido identificados contextualmente, contrastados con data/greek1-materials.json (bloques exigibles completos), teacher-forms.json y presencia textual del lema en vocabulary-generator.js; coincidencia de lema no certifica acepción ni morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "ἴσως",
+            "glossEs": "quizá",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "οὐδέποτε",
+            "glossEs": "nunca",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "ἀεί",
+          "λέγω"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r3-057",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Τὸ στράτευμα πᾶν ἐν τῷ αὐτῷ τόπῳ ἦν.",
+      "tags": [
+        "Imperfecto",
+        "Identidad",
+        "Tercera declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 30,
+        "printedPage": 61,
+        "exercise": "8",
+        "originalText": "Τὸ στράτευμα πᾶν ἐν τῷ αὐτῷ τόπῳ ἦν.",
+        "adaptation": "Transcripción visual de la oración numerada; normalización Unicode y del signo de elisión; sin cambios de léxico ni de sintaxis."
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido identificados contextualmente, contrastados con data/greek1-materials.json (bloques exigibles completos), teacher-forms.json y presencia textual del lema en vocabulary-generator.js; coincidencia de lema no certifica acepción ni morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "πᾶς",
+            "glossEs": "todo",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "στράτευμα",
+          "τόπος"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r3-061",
+      "course": "greek1",
+      "unit": 14,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Αὐτός εἰμι ὃν ζητεῖτε.",
+      "tags": [
+        "Relativo",
+        "Intensivo",
+        "Verbo contracto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 32,
+        "printedPage": 64,
+        "exercise": "7",
+        "originalText": "Αὐτός εἰμι ὃν ζητεῖτε.",
+        "adaptation": "Transcripción visual de la oración numerada; normalización Unicode y del signo de elisión; sin cambios de léxico ni de sintaxis."
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido identificados contextualmente, contrastados con data/greek1-materials.json (bloques exigibles completos), teacher-forms.json y presencia textual del lema en vocabulary-generator.js; coincidencia de lema no certifica acepción ni morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "ζητέω",
+            "glossEs": "buscar",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r3-064",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Κρούει τις τὴν θύραν· τίς οὗτός ἐστι;",
+      "tags": [
+        "Interrogativo",
+        "Indefinido",
+        "Demostrativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 34,
+        "printedPage": 69,
+        "exercise": "1",
+        "originalText": "Κρούει τις τὴν θύραν· τίς οὗτός ἐστι;",
+        "adaptation": "Transcripción visual de la oración numerada; normalización Unicode y del signo de elisión; sin cambios de léxico ni de sintaxis."
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido identificados contextualmente, contrastados con data/greek1-materials.json (bloques exigibles completos), teacher-forms.json y presencia textual del lema en vocabulary-generator.js; coincidencia de lema no certifica acepción ni morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "κρούω",
+            "glossEs": "golpear",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "θύρα",
+            "glossEs": "puerta",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r3-067",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Οὐδεμία σωτηρίας ἐστὶν ἐλπίς.",
+      "tags": [
+        "Indefinido negativo",
+        "Tercera declinación",
+        "Genitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 34,
+        "printedPage": 69,
+        "exercise": "6",
+        "originalText": "Οὐδεμία σωτηρίας ἐστὶν ἐλπίς.",
+        "adaptation": "Transcripción visual de la oración numerada; normalización Unicode y del signo de elisión; sin cambios de léxico ni de sintaxis."
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido identificados contextualmente, contrastados con data/greek1-materials.json (bloques exigibles completos), teacher-forms.json y presencia textual del lema en vocabulary-generator.js; coincidencia de lema no certifica acepción ni morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "οὐδείς",
+            "glossEs": "ninguno",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          },
+          {
+            "lemma": "σωτηρία",
+            "glossEs": "salvación",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          },
+          {
+            "lemma": "ἐλπίς",
+            "glossEs": "esperanza",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r3-068",
+      "course": "greek1",
+      "unit": 14,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Σωκράτης οὐδενὸς καταφρονεῖ, οὐδένα βλάπτει.",
+      "tags": [
+        "Indefinidos negativos",
+        "Tema en silbante",
+        "Verbo contracto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 34,
+        "printedPage": 69,
+        "exercise": "11",
+        "originalText": "Σωκράτης οὐδενὸς καταφρονεῖ, οὐδένα βλάπτει.",
+        "adaptation": "Transcripción visual de la oración numerada; normalización Unicode y del signo de elisión; sin cambios de léxico ni de sintaxis."
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido identificados contextualmente, contrastados con data/greek1-materials.json (bloques exigibles completos), teacher-forms.json y presencia textual del lema en vocabulary-generator.js; coincidencia de lema no certifica acepción ni morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "Σωκράτης",
+            "glossEs": "Sócrates",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          },
+          {
+            "lemma": "οὐδείς",
+            "glossEs": "nadie",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          },
+          {
+            "lemma": "καταφρονέω",
+            "glossEs": "despreciar",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "βλάπτω",
+            "glossEs": "dañar",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r3-070",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Οἱ στρατιῶται γνώμας ἄλλοι ἄλλας ἔλεγον.",
+      "tags": [
+        "Imperfecto",
+        "Adjetivo distributivo ἄλλος",
+        "Concordancia"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 34,
+        "printedPage": 69,
+        "exercise": "II.6",
+        "originalText": "Οἱ στρατιῶται γνώμας ἄλλοι ἄλλας ἔλεγον.",
+        "adaptation": "Transcripción visual de la oración numerada; normalización Unicode y del signo de elisión; sin cambios de léxico ni de sintaxis."
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido identificados contextualmente, contrastados con data/greek1-materials.json (bloques exigibles completos), teacher-forms.json y presencia textual del lema en vocabulary-generator.js; coincidencia de lema no certifica acepción ni morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "γνώμη",
+            "glossEs": "opinión",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "ἄλλος",
+            "glossEs": "otro",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "στρατιώτης",
+          "λέγω"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r3-071",
+      "course": "greek1",
+      "unit": 6,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Οἱ ψεῦσται πολλάκις γίγνονται κλέπται.",
+      "tags": [
+        "Voz media deponente",
+        "Primera declinación",
+        "Predicativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 47,
+        "printedPage": 95,
+        "exercise": "5",
+        "originalText": "Οἱ ψεῦσται πολλάκις γίγνονται κλέπται.",
+        "adaptation": "Transcripción visual de la oración numerada; normalización Unicode y del signo de elisión; sin cambios de léxico ni de sintaxis."
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido identificados contextualmente, contrastados con data/greek1-materials.json (bloques exigibles completos), teacher-forms.json y presencia textual del lema en vocabulary-generator.js; coincidencia de lema no certifica acepción ni morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "ψεύστης",
+            "glossEs": "mentiroso",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "πολλάκις",
+            "glossEs": "con frecuencia",
+            "requiredBlock": "UDs 6–7",
+            "firstRequiredUnit": 7,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          },
+          {
+            "lemma": "γίγνομαι",
+            "glossEs": "convertirse",
+            "requiredBlock": "UDs 6–7",
+            "firstRequiredUnit": 7,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          },
+          {
+            "lemma": "κλέπτης",
+            "glossEs": "ladrón",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r3-072",
+      "course": "greek1",
+      "unit": 10,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Πᾶσα ἐπιστήμη χωριζομένη ἀρετῆς πανουργία οὐ σοφία φαίνεται.",
+      "tags": [
+        "Participio presente medio-pasivo",
+        "Genitivo de separación",
+        "Copulativa"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 47,
+        "printedPage": 95,
+        "exercise": "7",
+        "originalText": "Πᾶσα ἐπιστήμη χωριζομένη ἀρετῆς πανουργία οὐ σοφία φαίνεται.",
+        "adaptation": "Transcripción visual de la oración numerada; normalización Unicode y del signo de elisión; sin cambios de léxico ni de sintaxis."
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido identificados contextualmente, contrastados con data/greek1-materials.json (bloques exigibles completos), teacher-forms.json y presencia textual del lema en vocabulary-generator.js; coincidencia de lema no certifica acepción ni morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "πᾶς",
+            "glossEs": "todo",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          },
+          {
+            "lemma": "ἐπιστήμη",
+            "glossEs": "ciencia",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "χωρίζω",
+            "glossEs": "separar",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "πανουργία",
+            "glossEs": "astucia, perfidia",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "φαίνομαι",
+            "glossEs": "parecer",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "ἀρετή",
+          "σοφία"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r3-073",
+      "course": "greek1",
+      "unit": 13,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Πρὸς τῷ ποταμῷ ἐστρατοπεδεύμεθα.",
+      "tags": [
+        "Perfecto medio-pasivo",
+        "Preposición"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 47,
+        "printedPage": 95,
+        "exercise": "12",
+        "originalText": "Πρὸς τῷ ποταμῷ ἐστρατοπεδεύμεθα.",
+        "adaptation": "Transcripción visual de la oración numerada; normalización Unicode y del signo de elisión; sin cambios de léxico ni de sintaxis."
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido identificados contextualmente, contrastados con data/greek1-materials.json (bloques exigibles completos), teacher-forms.json y presencia textual del lema en vocabulary-generator.js; coincidencia de lema no certifica acepción ni morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "ποταμός",
+            "glossEs": "río",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "στρατοπεδεύομαι",
+            "glossEs": "acampar",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r3-074",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Πολλὰ εὐχόμεθα ἃ βουλόμεθα μὲν αὐτοί, βούλονται δ᾽ οὐ θεοί.",
+      "tags": [
+        "Relativo",
+        "Voz media",
+        "Coordinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 47,
+        "printedPage": 95,
+        "exercise": "13",
+        "originalText": "Πολλὰ εὐχόμεθα ἃ βουλόμεθα μὲν αὐτοί, βούλονται δ᾽ οὐ θεοί.",
+        "adaptation": "Transcripción visual de la oración numerada; normalización Unicode y del signo de elisión; sin cambios de léxico ni de sintaxis."
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido identificados contextualmente, contrastados con data/greek1-materials.json (bloques exigibles completos), teacher-forms.json y presencia textual del lema en vocabulary-generator.js; coincidencia de lema no certifica acepción ni morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "εὔχομαι",
+            "glossEs": "pedir",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "πολύς",
+          "βούλομαι",
+          "θεός"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r3-075",
+      "course": "greek1",
+      "unit": 13,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ἡμεῖς δὲ τῆς δουλείας ἀπολελύμεθα.",
+      "tags": [
+        "Perfecto medio-pasivo",
+        "Pronombre personal",
+        "Genitivo de separación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 48,
+        "printedPage": 96,
+        "exercise": "16",
+        "originalText": "Ἡμεῖς δὲ τῆς δουλείας ἀπολελύμεθα.",
+        "adaptation": "Transcripción visual de la oración numerada; normalización Unicode y del signo de elisión; sin cambios de léxico ni de sintaxis."
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido identificados contextualmente, contrastados con data/greek1-materials.json (bloques exigibles completos), teacher-forms.json y presencia textual del lema en vocabulary-generator.js; coincidencia de lema no certifica acepción ni morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "δουλεία",
+            "glossEs": "esclavitud",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          },
+          {
+            "lemma": "ἀπολύω",
+            "glossEs": "liberar",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r3-078",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Ὁ πατὴρ αὐτοῦ ἦν σοφός.",
+      "tags": [
+        "Imperfecto de εἰμί",
+        "Anafórico",
+        "Tercera declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "frases griego/ORACIONES CON IMPERFECTO.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 1,
+        "exercise": "2",
+        "originalText": "Ὀ πατὴρ αὐτοῦ ἦν σοφός.",
+        "adaptation": "Corrección tipográfica del espíritu del artículo Ὀ → Ὁ y normalización Unicode."
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido identificados contextualmente, contrastados con data/greek1-materials.json (bloques exigibles completos), teacher-forms.json y presencia textual del lema en vocabulary-generator.js; coincidencia de lema no certifica acepción ni morfología.",
+        "supportGlosses": [],
+        "requiredLemmas": [
+          "πατήρ",
+          "σοφός"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r3-080",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Πρωταγόρας ἐβούλετο ταῦτα διδάσκειν.",
+      "tags": [
+        "Imperfecto medio",
+        "Infinitivo concertado",
+        "Demostrativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "frases griego/ORACIONES CON IMPERFECTO.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 1,
+        "exercise": "5",
+        "originalText": "Πρωταγόρας ἐβούλετο ταῦτα διδάσκειν.",
+        "adaptation": "Normalización Unicode de la capa textual; sin modificación léxica."
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido identificados contextualmente, contrastados con data/greek1-materials.json (bloques exigibles completos), teacher-forms.json y presencia textual del lema en vocabulary-generator.js; coincidencia de lema no certifica acepción ni morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "Πρωταγόρας",
+            "glossEs": "Protágoras",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "βούλομαι",
+          "διδάσκω"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r3-087",
+      "course": "greek1",
+      "unit": 14,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Ὀδυσσεὺς τὸν Κύκλωπα τυφλώσει καὶ τοὺς ἑταίρους ἐλευθερώσει.",
+      "tags": [
+        "Futuro activo de verbos contractos",
+        "Tercera declinación",
+        "Coordinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/CUADERNO-DE-GRIEGO-I-copia-2.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 72,
+        "exercise": "4",
+        "originalText": "Ὀδυσσεύς τὸν Κύκλωπα τυφλώσει καὶ τοὺς ἑταίρους ἐλευθερώσει.",
+        "adaptation": "Normalización Unicode y corrección del acento final de Ὀδυσσεύς en posición interna: Ὀδυσσεὺς."
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido identificados contextualmente, contrastados con data/greek1-materials.json (bloques exigibles completos), teacher-forms.json y presencia textual del lema en vocabulary-generator.js; coincidencia de lema no certifica acepción ni morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "Ὀδυσσεύς",
+            "glossEs": "Odiseo",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "Κύκλωψ",
+            "glossEs": "Cíclope",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "τυφλόω",
+            "glossEs": "cegar",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "ἑταῖρος",
+            "glossEs": "compañero",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          },
+          {
+            "lemma": "ἐλευθερόω",
+            "glossEs": "liberar",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r3-088",
+      "course": "greek1",
+      "unit": 14,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Πάντες ἄνθρωποι ἐλευθερωθήσονται τῇ ἀληθείᾳ.",
+      "tags": [
+        "Futuro pasivo de verbo contracto",
+        "Tercera declinación",
+        "Dativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/CUADERNO-DE-GRIEGO-I-copia-2.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 72,
+        "exercise": "5",
+        "originalText": "Πάντες ἄνθρωποι ἐλευθερωθήσονται τῇ ἀληθείᾳ.",
+        "adaptation": "Normalización Unicode de la capa textual; sin modificación léxica."
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Lemas de contenido identificados contextualmente, contrastados con data/greek1-materials.json (bloques exigibles completos), teacher-forms.json y presencia textual del lema en vocabulary-generator.js; coincidencia de lema no certifica acepción ni morfología.",
+        "supportGlosses": [
+          {
+            "lemma": "πᾶς",
+            "glossEs": "todo",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": true,
+            "generalIndexExactLemma": true,
+            "status": "support"
+          },
+          {
+            "lemma": "ἐλευθερόω",
+            "glossEs": "liberar",
+            "requiredBlock": null,
+            "firstRequiredUnit": null,
+            "teacherGeneralLemma": false,
+            "generalIndexExactLemma": false,
+            "status": "support"
+          }
+        ],
+        "requiredLemmas": [
+          "ἄνθρωπος",
+          "ἀλήθεια"
+        ]
+      }
     }
   ],
   "teacherDecisions": [
@@ -9886,6 +12952,13 @@
       "workbookMatches": 17,
       "bankOrCandidateMatches": 51,
       "editorialHolds": 3,
+      "notInMainReserve": true
+    },
+    "round3AnnexCandidates": {
+      "workbookMatches": 9,
+      "bankOrCandidateMatches": 21,
+      "sourceMismatch": 1,
+      "editorialHolds": 6,
       "notInMainReserve": true
     }
   }
