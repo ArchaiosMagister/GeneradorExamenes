@@ -7,11 +7,11 @@
     "fuente_aportada": "Extraída de un material aportado, con localizador y texto original registrados; no se presenta como elaboración propia, aunque se normalice o corrija.",
     "origen_no_acreditado": "No se atribuye autoría por ausencia de evidencia.",
     "transformation": "Distingue identidad literal, normalización, corrección ortográfica, corrección ratificada, adaptación textual y extracto autónomo.",
-    "coverage": "2580 oraciones históricas distintas y 886 candidatas documentales. Se conserva la evidencia histórica y los localizadores de cada candidata, incluida la tanda 12."
+    "coverage": "2580 oraciones históricas distintas y 906 candidatas documentales. Se conserva la evidencia histórica y los localizadores de cada candidata, incluida la tanda 13."
   },
   "snapshot": {
     "proposalPath": "data/proposals/ampliacion-fuentes-20261209.json",
-    "proposalBlob": "d1400041d42353a5339ddd513685294305ddfa1c",
+    "proposalBlob": "81607c9c53350dbc3115d40f9584b93a2f8393cf",
     "banks": [
       {
         "path": "data/latin4-sentences.json",
@@ -460,17 +460,26 @@
       "archives": [
         "GeneradorExamenes_continuidad_06_de_06.zip"
       ]
+    },
+    "f036": {
+      "file": "8.1.- Griego oxford.pdf",
+      "paths": [
+        "frases griego/libros y cuadernillos/8.1.- Griego oxford.pdf"
+      ],
+      "archives": [
+        "GeneradorExamenes_continuidad_05_de_06.zip"
+      ]
     }
   },
   "summary": {
-    "total": 3466,
+    "total": 3486,
     "byOrigin": {
       "elaboracion_propia": 2580,
-      "fuente_aportada": 886
+      "fuente_aportada": 906
     },
     "byState": {
       "bank": 2580,
-      "proposal": 886
+      "proposal": 906
     },
     "byCourse": {
       "latin4": {
@@ -507,18 +516,18 @@
         }
       },
       "greek1": {
-        "total": 1213,
+        "total": 1233,
         "origins": {
           "elaboracion_propia": 910,
-          "fuente_aportada": 303
+          "fuente_aportada": 323
         },
         "scopes": {
-          "exam": 495,
-          "review": 718
+          "exam": 505,
+          "review": 728
         },
         "sourceTransformations": {
-          "transcripcion_o_normalizacion": 286,
-          "literal": 1,
+          "transcripcion_o_normalizacion": 297,
+          "literal": 10,
           "adaptacion_textual": 1,
           "correccion_ratificada": 3,
           "correccion_ortografica": 12
@@ -526,8 +535,8 @@
       }
     },
     "sourceTransformations": {
-      "transcripcion_o_normalizacion": 635,
-      "literal": 228,
+      "transcripcion_o_normalizacion": 646,
+      "literal": 237,
       "correccion_ortografica": 18,
       "adaptacion_textual": 1,
       "correccion_ratificada": 3,
@@ -46046,6 +46055,426 @@
       "originalText": "Difficile est imperatorem omnia suis oculis videre.",
       "adaptation": "Transcripción literal de la capa de texto del PDF aportado.",
       "referenceStatus": "capa_texto_tanda12"
+    },
+    "source-20261209-r13-26-021-005": {
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "B",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Οἱ ἵπποι καὶ οἱ ἄνθρωποι θνητοί εἰσιν.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f035",
+      "locator": {
+        "pdfPage": 21,
+        "exercise": "5",
+        "sourceSegmentId": "R13:005",
+        "printedPage": 22
+      },
+      "originalText": "Οἱ ἵπποι καὶ οἱ ἄνθρωποι θνητοί εἰσιν.",
+      "adaptation": "Transcripción visual de la página impresa, sin cambio léxico; puntuación y Unicode editorial.",
+      "referenceStatus": "visual_tanda13"
+    },
+    "source-20261209-r13-26-028-021": {
+      "course": "greek1",
+      "unit": 7,
+      "difficulty": "B",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Τόδε τὸ ζῷον αἰσχρόν ἐστιν.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f035",
+      "locator": {
+        "pdfPage": 28,
+        "exercise": "8a",
+        "sourceSegmentId": "R13:021",
+        "printedPage": 29
+      },
+      "originalText": "Τόδε τὸ ζῷον αἰσχρόν ἐστιν.",
+      "adaptation": "Transcripción visual de la página impresa, sin cambio léxico; puntuación y Unicode editorial.",
+      "referenceStatus": "visual_tanda13"
+    },
+    "source-20261209-r13-26-043-045": {
+      "course": "greek1",
+      "unit": 2,
+      "difficulty": "B",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ὁ ἵππος τὸν ταῦρον βλέπει.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f035",
+      "locator": {
+        "pdfPage": 43,
+        "exercise": "7.1",
+        "sourceSegmentId": "R13:045",
+        "printedPage": 44
+      },
+      "originalText": "Ὁ ἵππος τὸν ταῦρον βλέπει.",
+      "adaptation": "Transcripción visual de la página impresa, sin cambio léxico; puntuación y Unicode editorial.",
+      "referenceStatus": "visual_tanda13"
+    },
+    "source-20261209-r13-26-043-053": {
+      "course": "greek1",
+      "unit": 2,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ὁ τύραννος διώκει τὸν φιλόσοφον.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f035",
+      "locator": {
+        "pdfPage": 43,
+        "exercise": "7.9",
+        "sourceSegmentId": "R13:053",
+        "printedPage": 44
+      },
+      "originalText": "Ὁ τύραννος διώκει τὸν φιλόσοφον.",
+      "adaptation": "Transcripción visual de la página impresa, sin cambio léxico; puntuación y Unicode editorial.",
+      "referenceStatus": "visual_tanda13"
+    },
+    "source-20261209-r13-26-043-058": {
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Τοῖς ἀνθρώποις ἐστὶ καλὸν τῶν θεῶν δῶρον ὕπνος.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f035",
+      "locator": {
+        "pdfPage": 43,
+        "exercise": "D.2",
+        "sourceSegmentId": "R13:058",
+        "printedPage": 44
+      },
+      "originalText": "Τοῖς ἀνθρώποις ἐστὶ καλὸν τῶν θεῶν δῶρον ὕπνος.",
+      "adaptation": "Transcripción visual de la página impresa, sin cambio léxico; puntuación y Unicode editorial.",
+      "referenceStatus": "visual_tanda13"
+    },
+    "source-20261209-r13-26-043-060": {
+      "course": "greek1",
+      "unit": 4,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Τὰ τῶν γεωργῶν ζῷά ἐστιν ἐν τοῖς ἀγροῖς.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f035",
+      "locator": {
+        "pdfPage": 43,
+        "exercise": "D.4",
+        "sourceSegmentId": "R13:060",
+        "printedPage": 44
+      },
+      "originalText": "Τὰ τῶν γεωργῶν ζῷά ἐστιν ἐν τοῖς ἀγροῖς.",
+      "adaptation": "Transcripción visual de la página impresa, sin cambio léxico; puntuación y Unicode editorial.",
+      "referenceStatus": "visual_tanda13"
+    },
+    "source-20261209-r13-26-048-079": {
+      "course": "greek1",
+      "unit": 2,
+      "difficulty": "B",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Οἱ γεωργοὶ τοῖς τῶν ἀγρῶν θεοῖς θύουσιν.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f035",
+      "locator": {
+        "pdfPage": 48,
+        "exercise": "6.8",
+        "sourceSegmentId": "R13:079",
+        "printedPage": 49
+      },
+      "originalText": "Οἱ γεωργοὶ τοῖς τῶν ἀγρῶν θεοῖς θύουσιν.",
+      "adaptation": "Transcripción visual de la página impresa, sin cambio léxico; puntuación y Unicode editorial.",
+      "referenceStatus": "visual_tanda13"
+    },
+    "source-20261209-r13-26-056-091": {
+      "course": "greek1",
+      "unit": 14,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Οἱ θεοὶ οὐκ ἀεὶ εὖ ποιοῦσι τοὺς ἀνθρώπους.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f035",
+      "locator": {
+        "pdfPage": 56,
+        "exercise": "7.9",
+        "sourceSegmentId": "R13:091",
+        "printedPage": 57
+      },
+      "originalText": "Οἱ θεοὶ οὐκ ἀεὶ εὖ ποιοῦσι τοὺς ἀνθρώπους.",
+      "adaptation": "Transcripción visual de la página impresa, sin cambio léxico; puntuación y Unicode editorial.",
+      "referenceStatus": "visual_tanda13"
+    },
+    "source-20261209-r13-26-056-092": {
+      "course": "greek1",
+      "unit": 4,
+      "difficulty": "B",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ζῷα ἐν τοῖς ἀγροῖς τρέχει.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f035",
+      "locator": {
+        "pdfPage": 56,
+        "exercise": "7.10",
+        "sourceSegmentId": "R13:092",
+        "printedPage": 57
+      },
+      "originalText": "Ζῷα ἐν τοῖς ἀγροῖς τρέχει.",
+      "adaptation": "Transcripción visual de la página impresa, sin cambio léxico; puntuación y Unicode editorial.",
+      "referenceStatus": "visual_tanda13"
+    },
+    "source-20261209-r13-21-013-103": {
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ὁ κλῆρός ἐστι μικρός.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f036",
+      "locator": {
+        "pdfPage": 13,
+        "exercise": "example1",
+        "sourceSegmentId": "R13:103",
+        "printedPage": 23
+      },
+      "originalText": "ὁ κλῆρός ἐστι μικρός",
+      "adaptation": "Transcripción visual de la página impresa; mayúscula inicial y punto final cuando no figuran en el ejemplo; normalización Unicode, sin cambio léxico.",
+      "referenceStatus": "visual_tanda13"
+    },
+    "source-20261209-r13-21-013-104": {
+      "course": "greek1",
+      "unit": 14,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ὁ ἄνθρωπος γεωργεῖ τὸν κλῆρον.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f036",
+      "locator": {
+        "pdfPage": 13,
+        "exercise": "example2",
+        "sourceSegmentId": "R13:104",
+        "printedPage": 23
+      },
+      "originalText": "ὁ ἄνθρωπος γεωργεῖ τὸν κλῆρον",
+      "adaptation": "Transcripción visual de la página impresa; mayúscula inicial y punto final cuando no figuran en el ejemplo; normalización Unicode, sin cambio léxico.",
+      "referenceStatus": "visual_tanda13"
+    },
+    "source-20261209-r13-21-013-105": {
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "B",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ὁ πόνος ἐστὶ μακρός.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f036",
+      "locator": {
+        "pdfPage": 13,
+        "exercise": "1a",
+        "sourceSegmentId": "R13:105",
+        "printedPage": 23
+      },
+      "originalText": "ὁ πόνος ἐστὶ μακρός.",
+      "adaptation": "Transcripción visual de la página impresa; mayúscula inicial y punto final cuando no figuran en el ejemplo; normalización Unicode, sin cambio léxico.",
+      "referenceStatus": "visual_tanda13"
+    },
+    "source-20261209-r13-21-013-106": {
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "B",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Καλός ἐστιν ὁ οἶκος.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f036",
+      "locator": {
+        "pdfPage": 13,
+        "exercise": "1b",
+        "sourceSegmentId": "R13:106",
+        "printedPage": 23
+      },
+      "originalText": "καλός ἐστιν ὁ οἶκος.",
+      "adaptation": "Transcripción visual de la página impresa; mayúscula inicial y punto final cuando no figuran en el ejemplo; normalización Unicode, sin cambio léxico.",
+      "referenceStatus": "visual_tanda13"
+    },
+    "source-20261209-r13-21-019-115": {
+      "course": "greek1",
+      "unit": 14,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ὁ δοῦλος ἐν τῷ οἴκῳ πονεῖ.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f036",
+      "locator": {
+        "pdfPage": 19,
+        "exercise": "L1b",
+        "sourceSegmentId": "R13:115",
+        "printedPage": 34
+      },
+      "originalText": "ὁ δοῦλος ἐν τῷ οἴκῳ πονεῖ.",
+      "adaptation": "Transcripción visual de la página impresa; mayúscula inicial y punto final cuando no figuran en el ejemplo; normalización Unicode, sin cambio léxico.",
+      "referenceStatus": "visual_tanda13"
+    },
+    "source-20261209-r13-21-019-116": {
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Διὰ τί οὐ σπεύδεις;",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f036",
+      "locator": {
+        "pdfPage": 19,
+        "exercise": "L1c",
+        "sourceSegmentId": "R13:116",
+        "printedPage": 34
+      },
+      "originalText": "διὰ τί οὐ σπεύδεις;",
+      "adaptation": "Transcripción visual de la página impresa; mayúscula inicial y punto final cuando no figuran en el ejemplo; normalización Unicode, sin cambio léxico.",
+      "referenceStatus": "visual_tanda13"
+    },
+    "source-20261209-r13-21-019-120": {
+      "course": "greek1",
+      "unit": 4,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Πρὸς τὸν ἀγρὸν σπεύδω.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f036",
+      "locator": {
+        "pdfPage": 19,
+        "exercise": "L1g",
+        "sourceSegmentId": "R13:120",
+        "printedPage": 34
+      },
+      "originalText": "πρὸς τὸν ἀγρὸν σπεύδω.",
+      "adaptation": "Transcripción visual de la página impresa; mayúscula inicial y punto final cuando no figuran en el ejemplo; normalización Unicode, sin cambio léxico.",
+      "referenceStatus": "visual_tanda13"
+    },
+    "source-20261209-r13-21-019-122": {
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ὁ δοῦλός ἐστι ῥᾴθυμος.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f036",
+      "locator": {
+        "pdfPage": 19,
+        "exercise": "L1i",
+        "sourceSegmentId": "R13:122",
+        "printedPage": 34
+      },
+      "originalText": "ὁ δοῦλός ἐστι ῥᾴθυμος.",
+      "adaptation": "Transcripción visual de la página impresa; mayúscula inicial y punto final cuando no figuran en el ejemplo; normalización Unicode, sin cambio léxico.",
+      "referenceStatus": "visual_tanda13"
+    },
+    "source-20261209-r13-21-019-123": {
+      "course": "greek1",
+      "unit": 4,
+      "difficulty": "B",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ὁ δοῦλος ἐκβαίνει ἐκ τοῦ οἴκου.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f036",
+      "locator": {
+        "pdfPage": 19,
+        "exercise": "L1j",
+        "sourceSegmentId": "R13:123",
+        "printedPage": 34
+      },
+      "originalText": "ὁ δοῦλος ἐκβαίνει ἐκ τοῦ οἴκου.",
+      "adaptation": "Transcripción visual de la página impresa; mayúscula inicial y punto final cuando no figuran en el ejemplo; normalización Unicode, sin cambio léxico.",
+      "referenceStatus": "visual_tanda13"
+    },
+    "source-20261209-r13-21-022-133": {
+      "course": "greek1",
+      "unit": 4,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Καθεύδει ἐν τῷ οἴκῳ.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f036",
+      "locator": {
+        "pdfPage": 22,
+        "exercise": "L3.5",
+        "sourceSegmentId": "R13:133",
+        "printedPage": 40
+      },
+      "originalText": "καθεύδει ἐν τῷ οἴκῳ",
+      "adaptation": "Transcripción visual de la página impresa; mayúscula inicial y punto final cuando no figuran en el ejemplo; normalización Unicode, sin cambio léxico.",
+      "referenceStatus": "visual_tanda13"
+    },
+    "source-20261209-r13-21-022-134": {
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "B",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ὁ δοῦλος οὐκ ἔστιν Ἀθηναῖος.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f036",
+      "locator": {
+        "pdfPage": 22,
+        "exercise": "R3a",
+        "sourceSegmentId": "R13:134",
+        "printedPage": 41
+      },
+      "originalText": "ὁ δοῦλος οὐκ ἔστιν Ἀθηναῖος.",
+      "adaptation": "Transcripción visual de la página impresa; mayúscula inicial y punto final cuando no figuran en el ejemplo; normalización Unicode, sin cambio léxico.",
+      "referenceStatus": "visual_tanda13"
     }
   }
 }
