@@ -7,11 +7,11 @@
     "fuente_aportada": "Extraída de un material aportado, con localizador y texto original registrados; no se presenta como elaboración propia, aunque se normalice o corrija.",
     "origen_no_acreditado": "No se atribuye autoría por ausencia de evidencia.",
     "transformation": "Distingue identidad literal, normalización, corrección ortográfica, corrección ratificada, adaptación textual y extracto autónomo.",
-    "coverage": "2580 oraciones históricas distintas y 598 candidatas documentales. La clasificación histórica se fundamenta en el historial y la documentación de cada corpus; las fuentes de tandas anteriores se recogen según sus registros, sin afirmar una nueva inspección independiente de cada pasaje. Se recuperaron doce localizadores exactos de párrafo; los 41 registros de la sexta tanda se vinculan a sus pasajes originales cotejados."
+    "coverage": "2580 oraciones históricas distintas y 646 candidatas documentales. Se conserva la evidencia histórica y los localizadores de cada candidata, incluida la tanda 7."
   },
   "snapshot": {
     "proposalPath": "data/proposals/ampliacion-fuentes-20261209.json",
-    "proposalBlob": "0f7956225875f162cf1d5dc5f40b91394ff7c326",
+    "proposalBlob": "529dda1240fe8f8a678a9655218dda2b17ad1127",
     "banks": [
       {
         "path": "data/latin4-sentences.json",
@@ -378,64 +378,82 @@
       "archives": [
         "GeneradorExamenes_continuidad_03_de_06.zip"
       ]
+    },
+    "f027": {
+      "file": "frases PRONOMBRES.pdf",
+      "paths": [
+        "frases PRONOMBRES.pdf"
+      ],
+      "archives": [
+        "GeneradorExamenes_continuidad_01_de_06.zip"
+      ]
+    },
+    "f028": {
+      "file": "frases pronombres2.pdf",
+      "paths": [
+        "frases pronombres2.pdf"
+      ],
+      "archives": [
+        "GeneradorExamenes_continuidad_01_de_06.zip"
+      ]
     }
   },
   "summary": {
-    "total": 3178,
+    "total": 3226,
     "byOrigin": {
       "elaboracion_propia": 2580,
-      "fuente_aportada": 598
+      "fuente_aportada": 646
     },
     "byState": {
       "bank": 2580,
-      "proposal": 598
+      "proposal": 646
     },
     "byCourse": {
       "latin4": {
-        "total": 701,
+        "total": 715,
         "origins": {
           "elaboracion_propia": 520,
-          "fuente_aportada": 181
+          "fuente_aportada": 195
         },
         "scopes": {
-          "exam": 279,
-          "review": 422
+          "exam": 286,
+          "review": 429
         },
         "sourceTransformations": {
-          "transcripcion_o_normalizacion": 121,
+          "transcripcion_o_normalizacion": 135,
           "literal": 58,
           "correccion_ortografica": 2
         }
       },
       "latin1": {
-        "total": 1390,
+        "total": 1420,
         "origins": {
           "elaboracion_propia": 1150,
-          "fuente_aportada": 240
+          "fuente_aportada": 270
         },
         "scopes": {
-          "exam": 860,
-          "review": 530
+          "exam": 875,
+          "review": 545
         },
         "sourceTransformations": {
           "correccion_ortografica": 4,
-          "transcripcion_o_normalizacion": 150,
+          "transcripcion_o_normalizacion": 180,
           "literal": 85,
           "extracto_de_oracion_autonoma": 1
         }
       },
       "greek1": {
-        "total": 1087,
+        "total": 1091,
         "origins": {
           "elaboracion_propia": 910,
-          "fuente_aportada": 177
+          "fuente_aportada": 181
         },
         "scopes": {
-          "exam": 436,
-          "review": 651
+          "exam": 438,
+          "review": 653
         },
         "sourceTransformations": {
-          "transcripcion_o_normalizacion": 170,
+          "transcripcion_o_normalizacion": 174,
           "literal": 1,
           "adaptacion_textual": 1,
           "correccion_ratificada": 3,
@@ -444,7 +462,7 @@
       }
     },
     "sourceTransformations": {
-      "transcripcion_o_normalizacion": 441,
+      "transcripcion_o_normalizacion": 489,
       "literal": 144,
       "correccion_ortografica": 8,
       "adaptacion_textual": 1,
@@ -40097,6 +40115,947 @@
       "originalText": "Ἐν Ἐφέσῳ δὲ ὄντων τῶν Ἀθηναίων, ὁ Λύσανδρος ἀπάγει εἰς τὴν Λυδίαν τὸν στρατόν.",
       "adaptation": "Transcripción visual de la página física; normalización Unicode y del signo de elisión; sin cambio léxico.",
       "referenceStatus": "transcripcion_visual_tanda6"
+    },
+    "source-20261209-r7-001": {
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Hic me dolor frangit, hæc cura sollicitat.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f027",
+      "locator": {
+        "pdfPage": 1,
+        "exercise": "1"
+      },
+      "originalText": "Hic me dolor frangit, haec cura sollicitat.",
+      "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda7"
+    },
+    "source-20261209-r7-004": {
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Iste homo ceteris hominibus sæpe mera mendacia narrat.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f027",
+      "locator": {
+        "pdfPage": 1,
+        "exercise": "6"
+      },
+      "originalText": "Iste homo ceteris hominibus saepe mera mendacia narrat.",
+      "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda7"
+    },
+    "source-20261209-r7-007": {
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Non egeo medicina: me ipse consolor.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f027",
+      "locator": {
+        "pdfPage": 1,
+        "exercise": "12"
+      },
+      "originalText": "Non egeo medicina: me ipse consolor.",
+      "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda7"
+    },
+    "source-20261209-r7-008": {
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Inimici mei mea mihi, non me ipsum ademerunt.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f027",
+      "locator": {
+        "pdfPage": 1,
+        "exercise": "14"
+      },
+      "originalText": "Inimici mei mea mihi, non me ipsum ademerunt.",
+      "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda7"
+    },
+    "source-20261209-r7-009": {
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "A",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Pythagoras fuit in Italia iisdem temporibus, quibus Lucius Brutus Italiam liberavit.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f027",
+      "locator": {
+        "pdfPage": 1,
+        "exercise": "15"
+      },
+      "originalText": "Pythagoras fuit in Italia iisdem temporibus, quibus Lucius Brutus Italiam liberavit.",
+      "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda7"
+    },
+    "source-20261209-r7-013": {
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Urbs, quam videtis, pulcherrima Italiæ est.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f027",
+      "locator": {
+        "pdfPage": 2,
+        "exercise": "1"
+      },
+      "originalText": "Urbs, quam videtis, pulcherrima Italiae est.",
+      "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda7"
+    },
+    "source-20261209-r7-014": {
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Bis miser est ille, qui ante felix fuit.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f027",
+      "locator": {
+        "pdfPage": 2,
+        "exercise": "4"
+      },
+      "originalText": "Bis miser est ille, qui ante felix fuit.",
+      "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda7"
+    },
+    "source-20261209-r7-016": {
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Civitas popularis est illa, in qua omnia in populo sunt.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f027",
+      "locator": {
+        "pdfPage": 2,
+        "exercise": "6"
+      },
+      "originalText": "Civitas popularis est illa, in qua omnia in populo sunt.",
+      "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda7"
+    },
+    "source-20261209-r7-018": {
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Hic puer idem est, de quo tibi dixi.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f027",
+      "locator": {
+        "pdfPage": 2,
+        "exercise": "11"
+      },
+      "originalText": "Hic puer idem est, de quo tibi dixi.",
+      "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda7"
+    },
+    "source-20261209-r7-020": {
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Multos timere debet, quem multi timent.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f027",
+      "locator": {
+        "pdfPage": 2,
+        "exercise": "14"
+      },
+      "originalText": "Multos timere debet, quem multi timent.",
+      "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda7"
+    },
+    "source-20261209-r7-021": {
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Levis est Fortuna, cito reposcit quod dedit.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f027",
+      "locator": {
+        "pdfPage": 2,
+        "exercise": "16"
+      },
+      "originalText": "Levis est Fortuna, cito reposcit quod dedit.",
+      "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda7"
+    },
+    "source-20261209-r7-022": {
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Bis vincit, qui se vincit in victoria.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f027",
+      "locator": {
+        "pdfPage": 2,
+        "exercise": "17"
+      },
+      "originalText": "Bis vincit, qui se vincit in victoria.",
+      "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda7"
+    },
+    "source-20261209-r7-024": {
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Peccatum extenuat, qui celeriter corrigit.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f027",
+      "locator": {
+        "pdfPage": 2,
+        "exercise": "19"
+      },
+      "originalText": "Peccatum extenuat, qui celeriter corrigit.",
+      "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda7"
+    },
+    "source-20261209-r7-026": {
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "B",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Homo, cuius filius sum, meus pater est.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f027",
+      "locator": {
+        "pdfPage": 2,
+        "exercise": "25"
+      },
+      "originalText": "Homo, cuius filius sum, meus pater est.",
+      "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda7"
+    },
+    "source-20261209-r7-027": {
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "A",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Phidias Minervæ simulacrum fecit, quo ornavit templum, quod Athenienses illi deæ sacraverant.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f027",
+      "locator": {
+        "pdfPage": 2,
+        "exercise": "26"
+      },
+      "originalText": "Phidias Minervae simulacrum fecit, quo ornavit templum, quod Athenienses illi deae sacraverant.",
+      "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda7"
+    },
+    "source-20261209-r7-029": {
+      "course": "latin1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Regulus Carthaginiensibus se reddidit neque eum caritas patriæ retinuit.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f028",
+      "locator": {
+        "pdfPage": 1,
+        "printedPage": 166,
+        "exercise": "2"
+      },
+      "originalText": "Regulus Carthaginiensibus se reddidit neque eum caritas patriae retinuit.",
+      "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda7"
+    },
+    "source-20261209-r7-033": {
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Se ipsum lavat.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f028",
+      "locator": {
+        "pdfPage": 1,
+        "printedPage": 166,
+        "exercise": "7"
+      },
+      "originalText": "Se ipsum lavat.",
+      "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda7"
+    },
+    "source-20261209-r7-036": {
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Idem semper sum.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f028",
+      "locator": {
+        "pdfPage": 1,
+        "printedPage": 166,
+        "exercise": "10"
+      },
+      "originalText": "Idem semper sum.",
+      "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda7"
+    },
+    "source-20261209-r7-038": {
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Nosce te ipsum.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f028",
+      "locator": {
+        "pdfPage": 1,
+        "printedPage": 166,
+        "exercise": "12"
+      },
+      "originalText": "Nosce te ipsum.",
+      "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda7"
+    },
+    "source-20261209-r7-041": {
+      "course": "latin1",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Planities erat magna et in ea tumulus terrenus satis grandis.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f028",
+      "locator": {
+        "pdfPage": 1,
+        "printedPage": 166,
+        "exercise": "16"
+      },
+      "originalText": "Planities erat magna et in ea tumulus terrenus satis grandis.",
+      "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda7"
+    },
+    "source-20261209-r7-043": {
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Cenanti mihi liber legitur.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f028",
+      "locator": {
+        "pdfPage": 1,
+        "printedPage": 166,
+        "exercise": "18"
+      },
+      "originalText": "Cenanti mihi liber legitur.",
+      "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda7"
+    },
+    "source-20261209-r7-047": {
+      "course": "latin1",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Atticus Ciceroni in omnibus rebus singularem fidem præbuit.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f028",
+      "locator": {
+        "pdfPage": 1,
+        "printedPage": 166,
+        "exercise": "27"
+      },
+      "originalText": "Atticus Ciceroni in omnibus rebus singularem fidem praebuit.",
+      "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda7"
+    },
+    "source-20261209-r7-048": {
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Terentia tibi agit gratias; id est mihi gratissimum.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f028",
+      "locator": {
+        "pdfPage": 1,
+        "printedPage": 166,
+        "exercise": "31"
+      },
+      "originalText": "Terentia tibi agit gratias; id est mihi gratissimum.",
+      "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda7"
+    },
+    "source-20261209-r7-049": {
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Tu ipse istius audaciam defendis!",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f028",
+      "locator": {
+        "pdfPage": 1,
+        "printedPage": 166,
+        "exercise": "32"
+      },
+      "originalText": "Tu ipse istius audaciam defendis!",
+      "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda7"
+    },
+    "source-20261209-r7-050": {
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Cæsar hibernis legatum præposuit; ipse in citeriorem Galliam contendit.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f028",
+      "locator": {
+        "pdfPage": 1,
+        "printedPage": 166,
+        "exercise": "34"
+      },
+      "originalText": "Caesar hibernis legatum praeposuit; ipse in citeriorem Galliam contendit.",
+      "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda7"
+    },
+    "source-20261209-r7-051": {
+      "course": "latin4",
+      "unit": 2,
+      "difficulty": "B",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Puellæ magistram salutant.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 19,
+        "printedPage": 18,
+        "exercise": "ejemplo 1"
+      },
+      "originalText": "Puellae magistram salutant.",
+      "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda7"
+    },
+    "source-20261209-r7-054": {
+      "course": "latin4",
+      "unit": 6,
+      "difficulty": "B",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "A domino bonus servus amatur.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 19,
+        "printedPage": 18,
+        "exercise": "ejemplo 4"
+      },
+      "originalText": "A domino bonus servus amatur.",
+      "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda7"
+    },
+    "source-20261209-r7-055": {
+      "course": "latin4",
+      "unit": 3,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ancilla ad ianuam stat.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 22,
+        "printedPage": 21,
+        "exercise": "ad 2"
+      },
+      "originalText": "Ancilla ad ianuam stat.",
+      "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda7"
+    },
+    "source-20261209-r7-056": {
+      "course": "latin4",
+      "unit": 2,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Puella plorat.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 25,
+        "printedPage": 24,
+        "exercise": "intransitivo 1"
+      },
+      "originalText": "Puella plorat.",
+      "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda7"
+    },
+    "source-20261209-r7-057": {
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Puer currit.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 25,
+        "printedPage": 24,
+        "exercise": "intransitivo 2"
+      },
+      "originalText": "Puer currit.",
+      "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda7"
+    },
+    "source-20261209-r7-058": {
+      "course": "latin4",
+      "unit": 4,
+      "difficulty": "B",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Dominus dabat dona servis.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 26,
+        "printedPage": 25,
+        "exercise": "ejemplo 1"
+      },
+      "originalText": "Dominus dabat dona servis.",
+      "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda7"
+    },
+    "source-20261209-r7-060": {
+      "course": "latin4",
+      "unit": 3,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Rosa alba est pulchra.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 28,
+        "printedPage": 27,
+        "exercise": "concordancia 1"
+      },
+      "originalText": "Rosa alba est pulchra.",
+      "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda7"
+    },
+    "source-20261209-r7-061": {
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "B",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Vir improbus non est beatus.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 28,
+        "printedPage": 27,
+        "exercise": "concordancia 2"
+      },
+      "originalText": "Vir improbus non est beatus.",
+      "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda7"
+    },
+    "source-20261209-r7-063": {
+      "course": "latin4",
+      "unit": 6,
+      "difficulty": "B",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Multas fabulas a Græcis accepimus.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 53,
+        "printedPage": 52,
+        "exercise": "lectura inicio"
+      },
+      "originalText": "Multas fabulas a Graecis accepimus.",
+      "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda7"
+    },
+    "source-20261209-r7-064": {
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Nobilis est fabula, quæ miram Iasonis Argonautarumque navigationem narrat.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 53,
+        "printedPage": 52,
+        "exercise": "lectura 2"
+      },
+      "originalText": "Nobilis est fabula, quae miram Iasonis Argonautarumque navigationem narrat.",
+      "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda7"
+    },
+    "source-20261209-r7-065": {
+      "course": "latin4",
+      "unit": 5,
+      "difficulty": "B",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Vir patriciæ gentis erat.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 56,
+        "printedPage": 55,
+        "exercise": "22"
+      },
+      "originalText": "Vir patriciae gentis erat.",
+      "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda7"
+    },
+    "source-20261209-r7-066": {
+      "course": "latin1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Nationis suæ nomen sciebat, sed suæ gentis nomen nesciebat.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 56,
+        "printedPage": 55,
+        "exercise": "23"
+      },
+      "originalText": "Nationis suae nomen sciebat, sed suae gentis nomen nesciebat.",
+      "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda7"
+    },
+    "source-20261209-r7-067": {
+      "course": "latin4",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Urbium magnam partem hostes deleverunt.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 56,
+        "printedPage": 55,
+        "exercise": "24"
+      },
+      "originalText": "Urbium magnam partem hostes deleverunt.",
+      "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda7"
+    },
+    "source-20261209-r7-068": {
+      "course": "latin1",
+      "unit": 7,
+      "difficulty": "A",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Exempla sapientium civium omnium gentium omnibus gentibus utilia semper erunt.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 56,
+        "printedPage": 55,
+        "exercise": "25"
+      },
+      "originalText": "Exempla sapientium civium omnium gentium omnibus gentibus utilia semper erunt.",
+      "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda7"
+    },
+    "source-20261209-r7-069": {
+      "course": "latin4",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Galli partem Italiæ diu tenuerunt.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 56,
+        "printedPage": 55,
+        "exercise": "26"
+      },
+      "originalText": "Galli partem Italiae diu tenuerunt.",
+      "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda7"
+    },
+    "source-20261209-r7-070": {
+      "course": "latin4",
+      "unit": 6,
+      "difficulty": "B",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Sub monte urbs magna fuit.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 56,
+        "printedPage": 55,
+        "exercise": "27"
+      },
+      "originalText": "Sub monte urbs magna fuit.",
+      "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda7"
+    },
+    "source-20261209-r7-071": {
+      "course": "latin4",
+      "unit": 7,
+      "difficulty": "A",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Gentes græcæ magnam Italiæ partem coluerunt ibique magnas urbes condiderunt atque ingentibus templis ornaverunt.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 56,
+        "printedPage": 55,
+        "exercise": "28"
+      },
+      "originalText": "Gentes graecae magnam Italiae partem coluerunt ibique magnas urbes condiderunt atque ingentibus templis ornaverunt.",
+      "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda7"
+    },
+    "source-20261209-r7-072": {
+      "course": "latin4",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Romani omnes gentes vicerunt, omnibusque gentibus iura dederunt.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 56,
+        "printedPage": 55,
+        "exercise": "29"
+      },
+      "originalText": "Romani omnes gentes vicerunt, omnibusque gentibus iura dederunt.",
+      "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda7"
+    },
+    "source-20261209-r7-073": {
+      "course": "latin4",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Multæ gentes diversas mentes habent.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 56,
+        "printedPage": 55,
+        "exercise": "30"
+      },
+      "originalText": "Multae gentes diversas mentes habent.",
+      "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda7"
+    },
+    "source-20261209-r7-076": {
+      "course": "greek1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Τὸ λέγειν οὐ πράττειν ἐστίν.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f009",
+      "locator": {
+        "pdfPage": 93,
+        "exercise": "ejemplo 3"
+      },
+      "originalText": "Τὸ λέγειν οὐ πράττειν ἐστίν",
+      "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda7"
+    },
+    "source-20261209-r7-080": {
+      "course": "greek1",
+      "unit": 3,
+      "difficulty": "B",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ἡ Ἀφροδίτη ἐστὶ θεός.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f024",
+      "locator": {
+        "pdfPage": 1,
+        "exercise": "2"
+      },
+      "originalText": "Ἡ Ἀφροδίτη ἐστὶ θεός.",
+      "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda7"
+    },
+    "source-20261209-r7-082": {
+      "course": "greek1",
+      "unit": 3,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ἡ Ἑλένη ἄνθρωπός ἐστιν.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f024",
+      "locator": {
+        "pdfPage": 1,
+        "exercise": "4"
+      },
+      "originalText": "Ἡ Ἑλένη ἄνθρωπός ἐστιν.",
+      "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda7"
+    },
+    "source-20261209-r7-083": {
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "B",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ὁ θεὸς ἀθάνατός ἐστιν.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f024",
+      "locator": {
+        "pdfPage": 1,
+        "exercise": "5"
+      },
+      "originalText": "Ὁ θεὸς ἀθάνατός ἐστιν.",
+      "adaptation": "Transcripción de la fuente aportada, normalización editorial de Unicode, ligaduras, marcas de cantidad y puntuación, sin cambio léxico.",
+      "referenceStatus": "transcripcion_fuente_tanda7"
     }
   }
 }
