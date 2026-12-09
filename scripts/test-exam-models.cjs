@@ -11,7 +11,8 @@ function part(start,end){
 const morphologyHelpers=part('function morphSyntagmScope(){','function syncMorphSyntagmTextarea(){')+
  part('function examFormEnunciationMarkup(','function syncManualMorphEnunciation(')+
  part('/* Editable syntagm slots;','function generateLatinMorphologyReference(){');
-const latinCode=part('const latinPronounRows=','let culture=')+morphologyHelpers+
+const latinCode=part('const LATIN4_PERFECT_FROM_UNIT=','function latinExamGlossEntry(')+
+ part('const latinPronounRows=','let culture=')+morphologyHelpers+
  part('function generateLatinMorphologyReference(){','/* El título refleja las unidades').replace('function generateLatinMorphologyReference(', 'function generateLatinMorphologyReference(')+
  part('function mVerb(','function mTable(');
 const greekCode=morphologyHelpers+part('function greekWrittenFormVariants(form){','function greekCorpus(){')+

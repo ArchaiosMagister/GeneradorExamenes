@@ -57,6 +57,28 @@ async function checkLatin4(page,file){
   const next=examSelectionCache.get(key)||[];
   if(next.some(x=>!latin4ConjugationAllowed(x)))throw Error('Regeneración individual incluyó irregular');
  });
+ for(const [unit,marker,full,firstForm] of [
+  ['UD3','pres.',false,'mitto'],['UD4','imperf.',false,'mittebam'],['UD5','imperf.',false,'mittebam'],
+  ['UD6','perf.',true,'misi'],['UD7','plusc.',true,'miseram']
+ ]){
+  await select(page,'latin4','tablas',unit);
+  const result=await page.evaluate(()=>{
+   const chosen=selectedUnits();
+   const entry='mitto, misi, missum (3ª)';
+   const item={x:{entry},p:{forms:mVerb(entry).tenses[0][1]}};
+   const host=document.createElement('template');
+   host.innerHTML=latinExamConjugationTable([item],true,chosen);
+   const table=host.content.firstElementChild;
+   const th=table.querySelector('thead tr:first-child th');
+   return {visible:[...$('paper').querySelectorAll('table.exam-verbs thead th[colspan]')].map(node=>node.textContent),
+    caption:th.querySelector('i').textContent,indicator:wordInline(th.querySelector('.exam-paradigm-indicator')),
+    answer:table.querySelector('tbody td').textContent};
+  });
+  assert(result.visible.length>0&&result.visible.every(label=>label.endsWith(marker+')')),file+' '+unit+': tiempo de la tabla visible');
+  assert.equal(result.caption,full?'mitto, misi, missum':'mitto',file+' '+unit+': enunciado antes o después del perfecto');
+  assert(result.indicator.includes('(3ª, '+marker+')')&&!result.indicator.includes('<w:i/>'));
+  assert.equal(result.answer,firstForm,file+' '+unit+': el tiempo de la etiqueta y las formas deben coincidir');
+ }
 }
 async function checkConjugationPresentation(page,file,course,model,unit){
  await select(page,course,model,unit);

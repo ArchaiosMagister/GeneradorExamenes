@@ -34,6 +34,7 @@ try {
 /* A standard 18pt hanging indent keeps list text aligned on every line. */
 .paper .exam-sheet .exam-item{padding-left:18pt;text-indent:-18pt}
 .paper .exam-sheet .exam-letter{width:18pt;min-width:18pt;margin-right:-.25em;text-indent:0}
+.paper .exam-sheet .lex-subquestion>.exam-letter{margin-right:0}
 .paper ol[type="a"],.paper ol[type="A"]{list-style:none;counter-reset:exam-letter}
 .paper ol[type="a"]>li,.paper ol[type="A"]>li{counter-increment:exam-letter;position:relative;padding-left:0}
 .paper ol[type="a"]>li::before,.paper ol[type="A"]>li::before{content:counter(exam-letter,lower-alpha) ".";position:absolute;right:100%;width:18pt;text-align:left}
@@ -8671,7 +8672,7 @@ function latinGenderMarkup(value,italic=false){
 function examParadigmHeading(value,kind){
  const raw=String(value||'').trim();
  if(kind!=='conjugation')return latinGenderMarkup(raw,true);
- const indicator=/(?:\s*\(\s*(?:[1-4]\s*\.?\s*[ªº](?:\s*conj(?:ugación|ugació|\.)?)?|mx\.?|irr\.?)\s*\)|,\s*(?:[1-4]\s*\.?\s*[ªº]|mx\.?|irr\.?))$/i;
+ const indicator=/(?:\s*\(\s*(?:(?:[1-4]\s*\.?\s*[ªº](?:\s*conj(?:ugación|ugació|\.)?)?|mx\.?|irr\.?)(?:,\s*(?:pres|imperf|perf|plusc)\.)?|(?:pres|imperf|perf|plusc)\.)\s*\)|,\s*(?:[1-4]\s*\.?\s*[ªº]|mx\.?|irr\.?))$/i;
  const match=raw.match(indicator),lemma=match?raw.slice(0,match.index).trim():raw;
  // La conjugación o el género son metadatos gramaticales: nunca cursiva.
  const indicatorText=match?match[0].trim():'';
@@ -9172,17 +9173,45 @@ function latin4ConjugationAllowed(item){
  });
 }
 function latin4ConjugationPool(chosen){
- return latinSharedBank.paradigms(currentCourse(),chosen,'verb')
-  .filter(x=>Array.isArray(x.p.forms)&&x.p.forms.length===6&&latin4ConjugationAllowed(x));
+ const fourth=currentCourse()==='latin4';
+ const tense=fourth?latin4ConjugationTense(chosen):null;
+ return latinSharedBank.paradigms(currentCourse(),chosen,'verb').filter(item=>
+  Array.isArray(item.p.forms)&&item.p.forms.length===6&&latin4ConjugationAllowed(item)&&
+  (!fourth||latin4ConjugationForms(item,tense)?.length===6));
 }
-function latinExamConjugationTable(items,solutions=false){
+function latin4ConjugationTense(chosen){
+ const limit=Math.max(0,...chosen.map(examUnitNumber).filter(Number.isInteger));
+ if(limit>=7)return ['Pluscuamperfecto','plusc.'];
+ if(limit>=LATIN4_PERFECT_FROM_UNIT)return ['Perfecto','perf.'];
+ if(limit>=4)return ['Imperfecto','imperf.'];
+ return ['Presente','pres.'];
+}
+function latin4ConjugationForms(item,[tense]){
+ if(tense==='Presente')return item.p.forms;
+ if(examKey(item.x.entry)==='sum')return latinExplicitVerbEvidence.sum.find(row=>
+  row.tense===tense.toLowerCase()&&row.voice==='activa')?.forms;
+ return mVerb(item.p.sourceEntry||item.x.entry)?.tenses.find(([label])=>label===tense)?.[1];
+}
+function latinConjugationCaption(item,chosen,tense){
+ const raw=latinVerbExamEnunciation(item.x.entry,chosen,item.p);
+ if(!tense)return raw;
+ const source=item.p.sourceEntry||item.x.entry;
+ const marker=(raw+' '+source).match(/\b([1-4]ª|mx\.|irr\.)/i)?.[1]||
+  (examKey(item.x.entry)==='sum'?'irr.':'');
+ const lexical=Math.max(0,...chosen.map(examUnitNumber).filter(Number.isInteger))<LATIN4_PERFECT_FROM_UNIT?
+  headLex(item.x.entry):raw.replace(/(?:\s*\((?:[1-4]ª|mx\.|irr\.)\)|,\s*(?:[1-4]ª|mx\.|irr\.))$/i,'').trim();
+ return lexical+' ('+[marker,tense[1]].filter(Boolean).join(', ')+')';
+}
+function latinExamConjugationTable(items,solutions=false,chosen=selectedUnits()){
  // La primera columna recoge solo 1.ª/2.ª/3.ª; sus anchuras deben ser
  // idénticas en la vista previa y en el documento Word.
  const widths=[500,...items.flatMap(()=>[4000/items.length,4000/items.length])].map(Math.round);
+ const tense=currentCourse()==='latin4'?latin4ConjugationTense(chosen):null;
+ const forms=solutions?items.map(item=>tense?latin4ConjugationForms(item,tense):item.p.forms):[];
  return '<table class="exam-paradigm exam-verbs" data-col-widths="'+widths.join(',')+'"><colgroup>'+widths.map(()=>'<col>').join('')+'</colgroup><thead><tr><td class="exam-corner"></td>'+
-  items.map(x=>'<th colspan="2" data-latin-entry="'+esc(x.x.entry)+'">'+examParadigmHeading(latinVerbExamEnunciation(x.x.entry,selectedUnits(),x.p),'conjugation')+'</th>').join('')+'</tr>'+
+  items.map(x=>'<th colspan="2" data-latin-entry="'+esc(x.x.entry)+'">'+examParadigmHeading(latinConjugationCaption(x,chosen,tense),'conjugation')+'</th>').join('')+'</tr>'+
   '<tr><td class="exam-corner"></td>'+items.map(()=>'<th>Singular</th><th>Plural</th>').join('')+'</tr></thead><tbody>'+
-  [0,1,2].map(i=>'<tr><th>'+(i+1)+'ª</th>'+items.map(x=>'<td>'+(solutions?'<i>'+esc(latinExamSurface(x.p.forms[i],x.x.entry))+'</i>':'')+'</td><td>'+(solutions?'<i>'+esc(latinExamSurface(x.p.forms[i+3],x.x.entry))+'</i>':'')+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+  [0,1,2].map(i=>'<tr><th>'+(i+1)+'ª</th>'+items.map((x,j)=>'<td>'+(solutions?'<i>'+esc(latinExamSurface(forms[j]?.[i]||'',x.x.entry))+'</i>':'')+'</td><td>'+(solutions?'<i>'+esc(latinExamSurface(forms[j]?.[i+3]||'',x.x.entry))+'</i>':'')+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
 }
 // Formas de adjetivos de tercera documentadas en data/lemmas/teacher-forms.json.
 const latinThirdAdjectiveRows={"fortis":{"forte":["ACC;NEUT;SG","NOM;NEUT;SG","VOC;NEUT;SG"],"fortem":["ACC;MASC+FEM;SG"],"fortēs":["ACC;MASC+FEM;PL","NOM;MASC+FEM;PL","VOC;MASC+FEM;PL"],"fortī":["ABL;MASC+FEM+NEUT;SG","DAT;MASC+FEM+NEUT;SG"],"fortia":["ACC;NEUT;PL","NOM;NEUT;PL","VOC;NEUT;PL"]},"acer":{"ācer":["NOM;MASC;SG","VOC;MASC;SG"],"ācre":["ACC;NEUT;SG","NOM;NEUT;SG","VOC;NEUT;SG"],"ācrem":["ACC;MASC+FEM;SG"],"ācrēs":["ACC;MASC+FEM;PL","NOM;MASC+FEM;PL","VOC;MASC+FEM;PL"],"ācrī":["ABL;MASC+FEM+NEUT;SG","DAT;MASC+FEM+NEUT;SG"]},"felix":{"fēlīcem":["ACC;MASC+FEM;SG"],"fēlīcēs":["ACC;MASC+FEM;PL","NOM;MASC+FEM;PL","VOC;MASC+FEM;PL"],"fēlīcī":["ABL;MASC+FEM+NEUT;SG","DAT;MASC+FEM+NEUT;SG"],"fēlīcia":["ACC;NEUT;PL","NOM;NEUT;PL","VOC;NEUT;PL"],"fēlīcibus":["ABL;MASC+FEM+NEUT;PL","DAT;MASC+FEM+NEUT;PL"]},"omnis":{"omne":["ACC;NEUT;SG","NOM;NEUT;SG","VOC;NEUT;SG"],"omnem":["ACC;MASC+FEM;SG"],"omnēs":["ACC;MASC+FEM;PL","NOM;MASC+FEM;PL","VOC;MASC+FEM;PL"],"omnī":["ABL;MASC+FEM+NEUT;SG","DAT;MASC+FEM+NEUT;SG"],"omnia":["ACC;NEUT;PL","NOM;NEUT;PL","VOC;NEUT;PL"]},"brevis":{"breve":["ACC;NEUT;SG","NOM;NEUT;SG","VOC;NEUT;SG"],"brevem":["ACC;MASC+FEM;SG"],"brevēs":["ACC;MASC+FEM;PL","NOM;MASC+FEM;PL","VOC;MASC+FEM;PL"],"brevī":["ABL;MASC+FEM+NEUT;SG","DAT;MASC+FEM+NEUT;SG"],"brevia":["ACC;NEUT;PL","NOM;NEUT;PL","VOC;NEUT;PL"]},"prudens":{"prūdēns":["ACC;NEUT;SG","NOM;MASC+FEM+NEUT;SG","VOC;MASC+FEM+NEUT;SG"],"prūdentem":["ACC;MASC+FEM;SG"],"prūdentēs":["ACC;MASC+FEM;PL","NOM;MASC+FEM;PL","VOC;MASC+FEM;PL"],"prūdentī":["ABL;MASC+FEM+NEUT;SG","DAT;MASC+FEM+NEUT;SG"],"prūdentia":["ACC;NEUT;PL","NOM;NEUT;PL","VOC;NEUT;PL"]},"ingens":{"ingēns":["ACC;NEUT;SG","NOM;MASC+FEM+NEUT;SG","VOC;MASC+FEM+NEUT;SG"],"ingentem":["ACC;MASC+FEM;SG"],"ingentēs":["ACC;MASC+FEM;PL","NOM;MASC+FEM;PL","VOC;MASC+FEM;PL"],"ingentī":["ABL;MASC+FEM+NEUT;SG","DAT;MASC+FEM+NEUT;SG"],"ingentia":["ACC;NEUT;PL","NOM;NEUT;PL","VOC;NEUT;PL"]}};
@@ -9857,9 +9886,10 @@ function generateCore(){
  }
  if(!translation&&examQuestionEnabled('verb')){
   const verbs=stickyExamRows('verb',()=>latinPrioritySample(latin4ConjugationPool(chosen),Math.min(3,countFor('verb')),examUnitPriority(chosen,item=>[item.x.unit])));
-  add('verb',t('Conjuga en presente de indicativo activo.','Conjuga en present d’indicatiu actiu.'),
-   verbs.length?latinExamConjugationTable(verbs):missing('No hay paradigmas verbales admitidos para las unidades seleccionadas.'),
-   verbs.length?latinExamConjugationTable(verbs,true):'');
+  add('verb',course==='latin4'?t('Conjuga en el tiempo indicado, en indicativo activo.','Conjuga en el temps indicat, en indicatiu actiu.'):
+   t('Conjuga en presente de indicativo activo.','Conjuga en present d’indicatiu actiu.'),
+   verbs.length?latinExamConjugationTable(verbs,false,chosen):missing('No hay paradigmas verbales admitidos para las unidades seleccionadas.'),
+   verbs.length?latinExamConjugationTable(verbs,true,chosen):'');
  }
  const forms=stickyExamRows('forms',()=>examQuotaPick(latinExamFormCandidates(chosen),formsCount,()=>latinExamForms(chosen,formsCount)));
  if(examQuestionEnabled('forms'))add('forms',t('Analiza morfológicamente las siguientes formas.','Analitza morfològicament les formes següents.'),
@@ -10062,7 +10092,8 @@ function wordRun(text,bold=false,italic=false,underline=false){
  if(currentCourse()==='greek1')italic=false;
  if(!text)return '';
  const pr=(bold||italic||underline)?`<w:rPr>${bold?'<w:b/>':''}${italic?'<w:i/>':''}${underline?'<w:u w:val="single"/>':''}</w:rPr>`:'';
- return `<w:r>${pr}<w:t xml:space="preserve">${xmlEsc(text)}</w:t></w:r>`;
+ const content=String(text).split('\t').map(part=>part?'<w:t xml:space="preserve">'+xmlEsc(part)+'</w:t>':'').join('<w:tab/>');
+ return '<w:r>'+pr+content+'</w:r>';
 }
 function wordInline(node,b=false,i=false,u=false){
  if(node.nodeType===3)return wordRun(node.nodeValue,b,i,u);
@@ -10162,10 +10193,17 @@ function wordExamHeader(el){
  // Two adjacent, identically bordered paragraphs form one Word border group.
  // No layout table, text box, or raster image is used for the header.
  const border='<w:pBdr>'+['top','left','bottom','right'].map(side=>'<w:'+side+' w:val="single" w:sz="4" w:space="'+(side==='top'?0:side==='bottom'?2:4)+'" w:color="000000"/>').join('')+'</w:pBdr>';
- // LibreOffice desplaza el comienzo de ambas líneas fuera del margen cuando
- // el título largo comparte el grupo de bordes con una tabulación de cabecera.
- const longTitle=(el.firstElementChild?.firstElementChild?.textContent||'').length>32;
- return [...el.children].map((p,i)=>'<w:p><w:pPr><w:keepNext/><w:keepLines/>'+(longTitle?'':'<w:tabs><w:tab w:val="left" w:pos="6591"/></w:tabs>')+'<w:ind w:left="45" w:right="45"/><w:spacing w:before="0" w:after="0" w:line="'+(i===0?340:380)+'" w:lineRule="exact"/>'+border+'</w:pPr>'+([...p.children].length===2?wordInline(p.children[0],true)+(longTitle?wordRun('    '):'<w:r><w:tab/></w:r>')+wordInline(p.children[1],true):wordInline(p,true))+'</w:p>').join('')+'<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="50" w:lineRule="exact"/></w:pPr></w:p>';
+ // Una tabulación izquierda común alinea el trimestre y la fecha, con
+ // espacio para escribir después de «Fecha:» en el examen impreso.
+ // Si el título rebasa la primera, el tope al margen lleva la etiqueta
+ // al siguiente renglón y evita que salte a una tabulación intermedia.
+ const tabs='<w:tabs><w:tab w:val="left" w:pos="6400"/><w:tab w:val="left" w:pos="8743"/></w:tabs>';
+ return [...el.children].map((p,i)=>'<w:p><w:pPr><w:keepNext/><w:keepLines/>'+border+
+  tabs+
+  '<w:spacing w:before="0" w:after="0" w:line="'+(i===0?340:380)+'" w:lineRule="atLeast"/>'+
+  '<w:ind w:left="45" w:right="45"/></w:pPr>'+
+  ([...p.children].length===2?wordInline(p.children[0],true)+wordRun('\t')+wordInline(p.children[1],true):wordInline(p,true))+
+  '</w:p>').join('')+'<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="50" w:lineRule="exact"/></w:pPr></w:p>';
 }
 // Sangrías docentes OOXML en centímetros (1 cm = 1440/2,54 twips).
 function wordCmTwips(cm){return Math.round(cm*1440/2.54)}
@@ -10209,7 +10247,8 @@ function wordExamParagraph(el){
   props.push('<w:ind w:left="'+left+'" w:hanging="'+listHang+'"/><w:tabs><w:tab w:val="left" w:pos="'+left+'"/></w:tabs><w:spacing w:before="'+before+'" w:after="'+after+'" w:line="'+(cls.contains('exam-sentence')?'310':'260')+'" w:lineRule="atLeast"/>');
   const letter=el.querySelector(':scope > .exam-letter');
   if(letter)runs=wordRun(letter.textContent.trim())+'<w:r><w:tab/></w:r>'+
-   [...el.childNodes].filter(n=>n!==letter).map(n=>wordInline(n)).join('');
+   [...el.childNodes].filter(n=>n!==letter).map(n=>cls.contains('lex-subquestion')&&n===letter.nextSibling&&n.nodeType===3?
+    wordRun(n.nodeValue.trimStart()):wordInline(n)).join('');
   else{const m=el.textContent.match(/^([a-z]\\.)\\s*(.*)$/s);
    if(m)runs=wordRun(m[1])+'<w:r><w:tab/></w:r>'+wordRun(m[2])}
  }else if(cls.contains('exam-etymology')){
@@ -13315,12 +13354,14 @@ function restoreLatinTableSelection(){
    map.get(key).set(item.x.entry,item);
   };
   for(const item of pool){
-   const citation=kind==='decl'?latinDisplayEnunciation(item.x.entry):
-    latinVerbExamEnunciation(item.x.entry,chosen,item.p);
-   labelNode.innerHTML=examParadigmHeading(citation,kind==='decl'?'declension':'conjugation');
-   const label=labelKey(labelNode.textContent);
-   indexLabel(exactLabels,label,item);
-   indexLabel(normalizedLabels,normLex(label),item);
+   const citations=[kind==='decl'?latinDisplayEnunciation(item.x.entry):latinVerbExamEnunciation(item.x.entry,chosen,item.p)];
+   if(kind==='verb'&&currentCourse()==='latin4')citations.push(latinConjugationCaption(item,chosen,latin4ConjugationTense(chosen)));
+   for(const citation of citations){
+    labelNode.innerHTML=examParadigmHeading(citation,kind==='decl'?'declension':'conjugation');
+    const label=labelKey(labelNode.textContent);
+    indexLabel(exactLabels,label,item);
+    indexLabel(normalizedLabels,normLex(label),item);
+   }
   }
   const uniqueLabel=(map,key)=>{
    const matches=map.get(key);
@@ -14083,7 +14124,7 @@ function buildLatinLexQuestion(course,chosen){
   else if(kind==='prefixes')question=(va?'Assenyala el prefix i el significat que aporta a estes paraules: ':'Señala el prefijo y el significado que aporta a estas palabras: ')+four+'.';
   else if(kind==='latinisms')question=(va?'Llatinismes. Explica el significat dels llatinismes següents i escriu una oració amb cadascun que en mostre el sentit: ':'Latinismos. Explica el significado de los siguientes latinismos y haz una oración con ellos en la que se vea su sentido: ')+four+'.';
   else question=esc(latinLexTitles[kind])+': '+four+'.';
-  html.push('<p class="exam-item lex-subquestion" data-lex-kind="'+esc(kind)+'"><span class="exam-letter">'+letter+'.</span> '+question+'</p>');
+  html.push('<p class="exam-item lex-subquestion" data-lex-kind="'+esc(kind)+'"><span class="exam-letter">'+letter+'. </span>'+question+'</p>');
   latinLexStatus(kind,rows);
   if(kind==='preverbs'&&rows.some(x=>x.reviewRequired))
    html.push('<p class="small no-print">Verbo escogido sin derivados documentados: lo corregirá el profesor.</p>');
