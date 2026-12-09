@@ -4,7 +4,8 @@
   "notes": [
     "Primera tanda: extracción comprobada en las páginas y párrafos indicados, cotejo normalizado con los tres DOCX actuales y los 24 documentos del paquete ratificado, incluyendo tablas y materiales complementarios; las coincidencias exactas y proximidades detectadas se excluyeron antes de este fichero.",
     "Los registros no se cargan en el generador ni se marcan aprobados. Faltan ampliar cobertura de unidades escasas, cotejo léxico por unidad, revisar formas y acentos y comprobar variantes semánticas. El cotejo automático no certifica por sí solo la filología.",
-    "Se ha conservado la distribución vigente de 8, 10 y 14 unidades. B/M/A es relativa a la unidad. Las referencias PDF indican página física, no la numeración impresa."
+    "Se ha conservado la distribución vigente de 8, 10 y 14 unidades. B/M/A es relativa a la unidad. Las referencias PDF indican página física, no la numeración impresa.",
+    "El cotejo independiente tras guardar confirmó los 141 registros, sin coincidencias exactas normalizadas y con los mismos blobs de bancos. Los dos registros descartados por proximidad conservan ahora el texto de la candidata y el texto confrontado."
   ],
   "bankAudit": {
     "files": [
@@ -49,19 +50,31 @@
     "rejected": [
       {
         "id": "source-20261209-055",
-        "text": "Incolæ muros defendunt.",
+        "text": "Incolæ muros servant.",
         "reason": "edición 1",
         "against": "review-latin4-2.06",
-        "path": "data/review/latin4-sentences-draft.json"
+        "path": "data/review/latin4-sentences-draft.json",
+        "againstText": "Incolæ muros defendunt."
       },
       {
         "id": "source-20261209-155",
-        "text": "Οἱ νόμοι φυλάττουσι τὸν βίον τῶν πολιτῶν.",
+        "text": "Οἱ θεοὶ φυλάττουσι τὸν βίον τῶν ἀνθρώπων.",
         "reason": "edición 2",
         "against": "source-20261209-105",
-        "path": "candidatos de la ampliación"
+        "path": "candidatos de la ampliación",
+        "againstText": "Οἱ νόμοι φυλάττουσι τὸν βίον τῶν πολιτῶν."
       }
-    ]
+    ],
+    "postWriteVerification": {
+      "checkedRecords": 141,
+      "comparedRecords": 2930,
+      "activeRecords": 2580,
+      "mirrorRecords": 350,
+      "exactNormalizedDuplicates": 0,
+      "sourceNormalizationMismatches": 0,
+      "invalidRecords": 0,
+      "bankBlobsMatch": true
+    }
   },
   "summary": {
     "latin4": {
