@@ -7,7 +7,8 @@
     "Se ha conservado la distribución vigente de 8, 10 y 14 unidades. B/M/A es relativa a la unidad. Las referencias PDF indican página física, no la numeración impresa.",
     "El cotejo independiente tras guardar confirmó los 141 registros, sin coincidencias exactas normalizadas y con los mismos blobs de bancos. Los dos registros descartados por proximidad conservan ahora el texto de la candidata y el texto confrontado.",
     "Segunda tanda centrada en Griego I, a partir de lectura visual de Hélade y de la transcripción del texto codificado de inma.pdf. Se repitió el filtro de cuadernos antes de cotejar bancos y nuevas candidatas. Se añadió una cópula explícita en un ejemplo elíptico, debidamente identificada; no se construyeron frases nuevas.",
-    "El profesor ratifica las tres correcciones filológicas. Se añaden al borrador, sin activar, con la clasificación y la decisión conservadas. No se han reabierto los ZIP por indisponibilidad del entorno de archivos. Se ha solicitado una reserva docente en tres DOCX por curso y unidad, con todas las oraciones aprovechables de las fuentes no seleccionadas, sin solapamientos con las nuevas adiciones; se elaborará al cerrar la extracción y el cotejo. No se declara cerrado el corpus."
+    "El profesor ratifica las tres correcciones filológicas. Se añaden al borrador, sin activar, con la clasificación y la decisión conservadas. No se han reabierto los ZIP por indisponibilidad del entorno de archivos. Se ha solicitado una reserva docente en tres DOCX por curso y unidad, con todas las oraciones aprovechables de las fuentes no seleccionadas, sin solapamientos con las nuevas adiciones; se elaborará al cerrar la extracción y el cotejo. No se declara cerrado el corpus.",
+    "Nueva tanda procedente exclusivamente de párrafos de DOCX contenidos en el ZIP latino. Se cotejaron 27 documentos y repertorios del curso actual y 2027-2028 (49.539 párrafos y celdas). Se descartaron marcas explícitas de uso previo en materiales con código cromático. Se reservan 68 candidatas preseleccionadas para valorar posteriormente, sin activar. El conjunto no está cerrado; quedan pendientes los PDF, la reserva completa y el control filológico y léxico final. Los documentos de reserva no se incorporan a este repositorio público."
   ],
   "bankAudit": {
     "files": [
@@ -47,7 +48,7 @@
         "count": 350
       }
     ],
-    "candidateCount": 166,
+    "candidateCount": 300,
     "rejectedCount": 4,
     "rejected": [
       {
@@ -84,26 +85,115 @@
       }
     ],
     "postWriteVerification": {
-      "checkedRecords": 162,
+      "checkedRecords": 299,
       "comparedRecords": 2930,
-      "activeRecords": 2580,
-      "mirrorRecords": 350,
       "exactNormalizedDuplicates": 0,
       "invalidRecords": 0,
-      "bankBlobsMatch": true,
-      "note": "Comprobación antes de guardar segunda tanda; la primera fue reabierta y verificada."
+      "mainCommit": "85a618c9fc0db012d64d5a9b28ecba5235831b25",
+      "note": "Comprobación antes de guardar la tanda DOCX."
     },
     "ratifiedCorrections": {
       "count": 3,
       "comparedGreekRecordsIncludingDraftAndCandidates": 1320,
       "normalizedExactAndNearCollisions": 0,
-      "sourceAndWorkbookRecheckPending": true
+      "sourceAndWorkbookRecheckPending": true,
+      "workbookRecheck": {
+        "documents": 27,
+        "exact": 0,
+        "near": 0,
+        "sourcePDFRecheckPending": true
+      }
+    },
+    "docxRound": {
+      "sourceArchive": "libros frases latin.zip",
+      "sourceSelectionParagraphs": 215,
+      "workbookExclusionDocuments": 27,
+      "workbookParagraphsAndRepertoryCells": 49539,
+      "workbookExactRejections": 8,
+      "workbookNearRejections": 5,
+      "provisionalReserve": 68,
+      "comparedAgainstMainCommit": "85a618c9fc0db012d64d5a9b28ecba5235831b25",
+      "comparedBankCount": 2930,
+      "bankRejectCount": 0,
+      "selectedForComparison": 134,
+      "addedCount": 134,
+      "exclusionNormalization": "Ligatures, diacritics, u/v, i/j, case, punctuation; exact subsequences across whole documents and near segment comparisons by token distance; not a semantic certification.",
+      "workbookExactRejects": [
+        [
+          "V",
+          11
+        ],
+        [
+          "V",
+          12
+        ],
+        [
+          "V",
+          17
+        ],
+        [
+          "V",
+          18
+        ],
+        [
+          "V",
+          21
+        ],
+        [
+          "V",
+          22
+        ],
+        [
+          "V",
+          23
+        ],
+        [
+          "D",
+          2600
+        ]
+      ],
+      "workbookNearRejects": [
+        [
+          "T",
+          20
+        ],
+        [
+          "T",
+          50
+        ],
+        [
+          "T",
+          95
+        ],
+        [
+          "I",
+          23
+        ],
+        [
+          "H",
+          23
+        ]
+      ],
+      "sourceKeys": {
+        "T": "frases sueltas/Frases por temas en latín.docx",
+        "P": "frases sueltas/frases pronombres.docx",
+        "S": "frases sueltas/Frases sobrantes.docx",
+        "F": "frases sueltas/Frases ud final.docx",
+        "C": "frases sueltas/Oraciones con participio.docx",
+        "I": "frases sueltas/Oraciones de infinitivo.docx",
+        "G": "frases sueltas/perfectos pasivos, comparativos y superlat.docx",
+        "R": "frases sueltas/Práctica de Oraciones de Relativo.docx",
+        "H": "frases sueltas/Repaso de participios.docx",
+        "V": "frases sueltas/Verbos con CRV latín.docx",
+        "U": "Oraciones de repaso UD5.docx",
+        "D": "latin_1_desarrollo 2023-03-16 16_56_40.docx"
+      }
     }
   },
   "summary": {
     "latin4": {
-      "exam": 25,
-      "review": 38,
+      "exam": 36,
+      "review": 53,
       "units": {
         "1": {
           "exam": 4,
@@ -114,85 +204,85 @@
           "review": 7
         },
         "3": {
-          "exam": 3,
-          "review": 4
+          "exam": 5,
+          "review": 5
         },
         "4": {
           "exam": 2,
           "review": 2
         },
         "5": {
-          "exam": 5,
-          "review": 9
+          "exam": 8,
+          "review": 17
         },
         "6": {
-          "exam": 2,
-          "review": 4
+          "exam": 5,
+          "review": 5
         },
         "7": {
-          "exam": 3,
-          "review": 2
+          "exam": 5,
+          "review": 6
         },
         "8": {
-          "exam": 2,
-          "review": 3
+          "exam": 3,
+          "review": 4
         }
       },
       "difficulty": {
-        "B": 11,
-        "M": 38,
-        "A": 14
+        "B": 20,
+        "M": 49,
+        "A": 20
       }
     },
     "latin1": {
-      "exam": 20,
-      "review": 19,
+      "exam": 70,
+      "review": 77,
       "units": {
         "1": {
           "exam": 2,
           "review": 0
         },
         "2": {
-          "exam": 2,
-          "review": 2
+          "exam": 4,
+          "review": 3
         },
         "3": {
-          "exam": 2,
+          "exam": 3,
           "review": 4
         },
         "4": {
-          "exam": 1,
-          "review": 2
+          "exam": 2,
+          "review": 5
         },
         "5": {
-          "exam": 2,
-          "review": 2
+          "exam": 4,
+          "review": 4
         },
         "6": {
-          "exam": 2,
-          "review": 2
+          "exam": 7,
+          "review": 8
         },
         "7": {
           "exam": 1,
-          "review": 0
+          "review": 2
         },
         "8": {
-          "exam": 3,
-          "review": 3
+          "exam": 11,
+          "review": 13
         },
         "9": {
-          "exam": 2,
-          "review": 2
+          "exam": 15,
+          "review": 17
         },
         "10": {
-          "exam": 3,
-          "review": 2
+          "exam": 21,
+          "review": 21
         }
       },
       "difficulty": {
-        "B": 1,
-        "M": 27,
-        "A": 11
+        "B": 23,
+        "M": 94,
+        "A": 30
       }
     },
     "greek1": {
@@ -3539,7 +3629,7 @@
         "adaptation": "Corrección κρύομεν → κρούομεν, ratificada por el profesor."
       },
       "teacherCorrectionAccepted": true,
-      "sourceRecheck": "Pendiente de reabrir el ZIP original en esta sesión; cotejo exhaustivo con cuadernos pendiente."
+      "sourceRecheck": "Cotejadas con 27 documentos y repertorios de 2025-26/2027-28, sin coincidencias exactas ni cercanas; pendiente relectura del PDF original."
     },
     {
       "id": "source-20261209-ratified-2",
@@ -3562,7 +3652,7 @@
         "adaptation": "Corrección οὖκ αεὶ → οὐκ ἀεὶ; ηὑρίσκοντο → ηὕρισκον, ratificada por el profesor."
       },
       "teacherCorrectionAccepted": true,
-      "sourceRecheck": "Pendiente de reabrir el ZIP original en esta sesión; cotejo exhaustivo con cuadernos pendiente."
+      "sourceRecheck": "Cotejadas con 27 documentos y repertorios de 2025-26/2027-28, sin coincidencias exactas ni cercanas; pendiente relectura del PDF original."
     },
     {
       "id": "source-20261209-ratified-3",
@@ -3585,7 +3675,2667 @@
         "adaptation": "Corrección πολιτείαι → πολιτεῖαι, ratificada por el profesor."
       },
       "teacherCorrectionAccepted": true,
-      "sourceRecheck": "Pendiente de reabrir el ZIP original en esta sesión; cotejo exhaustivo con cuadernos pendiente."
+      "sourceRecheck": "Cotejadas con 27 documentos y repertorios de 2025-26/2027-28, sin coincidencias exactas ni cercanas; pendiente relectura del PDF original."
+    },
+    {
+      "id": "source-20261209-docx-T-7",
+      "course": "latin4",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Plebs nova e populis finitimis Romam veniebat.",
+      "tags": [
+        "Tercera declinación",
+        "Imperfecto",
+        "Complemento de dirección"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Frases por temas en latín.docx",
+        "paragraph": 7,
+        "originalText": "Plebs nova e populis finitimis Romam veniebat.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-T-21",
+      "course": "latin4",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Pater finem pugnæ imponit.",
+      "tags": [
+        "Tercera declinación",
+        "Dativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Frases por temas en latín.docx",
+        "paragraph": 21,
+        "originalText": "Pater finem pugnae imponit.",
+        "adaptation": "normalización editorial: ligaduras, u/v, espacios, puntuación final y/o supresión de la abreviatura introductoria Ej.; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-docx-T-22",
+      "course": "latin4",
+      "unit": 5,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Claros viros antiquæ civitates honorabant magna laude.",
+      "tags": [
+        "Tercera declinación",
+        "Ablativo de modo",
+        "Imperfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Frases por temas en latín.docx",
+        "paragraph": 22,
+        "originalText": "Claros viros antiquae civitates honorabant magna laude.",
+        "adaptation": "normalización editorial: ligaduras, u/v, espacios, puntuación final y/o supresión de la abreviatura introductoria Ej.; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-docx-T-26",
+      "course": "latin4",
+      "unit": 5,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Virtutem militum laudamus, nam pedites equitesque semper strenue pugnant.",
+      "tags": [
+        "Tercera declinación",
+        "Genitivo",
+        "Coordinación explicativa"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Frases por temas en latín.docx",
+        "paragraph": 26,
+        "originalText": "Virtutem militum laudamus, nam pedites equitesque semper strenue pugnant.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-T-27",
+      "course": "latin4",
+      "unit": 5,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Iustitia virtutum regina est.",
+      "tags": [
+        "Tercera declinación",
+        "Copulativa",
+        "Genitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Frases por temas en latín.docx",
+        "paragraph": 27,
+        "originalText": "Iustitia virtutum regina est.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-T-28",
+      "course": "latin4",
+      "unit": 5,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Tempestas longa est.",
+      "tags": [
+        "Tercera declinación",
+        "Copulativa"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Frases por temas en latín.docx",
+        "paragraph": 28,
+        "originalText": "Tempestas longa est.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-T-30",
+      "course": "latin4",
+      "unit": 5,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Milites barbarorum urbem deserunt.",
+      "tags": [
+        "Tercera declinación",
+        "Genitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Frases por temas en latín.docx",
+        "paragraph": 30,
+        "originalText": "Milites barbarorum urbem deserunt.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-T-34",
+      "course": "latin4",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Utilitas sæpe cum honestate pugnat.",
+      "tags": [
+        "Tercera declinación",
+        "Preposición"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Frases por temas en latín.docx",
+        "paragraph": 34,
+        "originalText": "Vtilitas saepe cum honestate pugnat.",
+        "adaptation": "normalización editorial: ligaduras, u/v, espacios, puntuación final y/o supresión de la abreviatura introductoria Ej.; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-docx-T-40",
+      "course": "latin4",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Iudices, inter arma silent leges.",
+      "tags": [
+        "Tercera declinación",
+        "Vocativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Frases por temas en latín.docx",
+        "paragraph": 40,
+        "originalText": "Iudices, inter arma silent leges.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-T-41",
+      "course": "latin4",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Milites duces laudaverunt, nam duces milites ad victoriam duxerunt.",
+      "tags": [
+        "Perfecto activo",
+        "Coordinación explicativa"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Frases por temas en latín.docx",
+        "paragraph": 41,
+        "originalText": "Milites duces laudaverunt, nam duces milites ad victoriam duxerunt.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-T-43",
+      "course": "latin4",
+      "unit": 5,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Ædificia artifices ornant, et ædificia artifices delectant.",
+      "tags": [
+        "Neutros",
+        "Coordinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Frases por temas en latín.docx",
+        "paragraph": 43,
+        "originalText": "Aedificia artifices ornant, et aedificia artifices delectant.",
+        "adaptation": "normalización editorial: ligaduras, u/v, espacios, puntuación final y/o supresión de la abreviatura introductoria Ej.; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-docx-T-45",
+      "course": "latin4",
+      "unit": 5,
+      "difficulty": "A",
+      "scope": "exam",
+      "text": "Vox sæpe index stultitiæ est; oculi animi indices sunt.",
+      "tags": [
+        "Tercera declinación",
+        "Genitivo",
+        "Yuxtaposición"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Frases por temas en latín.docx",
+        "paragraph": 45,
+        "originalText": "Vox saepe index stultitiae est; oculi animi indices sunt.",
+        "adaptation": "normalización editorial: ligaduras, u/v, espacios, puntuación final y/o supresión de la abreviatura introductoria Ej.; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-docx-T-51",
+      "course": "latin1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "C. Cæsar et M. Pompeius consules a populo creantur.",
+      "tags": [
+        "Predicativo del sujeto",
+        "Presente pasivo",
+        "Agente"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Frases por temas en latín.docx",
+        "paragraph": 51,
+        "originalText": "C. Caesar et M. Pompeius consules a populo creantur.",
+        "adaptation": "normalización editorial: ligaduras, u/v, espacios, puntuación final y/o supresión de la abreviatura introductoria Ej.; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-docx-T-61",
+      "course": "latin1",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "In publicis cærimoniis imago solis a sacerdotibus ferebatur.",
+      "tags": [
+        "Imperfecto pasivo",
+        "Agente",
+        "Fero"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Frases por temas en latín.docx",
+        "paragraph": 61,
+        "originalText": "In publicis caerimoniis imago solis a sacerdotibus ferebatur.",
+        "adaptation": "normalización editorial: ligaduras, u/v, espacios, puntuación final y/o supresión de la abreviatura introductoria Ej.; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-docx-T-68",
+      "course": "latin4",
+      "unit": 8,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Naves in ponto vento agitantur, sed in portu tutæ manent.",
+      "tags": [
+        "Cuarta declinación",
+        "Pasiva",
+        "Coordinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Frases por temas en latín.docx",
+        "paragraph": 68,
+        "originalText": "Naues in ponto uento agitantur, sed in portu tutae manent.",
+        "adaptation": "normalización editorial: ligaduras, u/v, espacios, puntuación final y/o supresión de la abreviatura introductoria Ej.; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-docx-T-80",
+      "course": "latin4",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Verborum lenitate mæstitia mitigatur.",
+      "tags": [
+        "Presente pasivo",
+        "Causa eficiente"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Frases por temas en latín.docx",
+        "paragraph": 80,
+        "originalText": "Verborum lenitate maestitia mitigatur.",
+        "adaptation": "normalización editorial: ligaduras, u/v, espacios, puntuación final y/o supresión de la abreviatura introductoria Ej.; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-docx-T-85",
+      "course": "latin1",
+      "unit": 4,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Civitates Romæ vicinas Sabini oppugnaverant.",
+      "tags": [
+        "Pluscuamperfecto activo",
+        "Dativo de proximidad"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Frases por temas en latín.docx",
+        "paragraph": 85,
+        "originalText": "Civitates Romae vicinas Sabini oppugnaverant.",
+        "adaptation": "normalización editorial: ligaduras, u/v, espacios, puntuación final y/o supresión de la abreviatura introductoria Ej.; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-docx-T-89",
+      "course": "latin4",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ira furor brevis est initiumque insaniæ.",
+      "tags": [
+        "Adjetivo de tercera",
+        "Copulativa"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Frases por temas en latín.docx",
+        "paragraph": 89,
+        "originalText": "Ira furor brevis est initiumque insaniae.",
+        "adaptation": "normalización editorial: ligaduras, u/v, espacios, puntuación final y/o supresión de la abreviatura introductoria Ej.; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-docx-T-91",
+      "course": "latin4",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Impia venena sub dulci melle latent.",
+      "tags": [
+        "Adjetivo de tercera",
+        "Neutro plural"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Frases por temas en latín.docx",
+        "paragraph": 91,
+        "originalText": "Impia venena sub dulci melle latent.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-T-96",
+      "course": "latin4",
+      "unit": 7,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Loquaces mendacesque estis.",
+      "tags": [
+        "Adjetivos de tercera",
+        "Copulativa"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Frases por temas en latín.docx",
+        "paragraph": 96,
+        "originalText": "Loquaces mendacesque estis.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-T-98",
+      "course": "latin4",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Iustitia est domina et regina omnium virtutum.",
+      "tags": [
+        "Adjetivo de tercera",
+        "Genitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Frases por temas en latín.docx",
+        "paragraph": 98,
+        "originalText": "Iustitia est domina et regina omnium virtutum.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-P-5",
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Illi subito se ex silvis eiecerunt.",
+      "tags": [
+        "Demostrativo",
+        "Reflexivo",
+        "Perfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/frases pronombres.docx",
+        "paragraph": 5,
+        "originalText": "Illi subito se ex silvis eiecerunt.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-P-7",
+      "course": "latin1",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ille cum patre suo ad urbem veniet.",
+      "tags": [
+        "Futuro",
+        "Demostrativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/frases pronombres.docx",
+        "paragraph": 7,
+        "originalText": "Ille cum patre suo ad urbem veniet.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-P-10",
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Ille vir multa bona fecerat.",
+      "tags": [
+        "Demostrativo",
+        "Pluscuamperfecto",
+        "Sustantivación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/frases pronombres.docx",
+        "paragraph": 10,
+        "originalText": "Ille vir multa bona fecerat.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-P-17",
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Dux laudavit militem qui in prœlio fortiter pugnaverat.",
+      "tags": [
+        "Relativa",
+        "Pluscuamperfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/frases pronombres.docx",
+        "paragraph": 17,
+        "originalText": "Dux laudavit militem qui in proelio fortiter pugnaverat.",
+        "adaptation": "normalización editorial: ligaduras, u/v, espacios, puntuación final y/o supresión de la abreviatura introductoria Ej.; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-docx-P-26",
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Pater ille, cuius filiæ sunt bonæ, est beatus.",
+      "tags": [
+        "Relativa",
+        "Demostrativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/frases pronombres.docx",
+        "paragraph": 26,
+        "originalText": "Pater ille, cuius filiæ sunt bonæ, est beatus.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-P-28",
+      "course": "latin1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Hostium urbem cepit eamque delevit.",
+      "tags": [
+        "Fórico",
+        "Perfecto activo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/frases pronombres.docx",
+        "paragraph": 28,
+        "originalText": "Hostium urbem cepit eamque delevit.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-P-30",
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Cæsar ipse in hostes copias duxit.",
+      "tags": [
+        "Enfático",
+        "Perfecto activo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/frases pronombres.docx",
+        "paragraph": 30,
+        "originalText": "Caesar ipse in hostes copias duxit.",
+        "adaptation": "normalización editorial: ligaduras, u/v, espacios, puntuación final y/o supresión de la abreviatura introductoria Ej.; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-docx-P-31",
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "In Sagunti oppugnatione Hannibal ipse vulnus accepit.",
+      "tags": [
+        "Enfático",
+        "Perfecto activo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/frases pronombres.docx",
+        "paragraph": 31,
+        "originalText": "In Sagunti oppugnatione Hannibal ipse vulnus accepit.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-S-3",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Multi ex agris in oppidum veniunt.",
+      "tags": [
+        "Sustantivación",
+        "Preposiciones"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Frases sobrantes.docx",
+        "paragraph": 3,
+        "originalText": "Multi ex agris in oppidum veniunt.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-S-5",
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Hic ager ab agricola colitur.",
+      "tags": [
+        "Demostrativo",
+        "Presente pasivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Frases sobrantes.docx",
+        "paragraph": 5,
+        "originalText": "Hic ager ab agricola colitur.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-S-6",
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Illa puella multa magistro dicebat.",
+      "tags": [
+        "Demostrativo",
+        "Imperfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Frases sobrantes.docx",
+        "paragraph": 6,
+        "originalText": "Illa puella multa magistro dicebat.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-S-10",
+      "course": "latin4",
+      "unit": 6,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Columbæ ab aquila vulnerantur.",
+      "tags": [
+        "Presente pasivo",
+        "Agente"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Frases sobrantes.docx",
+        "paragraph": 10,
+        "originalText": "Columbæ ab aquila vulnerantur.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-S-11",
+      "course": "latin4",
+      "unit": 6,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Regnum Romulo datur.",
+      "tags": [
+        "Presente pasivo",
+        "Dativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Frases sobrantes.docx",
+        "paragraph": 11,
+        "originalText": "Regnum Romulo datur.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-S-13",
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Hæ rosæ a puellis carpuntur.",
+      "tags": [
+        "Demostrativo",
+        "Presente pasivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Frases sobrantes.docx",
+        "paragraph": 13,
+        "originalText": "Hæ rosæ a puellis carpuntur.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-S-14",
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Hic liber illi puero est.",
+      "tags": [
+        "Demostrativos",
+        "Dativo posesivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Frases sobrantes.docx",
+        "paragraph": 14,
+        "originalText": "Hic liber illi puero est.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-S-15",
+      "course": "latin4",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Exercitus in Britanniam ducebatur.",
+      "tags": [
+        "Cuarta declinación",
+        "Imperfecto pasivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Frases sobrantes.docx",
+        "paragraph": 15,
+        "originalText": "Exercitus in Britanniam ducebatur.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-S-16",
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Hortus huius viri magnificus est.",
+      "tags": [
+        "Demostrativo",
+        "Genitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Frases sobrantes.docx",
+        "paragraph": 16,
+        "originalText": "Hortus huius viri magnificus est.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-F-14",
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Cæsar, videns milites ad pugnam paratos, signum dedit.",
+      "tags": [
+        "Participio de presente",
+        "Participio de perfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Frases ud final.docx",
+        "paragraph": 14,
+        "originalText": "Cæsar, videns milites ad pugnam paratos, signum dedit.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-F-15",
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Hostes, brevi tempore a nostris superati, sese fugæ dederunt.",
+      "tags": [
+        "Participio concertado",
+        "Reflexivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Frases ud final.docx",
+        "paragraph": 15,
+        "originalText": "Hostes, brevi tempore a nostris superati, sese fugæ dederunt.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-F-16",
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Galli fugerunt corpora suorum in campo relinquentes.",
+      "tags": [
+        "Participio de presente",
+        "Genitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Frases ud final.docx",
+        "paragraph": 16,
+        "originalText": "Galli fugerunt corpora suorum in campo relinquentes.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-F-17",
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Milites vulnerati auxilium petebant.",
+      "tags": [
+        "Participio de perfecto concertado"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Frases ud final.docx",
+        "paragraph": 17,
+        "originalText": "Milites vulnerati auxilium petebant.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-F-18",
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "A",
+      "scope": "exam",
+      "text": "Etrusci, Romanis subactis, regem imposuerant.",
+      "tags": [
+        "Ablativo absoluto",
+        "Pluscuamperfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Frases ud final.docx",
+        "paragraph": 18,
+        "originalText": "Etrusci, Romanis subactis, regem imposuerant.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-F-20",
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Hostes in silvas fugientes videbamus.",
+      "tags": [
+        "Participio de presente concertado"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Frases ud final.docx",
+        "paragraph": 20,
+        "originalText": "Hostes in silvas fugientes videbamus.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-F-21",
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Clamor hostium appropinquantium audiebatur.",
+      "tags": [
+        "Participio de presente",
+        "Genitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Frases ud final.docx",
+        "paragraph": 21,
+        "originalText": "Clamor hostium appropinquantium audiebatur.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-F-22",
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Rex amissum regnum recuperare cupiebat.",
+      "tags": [
+        "Participio de perfecto",
+        "Infinitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Frases ud final.docx",
+        "paragraph": 22,
+        "originalText": "Rex amissum regnum recuperare cupiebat.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-F-23",
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Consul obsides ab hostibus traditos accepit.",
+      "tags": [
+        "Participio de perfecto",
+        "Agente"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Frases ud final.docx",
+        "paragraph": 23,
+        "originalText": "Consul obsides ab hostibus traditos accepit.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-F-24",
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Obsidibus acceptis, consul profectionem paravit.",
+      "tags": [
+        "Ablativo absoluto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Frases ud final.docx",
+        "paragraph": 24,
+        "originalText": "Obsidibus acceptis, consul profectionem paravit.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-F-27",
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "His rebus ita actis, omnes discesserunt.",
+      "tags": [
+        "Ablativo absoluto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Frases ud final.docx",
+        "paragraph": 27,
+        "originalText": "His rebus ita actis, omnes discesserunt.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-C-9",
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "In Olympo sedet Iuppiter, nubibus cinctus.",
+      "tags": [
+        "Participio de perfecto",
+        "Ablativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Oraciones con participio.docx",
+        "paragraph": 9,
+        "originalText": "In Olympo sedet Iuppiter, nubibus cinctus.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-C-10",
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Homini laboranti dei favent.",
+      "tags": [
+        "Participio de presente",
+        "Régimen con dativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Oraciones con participio.docx",
+        "paragraph": 10,
+        "originalText": "Homini laboranti dei favent.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-C-14",
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Scipioni in Africam advenienti Masinissa se coniunxit.",
+      "tags": [
+        "Participio de presente",
+        "Dativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Oraciones con participio.docx",
+        "paragraph": 14,
+        "originalText": "Scipioni in Africam advenienti Masinissa se coniunxit.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-C-21",
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "A",
+      "scope": "exam",
+      "text": "Thermopylis expugnatis, Xerxes protinus Athenas contendit.",
+      "tags": [
+        "Ablativo absoluto",
+        "Perfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Oraciones con participio.docx",
+        "paragraph": 21,
+        "originalText": "Thermopylis expugnatis, Xerxes protinus Athenas contendit.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-C-32",
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Iucunda est memoria præteritorum malorum.",
+      "tags": [
+        "Participio de perfecto sustantivado",
+        "Genitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Oraciones con participio.docx",
+        "paragraph": 32,
+        "originalText": "Iucunda est memoria præteritorum malorum",
+        "adaptation": "normalización editorial: ligaduras, u/v, espacios, puntuación final y/o supresión de la abreviatura introductoria Ej.; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-docx-C-47",
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Nihil difficile est homini veritatem amanti.",
+      "tags": [
+        "Participio de presente",
+        "Dativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Oraciones con participio.docx",
+        "paragraph": 47,
+        "originalText": "Nihil difficile est homini ueritatem amanti",
+        "adaptation": "normalización editorial: ligaduras, u/v, espacios, puntuación final y/o supresión de la abreviatura introductoria Ej.; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-docx-C-59",
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Agna lupos audit circum stabula frementes.",
+      "tags": [
+        "Participio de presente",
+        "CD"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Oraciones con participio.docx",
+        "paragraph": 59,
+        "originalText": "Agna lupos audit circum stabula frementes",
+        "adaptation": "normalización editorial: ligaduras, u/v, espacios, puntuación final y/o supresión de la abreviatura introductoria Ej.; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-docx-C-62",
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Statuæ deorum, ex auro factæ, ad templum portabantur.",
+      "tags": [
+        "Participio de perfecto",
+        "Imperfecto pasivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Oraciones con participio.docx",
+        "paragraph": 62,
+        "originalText": "Statuæ deorum, ex auro factæ, ad templum portabantur",
+        "adaptation": "normalización editorial: ligaduras, u/v, espacios, puntuación final y/o supresión de la abreviatura introductoria Ej.; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-docx-C-66",
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Romani urbem captam incenderunt.",
+      "tags": [
+        "Participio de perfecto concertado"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Oraciones con participio.docx",
+        "paragraph": 66,
+        "originalText": "Romani urbem captam incenderunt",
+        "adaptation": "normalización editorial: ligaduras, u/v, espacios, puntuación final y/o supresión de la abreviatura introductoria Ej.; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-docx-C-68",
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Amico ex Italia discedenti centum denarios dedi.",
+      "tags": [
+        "Participio de presente",
+        "Dativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Oraciones con participio.docx",
+        "paragraph": 68,
+        "originalText": "Amico ex Italia discedenti centum denarios dedi",
+        "adaptation": "normalización editorial: ligaduras, u/v, espacios, puntuación final y/o supresión de la abreviatura introductoria Ej.; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-docx-C-70",
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Ab amicis incitatus, in Circo Maximo certavit.",
+      "tags": [
+        "Participio de perfecto",
+        "Agente",
+        "Complemento de lugar"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Oraciones con participio.docx",
+        "paragraph": 70,
+        "originalText": "Ab amicis incitatus, in Circo Maximo certauit",
+        "adaptation": "normalización editorial: ligaduras, u/v, espacios, puntuación final y/o supresión de la abreviatura introductoria Ej.; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-docx-C-72",
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "A",
+      "scope": "exam",
+      "text": "Milites, positis scalis, muros ascendunt.",
+      "tags": [
+        "Ablativo absoluto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Oraciones con participio.docx",
+        "paragraph": 72,
+        "originalText": "Milites, positis scalis, muros ascendunt",
+        "adaptation": "normalización editorial: ligaduras, u/v, espacios, puntuación final y/o supresión de la abreviatura introductoria Ej.; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-docx-I-2",
+      "course": "latin1",
+      "unit": 4,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Consulis uxor tabulam frangere non potuit.",
+      "tags": [
+        "Tercera declinación",
+        "Infinitivo concertado"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Oraciones de infinitivo.docx",
+        "paragraph": 2,
+        "originalText": "Consulis uxor tabulam frangere non potuit",
+        "adaptation": "normalización editorial: ligaduras, u/v, espacios, puntuación final y/o supresión de la abreviatura introductoria Ej.; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-docx-I-4",
+      "course": "latin1",
+      "unit": 4,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Piratæ vitam probam et modestam agricolarum amare non poterant.",
+      "tags": [
+        "Adjetivo",
+        "Imperfecto",
+        "Infinitivo concertado"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Oraciones de infinitivo.docx",
+        "paragraph": 4,
+        "originalText": "Piratæ uitam probam et modestam agricolarum amare non poterant",
+        "adaptation": "normalización editorial: ligaduras, u/v, espacios, puntuación final y/o supresión de la abreviatura introductoria Ej.; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-docx-I-6",
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Intellexit Cæsar hostium copias ad castra appropinquare.",
+      "tags": [
+        "Acusativo con infinitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Oraciones de infinitivo.docx",
+        "paragraph": 6,
+        "originalText": "Intellexit Cæsar hostium copias ad castra appropinquare",
+        "adaptation": "normalización editorial: ligaduras, u/v, espacios, puntuación final y/o supresión de la abreviatura introductoria Ej.; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-docx-I-8",
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Dicunt milites Cæsarem bonum fuisse imperatorem.",
+      "tags": [
+        "Acusativo con infinitivo de perfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Oraciones de infinitivo.docx",
+        "paragraph": 8,
+        "originalText": "Dicunt milites Cæsarem bonum fuisse imperatorem",
+        "adaptation": "normalización editorial: ligaduras, u/v, espacios, puntuación final y/o supresión de la abreviatura introductoria Ej.; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-docx-I-11",
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Dicis hodie librum Ciceronis de senectute a Marco exponi.",
+      "tags": [
+        "Acusativo con infinitivo pasivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Oraciones de infinitivo.docx",
+        "paragraph": 11,
+        "originalText": "Dicis hodie librum Ciceronis de senectute a Marco exponi",
+        "adaptation": "normalización editorial: ligaduras, u/v, espacios, puntuación final y/o supresión de la abreviatura introductoria Ej.; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-docx-I-12",
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Narrant scriptores Germanos cum Romanis pacem fecisse.",
+      "tags": [
+        "Acusativo con infinitivo de perfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Oraciones de infinitivo.docx",
+        "paragraph": 12,
+        "originalText": "Narrant scriptores Germanos cum Romanis pacem fecisse",
+        "adaptation": "normalización editorial: ligaduras, u/v, espacios, puntuación final y/o supresión de la abreviatura introductoria Ej.; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-docx-I-13",
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Dixerunt mihi Claudium et Marcum hodie consules creari.",
+      "tags": [
+        "Acusativo con infinitivo pasivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Oraciones de infinitivo.docx",
+        "paragraph": 13,
+        "originalText": "Dixerunt mihi Claudium et Marcum hodie consules creari",
+        "adaptation": "normalización editorial: ligaduras, u/v, espacios, puntuación final y/o supresión de la abreviatura introductoria Ej.; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-docx-I-16",
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Iussit Cæsar hostes ad se duci.",
+      "tags": [
+        "Acusativo con infinitivo pasivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Oraciones de infinitivo.docx",
+        "paragraph": 16,
+        "originalText": "Iussit Cæsar hostes ad se duci",
+        "adaptation": "normalización editorial: ligaduras, u/v, espacios, puntuación final y/o supresión de la abreviatura introductoria Ej.; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-docx-I-17",
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Legati Cæsari nuntiaverunt Ariovistum cum omnibus copiis appropinquare.",
+      "tags": [
+        "Acusativo con infinitivo",
+        "Dativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Oraciones de infinitivo.docx",
+        "paragraph": 17,
+        "originalText": "Legati Cæsari nuntiauerunt Ariouistum cum omnibus copiis appropinquare",
+        "adaptation": "normalización editorial: ligaduras, u/v, espacios, puntuación final y/o supresión de la abreviatura introductoria Ej.; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-docx-I-18",
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Credebant nostri milites equites castra non cepisse.",
+      "tags": [
+        "Acusativo con infinitivo de perfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Oraciones de infinitivo.docx",
+        "paragraph": 18,
+        "originalText": "Credebant nostri milites equites castra non cepisse",
+        "adaptation": "normalización editorial: ligaduras, u/v, espacios, puntuación final y/o supresión de la abreviatura introductoria Ej.; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-docx-I-22",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "A",
+      "scope": "exam",
+      "text": "Putabant Romani Ciceronem inter Romanos scriptores maximum fuisse.",
+      "tags": [
+        "Acusativo con infinitivo",
+        "Superlativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Oraciones de infinitivo.docx",
+        "paragraph": 22,
+        "originalText": "Putabant Romani Ciceronem inter Romanos scriptores maximum fuisse",
+        "adaptation": "normalización editorial: ligaduras, u/v, espacios, puntuación final y/o supresión de la abreviatura introductoria Ej.; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-docx-I-24",
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Cæsar partem provinciæ incursionibus hostium vastari audiebat.",
+      "tags": [
+        "Acusativo con infinitivo pasivo",
+        "Causa eficiente"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Oraciones de infinitivo.docx",
+        "paragraph": 24,
+        "originalText": "Cæsar partem prouinciæ incursionibus hostium uastari audiebat",
+        "adaptation": "normalización editorial: ligaduras, u/v, espacios, puntuación final y/o supresión de la abreviatura introductoria Ej.; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-docx-I-30",
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Dixit latro se aurum non arripuisse.",
+      "tags": [
+        "Acusativo con infinitivo de perfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Oraciones de infinitivo.docx",
+        "paragraph": 30,
+        "originalText": "Dixit latro se aurum non arripuisse",
+        "adaptation": "normalización editorial: ligaduras, u/v, espacios, puntuación final y/o supresión de la abreviatura introductoria Ej.; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-docx-I-31",
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Oportet consules legiones ducere.",
+      "tags": [
+        "Infinitivo con sujeto en acusativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Oraciones de infinitivo.docx",
+        "paragraph": 31,
+        "originalText": "Oportet consules legiones ducere",
+        "adaptation": "normalización editorial: ligaduras, u/v, espacios, puntuación final y/o supresión de la abreviatura introductoria Ej.; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-docx-G-14",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Romani apud Cannas ab Hannibale victi sunt.",
+      "tags": [
+        "Perfecto pasivo",
+        "Agente"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/perfectos pasivos, comparativos y superlat.docx",
+        "paragraph": 14,
+        "originalText": "Romani apud Cannas ab Hannibale victi sunt.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-G-15",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Libri a me lecti sunt.",
+      "tags": [
+        "Perfecto pasivo",
+        "Pronombre personal"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/perfectos pasivos, comparativos y superlat.docx",
+        "paragraph": 15,
+        "originalText": "Libri a me lecti sunt.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-G-18",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Castra a militibus relicta sunt.",
+      "tags": [
+        "Perfecto pasivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/perfectos pasivos, comparativos y superlat.docx",
+        "paragraph": 18,
+        "originalText": "Castra a militibus relicta sunt.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-G-19",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Urbs atroci incendio vastata est.",
+      "tags": [
+        "Perfecto pasivo",
+        "Ablativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/perfectos pasivos, comparativos y superlat.docx",
+        "paragraph": 19,
+        "originalText": "Vrbs atroci incendio vastata est.",
+        "adaptation": "normalización editorial: ligaduras, u/v, espacios, puntuación final y/o supresión de la abreviatura introductoria Ej.; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-docx-G-30",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Ab Achille Hector occisus erat.",
+      "tags": [
+        "Pluscuamperfecto pasivo",
+        "Agente"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/perfectos pasivos, comparativos y superlat.docx",
+        "paragraph": 30,
+        "originalText": "Ab Achille Hector occisus erat.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-G-31",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "In templo Apollinis magnæ divitiæ congestæ erant.",
+      "tags": [
+        "Pluscuamperfecto pasivo",
+        "Genitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/perfectos pasivos, comparativos y superlat.docx",
+        "paragraph": 31,
+        "originalText": "In templo Apollinis magnae divitiae congestae erant.",
+        "adaptation": "normalización editorial: ligaduras, u/v, espacios, puntuación final y/o supresión de la abreviatura introductoria Ej.; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-docx-G-32",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Omnia animalia a leone convocata erant.",
+      "tags": [
+        "Pluscuamperfecto pasivo",
+        "Agente"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/perfectos pasivos, comparativos y superlat.docx",
+        "paragraph": 32,
+        "originalText": "Omnia animalia a leone convocata erant.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-G-34",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Hæ litteræ a te scriptæ erant.",
+      "tags": [
+        "Pluscuamperfecto pasivo",
+        "Demostrativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/perfectos pasivos, comparativos y superlat.docx",
+        "paragraph": 34,
+        "originalText": "Hæ litteræ a te scriptæ erant.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-G-35",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Castra a militibus erant munita.",
+      "tags": [
+        "Pluscuamperfecto pasivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/perfectos pasivos, comparativos y superlat.docx",
+        "paragraph": 35,
+        "originalText": "Castra a militibus erant munita.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-G-62",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Tela de muro iacta sunt a militibus.",
+      "tags": [
+        "Perfecto pasivo",
+        "Agente"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/perfectos pasivos, comparativos y superlat.docx",
+        "paragraph": 62,
+        "originalText": "Tela de muro iacta sunt a militibus.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-G-63",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Claudius imperator veneno necatus erat.",
+      "tags": [
+        "Pluscuamperfecto pasivo",
+        "Ablativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/perfectos pasivos, comparativos y superlat.docx",
+        "paragraph": 63,
+        "originalText": "Claudius imperator ueneno necatus erat.",
+        "adaptation": "normalización editorial: ligaduras, u/v, espacios, puntuación final y/o supresión de la abreviatura introductoria Ej.; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-docx-G-76",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Consilia minus utilia sunt quam exempla.",
+      "tags": [
+        "Comparativo de inferioridad"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/perfectos pasivos, comparativos y superlat.docx",
+        "paragraph": 76,
+        "originalText": "Consilia minus utilia sunt quam exempla.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-G-78",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Virtus magis necessaria est quam doctrina.",
+      "tags": [
+        "Comparativo de superioridad"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/perfectos pasivos, comparativos y superlat.docx",
+        "paragraph": 78,
+        "originalText": "Virtus magis necessaria est quam doctrina.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-G-79",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "A",
+      "scope": "exam",
+      "text": "Asinus non tam velox est quam equus, sed pertinacior equo.",
+      "tags": [
+        "Comparativo de igualdad y superioridad",
+        "Segundo término en ablativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/perfectos pasivos, comparativos y superlat.docx",
+        "paragraph": 79,
+        "originalText": "Asinus non tam velox est quam equus, sed pertinacior equo.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-G-80",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Senes prudentiores quam iuvenes sunt.",
+      "tags": [
+        "Comparativo",
+        "Segundo término con quam"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/perfectos pasivos, comparativos y superlat.docx",
+        "paragraph": 80,
+        "originalText": "Senes prudentiores quam iuvenes sunt.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-G-82",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Pedestris pugna acrior quam equestre prœlium fuit.",
+      "tags": [
+        "Comparativo",
+        "Neutro"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/perfectos pasivos, comparativos y superlat.docx",
+        "paragraph": 82,
+        "originalText": "Pedestris pugna acrior quam equestre proelium fuit.",
+        "adaptation": "normalización editorial: ligaduras, u/v, espacios, puntuación final y/o supresión de la abreviatura introductoria Ej.; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-docx-G-83",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Difficilius est labores fortiter tolerare quam vitam relinquere.",
+      "tags": [
+        "Comparativo",
+        "Infinitivo sustantivado"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/perfectos pasivos, comparativos y superlat.docx",
+        "paragraph": 83,
+        "originalText": "Difficilius est labores fortiter tolerare quam vitam relinquere.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-G-84",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Tua consilia luce clariora mihi sunt.",
+      "tags": [
+        "Comparativo",
+        "Segundo término en ablativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/perfectos pasivos, comparativos y superlat.docx",
+        "paragraph": 84,
+        "originalText": "Tua consilia luce clariora mihi sunt.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-G-86",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Æstate noctes breviores sunt quam dies; hieme, longiores.",
+      "tags": [
+        "Comparativo",
+        "Quinta declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/perfectos pasivos, comparativos y superlat.docx",
+        "paragraph": 86,
+        "originalText": "Aestate noctes breviores sunt quam dies; hieme, longiores.",
+        "adaptation": "normalización editorial: ligaduras, u/v, espacios, puntuación final y/o supresión de la abreviatura introductoria Ej.; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-docx-G-97",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Hercules asperrimos labores perficit.",
+      "tags": [
+        "Superlativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/perfectos pasivos, comparativos y superlat.docx",
+        "paragraph": 97,
+        "originalText": "Hercules asperrimos labores perficit.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-G-101",
+      "course": "latin1",
+      "unit": 4,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Multa mihi hodie dixisti.",
+      "tags": [
+        "Pronombre personal",
+        "Perfecto",
+        "Sustantivación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/perfectos pasivos, comparativos y superlat.docx",
+        "paragraph": 101,
+        "originalText": "Multa mihi hodie dixisti.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-G-104",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Saturnus, sævissimus patrum, filios suos vorabat.",
+      "tags": [
+        "Superlativo",
+        "Genitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/perfectos pasivos, comparativos y superlat.docx",
+        "paragraph": 104,
+        "originalText": "Saturnus, saevissimus patrum, filios suos vorabat.",
+        "adaptation": "normalización editorial: ligaduras, u/v, espacios, puntuación final y/o supresión de la abreviatura introductoria Ej.; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-docx-G-106",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Firmissima est inter pares amicitia.",
+      "tags": [
+        "Superlativo",
+        "Adjetivo sustantivado"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/perfectos pasivos, comparativos y superlat.docx",
+        "paragraph": 106,
+        "originalText": "Firmissima est inter pares amicitia.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-R-4",
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Cæsar naves longas ædificare in flumine Ligere, quod influit in Oceanum, iubet.",
+      "tags": [
+        "Relativa",
+        "Infinitivo dependiente de iubeo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Práctica de Oraciones de Relativo.docx",
+        "paragraph": 4,
+        "originalText": "Cæsar naves longas ædificare in flumine Ligere, quod influit in Oceanum, iubet.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-R-10",
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Dux equites quos habebat trans flumen misit.",
+      "tags": [
+        "Relativa",
+        "Perfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Práctica de Oraciones de Relativo.docx",
+        "paragraph": 10,
+        "originalText": "Dux equites quos habebat trans flumen misit.",
+        "adaptation": "normalización editorial: ligaduras, u/v, espacios, puntuación final y/o supresión de la abreviatura introductoria Ej.; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-docx-R-11",
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Copias quæ trans flumen erant in acri prœlio viceramus.",
+      "tags": [
+        "Relativa",
+        "Pluscuamperfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Práctica de Oraciones de Relativo.docx",
+        "paragraph": 11,
+        "originalText": "Copias quæ trans flumen erant in acri prœlio viceramus.",
+        "adaptation": "normalización editorial: ligaduras, u/v, espacios, puntuación final y/o supresión de la abreviatura introductoria Ej.; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-docx-H-3",
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Dux cohortes pugnantes laudavit.",
+      "tags": [
+        "Participio de presente concertado"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Repaso de participios.docx",
+        "paragraph": 3,
+        "originalText": "Dux cohortes pugnantes laudavit.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-H-4",
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Milites flumen transeuntes multum laboraverunt.",
+      "tags": [
+        "Participio de presente",
+        "Perfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Repaso de participios.docx",
+        "paragraph": 4,
+        "originalText": "Milites flumen transeuntes multum laboraverunt.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-H-9",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Pontes a militibus facti sunt.",
+      "tags": [
+        "Perfecto pasivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Repaso de participios.docx",
+        "paragraph": 9,
+        "originalText": "Pontes a militibus facti sunt.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-H-11",
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Cæsare duce, nemo timuit.",
+      "tags": [
+        "Ablativo absoluto nominal"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Repaso de participios.docx",
+        "paragraph": 11,
+        "originalText": "Cæsare duce, nemo timuit.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-H-13",
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Oppido capto, milites prædam diviserunt.",
+      "tags": [
+        "Ablativo absoluto",
+        "Perfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Repaso de participios.docx",
+        "paragraph": 13,
+        "originalText": "Oppido capto, milites prædam diviserunt.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-H-14",
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Signo dato, legiones processerunt.",
+      "tags": [
+        "Ablativo absoluto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Repaso de participios.docx",
+        "paragraph": 14,
+        "originalText": "Signo dato, legiones processerunt.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-H-16",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Castra ab hostibus oppugnata sunt.",
+      "tags": [
+        "Perfecto pasivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Repaso de participios.docx",
+        "paragraph": 16,
+        "originalText": "Castra ab hostibus oppugnata sunt.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-H-17",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Milites vulnerati erant et auxilia venerunt.",
+      "tags": [
+        "Pluscuamperfecto pasivo",
+        "Coordinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Repaso de participios.docx",
+        "paragraph": 17,
+        "originalText": "Milites vulnerati erant et auxilia venerunt.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-H-18",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Equites interfecti erant, sed legiones fortiter restiterunt.",
+      "tags": [
+        "Pluscuamperfecto pasivo",
+        "Coordinación adversativa"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Repaso de participios.docx",
+        "paragraph": 18,
+        "originalText": "Equites interfecti erant, sed legiones fortiter restiterunt.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-H-20",
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Milites pugnantes fortissimi erant.",
+      "tags": [
+        "Participio concertado",
+        "Superlativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Repaso de participios.docx",
+        "paragraph": 20,
+        "originalText": "Milites pugnantes fortissimi erant.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-H-26",
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Hoc prœlio facto, legati ad Cæsarem de pace venerunt.",
+      "tags": [
+        "Ablativo absoluto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Repaso de participios.docx",
+        "paragraph": 26,
+        "originalText": "Hoc prœlio facto, legati ad Cæsarem de pace venerunt.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-H-28",
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "A",
+      "scope": "exam",
+      "text": "Militibus appropinquantibus, Galli ex oppido fugerunt.",
+      "tags": [
+        "Ablativo absoluto de presente"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Repaso de participios.docx",
+        "paragraph": 28,
+        "originalText": "Militibus appropinquantibus, Galli ex oppido fugerunt.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-V-24",
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Victoria militum nostrorum gavisi sumus.",
+      "tags": [
+        "Régimen con ablativo",
+        "Semideponente"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Verbos con CRV latín.docx",
+        "paragraph": 24,
+        "originalText": "Victoria militum nostrorum gavisi sumus.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-V-25",
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "In piratico bello Pompeius magnæ classi præfuit.",
+      "tags": [
+        "Régimen con dativo",
+        "Perfecto de præsum"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Verbos con CRV latín.docx",
+        "paragraph": 25,
+        "originalText": "In piratico bello Pompeius magnae classi praefuit.",
+        "adaptation": "normalización editorial: ligaduras, u/v, espacios, puntuación final y/o supresión de la abreviatura introductoria Ej.; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-docx-U-11",
+      "course": "latin1",
+      "unit": 5,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Cicero Catilinæ coniurationem invenerat et eum apprehendit.",
+      "tags": [
+        "Fórico",
+        "Pluscuamperfecto y perfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "Oraciones de repaso UD5.docx",
+        "paragraph": 11,
+        "originalText": "Cicero Catilinae coniurationem invenerat et eum apprehendit.",
+        "adaptation": "normalización editorial: ligaduras, u/v, espacios, puntuación final y/o supresión de la abreviatura introductoria Ej.; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-docx-U-12",
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Ipse celer homo apprehendebatur a Cicerone.",
+      "tags": [
+        "Enfático",
+        "Adjetivo de tercera",
+        "Imperfecto pasivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "Oraciones de repaso UD5.docx",
+        "paragraph": 12,
+        "originalText": "Ipse celer homo apprehendebatur a Cicerone.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-U-13",
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Cæsar ipsum Pompeium non occidit, sed eius fortem exercitum delevit.",
+      "tags": [
+        "Enfático",
+        "Cuarta declinación",
+        "Adjetivo de tercera"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "Oraciones de repaso UD5.docx",
+        "paragraph": 13,
+        "originalText": "Caesar ipsum Pompeium non occidit, sed eius fortem exercitum delevit.",
+        "adaptation": "normalización editorial: ligaduras, u/v, espacios, puntuación final y/o supresión de la abreviatura introductoria Ej.; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-docx-U-14",
+      "course": "latin1",
+      "unit": 5,
+      "difficulty": "A",
+      "scope": "exam",
+      "text": "Hannibal multas divites civitates Romanas cognoscebat ac eas delevit.",
+      "tags": [
+        "Adjetivo de tercera",
+        "Fórico",
+        "Imperfecto y perfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "Oraciones de repaso UD5.docx",
+        "paragraph": 14,
+        "originalText": "Hannibal multas divites civitates Romanas cognoscebat ac eas delevit.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-U-16",
+      "course": "latin4",
+      "unit": 7,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Bellum Romanorum contra Carthaginenses magnos agros, longos campos pauperesque civitates vastaverat.",
+      "tags": [
+        "Adjetivo de tercera",
+        "Pluscuamperfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "Oraciones de repaso UD5.docx",
+        "paragraph": 16,
+        "originalText": "Bellum Romanorum contra Carthaginenses magnos agros, longos campos pauperesque civitates vastaverat.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-U-17",
+      "course": "latin4",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Brevi tempore libri a poetis scribuntur.",
+      "tags": [
+        "Adjetivo de tercera",
+        "Presente pasivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "Oraciones de repaso UD5.docx",
+        "paragraph": 17,
+        "originalText": "Brevi tempore libri a poetis scribuntur.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-D-1308",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Iulius in magna villa habitat.",
+      "tags": [
+        "Adjetivo",
+        "Preposición"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "latin_1_desarrollo 2023-03-16 16_56_40.docx",
+        "paragraph": 1308,
+        "originalText": "Iulius in magna villa habitat.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-D-1311",
+      "course": "latin4",
+      "unit": 3,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Dominus in villam intrat.",
+      "tags": [
+        "Preposición de dirección"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "latin_1_desarrollo 2023-03-16 16_56_40.docx",
+        "paragraph": 1311,
+        "originalText": "Dominus in villam intrat.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-D-1325",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Dominus ab oppido venit.",
+      "tags": [
+        "Preposición de procedencia"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "latin_1_desarrollo 2023-03-16 16_56_40.docx",
+        "paragraph": 1325,
+        "originalText": "Dominus ab oppido venit.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-D-1326",
+      "course": "latin4",
+      "unit": 3,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Dominus ex horto venit.",
+      "tags": [
+        "Preposición de procedencia"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "latin_1_desarrollo 2023-03-16 16_56_40.docx",
+        "paragraph": 1326,
+        "originalText": "Dominus ex horto venit.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-D-1328",
+      "course": "latin4",
+      "unit": 3,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Dominus per silvam ambulat.",
+      "tags": [
+        "Preposición de tránsito"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "latin_1_desarrollo 2023-03-16 16_56_40.docx",
+        "paragraph": 1328,
+        "originalText": "Dominus per silvam ambulat.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-D-1329",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Medus via Latina Romam ambulat.",
+      "tags": [
+        "Ablativo de tránsito",
+        "Acusativo de dirección"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "latin_1_desarrollo 2023-03-16 16_56_40.docx",
+        "paragraph": 1329,
+        "originalText": "Medus via Latina Romam ambulat.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-D-2118",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Paulus altior quam Marcus est.",
+      "tags": [
+        "Comparativo",
+        "Segundo término con quam"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "latin_1_desarrollo 2023-03-16 16_56_40.docx",
+        "paragraph": 2118,
+        "originalText": "Paulus altior quam Marcus est.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-D-2460",
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Pater scit puerum ludere.",
+      "tags": [
+        "Acusativo con infinitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "latin_1_desarrollo 2023-03-16 16_56_40.docx",
+        "paragraph": 2460,
+        "originalText": "Pater scit puerum ludere.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-D-2497",
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Credo discipulos comprehendere.",
+      "tags": [
+        "Acusativo con infinitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "latin_1_desarrollo 2023-03-16 16_56_40.docx",
+        "paragraph": 2497,
+        "originalText": "Credo discipulos comprehendere.",
+        "adaptation": "ninguna"
+      }
+    },
+    {
+      "id": "source-20261209-docx-D-2603",
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Tarquinius Ardeam oppugnans imperium perdidit.",
+      "tags": [
+        "Participio de presente concertado"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "latin_1_desarrollo 2023-03-16 16_56_40.docx",
+        "paragraph": 2603,
+        "originalText": "Ej. Tarquinius Ardeam oppugnans imperium perdidit.",
+        "adaptation": "normalización editorial: ligaduras, u/v, espacios, puntuación final y/o supresión de la abreviatura introductoria Ej.; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-docx-D-2609",
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Urbem captam hostes deleverunt.",
+      "tags": [
+        "Participio de perfecto concertado"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "latin_1_desarrollo 2023-03-16 16_56_40.docx",
+        "paragraph": 2609,
+        "originalText": "Ej. Urbem captam hostes deleverunt.",
+        "adaptation": "normalización editorial: ligaduras, u/v, espacios, puntuación final y/o supresión de la abreviatura introductoria Ej.; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-docx-D-2612",
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Rex a Carisio monitus legatos recepit.",
+      "tags": [
+        "Participio de perfecto",
+        "Agente"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "latin_1_desarrollo 2023-03-16 16_56_40.docx",
+        "paragraph": 2612,
+        "originalText": "Ej. Rex a Carisio monitus legatos recepit.",
+        "adaptation": "normalización editorial: ligaduras, u/v, espacios, puntuación final y/o supresión de la abreviatura introductoria Ej.; sin cambio léxico"
+      }
+    },
+    {
+      "id": "source-20261209-docx-D-2620",
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Romulo regnante, Romani Sabinas rapuerunt.",
+      "tags": [
+        "Ablativo absoluto de presente"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "latin_1_desarrollo 2023-03-16 16_56_40.docx",
+        "paragraph": 2620,
+        "originalText": "Romulo regnante, Romani Sabinas rapuerunt.",
+        "adaptation": "ninguna"
+      }
     }
   ],
   "teacherDecisions": [
