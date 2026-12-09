@@ -7,11 +7,11 @@
     "fuente_aportada": "Extraída de un material aportado, con localizador y texto original registrados; no se presenta como elaboración propia, aunque se normalice o corrija.",
     "origen_no_acreditado": "No se atribuye autoría por ausencia de evidencia.",
     "transformation": "Distingue identidad literal, normalización, corrección ortográfica, corrección ratificada, adaptación textual y extracto autónomo.",
-    "coverage": "2580 oraciones históricas distintas y 779 candidatas documentales. Se conserva la evidencia histórica y los localizadores de cada candidata, incluida la tanda 9."
+    "coverage": "2580 oraciones históricas distintas y 798 candidatas documentales. Se conserva la evidencia histórica y los localizadores de cada candidata, incluida la tanda 10."
   },
   "snapshot": {
     "proposalPath": "data/proposals/ampliacion-fuentes-20261209.json",
-    "proposalBlob": "53e6061f95542db6d79695609648f477b3604a13",
+    "proposalBlob": "383414c786e09fa37ff588220d37d52410d0d9b5",
     "banks": [
       {
         "path": "data/latin4-sentences.json",
@@ -415,17 +415,26 @@
       "archives": [
         "GeneradorExamenes_continuidad_03_de_06.zip"
       ]
+    },
+    "f031": {
+      "file": "ejercicios pragma.pdf",
+      "paths": [
+        "frases griego/ejercicios pragma.pdf"
+      ],
+      "archives": [
+        "GeneradorExamenes_continuidad_06_de_06.zip"
+      ]
     }
   },
   "summary": {
-    "total": 3359,
+    "total": 3378,
     "byOrigin": {
       "elaboracion_propia": 2580,
-      "fuente_aportada": 779
+      "fuente_aportada": 798
     },
     "byState": {
       "bank": 2580,
-      "proposal": 779
+      "proposal": 798
     },
     "byCourse": {
       "latin4": {
@@ -445,34 +454,34 @@
         }
       },
       "latin1": {
-        "total": 1489,
+        "total": 1491,
         "origins": {
           "elaboracion_propia": 1150,
-          "fuente_aportada": 339
+          "fuente_aportada": 341
         },
         "scopes": {
-          "exam": 904,
-          "review": 585
+          "exam": 905,
+          "review": 586
         },
         "sourceTransformations": {
           "correccion_ortografica": 4,
-          "transcripcion_o_normalizacion": 199,
+          "transcripcion_o_normalizacion": 201,
           "literal": 135,
           "extracto_de_oracion_autonoma": 1
         }
       },
       "greek1": {
-        "total": 1151,
+        "total": 1168,
         "origins": {
           "elaboracion_propia": 910,
-          "fuente_aportada": 241
+          "fuente_aportada": 258
         },
         "scopes": {
-          "exam": 466,
-          "review": 685
+          "exam": 476,
+          "review": 692
         },
         "sourceTransformations": {
-          "transcripcion_o_normalizacion": 225,
+          "transcripcion_o_normalizacion": 242,
           "literal": 1,
           "adaptacion_textual": 1,
           "correccion_ratificada": 3,
@@ -481,7 +490,7 @@
       }
     },
     "sourceTransformations": {
-      "transcripcion_o_normalizacion": 561,
+      "transcripcion_o_normalizacion": 580,
       "literal": 196,
       "correccion_ortografica": 17,
       "adaptacion_textual": 1,
@@ -43770,6 +43779,405 @@
       "originalText": "Ἰώνων τέκνα δοῦλοι τῶν Περσῶν γίγνονται ἀντ᾽ ἐλευθέρων.",
       "adaptation": "Transcripción visual de la página física; normalización Unicode y elisión, sin cambio léxico.",
       "referenceStatus": "transcripcion_visual_tanda9"
+    },
+    "source-20261209-r10-23-005-003": {
+      "course": "greek1",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Οἱ νόμοι τὸ δίκαιον καὶ τὸ καλὸν βούλονται καὶ τοῦτο διώκουσιν.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f024",
+      "locator": {
+        "pdfPage": 5,
+        "printedPage": 57,
+        "exercise": "9.2",
+        "sourceSegmentId": "R10:3"
+      },
+      "originalText": "Οἱ νόμοι τὸ δίκαιον καὶ τὸ καλὸν βούλονται καὶ τοῦτο διώκουσιν.",
+      "adaptation": "Transcripción cotejada con la imagen original; Unicode, puntuación y acentuación contextual normalizados editorialmente, sin cambio léxico.",
+      "referenceStatus": "transcripcion_visual_tanda10"
+    },
+    "source-20261209-r10-23-005-004": {
+      "course": "greek1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Αἰσχρᾶς ἀπὸ ἀρχῆς γίγνεται τελευτὴ αἰσχρά.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f024",
+      "locator": {
+        "pdfPage": 5,
+        "printedPage": 57,
+        "exercise": "9.3",
+        "sourceSegmentId": "R10:4"
+      },
+      "originalText": "Αἰσχρᾶς ἀπὸ ἀρχῆς γίγνεται τελευτὴ αἰσχρά.",
+      "adaptation": "Transcripción cotejada con la imagen original; Unicode, puntuación y acentuación contextual normalizados editorialmente, sin cambio léxico.",
+      "referenceStatus": "transcripcion_visual_tanda10"
+    },
+    "source-20261209-r10-23-009-006": {
+      "course": "greek1",
+      "unit": 14,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ὁ Προμηθεὺς ἐκ γῆς καὶ ὕδατος τοὺς ἀνθρώπους ποιεῖ.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f024",
+      "locator": {
+        "pdfPage": 9,
+        "printedPage": 64,
+        "exercise": "B.1",
+        "sourceSegmentId": "R10:6"
+      },
+      "originalText": "Ὁ Προμηθεὺς ἐκ γῆς καὶ ὕδατος τοὺς ἀνθρώπους ποιεῖ.",
+      "adaptation": "Transcripción cotejada con la imagen original; Unicode, puntuación y acentuación contextual normalizados editorialmente, sin cambio léxico.",
+      "referenceStatus": "transcripcion_visual_tanda10"
+    },
+    "source-20261209-r10-23-009-007": {
+      "course": "greek1",
+      "unit": 4,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ὁ Ἀρχέλαος ἀπὸ τῆς Ἰωνίας χώρας εἰς τὰς Ἀθήνας τὴν φιλοσοφίαν φέρει.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f024",
+      "locator": {
+        "pdfPage": 9,
+        "printedPage": 64,
+        "exercise": "B.2",
+        "sourceSegmentId": "R10:7"
+      },
+      "originalText": "Ὁ Ἀρχέλαος ἀπὸ τῆς Ἰωνίας χώρας εἰς τὰς Ἀθήνας τὴν φιλοσοφίαν φέρει.",
+      "adaptation": "Transcripción cotejada con la imagen original; Unicode, puntuación y acentuación contextual normalizados editorialmente, sin cambio léxico.",
+      "referenceStatus": "transcripcion_visual_tanda10"
+    },
+    "source-20261209-r10-23-009-008": {
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Οἱ Ἀθηναῖοι μάχονται ὑπὲρ τῆς τῶν Ἑλλήνων ἐλευθερίας.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f024",
+      "locator": {
+        "pdfPage": 9,
+        "printedPage": 65,
+        "exercise": "B.6",
+        "sourceSegmentId": "R10:8"
+      },
+      "originalText": "Οἱ Ἀθηναῖοι μάχονται ὑπὲρ τῆς τῶν Ἑλλήνων ἐλευθερίας.",
+      "adaptation": "Transcripción cotejada con la imagen original; Unicode, puntuación y acentuación contextual normalizados editorialmente, sin cambio léxico.",
+      "referenceStatus": "transcripcion_visual_tanda10"
+    },
+    "source-20261209-r10-27-007-009": {
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Πῶς οἱ ἄνθρωποί εἰσιν;",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f031",
+      "locator": {
+        "pdfPage": 7,
+        "printedPage": 7,
+        "exercise": "3.1",
+        "sourceSegmentId": "R10:9"
+      },
+      "originalText": "Πῶς οἱ ἄνθρωποί εἰσιν;",
+      "adaptation": "Transcripción cotejada con la imagen original; Unicode, puntuación y acentuación contextual normalizados editorialmente, sin cambio léxico.",
+      "referenceStatus": "transcripcion_visual_tanda10"
+    },
+    "source-20261209-r10-27-007-010": {
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Τί ὁ ἵππος ἐστίν;",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f031",
+      "locator": {
+        "pdfPage": 7,
+        "printedPage": 7,
+        "exercise": "3.2",
+        "sourceSegmentId": "R10:10"
+      },
+      "originalText": "Τί ὁ ἵππος ἐστίν;",
+      "adaptation": "Transcripción cotejada con la imagen original; Unicode, puntuación y acentuación contextual normalizados editorialmente, sin cambio léxico.",
+      "referenceStatus": "transcripcion_visual_tanda10"
+    },
+    "source-20261209-r10-27-007-011": {
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Πῶς ἡ Ἀφροδίτη ἐστίν;",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f031",
+      "locator": {
+        "pdfPage": 7,
+        "printedPage": 7,
+        "exercise": "3.3",
+        "sourceSegmentId": "R10:11"
+      },
+      "originalText": "Πῶς ἡ Ἀφροδίτη ἐστίν;",
+      "adaptation": "Transcripción cotejada con la imagen original; Unicode, puntuación y acentuación contextual normalizados editorialmente, sin cambio léxico.",
+      "referenceStatus": "transcripcion_visual_tanda10"
+    },
+    "source-20261209-r10-27-010-017": {
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ἥδε ἡ γυνὴ θνητή ἐστιν.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f031",
+      "locator": {
+        "pdfPage": 10,
+        "printedPage": 10,
+        "exercise": "1.5.1",
+        "sourceSegmentId": "R10:17"
+      },
+      "originalText": "Ἥδε ἡ γυνὴ θνητή ἐστιν.",
+      "adaptation": "Transcripción cotejada con la imagen original; Unicode, puntuación y acentuación contextual normalizados editorialmente, sin cambio léxico.",
+      "referenceStatus": "transcripcion_visual_tanda10"
+    },
+    "source-20261209-r10-27-010-019": {
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ὁ μὲν καλός ἐστιν, ὁ δὲ αἰσχρός.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f031",
+      "locator": {
+        "pdfPage": 10,
+        "printedPage": 10,
+        "exercise": "1.5.3",
+        "sourceSegmentId": "R10:19"
+      },
+      "originalText": "Ὁ μὲν καλός ἐστιν, ὁ δὲ αἰσχρός.",
+      "adaptation": "Transcripción cotejada con la imagen original; Unicode, puntuación y acentuación contextual normalizados editorialmente, sin cambio léxico.",
+      "referenceStatus": "transcripcion_visual_tanda10"
+    },
+    "source-20261209-r10-27-013-022": {
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Οἱ νόμοι τοῦ ἀνδρὸς καὶ τῆς γυναικὸς κύριοί εἰσιν.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f031",
+      "locator": {
+        "pdfPage": 13,
+        "printedPage": 13,
+        "exercise": "1.4.3",
+        "sourceSegmentId": "R10:22"
+      },
+      "originalText": "Οἱ νόμοι τοῦ ἀνδρὸς καὶ τῆς γυναικὸς κύριοί εἰσιν.",
+      "adaptation": "Transcripción cotejada con la imagen original; Unicode, puntuación y acentuación contextual normalizados editorialmente, sin cambio léxico.",
+      "referenceStatus": "transcripcion_visual_tanda10"
+    },
+    "source-20261209-r10-27-013-024": {
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Τίνων ὁ πόλεμος ἀρχή ἐστιν;",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f031",
+      "locator": {
+        "pdfPage": 13,
+        "printedPage": 13,
+        "exercise": "3.5",
+        "sourceSegmentId": "R10:24"
+      },
+      "originalText": "Τίνων ὁ πόλεμος ἀρχή ἐστιν;",
+      "adaptation": "Transcripción cotejada con la imagen original; Unicode, puntuación y acentuación contextual normalizados editorialmente, sin cambio léxico.",
+      "referenceStatus": "transcripcion_visual_tanda10"
+    },
+    "source-20261209-r10-27-015-027": {
+      "course": "greek1",
+      "unit": 3,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ὁ πόλεμος πολλάκις τοῦ φόβου καὶ τῆς ἀδικίας ἀρχή ἐστιν.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f031",
+      "locator": {
+        "pdfPage": 15,
+        "printedPage": 15,
+        "exercise": "1.4.3",
+        "sourceSegmentId": "R10:27"
+      },
+      "originalText": "Ὁ πόλεμος πολλάκις τοῦ φόβου καὶ τῆς ἀδικίας ἀρχή ἐστιν.",
+      "adaptation": "Transcripción cotejada con la imagen original; Unicode, puntuación y acentuación contextual normalizados editorialmente, sin cambio léxico.",
+      "referenceStatus": "transcripcion_visual_tanda10"
+    },
+    "source-20261209-r10-27-015-028": {
+      "course": "greek1",
+      "unit": 14,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ὁ θεὸς πολλάκις τὸν ἐλεύθερον ἄνδρα δοῦλον ποιεῖ.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f031",
+      "locator": {
+        "pdfPage": 15,
+        "printedPage": 15,
+        "exercise": "1.4.4",
+        "sourceSegmentId": "R10:28"
+      },
+      "originalText": "Ὁ θεὸς πολλάκις τὸν ἐλεύθερον ἄνδρα δοῦλον ποιεῖ.",
+      "adaptation": "Transcripción cotejada con la imagen original; Unicode, puntuación y acentuación contextual normalizados editorialmente, sin cambio léxico.",
+      "referenceStatus": "transcripcion_visual_tanda10"
+    },
+    "source-20261209-r10-27-018-029": {
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Οἱ σοφοὶ τὸν δίκαιον ἄνδρα εὖ γιγνώσκουσιν.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f031",
+      "locator": {
+        "pdfPage": 18,
+        "printedPage": 18,
+        "exercise": "1.4.1",
+        "sourceSegmentId": "R10:29"
+      },
+      "originalText": "Οἱ σοφοὶ τὸν δίκαιον ἄνδρα εὖ γιγνώσκουσιν.",
+      "adaptation": "Transcripción cotejada con la imagen original; Unicode, puntuación y acentuación contextual normalizados editorialmente, sin cambio léxico.",
+      "referenceStatus": "transcripcion_visual_tanda10"
+    },
+    "source-20261209-r10-27-018-030": {
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Τοῦ μὲν ἀγαθοῦ ἀνθρώπου ἡ ἀρετή ἐστιν, τοῦ δὲ κακοῦ ἡ ἀδικία.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f031",
+      "locator": {
+        "pdfPage": 18,
+        "printedPage": 18,
+        "exercise": "1.4.3",
+        "sourceSegmentId": "R10:30"
+      },
+      "originalText": "Τοῦ μὲν ἀγαθοῦ ἀνθρώπου ἡ ἀρετή ἐστιν, τοῦ δὲ κακοῦ ἡ ἀδικία.",
+      "adaptation": "Transcripción cotejada con la imagen original; Unicode, puntuación y acentuación contextual normalizados editorialmente, sin cambio léxico.",
+      "referenceStatus": "transcripcion_visual_tanda10"
+    },
+    "source-20261209-r10-27-018-031": {
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ὁ σοφὸς ἀνὴρ ἀεὶ τὸ ἄδικον ἔργον φεύγει.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f031",
+      "locator": {
+        "pdfPage": 18,
+        "printedPage": 18,
+        "exercise": "1.4.4",
+        "sourceSegmentId": "R10:31"
+      },
+      "originalText": "Ὁ σοφὸς ἀνὴρ ἀεὶ τὸ ἄδικον ἔργον φεύγει.",
+      "adaptation": "Transcripción cotejada con la imagen original; Unicode, puntuación y acentuación contextual normalizados editorialmente, sin cambio léxico.",
+      "referenceStatus": "transcripcion_visual_tanda10"
+    },
+    "source-20261209-r10-05-089-032": {
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Apud antiquos Romanos senes maximo in honore habebantur.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 89,
+        "printedPage": 88,
+        "exercise": "lectura.1",
+        "sourceSegmentId": "R10:32"
+      },
+      "originalText": "Apud antiquos Romanos senes maximo in honore habebantur.",
+      "adaptation": "Transcripción cotejada con la imagen original; Unicode, puntuación y acentuación contextual normalizados editorialmente, sin cambio léxico.",
+      "referenceStatus": "transcripcion_visual_tanda10"
+    },
+    "source-20261209-r10-05-089-033": {
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Post convivium seniores a iunioribus domum deducebantur.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 89,
+        "printedPage": 88,
+        "exercise": "lectura.3",
+        "sourceSegmentId": "R10:33"
+      },
+      "originalText": "Post convivium seniores a iunioribus domum deducebantur.",
+      "adaptation": "Transcripción cotejada con la imagen original; Unicode, puntuación y acentuación contextual normalizados editorialmente, sin cambio léxico.",
+      "referenceStatus": "transcripcion_visual_tanda10"
     }
   }
 }
