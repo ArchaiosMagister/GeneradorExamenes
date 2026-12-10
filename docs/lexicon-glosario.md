@@ -1,6 +1,9 @@
 # Lexicon Classicum en el glosario
 
-GeneradorExamenes incorpora una copia de Lexicon Classicum 1.0.0-rc.11.
+GeneradorExamenes incorpora una copia de Lexicon Classicum 1.0.0 estable.
+Paquete verificado en la ejecución de distribución 48655807738 de MagisterGaffiot,
+árbol aprobado en main 1b675d14d7f633f537ee0174e5fd812d15330d7f.
+SHA-256 del ZIP: 24cbb2852e1f9bbe149761a019fcf511f9155386786aeedb5dc850aea9e3ad2f.
 Primero aplica las decisiones, correcciones y glosas del profesor. Para las
 lecturas latinas identificadas por Collatinus, aprovecha después su glosa
 castellana en formato escolar. El catálogo se coteja con la clave, el modelo

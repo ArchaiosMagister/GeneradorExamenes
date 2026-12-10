@@ -2,7 +2,7 @@
 'use strict';
 const CACHE_PREFIX='examina-pwa-';
 // LEXICON SHELL START
-const LEXICON_VERSION="1.0.0-rc.11";
+const LEXICON_VERSION="1.0.0";
 const LEXICON_FILES=[
  "./lexicon-core/bailly-candidates.mjs",
  "./lexicon-core/bailly-editorial.mjs",
