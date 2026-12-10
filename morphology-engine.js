@@ -172,6 +172,7 @@ function createReader(name,read,engines=root){
     const school=citations.get(lemma);
     const head=school.lemma||result.lemme.split(',')[0];
     return {lid:result.lid,lemme:head,base:head,citation:school.entry,cle:key,
+     sourceFingerprint:JSON.stringify([lemma.cle,lemma.modeleNom,lemma.grq]),
      indMorph:forms[0]?.morpho||'',school,exact:true,verbal:school.category==='verb',
      formes:forms.map(form=>({...form,analysis:core.morphosEn[form.m-1]||''}))};
    }).filter(Boolean);

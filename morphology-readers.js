@@ -26,7 +26,8 @@ function activeCacheName(controller){
  return cacheNames.get(controller);
 }
 async function asset(path){
- const inline=document.getElementById(embeddedPath(path));
+ const inline=document.getElementById(path==='lexicon-core/collatinus-school-glosses.json'?
+  'examina-lexicon-glosses':embeddedPath(path));
  if(inline){
   const encoded=atob(inline.content.textContent);
   return Uint8Array.from(encoded,character=>character.charCodeAt(0)).buffer;
@@ -163,7 +164,8 @@ async function start(name){
 }
 async function query(name,request){
  if(!sessions.has(name))sessions.set(name,start(name).catch(error=>{sessions.delete(name);throw error}));
- return (await sessions.get(name)).query(request);
+ const results=await (await sessions.get(name)).query(request);
+ return name==='Collatinus'&&root.ExaminaLexicon?root.ExaminaLexicon.enrich(results):results;
 }
-root.ExaminaMorphologyReaders={query,readText:async(name,path)=>text(await readData(names[name],path))};
+root.ExaminaMorphologyReaders={query,readAsset:async path=>text(await asset(path)),readText:async(name,path)=>text(await readData(names[name],path))};
 })(globalThis);

@@ -186,11 +186,13 @@ async function configure(page,course,model,text,count){
     document.body.append(pdf);
     try{
      const clone=pdf.querySelector('#examSentenceGlossary'),before=parseFloat(getComputedStyle(gloss).marginTop);
-     return {word:wordBlock(gloss),before,pdfBefore:parseFloat(getComputedStyle(clone).marginTop),pdf:clone.textContent};
+     const pdfControl=getComputedStyle(clone.querySelector('[data-exam-gloss-edit]'),'::after').content;
+     return {word:wordBlock(gloss),before,pdfBefore:parseFloat(getComputedStyle(clone).marginTop),pdf:clone.textContent,pdfControl};
     }finally{pdf.remove()}
    });
    assert(exportCheck.word.includes(translation)&&exportCheck.pdf.includes(translation));
    assert(!/Consultar|Cambiar/.test(exportCheck.word+exportCheck.pdf));
+   assert.equal(exportCheck.pdfControl,'none','El indicador de edición solo se muestra en el papel interactivo');
    assert(exportCheck.before>20,'Falta el margen entre la última oración y el vocabulario');
    assert.equal(exportCheck.pdfBefore,exportCheck.before,'El PDF debe conservar la separación del glosario');
    assert(exportCheck.word.includes('w:before="'+Math.round(exportCheck.before*15)+'"'),
@@ -206,7 +208,7 @@ async function configure(page,course,model,text,count){
   await review.getByRole('button',{name:'Consulta κροκόδειλον en Eulexis',exact:true}).click();
   const dialog=page.locator('#examExternalGlossDialog');
   await dialog.getByLabel('Traducció (valencià)',{exact:true}).waitFor();
-  assert.equal(await dialog.locator('#externalGlossMeaning').inputValue(),live?'':'cocodrilo');
+  assert.equal(await dialog.locator('#externalGlossMeaning').inputValue(),'');
   await dialog.getByRole('button',{name:'Tancar',exact:true}).click();
   await review.locator('[data-close-review]').click();
   const short=await page.evaluate(()=>[

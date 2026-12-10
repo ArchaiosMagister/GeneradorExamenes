@@ -1,7 +1,63 @@
 /* PWA de Exámenes Clásicos. VERSION se sustituye por SHA en GitHub Pages. */
 'use strict';
 const CACHE_PREFIX='examina-pwa-';
-const CACHE_NAME=CACHE_PREFIX+'__PWA_BUILD_VERSION__';
+// LEXICON SHELL START
+const LEXICON_VERSION="1.0.0-rc.11";
+const LEXICON_FILES=[
+ "./lexicon-core/bailly-candidates.mjs",
+ "./lexicon-core/bailly-editorial.mjs",
+ "./lexicon-core/bailly-install.mjs",
+ "./lexicon-core/bailly-meanings.mjs",
+ "./lexicon-core/bailly-store.mjs",
+ "./lexicon-core/bailly-worker.mjs",
+ "./lexicon-core/bergamot.mjs",
+ "./lexicon-core/collatinus-gloss.js",
+ "./lexicon-core/collatinus-school-glosses.json",
+ "./lexicon-core/core-assets.json",
+ "./lexicon-core/core.mjs",
+ "./lexicon-core/dictionary-worker.mjs",
+ "./lexicon-core/eulexis-data.mjs",
+ "./lexicon-core/eulexis-pack-pin.mjs",
+ "./lexicon-core/eulexis-worker.mjs",
+ "./lexicon-core/greek-paradigms-worker.mjs",
+ "./lexicon-core/greek-paradigms.mjs",
+ "./lexicon-core/latin-enunciation.mjs",
+ "./lexicon-core/latin-family-candidates.mjs",
+ "./lexicon-core/latin-paradigms-worker.js",
+ "./lexicon-core/lexicon-classicum.mjs",
+ "./lexicon-core/lexicon-compounds-rho.mjs",
+ "./lexicon-core/lexicon-compounds.mjs",
+ "./lexicon-core/lexicon-contract.mjs",
+ "./lexicon-core/lexicon-core.mjs",
+ "./lexicon-core/lexicon-entry-evidence.mjs",
+ "./lexicon-core/lexicon-greek-tags.mjs",
+ "./lexicon-core/lexicon-normalizers.mjs",
+ "./lexicon-core/lexicon-paradigms.mjs",
+ "./lexicon-core/lexicon-storage.mjs",
+ "./lexicon-core/morph-worker.js",
+ "./lexicon-core/morpheus-pack.mjs",
+ "./lexicon-core/morpheus-reader.mjs",
+ "./lexicon-core/morpheus-store.mjs",
+ "./lexicon-core/morpheus-worker.mjs",
+ "./lexicon-core/online-translation.mjs",
+ "./lexicon-core/page-index.mjs",
+ "./lexicon-core/portable-analysis.mjs",
+ "./lexicon-core/portable-glosses.mjs",
+ "./lexicon-core/portable-greek-citation.mjs",
+ "./lexicon-core/portable-identity.mjs",
+ "./lexicon-core/reading-tools.mjs",
+ "./lexicon-core/translation.mjs",
+ "./lexicon-core/vendor/collatinus/FUENTES.md",
+ "./lexicon-core/vendor/collatinus/GPL-3.txt",
+ "./lexicon-core/vendor/collatinus/datos.js",
+ "./lexicon-core/vendor/collatinus/incluidos.js",
+ "./lexicon-core/vendor/collatinus/motor.js",
+ "./lexicon-core/vendor/collatinus/shim.js",
+ "./lexicon-core/vendor/eulexis/greek-tagged.js",
+ "./lexicon-core/vendor/eulexis/greek.js"
+];
+// LEXICON SHELL END
+const CACHE_NAME=CACHE_PREFIX+'__PWA_BUILD_VERSION__'+'-'+LEXICON_VERSION;
 const MORPHOLOGY_FILES=[
  './morphology-readers.js','./morphology-engine.js',
  './vendor/morphology/latin/latin.js','./vendor/morphology/greek/greek.js',
@@ -12,6 +68,7 @@ const MORPHOLOGY_FILES=[
   './vendor/morphology/greek/data/'+kind+'/'+i+'.txt.gz'))
 ];
 const CORE_FILES=[
+ './exam-lexicon.js',...LEXICON_FILES,
  // Una sola copia del documento principal: la navegación a ./ usa index.html.
  './index.html','./offline.html','./offline-lemmas.js','./verification-review.js','./greek-review.js','./eulexis-local.js',
  './culture-lat4.js','./lexicon-valenciano.js','./required-latin-units.js','./vocabulary-quality.js','./vocabulary-generator.js','./greek-choice-number.js','./greek-choice-retroversion.js','./greek-choice-etymology.js','./greek-choice-groups.js','./exam-scoring.js','./unified-backup.js','./exam-selection-summary.js','./pwa.js',
