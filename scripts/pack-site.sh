@@ -2,6 +2,7 @@
 set -euo pipefail
 site=$1
 revision=$2
+node scripts/validate-lemma-index.mjs
 mkdir -- "$site"
 for asset in index.html offline.html latin-gloss-quantities.js greek-choice-{number,retroversion,etymology,groups}.js \
   offline-lemmas.js verification-review.js greek-review.js eulexis-local.js culture-lat4.js \
@@ -12,6 +13,6 @@ done
 cp -R icons fonts data vendor THIRD_PARTY_LICENSES "$site/"
 rm -- "$site"/data/review/*-audit-changes.json "$site"/data/review/*-lexical-audit.json
 mkdir "$site/docs"
-cp docs/lematizacion-lectores.md "$site/docs/"
+cp docs/lematizacion-{lectores,offline}.md "$site/docs/"
 sed "s/__PWA_BUILD_VERSION__/$revision/g" sw.js > "$site/sw.js"
 touch "$site/.nojekyll"

@@ -37,4 +37,4 @@ Pruebas: `npm run vocabulary:test` (motor y navegador), `npm run offline:test`, 
 
 
 ## Enriquecimiento de lematización (PR de mejora)
-El índice puede ampliarse durante la compilación con las formas de Collatinus 11 (latín) y Eulexis (griego), filtradas por los lemas docentes. Para reproducir la actualización, ejecutar `node scripts/build-lemma-index.mjs` y `node scripts/enrich-from-readers.mjs`, con conexión de red únicamente durante la compilación. El análisis ordinario usa el índice ya generado y funciona sin conexión. Las fuentes quedan registradas por fila y no se confunden con validación docente. Véase `docs/lematizacion-lectores.md`.
+El análisis ordinario y la compilación usan el índice docente versionado. A petición, `node scripts/enrich-from-readers.mjs --output <directorio nuevo>` consulta las revisiones fijadas de Collatinus 11 (latín) y Eulexis (griego) y genera una ampliación candidata con sus diferencias para revisión. Cada lectura conserva el código de su fuente. Véase [Lematización con lectores externos](lematizacion-lectores.md).

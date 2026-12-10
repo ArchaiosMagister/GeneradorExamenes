@@ -2,17 +2,17 @@
 /**
  * Builds an OFFLINE, reference-only lemmatization index for both classical
  * languages using the teacher-vocabulary-sharded UniMorph source.
- * Source is pinned to an immutable repository commit for reproducibility.
- * No internet access is required after data/lemmas/teacher-forms.json is built.
+ * The explicitly selected source commit must already be in a local repository.
+ * This maintenance command writes a candidate and a report for review.
  */
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {execFileSync} from 'node:child_process';
+import {parseArgs} from 'node:util';
 import {proposeRegularLatin} from './regular-latin.mjs';
+import {writeIndexCandidate} from './lemma-index-maintenance.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
-const commit='8f1a7a3985e0bb60231d83daa85e422868c97683';
-const base='https://raw.githubusercontent.com/ArchaiosMagister/VocabulaLatinaGraecaque/'+commit+'/';
-const output=path.join(root,'data/lemmas/teacher-forms.json');
 const greekCandidatePath=path.join(root,'data/lemmas/greek-nominal-candidates.json');
 const verifiedOverridesPath=path.join(root,'data/lemmas/verified-overrides.json');
 const greekEditorialPath=path.join(root,'data/lemmas/greek-editorial-decisions.json');
@@ -21,23 +21,6 @@ const norm=s=>String(s||'').toLowerCase().normalize('NFD')
  .replace(/\u0345/g,'ι').replace(/\p{M}/gu,'').replace(/æ/g,'ae').replace(/œ/g,'oe')
  .replace(/ς/g,'σ').trim();
 const head=s=>{const first=String(s||'').split(/[,+(]/)[0].trim().split('/')[0];return first&&!/\s/u.test(first)?({'mуro':'myro','stуlus':'stilus'}[norm(first)]||norm(first)):null};
-async function fetchText(name){
- const url=base+name;
- for(let attempt=0;attempt<3;attempt++){
-  try{
-   const controller=new AbortController();
-   const timeout=setTimeout(()=>controller.abort(),45000);
-   try{
-    const res=await fetch(url,{signal:controller.signal});
-    if(!res.ok)throw Error(name+': HTTP '+res.status);
-    return await res.text();
-   }finally{clearTimeout(timeout)}
-  }catch(e){
-   if(attempt===2)throw Error('No se pudo descargar '+name+': '+e.message);
-   await new Promise(resolve=>setTimeout(resolve,350*(attempt+1)));
-  }
- }
-}
 function arrayLiteral(source,marker){
  const start=source.indexOf(marker);
  if(start===-1)throw Error('Formato inesperado de '+marker);
@@ -46,13 +29,21 @@ function arrayLiteral(source,marker){
  return JSON.parse(source.slice(left,right+1));
 }
 async function main(){
- const [vocabSource,manifestSource,paradigmSource,latinSource,greekSource]=await Promise.all([
-  fetchText('data.js'),
-  fetchText('data/unimorph-syllabus/manifest.json'),
-  fetchText('gramatica-paradigmas.js'),
-  fetchText('gramatica-latin-imperfectos.js'),
-  fetchText('gramatica-griego-ampliacion.js')
- ]);
+ const {values:{checkout,repository,revision:commit,output}}=parseArgs({
+  options:{checkout:{type:'string'},repository:{type:'string'},revision:{type:'string'},output:{type:'string'}}
+ });
+ if(!checkout||!output||!/^[\w.-]+\/[\w.-]+$/.test(repository||'')||!/^[0-9a-f]{40}$/.test(commit||''))
+  throw Error('Uso: node scripts/build-lemma-index.mjs --checkout <repositorio local> --repository <titular/repositorio> --revision <SHA completo> --output <directorio nuevo>');
+ const git=(...args)=>execFileSync('git',['-C',checkout,'--no-replace-objects',...args],{
+  encoding:'utf8',env:{...process.env,GIT_NO_LAZY_FETCH:'1'},maxBuffer:32*1024*1024
+ });
+ if(git('rev-parse','--verify',commit+'^{commit}').trim()!==commit)
+  throw Error('La revisión debe identificar un commit exacto del repositorio local');
+ const readSource=name=>git('show',commit+':'+name);
+ const [vocabSource,manifestSource,paradigmSource,latinSource,greekSource]=[
+  'data.js','data/unimorph-syllabus/manifest.json','gramatica-paradigmas.js',
+  'gramatica-latin-imperfectos.js','gramatica-griego-ampliacion.js'
+ ].map(readSource);
  const manifest=JSON.parse(manifestSource);
  const vocabulary=arrayLiteral(vocabSource,'window.VOCAB=');
  const paradigms=[
@@ -221,37 +212,37 @@ async function main(){
    throw Error('Cantidad heredada inconsistente: '+key);
   quantityRows.set(key,item);
  }
- // Download all prefiltered teacher-vocabulary shards, keeping every attested
+ // Read all prefiltered teacher-vocabulary shards, keeping every attested
  // feature interpretation (including ambiguous ones) without guessing a lemma.
  for(const lang of ['lat','grc']){
   const n=manifest.languages[lang].part_count;
   const expected=manifest.languages[lang].retained_rows;
+  if(!Number.isSafeInteger(n)||n<1||!Number.isSafeInteger(expected)||expected<1||
+     !/^[0-9a-f]{40}$/.test(manifest.languages[lang].source_commit))
+   throw Error('Manifiesto UniMorph inválido: '+lang);
   let total=0;
-  for(let first=0;first<n;first+=6){
-   const batch=Array.from({length:Math.min(6,n-first)},(_,i)=>first+i);
-   const parts=await Promise.all(batch.map(i=>fetchText(
-    'data/unimorph-syllabus/'+lang+'/part-'+String(i).padStart(2,'0')+'.json'
-   )));
-   for(const raw of parts){
-    const shard=JSON.parse(raw);
-    for(const row of shard){
-     total++;
-     if(!Array.isArray(row)||row.length<3)throw Error('Fila UniMorph incorrecta');
-     if(lang==='grc'&&norm(row[0])==='ονομα'){
-      const sig=row[1]+'|'+row[2];
-      if(!badOnomaCells.has(sig)||quarantinedOnomaCells.has(sig))
-       throw Error('Revisar origen griego de ὄνομα: casilla inesperada '+sig);
-      quarantinedOnomaCells.add(sig);
-      continue;
-     }
-     const key=head(row[0])+'|'+row[1]+'|'+row[2];
-     const audited=lang==='lat'?quantityRows.get(key):undefined;
-     if(audited){
-      if(quantitySeen.has(key))throw Error('Fila de cantidad heredada duplicada: '+key);
-      quantitySeen.add(key);
-     }
-     add(lang,row[0],audited?audited.after:row[1],row[2],'unimorph');
+  for(let part=0;part<n;part++){
+   const shard=JSON.parse(readSource(
+    'data/unimorph-syllabus/'+lang+'/part-'+String(part).padStart(2,'0')+'.json'
+   ));
+   if(!Array.isArray(shard))throw Error('Fragmento UniMorph incorrecto: '+lang+'/'+part);
+   for(const row of shard){
+    total++;
+    if(!Array.isArray(row)||row.length<3)throw Error('Fila UniMorph incorrecta');
+    if(lang==='grc'&&norm(row[0])==='ονομα'){
+     const sig=row[1]+'|'+row[2];
+     if(!badOnomaCells.has(sig)||quarantinedOnomaCells.has(sig))
+      throw Error('Revisar origen griego de ὄνομα: casilla inesperada '+sig);
+     quarantinedOnomaCells.add(sig);
+     continue;
     }
+    const key=head(row[0])+'|'+row[1]+'|'+row[2];
+    const audited=lang==='lat'?quantityRows.get(key):undefined;
+    if(audited){
+     if(quantitySeen.has(key))throw Error('Fila de cantidad heredada duplicada: '+key);
+     quantitySeen.add(key);
+    }
+    add(lang,row[0],audited?audited.after:row[1],row[2],'unimorph');
    }
   }
   if(total!==expected||counts[lang].unimorph<expected*0.99)
@@ -546,7 +537,7 @@ async function main(){
   a[0].localeCompare(b[0])||norm(a[1]).localeCompare(norm(b[1]))||a[2].localeCompare(b[2]));
  const data={
   schema:1,kind:'referencia-lematizacion-no-calificacion',
-  source:{repository:'ArchaiosMagister/VocabulaLatinaGraecaque',revision:commit,
+  source:{repository,revision:commit,
    externalVerification:externalReferences,
    unimorph:{
     lat:{revision:manifest.languages.lat.source_commit,license:'CC BY-SA 3.0'},
@@ -556,8 +547,7 @@ async function main(){
   vocabulary:catalog,rows,counts,extensions
  };
  if(rows.lat.length<10000||rows.grc.length<1400)throw Error('Índice anormalmente pequeño');
- await fs.mkdir(path.dirname(output),{recursive:true});
- await fs.writeFile(output,JSON.stringify(data)+'\n','utf8');
+ await writeIndexCandidate(output,data);
  console.log('Lematización de referencia generada:',JSON.stringify({
   lemmas:{lat:Object.keys(catalog.lat).length,grc:Object.keys(catalog.grc).length},
   rows:{lat:rows.lat.length,grc:rows.grc.length},counts

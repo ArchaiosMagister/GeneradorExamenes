@@ -5,8 +5,9 @@
 (function(root){
  'use strict';
  const byId=id=>root.document.getElementById(id);
- const PAGE_MARGINS_MM=[25,25,25,30]; // top, right, bottom, left
- const CONTENT_WIDTH_MM=210-PAGE_MARGINS_MM[1]-PAGE_MARGINS_MM[3]; // A4
+ const PAGE_MARGINS_MM={top:25,right:30,bottom:25,left:25};
+ const CONTENT_WIDTH_MM=210-PAGE_MARGINS_MM.left-PAGE_MARGINS_MM.right; // A4
+ const FOOTER_DISTANCE_MM=12.5;
  const status=()=>byId('examinaPdfStatus');
  const lang=()=>byId('lang')?.value==='va';
  let busy=false,engineRequest=null;
@@ -59,7 +60,7 @@
    '--exam-indent-shift','--exam-sentence-gap']
    .map(name=>[name,original.style.getPropertyValue(name).trim()])
    .filter(([,value])=>value);
-  paper.style.cssText='width:100%;max-width:none;min-height:0;height:auto;overflow:visible;position:static;padding:0;margin:0;background:white;color:#000;border:0;box-shadow:none;';
+  paper.style.cssText='width:100%;max-width:none;min-height:0;max-height:none;height:auto;overflow:visible;position:static;padding:0;margin:0;background:white;color:#000;border:0;box-shadow:none;';
   for(const [name,value] of formatVars)paper.style.setProperty(name,value);
   paper.querySelectorAll('#answerkey,.no-print,[data-exam-subscore],.exam-subscore-inline,.exam-subpoint-label,.exam-print-controls').forEach(el=>el.remove());
   paper.querySelectorAll('[contenteditable]').forEach(el=>el.removeAttribute('contenteditable'));
@@ -74,7 +75,7 @@
  // Safari/iPad limita la superficie disponible y puede guardar solo el comienzo.
  // Medimos el documento sin tocar la vista editable y rasterizamos cada página
  // de forma independiente; así ningún lienzo supera una página A4.
- const PAGE_HEIGHT_MM=297-PAGE_MARGINS_MM[0]-PAGE_MARGINS_MM[2];
+ const PAGE_HEIGHT_MM=297-PAGE_MARGINS_MM.top-PAGE_MARGINS_MM.bottom;
  const SLICE_HEIGHT_MM=PAGE_HEIGHT_MM-1; // Evitar páginas vacías por redondeo.
  function paginateDocument(stage){
   const doc=root.document;
@@ -137,34 +138,41 @@
    return pages;
   }finally{host.remove()}
  }
- async function saveMultiPagePdf(pages,filename,options){
+ async function savePdf(pages,filename,options){
   // El primer lienzo crea el objeto jsPDF del mismo motor que ya distribuimos
   // offline. Las páginas posteriores se añaden secuencialmente y se liberan
   // sus canvases, sin depender de librerías remotas ni cargar todo en memoria.
-  const tileOptions={...options,pagebreak:{mode:[]}};
-  const first=root.html2pdf().set(tileOptions).from(pages[0]).toPdf();
+  const first=root.html2pdf().set(options).from(pages[0]).toPdf();
   const pdf=await first.get('pdf');
   if(pdf.getNumberOfPages()!==1)
    throw Error('La primera página PDF no tiene las dimensiones esperadas.');
   const firstCanvas=await first.get('canvas');
   if(firstCanvas){firstCanvas.width=0;firstCanvas.height=0}
   for(let i=1;i<pages.length;i++){
-   const worker=root.html2pdf().set(tileOptions).from(pages[i]).toCanvas();
+   const worker=root.html2pdf().set(options).from(pages[i]).toCanvas();
    const canvas=await worker.get('canvas');
    try{
     if(!canvas||!canvas.width||!canvas.height)
      throw Error('No se pudo representar la página '+(i+1)+'.');
     const image=canvas.toDataURL('image/jpeg',options.image.quality);
     const imageHeight=CONTENT_WIDTH_MM*canvas.height/canvas.width;
-    if(imageHeight>PAGE_HEIGHT_MM+0.25)
+    if(imageHeight>PAGE_HEIGHT_MM)
      throw Error('La página '+(i+1)+' excede el área imprimible.');
     pdf.addPage('a4','portrait');
-    pdf.addImage(image,'JPEG',PAGE_MARGINS_MM[3],PAGE_MARGINS_MM[0],
+    pdf.addImage(image,'JPEG',PAGE_MARGINS_MM.left,PAGE_MARGINS_MM.top,
      CONTENT_WIDTH_MM,imageHeight);
    }finally{if(canvas){canvas.width=0;canvas.height=0}}
   }
   if(pdf.getNumberOfPages()!==pages.length)
    throw Error('Faltan páginas en el PDF generado.');
+  pdf.setFont('times','normal');
+  pdf.setFontSize(9);
+  pdf.setTextColor(0);
+  for(let page=1;page<=pages.length;page++){
+   pdf.setPage(page);
+   pdf.text(page+' | '+pages.length,PAGE_MARGINS_MM.left+CONTENT_WIDTH_MM/2,
+    pdf.internal.pageSize.getHeight()-FOOTER_DISTANCE_MM,{align:'center',baseline:'middle'});
+  }
   pdf.save(filename);
  }
 
@@ -187,16 +195,15 @@
    // politonía griega); jsPDF compone páginas A4 sin abrir window.print().
    const options={
     filename,
-    margin:PAGE_MARGINS_MM,
+    // html2pdf usa el orden arriba, izquierda, abajo, derecha.
+    margin:[PAGE_MARGINS_MM.top,PAGE_MARGINS_MM.left,PAGE_MARGINS_MM.bottom,PAGE_MARGINS_MM.right],
     image:{type:'jpeg',quality:0.94},
     html2canvas:{scale:1.7,useCORS:false,allowTaint:false,backgroundColor:'#ffffff',scrollX:0,scrollY:0,logging:false},
     jsPDF:{unit:'mm',format:'a4',orientation:'portrait',compress:true},
-    pagebreak:{mode:['css','legacy'],before:'.exam-page-break',
-     avoid:['.exam-paradigm','.exam-pronouns','.exam-question','.task>li']}
+    pagebreak:{mode:[]}
    };
    const pages=paginateDocument(stage);
-   if(pages.length===1)await root.html2pdf().set(options).from(stage).save();
-   else await saveMultiPagePdf(pages,filename,options);
+   await savePdf(pages,filename,options);
    announce(lang()?'PDF preparat. Si iPad l’obri en una vista prèvia, guarda’l des de Compartir.':'PDF preparado. Si iPad lo abre en una vista previa, guárdalo desde Compartir.',false);
    return true;
   }catch(error){

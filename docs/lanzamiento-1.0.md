@@ -11,12 +11,14 @@ La candidatura incluye Latín de 4.º de ESO, Latín I y Griego I en castellano 
 
 ## Comprobación reproducible
 
-La CI obligatoria (`.github/workflows/offline-check.yml`) corre en cada PR y en cada cambio de `main`. Primero coteja binariamente el índice y el archivo autónomo, y empaqueta una sola vez el sitio. La prueba PWA abre ese paquete en Chromium. Los demás trabajos verifican la filología, el currículo, las exportaciones, la persistencia y el editor. El trabajo de compatibilidad ejecuta también WebKit en perfiles de Safari y Chromium en perfiles de Android. Los informes guardan el SHA, el resultado por prueba y las muestras disponibles.
+La CI obligatoria (`.github/workflows/offline-check.yml`) corre en cada PR y en cada cambio de `main`. Primero valida localmente el índice docente autorizado, reconstruye las glosas de repaso y el archivo autónomo, y empaqueta una sola vez el sitio. La prueba PWA abre ese paquete en Chromium. Los demás trabajos verifican la filología, el currículo, las exportaciones, la persistencia y el editor. El trabajo de compatibilidad ejecuta también WebKit en perfiles de Safari y Chromium en perfiles de Android. Los informes guardan el SHA, el resultado por prueba y las muestras disponibles.
 
 Con Node 22 y Playwright 1.56.1:
 
 ```sh
-node scripts/build-lemma-index.mjs
+node scripts/validate-lemma-index.mjs
+node scripts/test-lemma-index-integrity.mjs
+node scripts/build-review-sentence-glosses.cjs --check
 node scripts/build-offline.mjs
 git diff --exit-code -- data/lemmas/teacher-forms.json offline.html
 python3 -m unittest discover -s tests
@@ -24,10 +26,14 @@ npm install --no-save --ignore-scripts playwright@1.56.1
 npx playwright install chromium webkit
 node scripts/check-release.cjs sources
 for shard in 1 2 3 4; do node scripts/check-release.cjs chromium "$shard"; done
-node scripts/check-release.cjs compatibility
+site_dir="$(mktemp -d)/site"
+bash scripts/pack-site.sh "$site_dir" "$(git rev-parse HEAD)"
+CI_SITE_DIR="$site_dir" node scripts/check-release.cjs compatibility
 ```
 
-El índice se reconstruye contra un commit externo fijado. Una vez disponible el índice versionado, `offline.html` se construye sin red. El contraste directo de los lectores y el extractor personal se ejecutan mediante **Comprobaciones complementarias (sin despliegue)**. La consulta y persistencia sin red se prueban en la CI obligatoria con fuentes de prueba. El trabajo programado de UniMorph deja los índices candidatos como artefacto para revisión. Los cambios de banco siguen el circuito de PR.
+La compilación, la validación y la publicación no consultan VocabulaLatinaGraecaque, ScholaClassica ni otros repositorios docentes. El índice histórico ya aprobado, el vocabulario, los bancos, el motor PDF y las fuentes tipográficas se sirven desde el propio paquete. ScholaClassica aparece como enlace de navegación opcional y la conciliación morfológica lee archivos locales con un esquema comprobado. El contraste directo de Collatinus y Eulexis y el extractor personal se ejecutan mediante **Comprobaciones complementarias (sin despliegue)**. El trabajo programado de UniMorph consulta los corpus públicos y deja candidatos para revisión separados de la CI y la publicación. GitHub Actions, GitHub Pages, Node, Python y Playwright siguen proporcionando la infraestructura de compilación y pruebas. Véase [procedencia y reconstrucción del índice](lematizacion-offline.md).
+
+La importación de candidaturas nominales desde Wiktextract/Kaikki y la revisión de cantidades a partir de una copia local de Examinator son tareas independientes de mantenimiento. Las pruebas ordinarias usan el material versionado y muestras locales. El paquete conserva las atribuciones y referencias filológicas como enlaces.
 
 ## Publicación autorizada
 

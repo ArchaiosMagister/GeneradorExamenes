@@ -176,18 +176,16 @@ docente y las soluciones se mantienen independientes de esas decisiones.
 
 ## Reproducir la integración y probarla
 
-Con acceso a Internet **solo en compilación**:
+La compilación y la CI ordinaria usan los activos locales y prueban los lectores con respuestas de prueba. La consulta en directo y **Comprobaciones complementarias (sin despliegue)** conservan las conexiones opcionales a Collatinus y Eulexis. Cuando se solicite estudiar su incorporación al índice, puede prepararse un candidato con conexión a esas fuentes.
 
 ```bash
-node scripts/build-greek-nominal-candidates.mjs
-node scripts/build-lemma-index.mjs
-node scripts/enrich-from-readers.mjs
+node scripts/enrich-from-readers.mjs --output /ruta/a/un-directorio-nuevo
 node scripts/test-latin-vocabulary-corpus.cjs
 npm run offline:build
 npm run vocabulary:test
 ```
 
-Para uso ordinario sin Internet bastan los activos ya construidos. Se incluye
+El comando conserva el índice publicado y escribe un candidato con su informe de diferencias. `--input` permite partir de un índice candidato previo. Véase [Lematizador bilingüe sin conexión](lematizacion-offline.md) para el procedimiento de revisión. Para uso ordinario sin Internet bastan los activos ya construidos. Se incluye
 una batería de diez frases originales en
 `tests/latin-vocabulary-sentences.json` y una prueba de navegador que
 introduce las frases en el generador real.

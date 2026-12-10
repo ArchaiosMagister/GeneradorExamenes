@@ -10,12 +10,12 @@ El índice sirve para consultar, no para sustituir ni ampliar automáticamente l
 
 ## Construcción y procedencia
 
-El script `scripts/build-lemma-index.mjs` descarga en tiempo de compilación los fragmentos de `data/unimorph-syllabus/` y los paradigmas explícitos de **una revisión Git fija** del repositorio de Vocabulario. Así es reproducible y no depende del contenido cambiante de `main`.
+La distribución usa el índice histórico versionado en `data/lemmas/teacher-forms.json`. La revisión original `8f1a7a3985e0bb60231d83daa85e422868c97683` de `VocabulaLatinaGraecaque` ya no está disponible en su ubicación de origen. Sin una copia de ese commit y de todos sus fragmentos se puede verificar el índice conservado, pero no reproducir su reconstrucción histórica desde las fuentes. La revisión posterior de ScholaClassica contiene diferencias filológicas y curriculares y no se ha utilizado para sustituirla.
 
 - Datos UniMorph originales: <https://github.com/unimorph/lat> y <https://github.com/unimorph/grc>.
 - Licencia de los derivados de UniMorph: **CC BY-SA 3.0**. Conservar atribución y condiciones de compartir igual al distribuir el índice.
 - Paradigmas docentes: se distinguen de las filas UniMorph por el atributo de fuente. No se les atribuye falsamente origen UniMorph.
-- El manifiesto del índice guarda el repositorio, SHA y revisiones de los corpus.
+- `data/lemmas/teacher-forms.manifest.json` guarda la procedencia histórica, el SHA-256, las revisiones UniMorph y los expedientes locales. El validador también coteja con el SHA-256 aprobado que se conserva por separado en `scripts/lemma-index-maintenance.mjs`, vinculado al commit que introdujo estos bytes. Cambiar el JSON y recalcular su manifiesto provoca un fallo.
 - Se respetan las variantes explícitas y la iota suscrita. Solo se eliminan acentos y marcas de cantidad para la **búsqueda**, no para la representación del análisis.
 - La segmentación conservadora del lema procede de los enunciados originales. No se adivinan lemas por terminaciones.
 
@@ -72,23 +72,31 @@ Los datos intermedios se conservan en `data/lemmas/greek-nominal-candidates.json
 
 **Limitación:** esta fase no añade conjugaciones griegas; los verbos irregulares, los temas de aoristo y las variantes históricas requieren fuentes léxicas y modelos específicos.
 
-## Reproducir los datos
+## Validar y compilar sin red
 
 ```sh
-node scripts/test-regular-latin.mjs
-node scripts/test-greek-nominal-import.mjs
-node scripts/build-greek-nominal-candidates.mjs
-node scripts/build-lemma-index.mjs
+node scripts/validate-lemma-index.mjs
+node scripts/test-lemma-index-integrity.mjs
+node scripts/build-review-sentence-glosses.cjs --check
 npm run offline:build
-node scripts/test-lemma-index.mjs
 npm run offline:test
 ```
 
-La regeneración necesita Internet solo en el **equipo de preparación**, nunca en el ordenador donde se abre `offline.html`. Los workflows de GitHub Actions ejecutan las pruebas y preparan el documento descargable al publicarlo.
+La validación local comprueba los cursos, las unidades, la estructura de las filas, los recuentos por fuente y la correspondencia exacta de las formas contrastadas y los enunciados con el expediente local. La CI conserva las pruebas filológicas de los demás expedientes, currículo, exportación, funcionamiento sin conexión y compatibilidad. `offline.html`, las glosas de repaso y el paquete de distribución se reconstruyen con los archivos del propio repositorio. La publicación recibe el paquete probado de la CI del mismo commit.
 
-## Relación con VocabulaLatinaGraecaque
+## Proponer una actualización del índice
 
-La fuente léxica y la mayor parte de las formas se mantienen en `VocabulaLatinaGraecaque`; este generador importa **una instantánea versionada** para poder funcionar sin conexión y ofrecer la misma lista de lemas. Los dos repositorios no comparten actualmente una base de datos con escritura común ni recalifican automáticamente los exámenes. Más adelante podrán utilizar un mismo esquema de publicación de paradigmas verificados.
+Solo para una actualización expresamente solicitada, facilita un repositorio local con el commit completo y el formato de la fuente histórica. El comando usa los archivos de ese SHA, incluidas las partes del manifiesto UniMorph. Conserva los controles de inventario, las correcciones editoriales, el cotejo de cantidades y las reglas de cuarentena y procedencia.
+
+```sh
+node scripts/build-lemma-index.mjs \
+  --checkout /ruta/a/la/copia-local \
+  --repository titular/repositorio \
+  --revision SHA_COMPLETO \
+  --output /ruta/a/un-directorio-nuevo
+```
+
+El comando produce un candidato y `differences.json` con las lecturas añadidas y retiradas, los enunciados y unidades anteriores y propuestos, y los cambios de metadatos. La revisión debe evaluar esas diferencias antes de incorporar datos al índice autorizado. La aprobación requiere actualizar explícitamente el ancla del validador y el manifiesto, reconstruir el HTML y superar toda la CI. Si la nueva fuente no supera los controles filológicos o curriculares, se mantiene el índice anterior hasta revisar las diferencias.
 
 ## Reconocimiento común para glosarios de Latín I y Latín de 4.º
 

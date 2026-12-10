@@ -163,15 +163,21 @@ async function main(){
     ['ficha repaso ud1 lat1 val.docx'],
     filename+': nombre real de Word del alumnado');
    assert(wordFiles.every(x=>x.bytes>3500),filename+': Word vacío');
-   // El motor PDF recibe centímetros convertidos a mm: arriba/derecha/abajo
-   // 25 mm, izquierda 30 mm. El contenido A4 se limita a 155 mm de ancho.
+   // El motor PDF recibe 30 mm a la derecha y 25 mm en los demás márgenes.
+   // El pie se sitúa a 12,5 mm del borde inferior de la hoja A4.
    const pdfOptions=await page.evaluate(async()=>{
-    const old=window.html2pdf,details={};
+    const old=window.html2pdf,details={footers:[],images:[]};
     let pageCount=1;
     const pdf={
      getNumberOfPages(){return pageCount},
      addPage(){pageCount++},
-     addImage(){},
+     addImage(_image,_format,left,top,width){details.images.push({left,top,width})},
+     setFont(){},
+     setFontSize(){},
+     setTextColor(){},
+     setPage(page){details.footerPage=page},
+     text(label,x,y){details.footers.push({page:details.footerPage,label,x,y})},
+     internal:{pageSize:{getHeight:()=>297}},
      save(){}
     };
     window.html2pdf=()=>({
@@ -189,8 +195,15 @@ async function main(){
     return details;
    });
    assert.equal(pdfOptions.success,true,filename+': fallo al preparar el PDF');
-   assert.deepEqual(pdfOptions.margin,[25,25,25,30],filename+': márgenes PDF incorrectos');
+   assert.deepEqual(pdfOptions.margin,[25,25,25,30],filename+': márgenes del motor html2pdf incorrectos');
    assert.equal(pdfOptions.stageWidth,'155mm',filename+': ancho A4 útil incorrecto');
+   assert(pdfOptions.footers.length>0,filename+': faltan los pies de página');
+   assert.deepEqual(pdfOptions.footers,Array.from({length:pdfOptions.footerPage},(_,index)=>({
+    page:index+1,label:(index+1)+' | '+pdfOptions.footerPage,x:102.5,y:284.5
+   })),filename+': pies PDF incorrectos');
+   assert.deepEqual(pdfOptions.images,Array.from({length:pdfOptions.footers.length-1},()=>({
+    left:25,top:25,width:155
+   })),filename+': márgenes incorrectos en las páginas adicionales');
    assert.equal(pdfOptions.filename,'ficha repaso ud1 lat1 val.pdf',
     filename+': el PDF no comparte el nombre con Word');
    assert.equal(await page.evaluate(()=>window.ExaminaScoring.canExport()),true,filename+': ficha de repaso bloqueada');

@@ -322,9 +322,8 @@ html[data-course="greek1"] .paper .exam-sheet *{font-style:normal!important}
 .paper .reference-morph-exam .reference-answer-line{display:block;min-height:10pt}
 .paper .reference-morph-exam .exam-grade{text-align:center;margin:18pt 0}
 @media screen and (max-width:800px){.layout>.paper{order:-1}.layout>.panel{order:0}.paper .reference-morph-exam .exam-item{margin-left:12pt}.paper .reference-morph-exam .reference-morph-table{font-size:9pt}.paper .reference-morph-exam .reference-morph-table th,.paper .reference-morph-exam .reference-morph-table td{padding:2pt}}
-@page{size:A4;margin:25mm 30mm 25mm 25mm}
-@page greek-exam{size:A4;margin:25mm 30mm 25mm 25mm;@bottom-center{content:counter(page) " | " counter(pages);font-family:Palatino,"Palatino Linotype",serif;font-size:9pt;color:black}}
-@media print{.layout:has(.exam-sheet){margin:0!important}.exam-sheet{page:greek-exam}.paper .exam-header{margin:0 0 6pt;padding:2pt 3pt 0}.paper .exam-page-break{break-before:page}.paper .exam-paradigm,.paper .exam-pronouns{break-inside:avoid}.paper .exam-sheet p{color:#000}.paper .exam-sheet .final-gloss{columns:2}.paper .exam-header-line{grid-template-columns:minmax(0,1fr) 25%;line-height:19pt;padding:0}.paper .exam-sheet th,.paper .exam-sheet td{font-size:10.5pt}.paper .exam-item{margin-left:36pt}.paper .exam-etymology{margin-left:36pt}}
+@page{size:A4;margin:25mm 30mm 25mm 25mm;@bottom-center{content:counter(page) " | " counter(pages);font-family:Palatino,"Palatino Linotype",serif;font-size:9pt;color:black;vertical-align:middle}}
+@media print{#examLayout{margin:0!important;padding:0!important}.paper .exam-header{margin:0 0 6pt;padding:2pt 3pt 0}.paper .exam-page-break{break-before:page}.paper .exam-paradigm,.paper .exam-pronouns{break-inside:avoid}.paper .exam-sheet p{color:#000}.paper .exam-sheet .final-gloss{columns:2}.paper .exam-header-line{grid-template-columns:minmax(0,1fr) 25%;line-height:19pt;padding:0}.paper .exam-sheet th,.paper .exam-sheet td{font-size:10.5pt}.paper .exam-item{margin-left:36pt}.paper .exam-etymology{margin-left:36pt}}
 
 
 /* Respect native hidden state even for elements styled as grid/flex. */
@@ -7718,10 +7717,32 @@ function greekExamControls(){
   }
   const actions=document.createElement('div');actions.className='greek-question-actions';
   const select=document.createElement('select');select.setAttribute('aria-label',examUiText('Elegir ','Triar ')+label);
-  for(const item of pool.filter(x=>!selected.includes(x.id))){const option=document.createElement('option');option.value=item.id;option.textContent=kind==='conjugation'?headLex(item.lemmas[0]):item.prompt;select.append(option)}
-  actions.append(select);
-  const add=document.createElement('button');add.type='button';add.className='secondary';add.textContent=examUiText('Añadir al apartado','Afegir a l’apartat');
-  add.disabled=!select.options.length;add.addEventListener('click',()=>greekAddChoice(kind,select.value));actions.append(add);
+  const alternatives=pool.filter(x=>!selected.includes(x.id));
+  if(kind!=='conjugation'||alternatives.length){
+   const add=document.createElement('button');add.type='button';add.className='secondary';
+   if(kind==='conjugation'){
+    const field=document.createElement('label');field.className='greek-verb-picker';
+    field.textContent=examUiText('Verbo del banco para añadir','Verb del banc per a afegir');
+    select.removeAttribute('aria-label');
+    const placeholder=new Option(examUiText('Selecciona un verbo','Selecciona un verb'),'');
+    placeholder.disabled=true;select.append(placeholder);
+    field.append(select);actions.append(field);
+    add.textContent=examUiText('Añadir verbo','Afegir verb');
+    select.addEventListener('change',()=>{add.disabled=!select.value});
+   }else{
+    actions.append(select);
+    add.textContent=examUiText('Añadir al apartado','Afegir a l’apartat');
+   }
+   for(const item of alternatives){
+    const verbLabel=item.verbLabel||'presente de indicativo activo';
+    const description=kind==='conjugation'?
+     headLex(item.lemmas[0])+' · '+(window.ExaminaValencianGloss?.translateEditorialMorphology(verbLabel,$('lang').value)||verbLabel):
+     item.prompt;
+    select.append(new Option(description,item.id));
+   }
+   if(kind==='conjugation')select.value='';
+   add.disabled=!select.value;add.addEventListener('click',()=>greekAddChoice(kind,select.value));actions.append(add);
+  }
   const regen=document.createElement('button');regen.type='button';regen.className='secondary';regen.textContent='Regenerar '+label.toLowerCase();
   regen.dataset.regenerateQuestion=row.dataset.editorKind;regen.classList.add('exam-regenerate-question');
   regen.disabled=!greekCoreRegenerationAvailable(kind,pool,selected);
@@ -11713,6 +11734,8 @@ html[data-appearance="oled"] body.exam-redesign #exam-ui-shell :is(#exam-ui-core
   flex:1 1 6rem;
   min-width:0;
  }
+ #examQuestionMenus .greek-verb-picker { flex:1 1 100%;min-width:0 }
+ #examQuestionMenus .greek-verb-picker select { display:block;width:100%;margin-top:3px }
  body.exam-redesign #exam-ui-shell #examQuestionMenus :is(input:not([type=checkbox]):not([type=radio]),select) {
   min-height:var(--question-control-height);
   min-width:0;
