@@ -195,6 +195,54 @@ async function checkManualLookupOutsideSelection(page){
  assert.match(styles.word,/<w:rPr><w:b\/><\/w:rPr><w:t xml:space="preserve">\(m\. o f\.\)<\/w:t>/);
  assert.match(styles.analysis,/<w:r><w:t xml:space="preserve">, m\.\)<\/w:t>/);
 }
+async function checkManualSubjunctives(page){
+ await configure(page,'latin1','morf','UD7');
+ await page.waitForFunction(()=>window.ExaminaOfflineLemmatizer.currentData());
+ const cases=await page.evaluate(()=>{
+  const checks=[
+   ['amo, amavi, amatum (1ª)',['amem','amarem','amaverim','amavissem','amer','amarer','amatus sim','amatae essent']],
+   ['moneo, monui, monitum (2ª)',['moneam','monerem','monuerim','monuissem']],
+   ['mitto, misi, missum (3ª)',['mittam','mitterem','miserim','misissem','mittatur']],
+   ['audio, audivi, auditum (4ª)',['audiam','audirem','audiverim','audivissem']],
+   ['capio, cepi, captum (mx.)',['capiam','caperem','ceperim','cepissem']],
+   ['sum, fui – (irr.)',['sim','essem','fuerim','fuissem']],
+   ['possum, potui – (irr.)',['possim','possem','potuerim','potuissem']],
+   ['proficiscor, profectus sum (3ª)',['proficiscar','proficiscerer','profectus sim','profectae essent']],
+   ['audeo, ausus sum (2ª)',['audeam','auderem','ausus sim','ausi essent']]
+  ];
+  return checks.flatMap(([entry,forms])=>forms.filter(form=>!manualLatinSubjunctiveForms(entry).includes(form)).map(form=>entry+' '+form));
+ });
+ assert.deepEqual(cases,[],'Subjuntivos no reconocidos por la referencia manual');
+ const panel=page.locator('#examQuestionMenus [data-question="verb"]');
+ await panel.evaluate(el=>el.open=true);
+ const input=panel.locator('.question-editor input[data-exam-editor-link]').first();
+ const id=await input.getAttribute('data-exam-editor-link');
+ const target=page.locator('#paper [data-exam-editor-link="'+id+'"]');
+ const citation=target.locator('xpath=following-sibling::*[1]');
+ await input.fill('essem');
+ await page.waitForFunction(id=>/sum/i.test(document.querySelector('#paper [data-exam-editor-link="'+id+'"]').nextElementSibling.textContent),id);
+ assert.equal(await target.textContent(),'essem');
+ await page.evaluate(()=>{
+  window.__oldManualReader=queryExamReader;
+  window.__manualReaderCalls=[];
+  window.queryExamReader=async(name,word)=>{
+   window.__manualReaderCalls.push([name,word]);
+   await new Promise(resolve=>setTimeout(resolve,300));
+   return [{lemme:'exsibilo',school:{category:'verb',entry:'exsibilo, exsibilavi, exsibilatum (1ª)',complete:true}}];
+  };
+ });
+ try{
+  await input.fill('exsibilavissem');
+  await page.waitForFunction(()=>window.__manualReaderCalls.some(([n,w])=>n==='Collatinus'&&w==='exsibilavissem'));
+  await page.waitForFunction(id=>/exsibilo/i.test(document.querySelector('#paper [data-exam-editor-link="'+id+'"]').nextElementSibling.textContent),id);
+  await input.fill('exsibilaverim');
+  await page.waitForFunction(()=>window.__manualReaderCalls.some(([,w])=>w==='exsibilaverim'));
+  await input.fill('essem');
+  await page.waitForTimeout(500);
+  assert.match(await citation.textContent(),/\bsum\b/i);
+  assert.doesNotMatch(await citation.textContent(),/exsibilo/i);
+ }finally{await page.evaluate(()=>{window.queryExamReader=window.__oldManualReader;delete window.__oldManualReader;})}
+}
 async function checkGreekManualEnunciations(page,model){
  await configure(page,'greek1',model,'UD7');
  const target=page.locator('#paper [data-greek-form-surface],#paper [data-analysis-slot] > i').first();
@@ -249,6 +297,7 @@ async function checkFile(browser,filename){
  for(const model of ['tablas','morf','mixto'])await checkLatinManualEnunciations(page,'latin1',model);
  await checkLatinManualEnunciations(page,'latin4','tablas');
  await checkManualLookupOutsideSelection(page);
+ await checkManualSubjunctives(page);
  for(const model of ['complete','morphology'])await checkGreekManualEnunciations(page,model);
  // Las tablas de pronombres usan diez filas cuando hay repertorio suficiente.
  await configure(page,'latin1','morf','UD7');
