@@ -251,14 +251,21 @@ async function configure(page,course,model,text,count){
     await review.locator('[data-close-review]').click();
     const glossary=page.locator('#examSentenceGlossary');
     assert.match(await glossary.locator('.gloss-item').allTextContents().then(rows=>rows.join(' ')),citation);
-    assert(await page.locator('#examGlossSelected .exam-gloss-selected .exam-review-line').filter({hasText:'(automático)'}).count()>0);
+    const selected=page.locator('#examGlossSelected .exam-gloss-selected .exam-review-line');
     if(course==='latin1'){
+     assert(await selected.filter({hasText:'(automático)'}).count()>0);
      const readings=await page.evaluate(()=>Object.entries(examGlossDecisions)
       .filter(([identity])=>identity.includes(',"est",'))
       .map(([identity,choice])=>[identity,examKey(choice.entry)]));
      assert(readings.some(([identity,lemma])=>identity.includes('Puella laeta est')&&lemma==='sum'));
      assert(readings.some(([identity,lemma])=>identity.includes('Panem est')&&lemma==='edo'));
      assert.equal(readings.length,2,'Est aislado debe seguir sin elección automática');
+    }else{
+     // Eulexis recupera la lectura, y la traducción guardada antes sigue siendo docente.
+     const crocodile=selected.filter({hasText:'κροκόδειλον'});
+     assert.equal(await crocodile.count(),1);
+     assert.match(await crocodile.textContent(),/cocodrilo/u);
+     assert.doesNotMatch(await crocodile.textContent(),/\(automático\)/u);
     }
     assert.equal(await page.locator('#newSentences').inputValue(),text);
    }
