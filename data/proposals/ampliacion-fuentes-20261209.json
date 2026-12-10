@@ -26,7 +26,8 @@
     "Tanda 13: lectura visual de 137 segmentos en 14 páginas físicas de Gallardo y Oxford; 20 candidatas griegas, 17 básicas, sin aprobar. 3 exclusiones por registro, 15 coincidencias docentes, 7 retenciones docentes por proximidad y 92 retenciones editoriales. Siete páginas nuevas según métrica comparable conservadora; 1144/3591 comparables y 1238/3591 con OCR pendiente (94). Falta el ZIP 02 de fuentes; no se declara agotado ningún PDF. Sin activación.",
     "Tanda 14: recuperado el ZIP 02, seis fuentes disponibles. 88 transcripciones visuales de Castellnou y recortes OCR antiguos; 18 candidatas griegas no aprobadas. 5 coincidencias con registro, 4 exclusiones docentes, 4 retenciones por proximidad docente y 57 editoriales. 9 páginas nuevas comparables (6 de Castellnou y 3 promociones de OCR previo). OCR: 182 páginas reconocidas adicionales, 30 con 82 segmentos de criba preliminar. Las 94 páginas antiguas se muestrean visualmente sin dar por certificada la página completa. 1153/3591 comparables; 1274/3591 incluyendo OCR preliminar (121). Sin agotamiento ni activación.",
     "Tanda 15: 350 páginas de OCR existente recribadas, 227 segmentos recuperados en 109 páginas y 213 recortes contrastados en 104 páginas. 93 transcripciones manuales; 60 candidatas griegas seleccionadas sin aprobar, 14 exclusiones por registro/proximidad, 1 retención docente, 3 decisiones previas conservadas y 15 retenciones editoriales. 23 páginas nuevas comparables, 9 promociones de OCR previo. 1176/3591 comparables; 1288/3591 con OCR pendiente (112). Sin agotamiento ni activación.",
-    "Tanda 16: 38 oraciones latinas de la capa textual recuperadas de páginas ya comparables y 16 griegas transcritas visualmente. Cotejo de segmentos contra el registro real de 3564 IDs y el índice docente de los 42 documentos vigentes. Se preserva todo el histórico; las 54 candidatas permanecen sin aprobar. No se cuenta el cribado automatizado de 1490 segmentos como nueva cobertura. No se declara certificación ni agotamiento."
+    "Tanda 16: 38 oraciones latinas de la capa textual recuperadas de páginas ya comparables y 16 griegas transcritas visualmente. Cotejo de segmentos contra el registro real de 3564 IDs y el índice docente de los 42 documentos vigentes. Se preserva todo el histórico; las 54 candidatas permanecen sin aprobar. No se cuenta el cribado automatizado de 1490 segmentos como nueva cobertura. No se declara certificación ni agotamiento.",
+    "Tanda 17: 49 candidatas griegas transcritas visualmente, no aprobadas; 72 transcripciones y una retención editorial adicional, 11 decisiones previas conservadas, 8 retenciones docentes, 2 exclusiones por registro/proximidad y 3 retenciones editoriales. 15 páginas nuevas comparables, 7 promociones de OCR previo. 1196/3591 comparables; 1301/3591 con OCR pendiente (105). Solo muestreo cotejado, sin certificación ni agotamiento. No activar."
   ],
   "bankAudit": {
     "files": [
@@ -3710,6 +3711,52 @@
         }
       },
       "remaining": "No se declara certificación, cobertura de página completa ni agotamiento. Páginas latinas ya contabilizadas no se vuelven a sumar."
+    },
+    "continuationRound17": {
+      "status": "partial-not-certified",
+      "before": 1038,
+      "after": 1087,
+      "added": 49,
+      "manualRows": 73,
+      "selected": 49,
+      "registryOrInternalNearExcluded": 2,
+      "teacherNearOrExactHeld": 8,
+      "priorDecisionsHeld": 11,
+      "editorialHeld": 3,
+      "glossesPreliminary": 208,
+      "comparablePages": 1196,
+      "comparablePercent": 33.31,
+      "preliminaryIncludingOCRPages": 1301,
+      "preliminaryPercent": 36.23,
+      "ocrOnlyPendingVisualPages": 105,
+      "scopeExcludedSeparately": 266,
+      "newComparablePages": 15,
+      "OCRPagesPromoted": 7,
+      "newOCRProcessedPages": 0,
+      "ocrQueueRemaining": 96,
+      "summaryAdded": {
+        "greek1": {
+          "exam": 8,
+          "review": 41,
+          "B": 23,
+          "M": 24,
+          "A": 2,
+          "units": {
+            "1": 1,
+            "3": 1,
+            "4": 3,
+            "5": 5,
+            "6": 5,
+            "8": 11,
+            "9": 15,
+            "10": 1,
+            "11": 5,
+            "12": 1,
+            "13": 1
+          }
+        }
+      },
+      "remaining": "No se declara certificación ni agotamiento. No se contabilizan páginas sin selección contrastada. Se mantiene la programación ratificada de 14 UD."
     }
   },
   "summary": {
@@ -3808,12 +3855,12 @@
       }
     },
     "greek1": {
-      "exam": 179,
-      "review": 238,
+      "exam": 187,
+      "review": 279,
       "units": {
         "1": {
           "exam": 3,
-          "review": 6
+          "review": 7
         },
         "2": {
           "exam": 10,
@@ -3821,47 +3868,47 @@
         },
         "3": {
           "exam": 13,
-          "review": 12
+          "review": 13
         },
         "4": {
           "exam": 10,
-          "review": 11
+          "review": 14
         },
         "5": {
-          "exam": 37,
-          "review": 56
+          "exam": 38,
+          "review": 60
         },
         "6": {
-          "exam": 8,
-          "review": 6
+          "exam": 10,
+          "review": 9
         },
         "7": {
           "exam": 14,
           "review": 9
         },
         "8": {
-          "exam": 38,
-          "review": 57
+          "exam": 40,
+          "review": 66
         },
         "9": {
-          "exam": 7,
-          "review": 6
+          "exam": 9,
+          "review": 19
         },
         "10": {
           "exam": 7,
-          "review": 6
+          "review": 7
         },
         "11": {
-          "exam": 17,
-          "review": 32
+          "exam": 18,
+          "review": 36
         },
         "12": {
           "exam": 5,
-          "review": 2
+          "review": 3
         },
         "13": {
           "exam": 3,
-          "review": 4
+          "review": 5
         },
         "14": {
           "exam": 7,
@@ -3869,9 +3916,9 @@
         }
       },
       "difficulty": {
-        "B": 137,
-        "M": 247,
-        "A": 33
+        "B": 160,
+        "M": 271,
+        "A": 35
       }
     }
   },
@@ -47967,6 +48014,3500 @@
           "ἄγγελος",
           "εἰρήνη",
           "ἀγαθός"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r17-22-024-G001",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Τῶν Ἀθηναίων τὸ πολὺ ἐν τῇ ἀγορᾷ ἦν.",
+      "tags": [
+        "Imperfecto de εἰμί",
+        "Genitivo partitivo",
+        "Adjetivo πολύς"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 24,
+        "printedPage": 48,
+        "exercise": "Versión 1",
+        "sourceSegmentId": "R17:G001",
+        "originalText": "Τῶν Ἀθηναίων τὸ πολὺ ἐν τῇ ἀγορᾷ ἦν.",
+        "adaptation": "Transcripción del enunciado autónomo; sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular y consulta parcial del repertorio maestro vigente 2027-2028; glosas provisionales, sin certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "Ἀθηναῖος",
+            "glossEs": "ateniense",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 1,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "πολύς",
+            "glossEs": "mucho",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 5,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ἀγορά",
+            "glossEs": "ágora",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 3,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "Ἀθηναῖος",
+          "πολύς",
+          "ἀγορά"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r17-22-024-G002",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Κροίσῳ ἦν πολλὴ στρατιὰ καὶ πολὺ πλῆθος συμμάχων καὶ πολλὰ χρήματα.",
+      "tags": [
+        "Imperfecto",
+        "Dativo posesivo",
+        "Adjetivo πολύς",
+        "Tercera declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 24,
+        "printedPage": 48,
+        "exercise": "Versión 2",
+        "sourceSegmentId": "R17:G002",
+        "originalText": "Κροίσῳ ἦν πολλὴ στρατιὰ καὶ πολὺ πλῆθος συμμάχων καὶ πολλὰ χρήματα.",
+        "adaptation": "Transcripción del enunciado autónomo; sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular y consulta parcial del repertorio maestro vigente 2027-2028; glosas provisionales, sin certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "Κροῖσος",
+            "glossEs": "Creso",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "στρατιά",
+            "glossEs": "ejército",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "πλῆθος",
+            "glossEs": "multitud",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "σύμμαχος",
+            "glossEs": "aliado",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 4,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "χρῆμα",
+            "glossEs": "dinero",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 8,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "σύμμαχος",
+          "χρῆμα"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r17-22-024-G003",
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ἡ ἀβουλία ἐστὶν αἰτία πολλῶν καὶ μεγάλων συμφορῶν.",
+      "tags": [
+        "Adjetivos irregulares",
+        "Genitivo",
+        "Copulativa"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 24,
+        "printedPage": 48,
+        "exercise": "Versión 4",
+        "sourceSegmentId": "R17:G003",
+        "originalText": "Ἡ ἀβουλία ἐστὶν αἰτία πολλῶν καὶ μεγάλων συμφορῶν.",
+        "adaptation": "Transcripción del enunciado autónomo; sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular y consulta parcial del repertorio maestro vigente 2027-2028; glosas provisionales, sin certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "ἀβουλία",
+            "glossEs": "falta de juicio",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "αἰτία",
+            "glossEs": "causa",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "συμφορά",
+            "glossEs": "desgracia",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "μέγας",
+            "glossEs": "grande",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 5,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "πολύς",
+            "glossEs": "mucho",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 5,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "μέγας",
+          "πολύς"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r17-22-024-G004",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Δικαία γλῶττα ἔχει κράτος μέγα.",
+      "tags": [
+        "Adjetivo irregular",
+        "Tercera declinación en silbante"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 24,
+        "printedPage": 48,
+        "exercise": "Versión 5",
+        "sourceSegmentId": "R17:G004",
+        "originalText": "Δικαία γλῶττα ἔχει κράτος μέγα.",
+        "adaptation": "Transcripción del enunciado autónomo; sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular y consulta parcial del repertorio maestro vigente 2027-2028; glosas provisionales, sin certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "δίκαιος",
+            "glossEs": "justo",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 5,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "γλῶττα",
+            "glossEs": "lengua",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "κράτος",
+            "glossEs": "poder",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "μέγας",
+            "glossEs": "grande",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 5,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "δίκαιος",
+          "μέγας"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r17-22-024-G005",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ἀλέξανδρον, τὸν Μακεδόνων βασιλέα, μέγαν ὀνομάζουσιν.",
+      "tags": [
+        "Predicativo del complemento directo",
+        "Tercera declinación",
+        "Aposición"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 24,
+        "printedPage": 48,
+        "exercise": "Versión 7",
+        "sourceSegmentId": "R17:G005",
+        "originalText": "Ἀλέξανδρον, τὸν Μακεδόνων βασιλέα, μέγαν ὀνομάζουσιν.",
+        "adaptation": "Transcripción del enunciado autónomo; sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular y consulta parcial del repertorio maestro vigente 2027-2028; glosas provisionales, sin certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "Ἀλέξανδρος",
+            "glossEs": "Alejandro",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "Μακεδών",
+            "glossEs": "macedonio",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "βασιλεύς",
+            "glossEs": "rey",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 9,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ὀνομάζω",
+            "glossEs": "llamar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "μέγας",
+            "glossEs": "grande",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 5,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "βασιλεύς",
+          "μέγας"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r17-22-024-G006",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Οἱ στρατιῶται ἐν μεγάλαις ἐλπίσιν ἦσαν.",
+      "tags": [
+        "Imperfecto de εἰμί",
+        "Tercera declinación",
+        "Preposición"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 24,
+        "printedPage": 48,
+        "exercise": "Versión 8",
+        "sourceSegmentId": "R17:G006",
+        "originalText": "Οἱ στρατιῶται ἐν μεγάλαις ἐλπίσιν ἦσαν.",
+        "adaptation": "Transcripción del enunciado autónomo; sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular y consulta parcial del repertorio maestro vigente 2027-2028; glosas provisionales, sin certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "στρατιώτης",
+            "glossEs": "soldado",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 3,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ἐλπίς",
+            "glossEs": "esperanza",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 8,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "μέγας",
+            "glossEs": "grande",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 5,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "στρατιώτης",
+          "ἐλπίς",
+          "μέγας"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r17-22-024-G007",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Τῆς ἀρετῆς οὐκ ἔστι κτῆμα τιμιώτερον καὶ βεβαιότερον.",
+      "tags": [
+        "Comparativos",
+        "Genitivo de comparación",
+        "Tercera declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 24,
+        "printedPage": 49,
+        "exercise": "Versión 3",
+        "sourceSegmentId": "R17:G007",
+        "originalText": "Τῆς ἀρετῆς οὐκ ἔστι κτῆμα τιμιώτερον καὶ βεβαιότερον.",
+        "adaptation": "Transcripción del enunciado autónomo; sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular y consulta parcial del repertorio maestro vigente 2027-2028; glosas provisionales, sin certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "ἀρετή",
+            "glossEs": "virtud",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 3,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "κτῆμα",
+            "glossEs": "posesión",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "τίμιος",
+            "glossEs": "valioso",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "βέβαιος",
+            "glossEs": "seguro",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "ἀρετή"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r17-22-025-G008",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Οἱ παλαίτεροι τοὺς νεωτέρους διδάσκουσιν.",
+      "tags": [
+        "Comparativos sustantivados",
+        "Presente"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 25,
+        "printedPage": 50,
+        "exercise": "Versión 9 (continuación)",
+        "sourceSegmentId": "R17:G008",
+        "originalText": "Οἱ παλαίτεροι τοὺς νεωτέρους διδάσκουσιν.",
+        "adaptation": "Transcripción del enunciado autónomo; sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular y consulta parcial del repertorio maestro vigente 2027-2028; glosas provisionales, sin certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "παλαιός",
+            "glossEs": "antiguo",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "νέος",
+            "glossEs": "joven",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 5,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "διδάσκω",
+            "glossEs": "enseñar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 2,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "νέος",
+          "διδάσκω"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r17-22-025-G009",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Οὐκ ἔστι κτῆμα ἄμεινον φίλου.",
+      "tags": [
+        "Comparativo irregular",
+        "Genitivo de comparación",
+        "Tercera declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 25,
+        "printedPage": 50,
+        "exercise": "Versión, comparativos irregulares 1",
+        "sourceSegmentId": "R17:G009",
+        "originalText": "Οὐκ ἔστι κτῆμα ἄμεινον φίλου.",
+        "adaptation": "Transcripción del enunciado autónomo; sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular y consulta parcial del repertorio maestro vigente 2027-2028; glosas provisionales, sin certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "κτῆμα",
+            "glossEs": "posesión",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ἀγαθός",
+            "glossEs": "bueno",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 5,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "φίλος",
+            "glossEs": "amigo",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 1,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "ἀγαθός",
+          "φίλος"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r17-22-025-G010",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ἡ Ἀθηναίων πόλις πλεῖστα καὶ κάλλιστα θεάματα τοῖς ξένοις παρέχει.",
+      "tags": [
+        "Superlativos irregulares",
+        "Tercera declinación",
+        "Dativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 25,
+        "printedPage": 50,
+        "exercise": "Versión, comparativos irregulares 2",
+        "sourceSegmentId": "R17:G010",
+        "originalText": "Ἡ Ἀθηναίων πόλις πλεῖστα καὶ κάλλιστα θεάματα τοῖς ξένοις παρέχει.",
+        "adaptation": "Transcripción del enunciado autónomo; sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular y consulta parcial del repertorio maestro vigente 2027-2028; glosas provisionales, sin certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "Ἀθηναῖος",
+            "glossEs": "ateniense",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 1,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "πόλις",
+            "glossEs": "ciudad",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 9,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "πολύς",
+            "glossEs": "mucho",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 5,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "καλός",
+            "glossEs": "bello",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 5,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "θέαμα",
+            "glossEs": "espectáculo",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ξένος",
+            "glossEs": "extranjero",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 7,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "παρέχω",
+            "glossEs": "proporcionar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 2,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "Ἀθηναῖος",
+          "πόλις",
+          "πολύς",
+          "καλός",
+          "ξένος",
+          "παρέχω"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r17-22-025-G011",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Οἱ μὲν Πέρσαι πλείους τῶν Ἑλλήνων ἦσαν ἐν Μαραθῶνι, οἱ δ’ Ἕλληνες τῶν Περσῶν βελτίους.",
+      "tags": [
+        "Comparativos irregulares",
+        "Genitivo de comparación",
+        "Imperfecto",
+        "Coordinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 25,
+        "printedPage": 50,
+        "exercise": "Versión, comparativos irregulares 3",
+        "sourceSegmentId": "R17:G011",
+        "originalText": "Οἱ μὲν Πέρσαι πλείους τῶν Ἑλλήνων ἦσαν ἐν Μαραθῶνι, οἱ δ’ Ἕλληνες τῶν Περσῶν βελτίους.",
+        "adaptation": "Transcripción del enunciado autónomo; sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular y consulta parcial del repertorio maestro vigente 2027-2028; glosas provisionales, sin certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "Πέρσης",
+            "glossEs": "persa",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "Ἕλλην",
+            "glossEs": "griego",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 8,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "Μαραθών",
+            "glossEs": "Maratón",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "πολύς",
+            "glossEs": "mucho",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 5,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ἀγαθός",
+            "glossEs": "bueno",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 5,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "Ἕλλην",
+          "πολύς",
+          "ἀγαθός"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r17-23-008-G017",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Τίς δὲ ὁ βίος, τίς δὲ ὁ θάνατος;",
+      "tags": [
+        "Interrogativos",
+        "Elipsis de cópula"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/Pragma 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 8,
+        "printedPage": 62,
+        "exercise": "Interrogativos 1",
+        "sourceSegmentId": "R17:G017",
+        "originalText": "Τίς δὲ ὁ βίος, τίς δὲ ὁ θάνατος;",
+        "adaptation": "Transcripción del enunciado autónomo; sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular y consulta parcial del repertorio maestro vigente 2027-2028; glosas provisionales, sin certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "τίς",
+            "glossEs": "quién, qué",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "βίος",
+            "glossEs": "vida",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 1,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "θάνατος",
+            "glossEs": "muerte",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 5,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "βίος",
+          "θάνατος"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r17-23-008-G020",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Τίνων παῖδές εἰσιν οὗτοι;",
+      "tags": [
+        "Interrogativo",
+        "Demostrativo",
+        "Tercera declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/Pragma 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 8,
+        "printedPage": 62,
+        "exercise": "Interrogativos 9b, pregunta",
+        "sourceSegmentId": "R17:G020",
+        "originalText": "Τίνων παῖδές εἰσιν οὗτοι;",
+        "adaptation": "Extracción de la pregunta autónoma del ejercicio; se omite la respuesta impresa, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular y consulta parcial del repertorio maestro vigente 2027-2028; glosas provisionales, sin certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "τίς",
+            "glossEs": "quién, qué",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "παῖς",
+            "glossEs": "niño",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 8,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "οὗτος",
+            "glossEs": "este",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "παῖς"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r17-23-008-G023",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ὁ Σωκράτης οὐ τὴν δόξαν ἀλλὰ τὴν ἀλήθειαν τιμᾷ· τῷ γὰρ Σωκράτει τιμιωτέρα ἡ ἀλήθεια τῆς δόξης.",
+      "tags": [
+        "Comparativo",
+        "Genitivo de comparación",
+        "Contracto",
+        "Coordinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/Pragma 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 8,
+        "printedPage": 63,
+        "exercise": "Comparativos y superlativos 3",
+        "sourceSegmentId": "R17:G023",
+        "originalText": "Ὁ Σωκράτης οὐ τὴν δόξαν ἀλλὰ τὴν ἀλήθειαν τιμᾷ· τῷ γὰρ Σωκράτει τιμιωτέρα ἡ ἀλήθεια τῆς δόξης.",
+        "adaptation": "Transcripción del enunciado autónomo; sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular y consulta parcial del repertorio maestro vigente 2027-2028; glosas provisionales, sin certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "Σωκράτης",
+            "glossEs": "Sócrates",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "δόξα",
+            "glossEs": "reputación",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 3,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ἀλήθεια",
+            "glossEs": "verdad",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 3,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "τιμάω",
+            "glossEs": "honrar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 4,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "τίμιος",
+            "glossEs": "valioso",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "δόξα",
+          "ἀλήθεια",
+          "τιμάω"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r17-23-010-G025",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Τῷ μὲν σώματι ἡ φύσις κελεύει δουλεύειν καὶ ἄρχεσθαι, τῇ δὲ ψυχῇ ἄρχειν καὶ βασιλεύειν.",
+      "tags": [
+        "Infinitivos activo y medio-pasivo",
+        "Tercera declinación",
+        "Coordinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/Pragma 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 10,
+        "printedPage": 67,
+        "exercise": "Voz pasiva 4",
+        "sourceSegmentId": "R17:G025",
+        "originalText": "Τῷ μὲν σώματι ἡ φύσις κελεύει δουλεύειν καὶ ἄρχεσθαι, τῇ δὲ ψυχῇ ἄρχειν καὶ βασιλεύειν.",
+        "adaptation": "Transcripción del enunciado autónomo; sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular y consulta parcial del repertorio maestro vigente 2027-2028; glosas provisionales, sin certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "σῶμα",
+            "glossEs": "cuerpo",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 8,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "φύσις",
+            "glossEs": "naturaleza",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 9,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "κελεύω",
+            "glossEs": "ordenar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 6,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "δουλεύω",
+            "glossEs": "servir",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ἄρχω",
+            "glossEs": "gobernar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 4,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ψυχή",
+            "glossEs": "alma",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 3,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "βασιλεύω",
+            "glossEs": "reinar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 4,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "σῶμα",
+          "φύσις",
+          "κελεύω",
+          "ἄρχω",
+          "ψυχή",
+          "βασιλεύω"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r17-23-010-G026",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ἡ γῆ ἣ τίκτει θνητούς τε καὶ βοτάνην καὶ ζῷα, οὐκ ἀδίκως μήτηρ πάντων νομίζεται ὑπὸ τῶν ἀνθρώπων.",
+      "tags": [
+        "Relativo",
+        "Presente pasivo",
+        "Complemento agente",
+        "Tercera declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/Pragma 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 10,
+        "printedPage": 67,
+        "exercise": "Voz pasiva 7",
+        "sourceSegmentId": "R17:G026",
+        "originalText": "Ἡ γῆ ἣ τίκτει θνητούς τε καὶ βοτάνην καὶ ζῷα, οὐκ ἀδίκως μήτηρ πάντων νομίζεται ὑπὸ τῶν ἀνθρώπων.",
+        "adaptation": "Transcripción del enunciado autónomo; sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular y consulta parcial del repertorio maestro vigente 2027-2028; glosas provisionales, sin certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "γῆ",
+            "glossEs": "tierra",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 3,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "τίκτω",
+            "glossEs": "engendrar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "θνητός",
+            "glossEs": "mortal",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 5,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "βοτάνη",
+            "glossEs": "planta",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ζῷον",
+            "glossEs": "animal",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 2,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ἀδίκως",
+            "glossEs": "injustamente",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "μήτηρ",
+            "glossEs": "madre",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 8,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "νομίζω",
+            "glossEs": "considerar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 6,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "γῆ",
+          "θνητός",
+          "ζῷον",
+          "μήτηρ",
+          "νομίζω"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r17-23-010-G027",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ἔχω πολλὰ χρήματα καὶ πλούσιος καλοῦμαι ὑπὸ πάντων, εὐτυχὴς δ’ ὑπ’ οὐδενός.",
+      "tags": [
+        "Presente pasivo",
+        "Complemento agente",
+        "Adjetivo de tercera",
+        "Coordinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/Pragma 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 10,
+        "printedPage": 67,
+        "exercise": "Voz pasiva 9",
+        "sourceSegmentId": "R17:G027",
+        "originalText": "Ἔχω πολλὰ χρήματα καὶ πλούσιος καλοῦμαι ὑπὸ πάντων, εὐτυχὴς δ’ ὑπ’ οὐδενός.",
+        "adaptation": "Transcripción del enunciado autónomo; sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular y consulta parcial del repertorio maestro vigente 2027-2028; glosas provisionales, sin certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "ἔχω",
+            "glossEs": "tener",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 2,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "χρῆμα",
+            "glossEs": "dinero",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 8,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "πλούσιος",
+            "glossEs": "rico",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 5,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "καλέω",
+            "glossEs": "llamar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 4,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "εὐτυχής",
+            "glossEs": "afortunado",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "οὐδείς",
+            "glossEs": "ninguno",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "ἔχω",
+          "χρῆμα",
+          "πλούσιος",
+          "καλέω"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r17-17-030-G029",
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Ἀπολλόδωρος καλὸς παιδαγωγός ἐστι.",
+      "tags": [
+        "Adjetivo de primera clase",
+        "Copulativa"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 30,
+        "printedPage": 31,
+        "exercise": "Ejercicio 6, 1",
+        "sourceSegmentId": "R17:G029",
+        "originalText": "Ἀπολλόδωρος καλὸς παιδαγωγός ἐστι.",
+        "adaptation": "Transcripción del enunciado autónomo; sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular y consulta parcial del repertorio maestro vigente 2027-2028; glosas provisionales, sin certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "Ἀπολλόδωρος",
+            "glossEs": "Apolodoro",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "καλός",
+            "glossEs": "bueno",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 5,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "παιδαγωγός",
+            "glossEs": "pedagogo",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "καλός"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r17-17-030-G030",
+      "course": "greek1",
+      "unit": 1,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Πόνου ἰατρός ἐστιν ἀνθρώποις λόγος.",
+      "tags": [
+        "Segunda declinación",
+        "Genitivo",
+        "Dativo",
+        "Copulativa"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 30,
+        "printedPage": 31,
+        "exercise": "Ejercicio 6, 3",
+        "sourceSegmentId": "R17:G030",
+        "originalText": "Πόνου ἰατρός ἐστιν ἀνθρώποις λόγος.",
+        "adaptation": "Transcripción del enunciado autónomo; sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular y consulta parcial del repertorio maestro vigente 2027-2028; glosas provisionales, sin certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "πόνος",
+            "glossEs": "dolor",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ἰατρός",
+            "glossEs": "médico",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 1,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ἄνθρωπος",
+            "glossEs": "ser humano",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 1,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "λόγος",
+            "glossEs": "palabra",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 1,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "ἰατρός",
+          "ἄνθρωπος",
+          "λόγος"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r17-17-045-G031",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Τὸ ἄγαλμα τῆς Ἀθηνᾶς παρθένου ὀρθόν ἐστι καὶ κατὰ στέρνον ἡ κεφαλὴ τῆς Μεδούσης ἐστί.",
+      "tags": [
+        "Tercera declinación",
+        "Genitivo",
+        "Adjetivo",
+        "Coordinación",
+        "Preposición"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 45,
+        "printedPage": 46,
+        "exercise": "La diosa Atenea, ejemplo",
+        "sourceSegmentId": "R17:G031",
+        "originalText": "Τὸ ἄγαλμα τῆς Ἀθηνᾶς παρθένου ὀρθόν ἐστι καὶ κατὰ στέρνον ἡ κεφαλὴ τῆς Μεδούσης ἐστί.",
+        "adaptation": "Transcripción del enunciado autónomo; sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular y consulta parcial del repertorio maestro vigente 2027-2028; glosas provisionales, sin certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "ἄγαλμα",
+            "glossEs": "estatua",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "Ἀθηνᾶ",
+            "glossEs": "Atenea",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 3,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "παρθένος",
+            "glossEs": "doncella",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ὀρθός",
+            "glossEs": "erguido",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "στέρνον",
+            "glossEs": "pecho",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "κεφαλή",
+            "glossEs": "cabeza",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 3,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "Μέδουσα",
+            "glossEs": "Medusa",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "Ἀθηνᾶ",
+          "κεφαλή"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r17-17-046-G032",
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Πολλοὶ ἄνθρωποι ἐν τοῖς κακοῖς στένουσι διὰ τὴν ἀτυχίαν.",
+      "tags": [
+        "Adjetivo πολύς",
+        "Adjetivo sustantivado",
+        "Preposiciones"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 46,
+        "printedPage": 47,
+        "exercise": "Ejercicio 7, 1",
+        "sourceSegmentId": "R17:G032",
+        "originalText": "Πολλοὶ ἄνθρωποι ἐν τοῖς κακοῖς στένουσι διὰ τὴν ἀτυχίαν.",
+        "adaptation": "Transcripción del enunciado autónomo; sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular y consulta parcial del repertorio maestro vigente 2027-2028; glosas provisionales, sin certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "πολύς",
+            "glossEs": "mucho",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 5,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ἄνθρωπος",
+            "glossEs": "ser humano",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 1,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "κακός",
+            "glossEs": "mal",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 5,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "στένω",
+            "glossEs": "gemir",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ἀτυχία",
+            "glossEs": "desgracia",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "πολύς",
+          "ἄνθρωπος",
+          "κακός"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r17-17-046-G033",
+      "course": "greek1",
+      "unit": 6,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Ὁ ἰατρὸς σῴζει τοὺς ἀνθρώπους τοῖς φαρμάκοις.",
+      "tags": [
+        "Dativo instrumental",
+        "Presente activo",
+        "Segunda declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 46,
+        "printedPage": 47,
+        "exercise": "Ejercicio 7, 2",
+        "sourceSegmentId": "R17:G033",
+        "originalText": "Ὁ ἰατρὸς σῴζει τοὺς ἀνθρώπους τοῖς φαρμάκοις.",
+        "adaptation": "Transcripción del enunciado autónomo; sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular y consulta parcial del repertorio maestro vigente 2027-2028; glosas provisionales, sin certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "ἰατρός",
+            "glossEs": "médico",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 1,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "σῴζω",
+            "glossEs": "salvar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 6,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ἄνθρωπος",
+            "glossEs": "ser humano",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 1,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "φάρμακον",
+            "glossEs": "remedio",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "ἰατρός",
+          "σῴζω",
+          "ἄνθρωπος"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r17-22-056-G041",
+      "course": "greek1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Οἱ νόμοι τοῦ κοινοῦ ἀγαθοῦ ἐπιμελοῦνται.",
+      "tags": [
+        "Presente medio contracto",
+        "Genitivo de régimen",
+        "Adjetivo sustantivado"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 56,
+        "printedPage": 113,
+        "exercise": "Versión 1",
+        "sourceSegmentId": "R17:G041",
+        "originalText": "Οἱ νόμοι τοῦ κοινοῦ ἀγαθοῦ ἐπιμελοῦνται.",
+        "adaptation": "Transcripción del enunciado autónomo; sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular y consulta parcial del repertorio maestro vigente 2027-2028; glosas provisionales, sin certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "νόμος",
+            "glossEs": "ley",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 1,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "κοινός",
+            "glossEs": "común",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 5,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ἀγαθός",
+            "glossEs": "bien",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 5,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ἐπιμελέομαι",
+            "glossEs": "cuidar de",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "νόμος",
+          "κοινός",
+          "ἀγαθός"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r17-22-056-G042",
+      "course": "greek1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Οἱ φιλοῦντες φιλοῦνται, οἱ δὲ μισοῦντες μισοῦνται.",
+      "tags": [
+        "Participio presente activo",
+        "Presente pasivo contracto",
+        "Coordinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 56,
+        "printedPage": 113,
+        "exercise": "Versión 2",
+        "sourceSegmentId": "R17:G042",
+        "originalText": "Οἱ φιλοῦντες φιλοῦνται, οἱ δὲ μισοῦντες μισοῦνται.",
+        "adaptation": "Transcripción del enunciado autónomo; sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular y consulta parcial del repertorio maestro vigente 2027-2028; glosas provisionales, sin certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "φιλέω",
+            "glossEs": "amar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 4,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "μισέω",
+            "glossEs": "odiar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "φιλέω"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r17-22-056-G044",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Οὐκ ἀμελεῖται ὑπὸ τῶν θεῶν τὰ ἀνδρὸς ἀγαθοῦ πράγματα.",
+      "tags": [
+        "Presente pasivo",
+        "Complemento agente",
+        "Neutro plural",
+        "Tercera declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 56,
+        "printedPage": 113,
+        "exercise": "Versión 11",
+        "sourceSegmentId": "R17:G044",
+        "originalText": "Οὐκ ἀμελεῖται ὑπὸ τῶν θεῶν τὰ ἀνδρὸς ἀγαθοῦ πράγματα.",
+        "adaptation": "Transcripción del enunciado autónomo; sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular y consulta parcial del repertorio maestro vigente 2027-2028; glosas provisionales, sin certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "ἀμελέω",
+            "glossEs": "descuidar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "θεός",
+            "glossEs": "dios",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 1,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ἀνήρ",
+            "glossEs": "varón",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 8,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ἀγαθός",
+            "glossEs": "bueno",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 5,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "πρᾶγμα",
+            "glossEs": "asunto",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 8,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "θεός",
+          "ἀνήρ",
+          "ἀγαθός",
+          "πρᾶγμα"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r17-22-058-G045",
+      "course": "greek1",
+      "unit": 12,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ἀλέξανδρος ἐν Ἰλίῳ τὸν Ἀχιλλέως τάφον ἐστεφάνωσε.",
+      "tags": [
+        "Aoristo activo",
+        "Tercera declinación en diptongo",
+        "Genitivo",
+        "Preposición"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 58,
+        "printedPage": 116,
+        "exercise": "Versión 5",
+        "sourceSegmentId": "R17:G045",
+        "originalText": "Ἀλέξανδρος ἐν Ἰλίῳ τὸν Ἀχιλλέως τάφον ἐστεφάνωσε.",
+        "adaptation": "Transcripción del enunciado autónomo; sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular y consulta parcial del repertorio maestro vigente 2027-2028; glosas provisionales, sin certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "Ἀλέξανδρος",
+            "glossEs": "Alejandro",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "Ἴλιον",
+            "glossEs": "Ilión",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "Ἀχιλλεύς",
+            "glossEs": "Aquiles",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "τάφος",
+            "glossEs": "tumba",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "στεφανόω",
+            "glossEs": "coronar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r17-22-058-G047",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Τῇ ἀνάγκῃ δουλούμεθα πάντες.",
+      "tags": [
+        "Presente medio-pasivo contracto",
+        "Dativo",
+        "Adjetivo πᾶς"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 58,
+        "printedPage": 116,
+        "exercise": "Versión 13",
+        "sourceSegmentId": "R17:G047",
+        "originalText": "Τῇ ἀνάγκῃ δουλούμεθα πάντες.",
+        "adaptation": "Transcripción del enunciado autónomo; sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular y consulta parcial del repertorio maestro vigente 2027-2028; glosas provisionales, sin certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "ἀνάγκη",
+            "glossEs": "necesidad",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "δουλόω",
+            "glossEs": "esclavizar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "πᾶς",
+            "glossEs": "todo",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r17-22-058-G048",
+      "course": "greek1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ὁ τρόπος τῶν ἀνθρώπων δηλοῦται οὐκ ἐκ τῶν λόγων, ἀλλ’ ἐκ τῶν ἔργων.",
+      "tags": [
+        "Presente pasivo contracto",
+        "Coordinación",
+        "Preposición"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 58,
+        "printedPage": 117,
+        "exercise": "Versión 1",
+        "sourceSegmentId": "R17:G048",
+        "originalText": "Ὁ τρόπος τῶν ἀνθρώπων δηλοῦται οὐκ ἐκ τῶν λόγων, ἀλλ’ ἐκ τῶν ἔργων.",
+        "adaptation": "Transcripción del enunciado autónomo; sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular y consulta parcial del repertorio maestro vigente 2027-2028; glosas provisionales, sin certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "τρόπος",
+            "glossEs": "carácter",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ἄνθρωπος",
+            "glossEs": "ser humano",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 1,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "δηλόω",
+            "glossEs": "manifestar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 4,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "λόγος",
+            "glossEs": "palabra",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 1,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ἔργον",
+            "glossEs": "acto",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 2,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "ἄνθρωπος",
+          "δηλόω",
+          "λόγος",
+          "ἔργον"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r17-22-058-G049",
+      "course": "greek1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Πανταχοῦ οἱ προδόται θανάτῳ ζημιοῦνται.",
+      "tags": [
+        "Presente pasivo contracto",
+        "Dativo instrumental",
+        "Primera declinación masculina"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 58,
+        "printedPage": 117,
+        "exercise": "Versión 2",
+        "sourceSegmentId": "R17:G049",
+        "originalText": "Πανταχοῦ οἱ προδόται θανάτῳ ζημιοῦνται.",
+        "adaptation": "Transcripción del enunciado autónomo; sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular y consulta parcial del repertorio maestro vigente 2027-2028; glosas provisionales, sin certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "πανταχοῦ",
+            "glossEs": "por todas partes",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "προδότης",
+            "glossEs": "traidor",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "θάνατος",
+            "glossEs": "muerte",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 5,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ζημιόω",
+            "glossEs": "castigar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "θάνατος"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r17-22-058-G050",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ὑπὸ τῶν Ἑλλήνων δάφνῃ καὶ φοίνικι οἱ νικῶντες ἐστεφανοῦντο.",
+      "tags": [
+        "Imperfecto pasivo contracto",
+        "Participio presente",
+        "Complemento agente"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 58,
+        "printedPage": 117,
+        "exercise": "Versión 9",
+        "sourceSegmentId": "R17:G050",
+        "originalText": "Ὑπὸ τῶν Ἑλλήνων δάφνῃ καὶ φοίνικι οἱ νικῶντες ἐστεφανοῦντο.",
+        "adaptation": "Transcripción del enunciado autónomo; sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular y consulta parcial del repertorio maestro vigente 2027-2028; glosas provisionales, sin certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "Ἕλλην",
+            "glossEs": "griego",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 8,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "δάφνη",
+            "glossEs": "laurel",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "φοῖνιξ",
+            "glossEs": "palmera",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "νικάω",
+            "glossEs": "vencer",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 4,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "στεφανόω",
+            "glossEs": "coronar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "Ἕλλην",
+          "νικάω"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r17-21-026-G051",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Οἱ βόες οὐκέτι ἕλκουσι τὸ ἄροτρον.",
+      "tags": [
+        "Tercera declinación en diptongo",
+        "Presente activo",
+        "Negación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/8.1.- Griego oxford.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 26,
+        "printedPage": 49,
+        "exercise": "Actividad 3a",
+        "sourceSegmentId": "R17:G051",
+        "originalText": "οἱ βόες οὐκέτι ἕλκουσι τὸ ἄροτρον.",
+        "adaptation": "Mayúscula inicial y puntuación editorial; sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular y consulta parcial del repertorio maestro vigente 2027-2028; glosas provisionales, sin certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "βοῦς",
+            "glossEs": "buey",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "οὐκέτι",
+            "glossEs": "ya no",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ἕλκω",
+            "glossEs": "arrastrar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ἄροτρον",
+            "glossEs": "arado",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r17-21-026-G052",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ὅ τε Δικαιόπολις καὶ ὁ δοῦλος προσχωροῦσι καὶ βλέπουσι πρὸς τὸ ἄροτρον.",
+      "tags": [
+        "Presente contracto",
+        "Preposición",
+        "Coordinación",
+        "Nombre propio de tercera declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/8.1.- Griego oxford.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 26,
+        "printedPage": 49,
+        "exercise": "Actividad 3b",
+        "sourceSegmentId": "R17:G052",
+        "originalText": "ὅ τε Δικαιόπολις καὶ ὁ δοῦλος προσχωροῦσι καὶ βλέπουσι πρὸς τὸ ἄροτρον.",
+        "adaptation": "Mayúscula inicial y puntuación editorial; sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular y consulta parcial del repertorio maestro vigente 2027-2028; glosas provisionales, sin certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "Δικαιόπολις",
+            "glossEs": "Diceópolis",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "δοῦλος",
+            "glossEs": "esclavo",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 1,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "προσχωρέω",
+            "glossEs": "acercarse",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "βλέπω",
+            "glossEs": "mirar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ἄροτρον",
+            "glossEs": "arado",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "δοῦλος"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r17-21-026-G053",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ὅ τε Δικαιόπολις καὶ ὁ δοῦλος τὸν λίθον αἴρουσι καὶ ἐκφέρουσιν ἐκ τοῦ ἀγροῦ.",
+      "tags": [
+        "Presente activo",
+        "Coordinación",
+        "Preposición",
+        "Nombre propio de tercera declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/8.1.- Griego oxford.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 26,
+        "printedPage": 49,
+        "exercise": "Actividad 3f",
+        "sourceSegmentId": "R17:G053",
+        "originalText": "ὅ τε Δικαιόπολις καὶ ὁ δοῦλος τὸν λίθον αἴρουσι καὶ ἐκφέρουσιν ἐκ τοῦ ἀγροῦ.",
+        "adaptation": "Mayúscula inicial y puntuación editorial; sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular y consulta parcial del repertorio maestro vigente 2027-2028; glosas provisionales, sin certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "Δικαιόπολις",
+            "glossEs": "Diceópolis",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "δοῦλος",
+            "glossEs": "esclavo",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 1,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "λίθος",
+            "glossEs": "piedra",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 2,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "αἴρω",
+            "glossEs": "levantar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ἐκφέρω",
+            "glossEs": "sacar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ἀγρός",
+            "glossEs": "campo",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 2,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "δοῦλος",
+          "λίθος",
+          "ἀγρός"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r17-21-029-G055",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Οἱ παῖδες ἰσχυροί εἰσιν· λίθους γὰρ μεγάλους φέρουσιν.",
+      "tags": [
+        "Tercera declinación",
+        "Adjetivo irregular",
+        "Coordinación causal"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/8.1.- Griego oxford.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 29,
+        "printedPage": 55,
+        "exercise": "Actividad 3c",
+        "sourceSegmentId": "R17:G055",
+        "originalText": "οἱ παῖδες ἰσχυροί εἰσιν· λίθους γὰρ μεγάλους φέρουσιν.",
+        "adaptation": "Mayúscula inicial y puntuación editorial; sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular y consulta parcial del repertorio maestro vigente 2027-2028; glosas provisionales, sin certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "παῖς",
+            "glossEs": "niño",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 8,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ἰσχυρός",
+            "glossEs": "fuerte",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "λίθος",
+            "glossEs": "piedra",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 2,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "μέγας",
+            "glossEs": "grande",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 5,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "φέρω",
+            "glossEs": "llevar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 2,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "παῖς",
+          "λίθος",
+          "μέγας",
+          "φέρω"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r17-21-034-G056",
+      "course": "greek1",
+      "unit": 4,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Ἡ κόρη ἄγει τὴν φίλην ἐκ τοῦ ἀγροῦ.",
+      "tags": [
+        "Primera declinación",
+        "Preposición",
+        "Presente activo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/8.1.- Griego oxford.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 34,
+        "printedPage": 64,
+        "exercise": "Actividad 3a",
+        "sourceSegmentId": "R17:G056",
+        "originalText": "ἡ κόρη ἄγει τὴν φίλην ἐκ τοῦ ἀγροῦ.",
+        "adaptation": "Mayúscula inicial y puntuación editorial; sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular y consulta parcial del repertorio maestro vigente 2027-2028; glosas provisionales, sin certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "κόρη",
+            "glossEs": "muchacha",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ἄγω",
+            "glossEs": "conducir",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 2,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "φίλη",
+            "glossEs": "amiga",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ἀγρός",
+            "glossEs": "campo",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 2,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "ἄγω",
+          "ἀγρός"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r17-21-034-G057",
+      "course": "greek1",
+      "unit": 4,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Ἡ δούλη τὴν ὑδρίαν φέρει πρὸς τὴν κρήνην.",
+      "tags": [
+        "Primera declinación",
+        "Preposición",
+        "Presente activo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/8.1.- Griego oxford.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 34,
+        "printedPage": 64,
+        "exercise": "Actividad 3b",
+        "sourceSegmentId": "R17:G057",
+        "originalText": "ἡ δούλη τὴν ὑδρίαν φέρει πρὸς τὴν κρήνην.",
+        "adaptation": "Mayúscula inicial y puntuación editorial; sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular y consulta parcial del repertorio maestro vigente 2027-2028; glosas provisionales, sin certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "δούλη",
+            "glossEs": "esclava",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ὑδρία",
+            "glossEs": "cántaro",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "φέρω",
+            "glossEs": "llevar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 2,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "κρήνη",
+            "glossEs": "fuente",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "φέρω"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r17-21-034-G058",
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Αἱ φίλαι μένουσι πρὸς ταῖς κρήναις.",
+      "tags": [
+        "Primera declinación",
+        "Preposición",
+        "Presente activo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/8.1.- Griego oxford.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 34,
+        "printedPage": 64,
+        "exercise": "Actividad 4a",
+        "sourceSegmentId": "R17:G058",
+        "originalText": "αἱ φίλαι μένουσι πρὸς ταῖς κρήναις.",
+        "adaptation": "Mayúscula inicial y puntuación editorial; sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular y consulta parcial del repertorio maestro vigente 2027-2028; glosas provisionales, sin certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "φίλη",
+            "glossEs": "amiga",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "μένω",
+            "glossEs": "permanecer",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 5,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "κρήνη",
+            "glossEs": "fuente",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "μένω"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r17-21-034-G059",
+      "course": "greek1",
+      "unit": 4,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Οἱ ἄνθρωποι φέρουσι τὰ ἄροτρα ἐκ τῶν ἀγρῶν.",
+      "tags": [
+        "Neutro plural",
+        "Preposición",
+        "Presente activo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/8.1.- Griego oxford.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 34,
+        "printedPage": 64,
+        "exercise": "Actividad 4b",
+        "sourceSegmentId": "R17:G059",
+        "originalText": "οἱ ἄνθρωποι φέρουσι τὰ ἄροτρα ἐκ τῶν ἀγρῶν.",
+        "adaptation": "Mayúscula inicial y puntuación editorial; sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular y consulta parcial del repertorio maestro vigente 2027-2028; glosas provisionales, sin certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "ἄνθρωπος",
+            "glossEs": "ser humano",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 1,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "φέρω",
+            "glossEs": "llevar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 2,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ἄροτρον",
+            "glossEs": "arado",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ἀγρός",
+            "glossEs": "campo",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 2,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "ἄνθρωπος",
+          "φέρω",
+          "ἀγρός"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r17-21-044-G060",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ὁ πάππος τῷ παιδὶ βοηθεῖ· ὁ δὲ τὴν μάχαιραν αὐτοῦ λαμβάνει.",
+      "tags": [
+        "Tercera declinación",
+        "Pronombre anafórico",
+        "Dativo de régimen",
+        "Contracto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/8.1.- Griego oxford.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 44,
+        "printedPage": 85,
+        "exercise": "Ejemplo, posesivos",
+        "sourceSegmentId": "R17:G060",
+        "originalText": "ὁ πάππος τῷ παιδὶ βοηθεῖ· ὁ δὲ τὴν μάχαιραν αὐτοῦ λαμβάνει.",
+        "adaptation": "Mayúscula inicial y puntuación editorial; sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular y consulta parcial del repertorio maestro vigente 2027-2028; glosas provisionales, sin certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "πάππος",
+            "glossEs": "abuelo",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "παῖς",
+            "glossEs": "niño",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 8,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "βοηθέω",
+            "glossEs": "ayudar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "μάχαιρα",
+            "glossEs": "espada",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "λαμβάνω",
+            "glossEs": "tomar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 5,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "αὐτός",
+            "glossEs": "él",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "παῖς",
+          "λαμβάνω"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r17-21-044-G061",
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ὁ Φίλιππος τὴν μάχαιραν λαμβάνει καὶ τύπτει τὸν λύκον.",
+      "tags": [
+        "Coordinación",
+        "Primera declinación",
+        "Presente activo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/8.1.- Griego oxford.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 44,
+        "printedPage": 85,
+        "exercise": "Ejemplo, posesivos",
+        "sourceSegmentId": "R17:G061",
+        "originalText": "ὁ Φίλιππος τὴν μάχαιραν λαμβάνει καὶ τύπτει τὸν λύκον.",
+        "adaptation": "Mayúscula inicial y puntuación editorial; sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular y consulta parcial del repertorio maestro vigente 2027-2028; glosas provisionales, sin certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "Φίλιππος",
+            "glossEs": "Filipo",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "μάχαιρα",
+            "glossEs": "espada",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "λαμβάνω",
+            "glossEs": "tomar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 5,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "τύπτω",
+            "glossEs": "golpear",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "λύκος",
+            "glossEs": "lobo",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 1,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "λαμβάνω",
+          "λύκος"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r17-21-048-G064",
+      "course": "greek1",
+      "unit": 6,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Οἴκαδε βαδίζειν βουλόμεθα.",
+      "tags": [
+        "Infinitivo",
+        "Presente medio"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/8.1.- Griego oxford.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 48,
+        "printedPage": 93,
+        "exercise": "Actividad 6a",
+        "sourceSegmentId": "R17:G064",
+        "originalText": "οἴκαδε βαδίζειν βουλόμεθα.",
+        "adaptation": "Mayúscula inicial y puntuación editorial; sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular y consulta parcial del repertorio maestro vigente 2027-2028; glosas provisionales, sin certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "οἴκαδε",
+            "glossEs": "a casa",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "βαδίζω",
+            "glossEs": "caminar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "βούλομαι",
+            "glossEs": "querer",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 6,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "βούλομαι"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r17-21-048-G065",
+      "course": "greek1",
+      "unit": 13,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Εἰς τὴν Κρήτην ἀφικνούμεθα.",
+      "tags": [
+        "Presente medio",
+        "Preposición"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/8.1.- Griego oxford.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 48,
+        "printedPage": 93,
+        "exercise": "Actividad 6d",
+        "sourceSegmentId": "R17:G065",
+        "originalText": "εἰς τὴν Κρήτην ἀφικνούμεθα.",
+        "adaptation": "Mayúscula inicial y puntuación editorial; sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular y consulta parcial del repertorio maestro vigente 2027-2028; glosas provisionales, sin certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "Κρήτη",
+            "glossEs": "Creta",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ἀφικνέομαι",
+            "glossEs": "llegar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 13,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "ἀφικνέομαι"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r17-21-048-G066",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Ὁ βασιλεὺς ἡμᾶς δέχεται.",
+      "tags": [
+        "Pronombre personal",
+        "Tercera declinación",
+        "Presente medio"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/8.1.- Griego oxford.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 48,
+        "printedPage": 93,
+        "exercise": "Actividad 6e",
+        "sourceSegmentId": "R17:G066",
+        "originalText": "ὁ βασιλεὺς ἡμᾶς δέχεται.",
+        "adaptation": "Mayúscula inicial y puntuación editorial; sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular y consulta parcial del repertorio maestro vigente 2027-2028; glosas provisionales, sin certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "βασιλεύς",
+            "glossEs": "rey",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 9,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "δέχομαι",
+            "glossEs": "recibir",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 6,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "βασιλεύς",
+          "δέχομαι"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r17-21-051-G067",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Ὁ ἀνὴρ ἡμῖν οὐ πείθεται.",
+      "tags": [
+        "Tercera declinación",
+        "Pronombre personal",
+        "Presente medio"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/8.1.- Griego oxford.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 51,
+        "printedPage": 99,
+        "exercise": "Actividad 2a",
+        "sourceSegmentId": "R17:G067",
+        "originalText": "ὁ ἀνὴρ ἡμῖν οὐ πείθεται.",
+        "adaptation": "Mayúscula inicial y puntuación editorial; sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular y consulta parcial del repertorio maestro vigente 2027-2028; glosas provisionales, sin certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "ἀνήρ",
+            "glossEs": "varón",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 8,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "πείθομαι",
+            "glossEs": "obedecer",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "ἀνήρ"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r17-21-051-G068",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Τὸν μῦθον τῷ παιδὶ λέγω.",
+      "tags": [
+        "Tercera declinación",
+        "Complemento indirecto",
+        "Presente activo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/8.1.- Griego oxford.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 51,
+        "printedPage": 99,
+        "exercise": "Actividad 2c",
+        "sourceSegmentId": "R17:G068",
+        "originalText": "τὸν μῦθον τῷ παιδὶ λέγω.",
+        "adaptation": "Mayúscula inicial y puntuación editorial; sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular y consulta parcial del repertorio maestro vigente 2027-2028; glosas provisionales, sin certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "μῦθος",
+            "glossEs": "relato",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 2,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "παῖς",
+            "glossEs": "niño",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 8,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "λέγω",
+            "glossEs": "decir",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 2,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "μῦθος",
+          "παῖς",
+          "λέγω"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r17-21-051-G069",
+      "course": "greek1",
+      "unit": 3,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Ἔστι τῷ αὐτουργῷ ἄροτρον.",
+      "tags": [
+        "Dativo posesivo",
+        "Segunda declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/8.1.- Griego oxford.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 51,
+        "printedPage": 99,
+        "exercise": "Actividad 2d",
+        "sourceSegmentId": "R17:G069",
+        "originalText": "ἔστι τῷ αὐτουργῷ ἄροτρον.",
+        "adaptation": "Mayúscula inicial y puntuación editorial; sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular y consulta parcial del repertorio maestro vigente 2027-2028; glosas provisionales, sin certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "αὐτουργός",
+            "glossEs": "labrador",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ἄροτρον",
+            "glossEs": "arado",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r17-21-051-G070",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Ὁ παῖς τὸν λύκον λίθοις βάλλει.",
+      "tags": [
+        "Tercera declinación",
+        "Dativo instrumental",
+        "Presente activo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/8.1.- Griego oxford.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 51,
+        "printedPage": 99,
+        "exercise": "Actividad 2e",
+        "sourceSegmentId": "R17:G070",
+        "originalText": "ὁ παῖς τὸν λύκον λίθοις βάλλει.",
+        "adaptation": "Mayúscula inicial y puntuación editorial; sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular y consulta parcial del repertorio maestro vigente 2027-2028; glosas provisionales, sin certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "παῖς",
+            "glossEs": "niño",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 8,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "λύκος",
+            "glossEs": "lobo",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 1,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "λίθος",
+            "glossEs": "piedra",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 2,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "βάλλω",
+            "glossEs": "lanzar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 6,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "παῖς",
+          "λύκος",
+          "λίθος",
+          "βάλλω"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r17-21-051-G071",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ἡ γυνὴ τῷ ἀνδρὶ πολὺν σῖτον παρέχει.",
+      "tags": [
+        "Tercera declinación",
+        "Complemento indirecto",
+        "Adjetivo πολύς"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/8.1.- Griego oxford.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 51,
+        "printedPage": 99,
+        "exercise": "Actividad 2f",
+        "sourceSegmentId": "R17:G071",
+        "originalText": "ἡ γυνὴ τῷ ἀνδρὶ πολὺν σῖτον παρέχει.",
+        "adaptation": "Mayúscula inicial y puntuación editorial; sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular y consulta parcial del repertorio maestro vigente 2027-2028; glosas provisionales, sin certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "γυνή",
+            "glossEs": "mujer",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 8,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ἀνήρ",
+            "glossEs": "varón",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 8,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "πολύς",
+            "glossEs": "mucho",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 5,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "σῖτος",
+            "glossEs": "trigo",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "παρέχω",
+            "glossEs": "proporcionar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 2,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "γυνή",
+          "ἀνήρ",
+          "πολύς",
+          "παρέχω"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r17-21-051-G072",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Ὁ Θησεὺς βούλεται τοὺς ἑταίρους σῴζειν.",
+      "tags": [
+        "Infinitivo",
+        "Presente medio",
+        "Nombre propio de tercera declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/8.1.- Griego oxford.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 51,
+        "printedPage": 99,
+        "exercise": "Actividad 4a",
+        "sourceSegmentId": "R17:G072",
+        "originalText": "ὁ Θησεὺς βούλεται τοὺς ἑταίρους σῴζειν.",
+        "adaptation": "Mayúscula inicial y puntuación editorial; sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular y consulta parcial del repertorio maestro vigente 2027-2028; glosas provisionales, sin certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "Θησεύς",
+            "glossEs": "Teseo",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "βούλομαι",
+            "glossEs": "querer",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 6,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ἑταῖρος",
+            "glossEs": "compañero",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "σῴζω",
+            "glossEs": "salvar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 6,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "βούλομαι",
+          "σῴζω"
         ]
       }
     }
