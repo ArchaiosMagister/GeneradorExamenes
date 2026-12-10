@@ -39,7 +39,8 @@
     "Tanda 27: 40 enunciados griegos transcritos y cotejados en ocho páginas físicas; cuatro candidatas nuevas de repaso sin aprobar, con comprobación del repertorio ratificado. Se retiran páginas no pertinentes y copias de pliegos Pragma verificadas, sin contabilizarlas como cotejos comparables. No activar.",
     "Tanda 28: 72 enunciados griegos transcritos de once páginas físicas; diez nuevas candidatas de repaso sin aprobar, con comprobación del repertorio ratificado. Dos candidatas previas se reclasifican a repaso por exposición acreditada (una literal, otra con idénticas formas y distinto orden). No activar.",
     "Tanda 29: 71 enunciados griegos transcritos de doce páginas físicas, seis nuevas candidatas de repaso sin aprobar, con comprobación del repertorio ratificado. Una candidata previa se reclasifica a repaso por exposición acreditada con ν móvil. Otras 86 páginas sin oraciones objetivo se retiran sin contabilizarlas en el cotejo comparable. No activar.",
-    "Tanda 30: 114 enunciados griegos transcritos de 13 páginas físicas de Santillana; dos candidatas de repaso sin aprobar, con comprobación del repertorio ratificado. Se retiran otras 142 páginas sin material objetivo. Se conservan las decisiones de reserva; no se reintroducen descartes ni se activa el banco."
+    "Tanda 30: 114 enunciados griegos transcritos de 13 páginas físicas de Santillana; dos candidatas de repaso sin aprobar, con comprobación del repertorio ratificado. Se retiran otras 142 páginas sin material objetivo. Se conservan las decisiones de reserva; no se reintroducen descartes ni se activa el banco.",
+    "Tanda 31: revisión visual de las 179 páginas activas de SM; 114 páginas sin oraciones objetivo retiradas y 42 enunciados transcritos de 12 páginas físicas, cotejados con índices locales y registro remoto. Una candidata nueva de repaso sin aprobar, cuatro reclasificaciones a repaso por exposición acreditada (tres literales, una con ν móvil). Se señala discrepancia curricular previa de θύω (UD11 vs UD2), sin corregir silenciosamente la unidad. No activar."
   ],
   "bankAudit": {
     "files": [
@@ -79,7 +80,7 @@
         "count": 350
       }
     ],
-    "candidateCount": 1856,
+    "candidateCount": 1857,
     "rejectedCount": 4,
     "rejected": [
       {
@@ -4432,6 +4433,100 @@
       "scopeReclassifications": [],
       "semanticCertification": false,
       "note": "Métrica histórica conservadora: solo páginas con nueva selección. No contabiliza 142 páginas sin material objetivo ni 11 cotejadas sin selección. No activar."
+    },
+    "round31": {
+      "status": "draft-not-active",
+      "sourceQueue": "control/cola_activa_T30.tsv",
+      "manualRows": 42,
+      "pagesWithTextCompared": 12,
+      "localGreekEntries": 4884,
+      "remoteRegistryRecords": 4436,
+      "remoteGreekRecordsCompared": 1708,
+      "selected": 1,
+      "selectedByCourse": {
+        "greek1": 1
+      },
+      "selectedByScope": {
+        "review": 1,
+        "exam": 0
+      },
+      "notSelected": 41,
+      "selectedPages": [
+        [
+          17,
+          156
+        ]
+      ],
+      "newComparablePages": 1,
+      "comparablePages": 1295,
+      "ocrPagePromotions": 0,
+      "preliminaryIncludingOCRPages": 1371,
+      "ocrOnlyPendingVisualPages": 76,
+      "pdfComparablePages": 3591,
+      "remainingTo50Comparable": 501,
+      "scopeReclassifications": [
+        {
+          "row": "R002",
+          "id": "source-20261209-r13-26-048-079",
+          "sourceIndex": 17,
+          "fileId": "f033",
+          "pdfPage": 62,
+          "printedPage": 63,
+          "exercise": "8.1",
+          "previousScope": "exam",
+          "newScope": "review",
+          "resolution": "exact-in-practice-material",
+          "note": "Coincidencia literal. Advertencia curricular: θύω obligatorio UD11, no UD2; γεωργός fuera del repertorio obligatorio. Mantener sin aprobar y señalar para auditoría final de asignación, sin cambiar unidad en esta reclasificación."
+        },
+        {
+          "row": "R037",
+          "id": "source-20261209-183",
+          "sourceIndex": 17,
+          "fileId": "f033",
+          "pdfPage": 171,
+          "printedPage": 172,
+          "exercise": "1.3",
+          "previousScope": "exam",
+          "newScope": "review",
+          "resolution": "exact-in-practice-material",
+          "note": "Coincidencia literal en ejercicio de traducción."
+        },
+        {
+          "row": "R040",
+          "id": "source-20261209-180",
+          "sourceIndex": 17,
+          "fileId": "f033",
+          "pdfPage": 172,
+          "printedPage": 173,
+          "exercise": "1.2",
+          "previousScope": "exam",
+          "newScope": "review",
+          "resolution": "movable-nu-variant-in-practice-material",
+          "note": "Mismas palabras y formas, solo ν móvil: ἐστι / ἐστιν."
+        },
+        {
+          "row": "R041",
+          "id": "source-20261209-r3-061",
+          "sourceIndex": 17,
+          "fileId": "f033",
+          "pdfPage": 172,
+          "printedPage": 173,
+          "exercise": "1.3",
+          "previousScope": "exam",
+          "newScope": "review",
+          "resolution": "exact-in-practice-material",
+          "note": "Coincidencia literal en ejercicio de traducción."
+        }
+      ],
+      "semanticCertification": false,
+      "curricularAuditFlag": {
+        "id": "source-20261209-r13-26-048-079",
+        "currentUnit": 2,
+        "minimumRatifiedLexicalUnit": 11,
+        "missingRequiredLemma": "γεωργός",
+        "status": "unapproved-needs-final-curricular-review"
+      },
+      "note": "Métrica histórica conservadora: solo páginas con nueva selección. No contabiliza 114 páginas sin material objetivo ni 11 cotejadas sin selección. No activar."
     }
   },
   "summary": {
@@ -4530,16 +4625,16 @@
       }
     },
     "greek1": {
-      "exam": 251,
-      "review": 547,
+      "exam": 247,
+      "review": 552,
       "units": {
         "1": {
           "exam": 3,
           "review": 8
         },
         "2": {
-          "exam": 12,
-          "review": 8
+          "exam": 11,
+          "review": 9
         },
         "3": {
           "exam": 13,
@@ -4566,8 +4661,8 @@
           "review": 109
         },
         "9": {
-          "exam": 17,
-          "review": 74
+          "exam": 15,
+          "review": 76
         },
         "10": {
           "exam": 8,
@@ -4586,12 +4681,12 @@
           "review": 25
         },
         "14": {
-          "exam": 10,
-          "review": 31
+          "exam": 9,
+          "review": 33
         }
       },
       "difficulty": {
-        "B": 243,
+        "B": 244,
         "M": 506,
         "A": 49
       }
@@ -7571,7 +7666,7 @@
       "course": "greek1",
       "unit": 9,
       "difficulty": "M",
-      "scope": "exam",
+      "scope": "review",
       "text": "Ἐκεῖνος ὁ παῖς, ὃς σφαίρᾳ παίζει, ἐμὸς ἀδελφός ἐστιν.",
       "tags": [
         "Relativa",
@@ -7637,7 +7732,7 @@
       "course": "greek1",
       "unit": 9,
       "difficulty": "B",
-      "scope": "exam",
+      "scope": "review",
       "text": "Ἃ ἔχεις, παρὰ θεῶν ἔχεις.",
       "tags": [
         "Relativa sustantivada"
@@ -15127,7 +15222,7 @@
       "course": "greek1",
       "unit": 14,
       "difficulty": "M",
-      "scope": "exam",
+      "scope": "review",
       "text": "Αὐτός εἰμι ὃν ζητεῖτε.",
       "tags": [
         "Relativo",
@@ -40075,7 +40170,7 @@
       "course": "greek1",
       "unit": 2,
       "difficulty": "B",
-      "scope": "exam",
+      "scope": "review",
       "text": "Οἱ γεωργοὶ τοῖς τῶν ἀγρῶν θεοῖς θύουσιν.",
       "tags": [
         "Presente activo",
@@ -93283,6 +93378,61 @@
         ],
         "supportGlosses": [],
         "note": "Repertorio maestro ratificado; aplicar los límites gramaticales de la unidad. Candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r31-17-156-R033",
+      "course": "greek1",
+      "unit": 14,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Κεκινδυνεύκαμεν κατὰ γῆν καὶ κατὰ θάλατταν.",
+      "tags": [
+        "Perfecto activo",
+        "Reduplicación",
+        "Complemento circunstancial con κατά",
+        "Coordinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "pdfPage": 156,
+        "printedPage": 157,
+        "exercise": "2.2",
+        "originalText": "Κεκινδυνεύκαμεν κατὰ γῆν καὶ κατὰ θάλατταν.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+        "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "κινδυνεύω",
+            "unit": 14
+          },
+          {
+            "lemma": "γῆ",
+            "unit": 3
+          },
+          {
+            "lemma": "θάλαττα",
+            "unit": 3
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "κατά",
+            "unit": 4
+          },
+          {
+            "lemma": "καί",
+            "unit": 1
+          }
+        ],
+        "supportGlosses": [],
+        "note": "Perfecto de indicativo activo: UD14. Repertorio maestro ratificado; candidata no aprobada."
       }
     }
   ],
