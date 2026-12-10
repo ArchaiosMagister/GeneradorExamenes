@@ -38,7 +38,8 @@
     "Tanda 26: 135 registros transcritos de 12 páginas físicas, cotejados con índices locales y registro remoto griego. Cinco nuevas candidatas de repaso sin aprobar, todas Griego I; cuatro candidatas previas reclasificadas de examen a repaso por exposición exacta acreditada, sin cambio de texto, identidad ni procedencia. No activar.",
     "Tanda 27: 40 enunciados griegos transcritos y cotejados en ocho páginas físicas; cuatro candidatas nuevas de repaso sin aprobar, con comprobación del repertorio ratificado. Se retiran páginas no pertinentes y copias de pliegos Pragma verificadas, sin contabilizarlas como cotejos comparables. No activar.",
     "Tanda 28: 72 enunciados griegos transcritos de once páginas físicas; diez nuevas candidatas de repaso sin aprobar, con comprobación del repertorio ratificado. Dos candidatas previas se reclasifican a repaso por exposición acreditada (una literal, otra con idénticas formas y distinto orden). No activar.",
-    "Tanda 29: 71 enunciados griegos transcritos de doce páginas físicas, seis nuevas candidatas de repaso sin aprobar, con comprobación del repertorio ratificado. Una candidata previa se reclasifica a repaso por exposición acreditada con ν móvil. Otras 86 páginas sin oraciones objetivo se retiran sin contabilizarlas en el cotejo comparable. No activar."
+    "Tanda 29: 71 enunciados griegos transcritos de doce páginas físicas, seis nuevas candidatas de repaso sin aprobar, con comprobación del repertorio ratificado. Una candidata previa se reclasifica a repaso por exposición acreditada con ν móvil. Otras 86 páginas sin oraciones objetivo se retiran sin contabilizarlas en el cotejo comparable. No activar.",
+    "Tanda 30: 114 enunciados griegos transcritos de 13 páginas físicas de Santillana; dos candidatas de repaso sin aprobar, con comprobación del repertorio ratificado. Se retiran otras 142 páginas sin material objetivo. Se conservan las decisiones de reserva; no se reintroducen descartes ni se activa el banco."
   ],
   "bankAudit": {
     "files": [
@@ -78,7 +79,7 @@
         "count": 350
       }
     ],
-    "candidateCount": 1834,
+    "candidateCount": 1856,
     "rejectedCount": 4,
     "rejected": [
       {
@@ -4393,6 +4394,44 @@
         }
       ],
       "note": "Métrica histórica conservadora: solo páginas con nueva selección. No contabiliza 86 páginas sin material objetivo o cotejadas sin selección. No activar."
+    },
+    "round30": {
+      "status": "draft-not-active",
+      "sourceQueue": "control/cola_activa_T29.tsv",
+      "manualRows": 114,
+      "pagesWithTextCompared": 13,
+      "localGreekEntries": 6079,
+      "remoteRegistryRecords": 4434,
+      "remoteGreekRecordsCompared": 1706,
+      "selected": 2,
+      "selectedByCourse": {
+        "greek1": 2
+      },
+      "selectedByScope": {
+        "review": 2,
+        "exam": 0
+      },
+      "notSelected": 112,
+      "selectedPages": [
+        [
+          14,
+          135
+        ],
+        [
+          14,
+          148
+        ]
+      ],
+      "newComparablePages": 2,
+      "comparablePages": 1294,
+      "ocrPagePromotions": 0,
+      "preliminaryIncludingOCRPages": 1370,
+      "ocrOnlyPendingVisualPages": 76,
+      "pdfComparablePages": 3591,
+      "remainingTo50Comparable": 502,
+      "scopeReclassifications": [],
+      "semanticCertification": false,
+      "note": "Métrica histórica conservadora: solo páginas con nueva selección. No contabiliza 142 páginas sin material objetivo ni 11 cotejadas sin selección. No activar."
     }
   },
   "summary": {
@@ -4492,7 +4531,7 @@
     },
     "greek1": {
       "exam": 251,
-      "review": 545,
+      "review": 547,
       "units": {
         "1": {
           "exam": 3,
@@ -4528,11 +4567,11 @@
         },
         "9": {
           "exam": 17,
-          "review": 73
+          "review": 74
         },
         "10": {
           "exam": 8,
-          "review": 32
+          "review": 33
         },
         "11": {
           "exam": 34,
@@ -4552,8 +4591,8 @@
         }
       },
       "difficulty": {
-        "B": 242,
-        "M": 505,
+        "B": 243,
+        "M": 506,
         "A": 49
       }
     }
@@ -93132,6 +93171,114 @@
           {
             "lemma": "ἐν",
             "unit": 4
+          }
+        ],
+        "supportGlosses": [],
+        "note": "Repertorio maestro ratificado; aplicar los límites gramaticales de la unidad. Candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r30-14-135-R044",
+      "course": "greek1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ὁρῶμεν πάντα ἀληθῆ ὄντα, ἃ λέγεις.",
+      "tags": [
+        "Participio predicativo",
+        "Pronombre relativo",
+        "Presente contracto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_03_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/4.- GRIEGO 1 BACH. SANTILLANA.pdf",
+        "pdfPage": 135,
+        "printedPage": 135,
+        "exercise": "1.3",
+        "originalText": "Ὁρῶμεν πάντα ἀληθῆ ὄντα, ἃ λέγεις.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+        "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "ὁράω",
+            "unit": 4
+          },
+          {
+            "lemma": "ἀληθής",
+            "unit": 9
+          },
+          {
+            "lemma": "εἰμί",
+            "unit": 1
+          },
+          {
+            "lemma": "λέγω",
+            "unit": 2
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "πᾶς",
+            "unit": 8
+          },
+          {
+            "lemma": "ὅς",
+            "unit": 9
+          }
+        ],
+        "supportGlosses": [],
+        "note": "Repertorio maestro ratificado; aplicar los límites gramaticales de la unidad. Candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r30-14-148-R053",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Οἱ φιλόσοφοι μανθάνουσιν αὐτὴν τὴν ἀλήθειαν.",
+      "tags": [
+        "Valor intensivo de αὐτός",
+        "Presente activo",
+        "Acusativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_03_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/4.- GRIEGO 1 BACH. SANTILLANA.pdf",
+        "pdfPage": 148,
+        "printedPage": 148,
+        "exercise": "1.2",
+        "originalText": "Οἱ φιλόσοφοι μανθάνουσιν αὐτὴν τὴν ἀλήθειαν.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+        "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "φιλόσοφος",
+            "unit": 1
+          },
+          {
+            "lemma": "μανθάνω",
+            "unit": 9
+          },
+          {
+            "lemma": "ἀλήθεια",
+            "unit": 3
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "αὐτός",
+            "unit": 7
           }
         ],
         "supportGlosses": [],
