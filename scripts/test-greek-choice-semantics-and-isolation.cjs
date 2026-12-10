@@ -80,15 +80,23 @@ function unchangedExcept(before,after,kind){
    assert(pools.retro.length>0,'Retroversión sin sintagmas disponibles');
    assert(pools.retro.every(row=>row.adjective&&row.prompt.trim().includes(' ')),
     'Retroversión de UD5 sin adjetivo obligatorio');
-   const added=await page.evaluate(()=>{
-    const selected=greekExamState.ids.conjugation;
-    const next=greekChoicePool('conjugation').find(x=>!selected.includes(x.id));
-    if(!next)throw Error('No hay más verbos');
-    const before=selected.length;greekAddChoice('conjugation',next.id);
-    return {before,after:greekExamState.ids.conjugation.length,
-     rendered:document.querySelectorAll('.greek-choice-option[data-greek-option="conjugation"] .exam-verbs th[data-corpus-id]').length};
-   });
-   assert.equal(added.after,added.before+1,'No permite añadir el quinto verbo');
+   const beforeAdd=await page.evaluate(()=>greekExamState.ids.conjugation.length);
+   const verbPicker=page.getByLabel(lang==='va'?'Verb del banc per a afegir':'Verbo del banco para añadir');
+   const addVerb=page.locator('[data-editor-kind="verb"] button').filter({hasText:lang==='va'?/^Afegir verb$/:/^Añadir verbo$/});
+   assert.equal(await verbPicker.inputValue(),'','Hay un verbo preseleccionado');
+   assert(await addVerb.isDisabled(),'El botón de añadir se activa sin elegir un verbo');
+   const firstVerb=verbPicker.locator('option').nth(1);
+   assert.match(await firstVerb.textContent(),lang==='va'?/d’indicatiu/:/de indicativo/);
+   await verbPicker.evaluate((select,id)=>{
+    select.value=id;select.dispatchEvent(new Event('change',{bubbles:true}));
+   },await firstVerb.getAttribute('value'));
+   assert(await addVerb.isEnabled(),'El botón de añadir sigue desactivado tras elegir un verbo');
+   await addVerb.evaluate(button=>button.click());
+   const added=await page.evaluate(()=>({
+    after:greekExamState.ids.conjugation.length,
+     rendered:document.querySelectorAll('.greek-choice-option[data-greek-option="conjugation"] .exam-verbs th[data-corpus-id]').length
+   }));
+   assert.equal(added.after,beforeAdd+1,'No permite añadir el quinto verbo');
    assert.equal(added.rendered,added.after,'No se muestran todos los verbos añadidos');
    // El primer verbo no puede alternar únicamente entre los dos lemas de
    // la unidad foco: explorar varias regeneraciones de entre todos los elegibles.
@@ -132,6 +140,21 @@ function unchangedExcept(before,after,kind){
    assert(glossary.added.length>0,'Faltan enunciados nominales en el glosario central');
    assert.deepEqual(glossary.duplicated,[],'Duplicación de enunciados en glosario común');
    assert.deepEqual(errors,[],file+'/'+lang+' errores de JavaScript');
+   await configure(page,4,lang);
+   const variety=await page.evaluate(()=>{
+    const api=ExaminaGreekRetroversion;
+    const before=api.current().map(row=>row.head);
+    const regenerated=api.regenerateAll();
+    const after=api.current().map(row=>row.head);
+    const one=api.regenerateOne(0);
+    return {before,after,regenerated,one:one?.head,
+     reviewed:api.candidates().some(row=>row.head==='σοφια')};
+   });
+   assert(variety.reviewed,'No se añadió vocabulario cotejado de la UD4');
+   assert.equal(new Set(variety.before).size,4,'Se repite un sustantivo en el sorteo inicial');
+   assert(variety.regenerated,'No se pudo regenerar la retroversión');
+   assert.equal(new Set([...variety.before,...variety.after]).size,8,'Se repiten sustantivos entre dos sorteos consecutivos');
+   assert(variety.one&&!variety.after.includes(variety.one),'La sustitución individual repite un sustantivo');
    console.log('GREEK_SEMANTIC_ISOLATION '+JSON.stringify({file,lang,verbPool:pools.verbs,verbCount:added.after,
     retro:pools.retro.length,numberGloss:glossary.added.length}));
    await page.close();

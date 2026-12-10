@@ -323,9 +323,8 @@ html[data-course="greek1"] .paper .exam-sheet *{font-style:normal!important}
 .paper .reference-morph-exam .reference-answer-line{display:block;min-height:10pt}
 .paper .reference-morph-exam .exam-grade{text-align:center;margin:18pt 0}
 @media screen and (max-width:800px){.layout>.paper{order:-1}.layout>.panel{order:0}.paper .reference-morph-exam .exam-item{margin-left:12pt}.paper .reference-morph-exam .reference-morph-table{font-size:9pt}.paper .reference-morph-exam .reference-morph-table th,.paper .reference-morph-exam .reference-morph-table td{padding:2pt}}
-@page{size:A4;margin:25mm 30mm 25mm 25mm}
-@page greek-exam{size:A4;margin:25mm 30mm 25mm 25mm;@bottom-center{content:counter(page) " | " counter(pages);font-family:Palatino,"Palatino Linotype",serif;font-size:9pt;color:black}}
-@media print{.layout:has(.exam-sheet){margin:0!important}.exam-sheet{page:greek-exam}.paper .exam-header{margin:0 0 6pt;padding:2pt 3pt 0}.paper .exam-page-break{break-before:page}.paper .exam-paradigm,.paper .exam-pronouns{break-inside:avoid}.paper .exam-sheet p{color:#000}.paper .exam-sheet .final-gloss{columns:2}.paper .exam-header-line{grid-template-columns:minmax(0,1fr) 25%;line-height:19pt;padding:0}.paper .exam-sheet th,.paper .exam-sheet td{font-size:10.5pt}.paper .exam-item{margin-left:36pt}.paper .exam-etymology{margin-left:36pt}}
+@page{size:A4;margin:25mm 30mm 25mm 25mm;@bottom-center{content:counter(page) " | " counter(pages);font-family:Palatino,"Palatino Linotype",serif;font-size:9pt;color:black;vertical-align:middle}}
+@media print{#examLayout{margin:0!important;padding:0!important}.paper .exam-header{margin:0 0 6pt;padding:2pt 3pt 0}.paper .exam-page-break{break-before:page}.paper .exam-paradigm,.paper .exam-pronouns{break-inside:avoid}.paper .exam-sheet p{color:#000}.paper .exam-sheet .final-gloss{columns:2}.paper .exam-header-line{grid-template-columns:minmax(0,1fr) 25%;line-height:19pt;padding:0}.paper .exam-sheet th,.paper .exam-sheet td{font-size:10.5pt}.paper .exam-item{margin-left:36pt}.paper .exam-etymology{margin-left:36pt}}
 
 
 /* Respect native hidden state even for elements styled as grid/flex. */
@@ -12215,10 +12214,32 @@ function greekExamControls(){
   }
   const actions=document.createElement('div');actions.className='greek-question-actions';
   const select=document.createElement('select');select.setAttribute('aria-label',examUiText('Elegir ','Triar ')+label);
-  for(const item of pool.filter(x=>!selected.includes(x.id))){const option=document.createElement('option');option.value=item.id;option.textContent=kind==='conjugation'?headLex(item.lemmas[0]):item.prompt;select.append(option)}
-  actions.append(select);
-  const add=document.createElement('button');add.type='button';add.className='secondary';add.textContent=examUiText('Añadir al apartado','Afegir a l’apartat');
-  add.disabled=!select.options.length;add.addEventListener('click',()=>greekAddChoice(kind,select.value));actions.append(add);
+  const alternatives=pool.filter(x=>!selected.includes(x.id));
+  if(kind!=='conjugation'||alternatives.length){
+   const add=document.createElement('button');add.type='button';add.className='secondary';
+   if(kind==='conjugation'){
+    const field=document.createElement('label');field.className='greek-verb-picker';
+    field.textContent=examUiText('Verbo del banco para añadir','Verb del banc per a afegir');
+    select.removeAttribute('aria-label');
+    const placeholder=new Option(examUiText('Selecciona un verbo','Selecciona un verb'),'');
+    placeholder.disabled=true;select.append(placeholder);
+    field.append(select);actions.append(field);
+    add.textContent=examUiText('Añadir verbo','Afegir verb');
+    select.addEventListener('change',()=>{add.disabled=!select.value});
+   }else{
+    actions.append(select);
+    add.textContent=examUiText('Añadir al apartado','Afegir a l’apartat');
+   }
+   for(const item of alternatives){
+    const verbLabel=item.verbLabel||'presente de indicativo activo';
+    const description=kind==='conjugation'?
+     headLex(item.lemmas[0])+' · '+(window.ExaminaValencianGloss?.translateEditorialMorphology(verbLabel,$('lang').value)||verbLabel):
+     item.prompt;
+    select.append(new Option(description,item.id));
+   }
+   if(kind==='conjugation')select.value='';
+   add.disabled=!select.value;add.addEventListener('click',()=>greekAddChoice(kind,select.value));actions.append(add);
+  }
   const regen=document.createElement('button');regen.type='button';regen.className='secondary';regen.textContent='Regenerar '+label.toLowerCase();
   regen.dataset.regenerateQuestion=row.dataset.editorKind;regen.classList.add('exam-regenerate-question');
   regen.disabled=!greekCoreRegenerationAvailable(kind,pool,selected);
@@ -20111,7 +20132,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  window.ExaminaGreekNumber={current,candidates,setCount,regenerateOne,regenerateAll,state,restore};
 })();
 </script><script>/* Retroversión · Griego I. Patrones castellanos y valencianos auditables;
- * únicamente lemas nominales con tablas escolares explícitas, concordancia
+ * únicamente formas nominales atestiguadas en el corpus, concordancia
  * verificada y preposiciones introducidas desde UD4. */
 (function(){
  'use strict';
@@ -20128,6 +20149,22 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   'αδελφοσ':{es:['el hermano','los hermanos'],va:['el germà','els germans'],gender:'m',single:'hermano'},
   'αρχων':{es:['el gobernante','los gobernantes'],va:['el governant','els governants'],gender:'m',single:'gobernante'},
   'γυνη':{es:['la mujer','las mujeres'],va:['la dona','les dones'],gender:'f',single:'mujer'}
+ };
+ // Formas cotejadas individualmente. Una casilla sin atestiguar no se sortea.
+ const reviewedNouns={
+  σοφια:{es:['la sabiduría'],va:['la saviesa'],gender:'f',modifiers:['μεγασ'],greatFirst:true},
+  ξυλον:{es:['la madera'],va:['la fusta'],gender:'f',modifiers:['αγαθοσ','κακοσ']},
+  πενια:{es:['la pobreza'],va:['la pobresa'],gender:'f',modifiers:['μεγασ'],greatFirst:true},
+  πολεμοσ:{es:['la guerra','las guerras'],va:['la guerra','les guerres'],gender:'f',modifiers:['δικαιοσ','αδικος','μεγασ'],greatFirst:true},
+  ηλιοσ:{es:['el sol'],va:['el sol'],gender:'m',modifiers:['καλοσ','μεγασ']},
+  στρατευμα:{es:['el ejército','los ejércitos'],va:['l’exèrcit','els exèrcits'],gender:'m',modifiers:['μεγασ']},
+  φυσισ:{es:['la naturaleza'],va:['la naturalesa'],gender:'f',modifiers:['καλοσ']},
+  μαχη:{es:['la batalla'],va:['la batalla'],gender:'f',modifiers:['μεγασ'],greatFirst:true,locative:true},
+  νυξ:{es:['la noche'],va:['la nit'],gender:'f',modifiers:['καλοσ'],locative:true},
+  στρατηγοσ:{es:['el estratego'],va:['l’estrateg'],gender:'m',modifiers:['δικαιοσ','ενδοξοσ','φρονιμοσ'],companion:true},
+  ιατροσ:{es:['el médico'],va:['el metge'],gender:'m',modifiers:['αγαθοσ','κακοσ','φρονιμοσ'],companion:true},
+  ηγεμων:{es:['el soberano'],va:['el sobirà'],gender:'m',modifiers:['δικαιοσ','αδικος','φρονιμοσ'],companion:true},
+  ρητωρ:{es:['el orador'],va:['l’orador'],gender:'m',modifiers:['ενδοξοσ','φρονιμοσ'],companion:true}
  };
  const adjectives={
   'αγαθοσ':{es:['bueno','buena','buenos','buenas'],va:['bo','bona','bons','bones']},
@@ -20153,76 +20190,103 @@ Object.assign(adjectives,additionalAdjectives);
  const quantities={complete:4};
  const count=()=>quantities[$('model').value]??4;
  const lang=()=>$('lang').value==='va'?'va':'es';
- const studied=(lemma,limit)=>{
-  const key=greekBankKey(lemma);
-  const required=greekMaterials.required.some(row=>greekBankKey(row.entry)===key&&
-   greekRequiredStart(row.unit)<=limit);
-  const general=vocab.some(row=>courseOf(row)==='greek1'&&
-   greekBankKey(row.entry)===key&&
-   greekRequiredStart(String(row.unit||''))<=limit);
-  return required||general;
- };
  const candidates=()=>{
-  const limit=greekLimit();
+  const limit=greekLimit(),language=lang();
   if(limit<3)return [];
-  const nominative=greekVerifiedCorpus.filter(x=>x.kind==='declension'&&x.verified&&
+  const studyUnits=new Map();
+  for(const row of [...greekMaterials.required,...vocab.filter(x=>courseOf(x)==='greek1')]){
+   const head=greekBankKey(row.entry),unit=greekRequiredStart(String(row.unit||''));
+   if(unit<=limit&&unit<(studyUnits.get(head)??Infinity))studyUnits.set(head,unit);
+  }
+  const paradigms=greekVerifiedCorpus.filter(x=>x.kind==='declension'&&x.verified&&
    greekMorphologyEligible(x,limit)&&x.table?.rows?.length>=5&&
-   greekSyntagmNounGenders[x.id.slice(2)]&&!(x.lemmas||[]).some(isProperNounLemma)&&
-   (limit<5||studied(x.lemmas[0],limit)));
+   greekSyntagmNounGenders[x.id.slice(2)]&&!(x.lemmas||[]).some(isProperNounLemma));
   const available=limit>=5?greekAvailableSyntagmAdjectives(limit)
-   .filter(adj=>studied(adj.lemma,limit)&&adjectives[greekBankKey(adj.lemma)]):[];
+   .filter(adj=>studyUnits.has(greekBankKey(adj.lemma))&&adjectives[greekBankKey(adj.lemma)]):[];
   const prepositions=[
    {id:'en',unit:4,caseIndex:4,gr:'ἐν',es:'en ',va:'en '},
    {id:'eis',unit:4,caseIndex:2,gr:'εἰς',es:'hacia ',va:'cap a '},
    {id:'syn',unit:4,caseIndex:4,gr:'σὺν',es:'con ',va:'amb '}
   ];
   const rows=[];
-  for(const item of nominative){
-   const head=greekBankKey(item.lemmas[0]),info=nouns[head];if(!info)continue;
-   const gender=greekSyntagmNounGenders[item.id.slice(2)];
+  function addPhrases(source,head,info,gender,minUnit,forms,compatible){
    // Desde UD5 todas las retroversiones contienen artículo + adjetivo + nombre.
-   // Se seleccionan solo colocaciones naturales y voces del vocabulario estudiado.
-   const modifiers=limit>=5?available.filter(adj=>greekSemanticallyValidSyntagm(item,adj))
-    .map(adj=>({adj,group:greekCompleteNominalGroup(item,true,adj),
-      word:adjectives[greekBankKey(adj.lemma)]})).filter(x=>x.group):[null];
+   const modifiers=limit>=5?available.filter(compatible).map(adj=>({
+    adj,forms:greekCompleteAdjectiveForms(adj,gender),word:adjectives[greekBankKey(adj.lemma)]
+   })).filter(x=>x.forms):[null];
+   const locative=info.locative||['αγορα','χωρα','θαλαττα'].includes(head);
+   const companion=info.companion||['ανθρωποσ','νεανιασ','αδελφοσ','αρχων','γυνη'].includes(head);
    for(const modifier of modifiers)for(const number of [0,1]){
-    if(head==='παιδεια'&&number===1)continue;
-    const base=info[lang()][number],index=(number?2:0)+
-     ((lang()==='va'?(info.gender_va||info.gender):info.gender)==='f'?1:0);
-    const suffix=modifier?' '+modifier.word[lang()][index]:'';
-    const greek=modifier?modifier.group.rows[0]?.[1]?.[number]:
-     greekArticles[gender][number][0]+' '+item.table.rows[0][number+1];
-    if(!greek)continue;
-    rows.push({id:item.id+':nom:'+(modifier?.adj.lemma||'plain')+':'+number,
-     prompt:base+suffix,answer:greek,minUnit:Math.max(item.minUnit,modifier?5:3),
-     source:item.id,adjective:modifier?.adj.lemma,type:modifier?'adjective':'nominal'});
-    if(limit<4)continue;
+    const base=info[language][number];
+    if(!base||(head==='παιδεια'&&number===1))continue;
+    const index=number*2+((language==='va'?(info.gender_va||info.gender):info.gender)==='f'?1:0);
+    const adjective=modifier?.adj.lemma;
+    const translation=modifier?.word[language][index];
+    let prompt=modifier?base+' '+translation:base;
+    if(info.greatFirst&&adjective==='μέγας'){
+     prompt=base.replace(' ',' '+(number?translation:'gran')+' ');
+    }
+    const ending=(adjective||'plain')+':'+number;
+    const unit=Math.max(minUnit,modifier?5:3);
+    const phrase=k=>{
+     const noun=forms[k]?.[number];
+     if(!noun)return '';
+     const article=greekArticles[gender][number][k];
+     return modifier?article+' '+greekAccentBeforeNoun(modifier.forms[number][k])+' '+noun:article+' '+noun;
+    };
+    const nominative=phrase(0);
+    if(nominative)rows.push({id:source+':nom:'+ending,prompt,answer:nominative,minUnit:unit,
+     source,head,adjective,type:modifier?'adjective':'nominal'});
     for(const prep of prepositions){
-     const locative=['αγορα','χωρα','θαλαττα'].includes(head);
-     const companion=['ανθρωποσ','νεανιασ','αδελφοσ','αρχων','γυνη'].includes(head);
-     if(prep.id==='syn'?!companion:!locative)continue;
-     const k=prep.caseIndex,inflected=modifier?modifier.group.rows[k]?.[1]?.[number]:
-      greekArticles[gender][number][k]+' '+item.table.rows[k]?.[number+1];
-     if(!inflected||inflected.includes('undefined'))continue;
-     rows.push({id:item.id+':prep:'+prep.id+':'+(modifier?.adj.lemma||'plain')+':'+number,
-      prompt:(lang()==='va'?prep.va:prep.es)+base+suffix,
-      answer:prep.gr+' '+inflected,minUnit:Math.max(4,item.minUnit,modifier?5:3),
-      source:item.id,adjective:modifier?.adj.lemma,
-      type:'preposition',preposition:prep.id});
+     if(limit<prep.unit||(prep.id==='syn'?!companion:!locative))continue;
+     const inflected=phrase(prep.caseIndex);
+     if(!inflected)continue;
+     rows.push({id:source+':prep:'+prep.id+':'+ending,prompt:prep[language]+prompt,
+      answer:prep.gr+' '+inflected,minUnit:Math.max(prep.unit,unit),
+      source,head,adjective,type:'preposition',preposition:prep.id});
     }
    }
   }
-  // Una misma frase castellana o valenciana no se repetirá en un examen
-  // por proceder de distintas lecturas nominales o casos sincréticos.
+  for(const item of paradigms){
+   const head=greekBankKey(item.lemmas[0]),info=nouns[head];
+   if(!info||(limit>=5&&!studyUnits.has(head)))continue;
+   addPhrases(item.id,head,info,greekSyntagmNounGenders[item.id.slice(2)],item.minUnit,
+    item.table.rows.map(row=>row.slice(1)),adj=>greekSemanticallyValidSyntagm(item,adj));
+  }
+  for(const [head,,unit,category,gender,,,verified] of greekExamReviewedNominalRows){
+   const info=reviewedNouns[head];
+   if(category!=='nouns'||!info||unit>limit||!studyUnits.has(head))continue;
+   const forms=[[],[],[],[],[]];
+   const cases={NOM:0,ACC:2,DAT:4};
+   for(const [form,readings] of verified)for(const reading of readings.split('|')){
+    const [nounCase,number]=reading.split(';'),index=cases[nounCase];
+    if(index!==undefined)forms[index][number==='PL'?1:0]=form;
+   }
+   addPhrases('reviewed-'+head,head,info,gender,Math.max(unit,studyUnits.get(head)),forms,
+    adj=>info.modifiers.includes(greekBankKey(adj.lemma)));
+  }
   return [...new Map(rows.map(item=>[item.id,item])).values()];
  };
- const distinctive=(pool,quantity)=>{
-  const shuffled=sample(pool,pool.length),taken=[],prompts=new Set();
-  for(const row of shuffled){
-   const text=row.prompt.normalize('NFC').replace(/\s+/gu,' ').trim();
-   if(prompts.has(text))continue;
-   prompts.add(text);taken.push(row);
-   if(taken.length>=quantity)break;
+ const promptKey=row=>row.prompt.normalize('NFC').replace(/\s+/gu,' ').trim();
+ const distinctive=(pool,quantity,previousHeads=new Set())=>{
+  const byHead=new Map(),taken=[],prompts=new Set();
+  for(const row of pool){
+   if(!byHead.has(row.head))byHead.set(row.head,[]);
+   byHead.get(row.head).push(row);
+  }
+  // Un turno por lema antes de repetir. La cantidad de variantes no le da más peso.
+  const heads=sample([...byHead.keys()],byHead.size)
+   .sort((a,b)=>Number(previousHeads.has(a))-Number(previousHeads.has(b)));
+  let groups=heads.map(head=>sample(byHead.get(head),byHead.get(head).length));
+  while(groups.length&&taken.length<quantity){
+   for(const group of groups){
+    while(group.length&&prompts.has(promptKey(group.at(-1))))group.pop();
+    if(!group.length)continue;
+    const row=group.pop();
+    prompts.add(promptKey(row));taken.push(row);
+    if(taken.length===quantity)return taken;
+   }
+   groups=groups.filter(group=>group.length);
   }
   return taken;
  };
@@ -20237,22 +20301,34 @@ Object.assign(adjectives,additionalAdjectives);
   if(n!==count()){quantities[$('model').value]=n;signature=''}
  }
  function regenerateOne(index){
-  const rows=current(),old=new Set(selected);
-  const otherPrompts=new Set(rows.filter((_,j)=>j!==index).map(x=>x.prompt.normalize('NFC')));
-  const pool=candidates().filter(x=>!old.has(x.id)&&!otherPrompts.has(x.prompt.normalize('NFC'))&&
-   x.prompt!==rows[index]?.prompt);
-  if(index<0||index>=rows.length||!pool.length)return false;
-  const sameType=pool.filter(x=>x.type===rows[index].type);
-  const next=sample(sameType.length?sameType:pool,1)[0];
+  const rows=current(),prior=rows[index];
+  if(!prior)return false;
+  const prompts=new Set(rows.map(promptKey)),uses=new Map();
+  for(const [j,row] of rows.entries()){
+   if(j!==index)uses.set(row.head,(uses.get(row.head)||0)+1);
+  }
+  const pool=candidates().filter(x=>!prompts.has(promptKey(x)));
+  if(!pool.length)return false;
+  const usesOf=x=>uses.get(x.head)||0;
+  const fewest=Math.min(...pool.map(usesOf));
+  const leastUsed=pool.filter(x=>usesOf(x)===fewest);
+  const differentHead=leastUsed.filter(x=>x.head!==prior.head);
+  const balanced=differentHead.length?differentHead:leastUsed;
+  const sameType=balanced.filter(x=>x.type===prior.type);
+  const [next]=distinctive(sameType.length?sameType:balanced,1);
   if(!next)return false;selected[index]=next.id;return next;
  }
  function regenerateAll(){
-  const pool=candidates().filter(x=>!selected.includes(x.id));
-  const fresh=distinctive(pool,count());
+  const previous=current(),prompts=new Set(previous.map(promptKey));
+  const pool=candidates().filter(x=>!prompts.has(promptKey(x)));
+  const fresh=distinctive(pool,count(),new Set(previous.map(x=>x.head)));
   if(fresh.length<count())return false;
   selected=fresh.map(x=>x.id);signature=signatureOf();return true;
  }
- function state(){return {quantity:count(),signature,ids:selected.slice(),items:current()}}
+ function state(){
+  const items=current();
+  return {quantity:count(),signature,ids:selected.slice(),items};
+ }
  function restore(data){
   if(!data||!Array.isArray(data.ids)||data.ids.length>20)return;
   setCount(data.quantity);
@@ -24841,8 +24917,9 @@ html[data-appearance="oled"] body.exam-redesign #exam-ui-shell :is(#exam-ui-core
 (function(root){
  'use strict';
  const byId=id=>root.document.getElementById(id);
- const PAGE_MARGINS_MM=[25,25,25,30]; // top, right, bottom, left
- const CONTENT_WIDTH_MM=210-PAGE_MARGINS_MM[1]-PAGE_MARGINS_MM[3]; // A4
+ const PAGE_MARGINS_MM={top:25,right:30,bottom:25,left:25};
+ const CONTENT_WIDTH_MM=210-PAGE_MARGINS_MM.left-PAGE_MARGINS_MM.right; // A4
+ const FOOTER_DISTANCE_MM=12.5;
  const status=()=>byId('examinaPdfStatus');
  const lang=()=>byId('lang')?.value==='va';
  let busy=false,engineRequest=null;
@@ -24895,7 +24972,7 @@ html[data-appearance="oled"] body.exam-redesign #exam-ui-shell :is(#exam-ui-core
    '--exam-indent-shift','--exam-sentence-gap']
    .map(name=>[name,original.style.getPropertyValue(name).trim()])
    .filter(([,value])=>value);
-  paper.style.cssText='width:100%;max-width:none;min-height:0;height:auto;overflow:visible;position:static;padding:0;margin:0;background:white;color:#000;border:0;box-shadow:none;';
+  paper.style.cssText='width:100%;max-width:none;min-height:0;max-height:none;height:auto;overflow:visible;position:static;padding:0;margin:0;background:white;color:#000;border:0;box-shadow:none;';
   for(const [name,value] of formatVars)paper.style.setProperty(name,value);
   paper.querySelectorAll('#answerkey,.no-print,[data-exam-subscore],.exam-subscore-inline,.exam-subpoint-label,.exam-print-controls').forEach(el=>el.remove());
   paper.querySelectorAll('[contenteditable]').forEach(el=>el.removeAttribute('contenteditable'));
@@ -24910,7 +24987,7 @@ html[data-appearance="oled"] body.exam-redesign #exam-ui-shell :is(#exam-ui-core
  // Safari/iPad limita la superficie disponible y puede guardar solo el comienzo.
  // Medimos el documento sin tocar la vista editable y rasterizamos cada página
  // de forma independiente; así ningún lienzo supera una página A4.
- const PAGE_HEIGHT_MM=297-PAGE_MARGINS_MM[0]-PAGE_MARGINS_MM[2];
+ const PAGE_HEIGHT_MM=297-PAGE_MARGINS_MM.top-PAGE_MARGINS_MM.bottom;
  const SLICE_HEIGHT_MM=PAGE_HEIGHT_MM-1; // Evitar páginas vacías por redondeo.
  function paginateDocument(stage){
   const doc=root.document;
@@ -24973,34 +25050,41 @@ html[data-appearance="oled"] body.exam-redesign #exam-ui-shell :is(#exam-ui-core
    return pages;
   }finally{host.remove()}
  }
- async function saveMultiPagePdf(pages,filename,options){
+ async function savePdf(pages,filename,options){
   // El primer lienzo crea el objeto jsPDF del mismo motor que ya distribuimos
   // offline. Las páginas posteriores se añaden secuencialmente y se liberan
   // sus canvases, sin depender de librerías remotas ni cargar todo en memoria.
-  const tileOptions={...options,pagebreak:{mode:[]}};
-  const first=root.html2pdf().set(tileOptions).from(pages[0]).toPdf();
+  const first=root.html2pdf().set(options).from(pages[0]).toPdf();
   const pdf=await first.get('pdf');
   if(pdf.getNumberOfPages()!==1)
    throw Error('La primera página PDF no tiene las dimensiones esperadas.');
   const firstCanvas=await first.get('canvas');
   if(firstCanvas){firstCanvas.width=0;firstCanvas.height=0}
   for(let i=1;i<pages.length;i++){
-   const worker=root.html2pdf().set(tileOptions).from(pages[i]).toCanvas();
+   const worker=root.html2pdf().set(options).from(pages[i]).toCanvas();
    const canvas=await worker.get('canvas');
    try{
     if(!canvas||!canvas.width||!canvas.height)
      throw Error('No se pudo representar la página '+(i+1)+'.');
     const image=canvas.toDataURL('image/jpeg',options.image.quality);
     const imageHeight=CONTENT_WIDTH_MM*canvas.height/canvas.width;
-    if(imageHeight>PAGE_HEIGHT_MM+0.25)
+    if(imageHeight>PAGE_HEIGHT_MM)
      throw Error('La página '+(i+1)+' excede el área imprimible.');
     pdf.addPage('a4','portrait');
-    pdf.addImage(image,'JPEG',PAGE_MARGINS_MM[3],PAGE_MARGINS_MM[0],
+    pdf.addImage(image,'JPEG',PAGE_MARGINS_MM.left,PAGE_MARGINS_MM.top,
      CONTENT_WIDTH_MM,imageHeight);
    }finally{if(canvas){canvas.width=0;canvas.height=0}}
   }
   if(pdf.getNumberOfPages()!==pages.length)
    throw Error('Faltan páginas en el PDF generado.');
+  pdf.setFont('times','normal');
+  pdf.setFontSize(9);
+  pdf.setTextColor(0);
+  for(let page=1;page<=pages.length;page++){
+   pdf.setPage(page);
+   pdf.text(page+' | '+pages.length,PAGE_MARGINS_MM.left+CONTENT_WIDTH_MM/2,
+    pdf.internal.pageSize.getHeight()-FOOTER_DISTANCE_MM,{align:'center',baseline:'middle'});
+  }
   pdf.save(filename);
  }
 
@@ -25023,16 +25107,15 @@ html[data-appearance="oled"] body.exam-redesign #exam-ui-shell :is(#exam-ui-core
    // politonía griega); jsPDF compone páginas A4 sin abrir window.print().
    const options={
     filename,
-    margin:PAGE_MARGINS_MM,
+    // html2pdf usa el orden arriba, izquierda, abajo, derecha.
+    margin:[PAGE_MARGINS_MM.top,PAGE_MARGINS_MM.left,PAGE_MARGINS_MM.bottom,PAGE_MARGINS_MM.right],
     image:{type:'jpeg',quality:0.94},
     html2canvas:{scale:1.7,useCORS:false,allowTaint:false,backgroundColor:'#ffffff',scrollX:0,scrollY:0,logging:false},
     jsPDF:{unit:'mm',format:'a4',orientation:'portrait',compress:true},
-    pagebreak:{mode:['css','legacy'],before:'.exam-page-break',
-     avoid:['.exam-paradigm','.exam-pronouns','.exam-question','.task>li']}
+    pagebreak:{mode:[]}
    };
    const pages=paginateDocument(stage);
-   if(pages.length===1)await root.html2pdf().set(options).from(stage).save();
-   else await saveMultiPagePdf(pages,filename,options);
+   await savePdf(pages,filename,options);
    announce(lang()?'PDF preparat. Si iPad l’obri en una vista prèvia, guarda’l des de Compartir.':'PDF preparado. Si iPad lo abre en una vista previa, guárdalo desde Compartir.',false);
    return true;
   }catch(error){
@@ -25732,6 +25815,8 @@ html[data-appearance="oled"] body.exam-redesign #exam-ui-shell :is(#exam-ui-core
   flex:1 1 6rem;
   min-width:0;
  }
+ #examQuestionMenus .greek-verb-picker { flex:1 1 100%;min-width:0 }
+ #examQuestionMenus .greek-verb-picker select { display:block;width:100%;margin-top:3px }
  body.exam-redesign #exam-ui-shell #examQuestionMenus :is(input:not([type=checkbox]):not([type=radio]),select) {
   min-height:var(--question-control-height);
   min-width:0;
