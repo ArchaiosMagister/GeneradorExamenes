@@ -6,7 +6,7 @@ import {resolve,extname,sep} from 'node:path';
 import {createRequire} from 'node:module';
 import {inflateRawSync} from 'node:zlib';
 const require=createRequire(import.meta.url),{chromium,webkit}=require(process.env.PLAYWRIGHT_PATH||'playwright');
-const [site,name='chromium',greekFile]=process.argv.slice(2);
+const [site,name='chromium',greekFile,mode]=process.argv.slice(2);
 if(!site||!greekFile||!['chromium','webkit'].includes(name))throw Error('Usage: editor-browser-smoke.mjs /staged/site chromium|webkit /local/eulexis-local.json');
 const root=resolve(site),prefix='/editor/',mime={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json','.png':'image/png','.woff2':'font/woff2'};
 let denied=false;const rejected=[],outside=[],errors=[],checks=[];
@@ -137,6 +137,20 @@ try{
  await toggle(true);await directCases();checks.push({onlineDirect:true,stats:await snapshot()});
  await editorCase('latin4','tablas','UD6','flagitaverint',/flagito/u,'dissimulavissem',/dissimulo/u,false);
  await editorCase('greek1','morphology','UD8','ἀπολιπεῖν',/ἀπολείπω/u,'θριξί',/θρίξ/u,true);
+ async function paradigmCases(){
+  if(mode!=='paradigms')return;
+  await toggle(true);
+  for(const [reader,word,id,total] of [['Collatinus','amem','1273','264'],['Eulexis','ἔλυσα','59590','573']]){
+   await page.evaluate(([r,w])=>queryExamReader(r,w),[reader,word]);
+   await page.waitForFunction(({word,id})=>document.querySelector('#lexiconParadigmWord')?.selectedOptions[0]?.textContent===word&&[...document.querySelectorAll('#lexiconParadigmIdentity option')].some(o=>o.textContent.endsWith('ID '+id)),{word,id},{timeout:60000});
+   const panel=page.locator('#lexiconParadigmPilot');await panel.evaluate(n=>{n.parentElement.open=true;n.open=true;});
+   const select=page.locator('#lexiconParadigmIdentity');assert.equal(await select.inputValue(),'');
+   const value=await select.locator('option').filter({hasText:new RegExp('ID '+id+'$')}).getAttribute('value');await select.selectOption(value);
+   await page.locator('#lexiconParadigmRead').click();await page.waitForFunction(t=>document.querySelector('#lexiconParadigmResult')?.textContent.includes('Registros: '+t),total,{timeout:60000});
+  }
+  await toggle(false);assert.equal(await page.locator('#lexiconParadigmResult').textContent(),'');checks.push({automaticParadigms:true,offline:denied});
+ }
+ await paradigmCases();
  denied=true;await page.reload({waitUntil:'load'});await page.waitForFunction(()=>!!navigator.serviceWorker.controller&&!!window.ExaminaLexiconShadow);
  assert.equal(await page.locator('#lexiconShadowOn').isChecked(),false);
  await toggle(true);await directCases();checks.push({offlineDirect:true,stats:await snapshot()});
@@ -145,6 +159,7 @@ try{
  await page.waitForFunction(()=>ExaminaLexiconShadow.snapshot().comparisons>0);
  assert.equal((await snapshot()).status.unavailable??0,0);checks.push({offlineEditor:true,stats:await snapshot()});
  console.log(JSON.stringify({browser:name,completedChecks:checks,rejected,outside,errors},null,2));
+ await paradigmCases();
  // SW update checks are browser maintenance, not application requests.
  assert.deepEqual(rejected.filter(r=>r.method!=='GET'||r.path!==prefix+'sw.js'),[],JSON.stringify(rejected));
  assert.deepEqual(outside,[]);assert.deepEqual(errors,[]);

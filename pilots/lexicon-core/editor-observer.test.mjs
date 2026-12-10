@@ -22,3 +22,12 @@ test('late response after disable or a newer request is discarded',async()=>{
  o.toggle(true);o.observe('Collatinus','essem',Promise.resolve([]));await tick();o.toggle(false);
  release([{status:'ok',candidates:[]}]);await tick();assert.equal(o.snapshot().comparisons,0);
 });
+
+test('optional live observation exposes only latest core candidates and clears on skip or disable',async()=>{
+ const readings=[{status:'ok',candidates:[{sourceId:'1273',lemma:'amo'}]}],o=createEditorObserver({core:{analyzeMany:async()=>readings}}),seen=[];
+ const unsubscribe=o.subscribe(value=>seen.push(value));o.toggle(true);
+ const legacy=Promise.resolve([{lemme:'amo'}]);assert.equal(o.observe('Collatinus','amem',legacy),legacy);await tick();
+ assert.deepEqual(seen.at(-1),{language:'la',queries:[{word:'amem',result:readings[0]}]});
+ o.observe('Collatinus','profectus est',legacy);assert.equal(seen.at(-1),null);
+ o.toggle(false);assert.equal(seen.at(-1),null);unsubscribe();
+});

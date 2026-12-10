@@ -16,8 +16,11 @@ export function extractTargets(name,request){
 export function createEditorObserver({core,notify=()=>{},limit=64}){
  let enabled=false,epoch=0,sequence=0,active=false,queue=null,stats={requests:0,skipped:0,comparisons:0,status:{}};
  const snapshot=()=>structuredClone(stats);
+ const listeners=new Set();let observation=null;
+ function observed(value){observation=value;for(const listener of listeners)try{listener(value)}catch{}}
+ function subscribe(listener){if(typeof listener!=='function')throw TypeError('Listener required');listeners.add(listener);try{listener(observation)}catch{}return ()=>listeners.delete(listener);}
  const publish=()=>{try{notify(snapshot())}catch{}};
- function toggle(value){enabled=!!value;epoch++;queue=null;stats={requests:0,skipped:0,comparisons:0,status:{}};publish();}
+ function toggle(value){enabled=!!value;epoch++;queue=null;stats={requests:0,skipped:0,comparisons:0,status:{}};observed(null);publish();}
  async function drain(){
   if(active)return;active=true;
   try{
@@ -35,6 +38,8 @@ export function createEditorObserver({core,notify=()=>{},limit=64}){
       const r=compareResults(language,readings,results[i]);
       stats.comparisons++;stats.status[r.status]=(stats.status[r.status]??0)+1;
      }
+     // Current observation only, never legacy results, never persisted.
+     observed({language,queries:job.targets.map((t,i)=>({word:t.word,result:results[i]}))});
     }catch{if(enabled&&job.epoch===epoch&&job.sequence===sequence)stats.skipped++;}
     if(enabled&&job.epoch===epoch&&job.sequence===sequence)publish();
    }
@@ -42,13 +47,14 @@ export function createEditorObserver({core,notify=()=>{},limit=64}){
  }
  function observe(name,request,legacy){
   if(!enabled)return legacy;
+  observed(null);
   const targets=extractTargets(name,request).slice(0,limit);
-  if(!targets.length){stats.skipped++;publish();return legacy;}
+  if(!targets.length){sequence++;queue=null;stats.skipped++;publish();return legacy;}
   stats.requests++;if(queue)stats.skipped++;
   // Attach rejection handler immediately even if a previous query is in flight.
   const settled=Promise.resolve(legacy);settled.catch(()=>{});
   queue={targets,legacy:settled,epoch,sequence:++sequence};void drain();
   return legacy;
  }
- return Object.freeze({toggle,observe,snapshot});
+ return Object.freeze({toggle,observe,snapshot,subscribe});
 }
