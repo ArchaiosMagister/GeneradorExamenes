@@ -1139,7 +1139,8 @@ function linkExamWordEditor(target,input,mode='plain',slotKey='title'){
  // al sustituir toda su forma y dejar el campo enlazado a un nodo muerto.
  // Aislar las formas de análisis (incluidas las verbales) del texto que
  // las rodea, sin tocar las demás celdas, preguntas ni enunciados.
- if(manualMorphAnalysisKind(target)||target.matches('.morph-syntagm-item > i')){
+ const isMorphology=manualMorphAnalysisKind(target);
+ if(isMorphology||target.matches('.morph-syntagm-item > i')){
   target.parentElement.setAttribute('contenteditable','false');
   target.setAttribute('contenteditable','plaintext-only');
   target.tabIndex=0;
@@ -1148,7 +1149,13 @@ function linkExamWordEditor(target,input,mode='plain',slotKey='title'){
  target.dataset.examEditorLink=id;input.dataset.examEditorLink=id;
  const key=currentCourse()+'/'+$('model').value+'/'+slotKey;
  target.dataset.examEditorKey=key;input.dataset.examEditorKey=key;
- examEditorLinks.set(target,{input,mode});
+ const enunciation=target.nextElementSibling;
+ // Volver a escribir la forma de la pregunta recupera su enunciado original,
+ // también si la forma compuesta requeriría consultar el motor en frío.
+ const originalMorphology=examEditorLinks.get(target)?.originalMorphology||
+  (isMorphology&&enunciation?.matches('.exam-form-enunciation')&&enunciation.innerHTML?
+   {word:target.textContent.trim().normalize('NFC'),html:enunciation.innerHTML}:null);
+ examEditorLinks.set(target,{input,mode,originalMorphology});
  target.dataset.examEditorMode=mode;
 }
 // Resolver siempre contra el DOM vivo: un editor o nodo puede haber sido
@@ -1168,7 +1175,7 @@ function liveExamEditorLink(target){
  if(saved?.input?.isConnected&&saved.input.dataset.examEditorLink===target.dataset.examEditorLink)return saved;
  const input=findLiveExamEditor($('examEditorPanel'),'input[data-exam-editor-key]',target);
  if(!input)return null;
- const link={input,mode:target.dataset.examEditorMode||saved?.mode||'plain'};
+ const link={...saved,input,mode:target.dataset.examEditorMode||saved?.mode||'plain'};
  examEditorLinks.set(target,link);
  return link;
 }
@@ -1271,7 +1278,8 @@ function syncManualMorphEnunciation(target){
  if(previous)clearTimeout(previous.timer);
  manualMorphRequests.delete(target);
  const course=currentCourse(),chosen=selectedUnits(),word=target.textContent.trim().normalize('NFC');
- const choices=manualLocalMorphChoices(word,kind,course,chosen);
+ const original=examEditorLinks.get(target)?.originalMorphology;
+ const choices=original?.word===word?[original.html]:manualLocalMorphChoices(word,kind,course,chosen);
  const html=manualMorphChoicesHtml(choices);
  let span=target.nextElementSibling;
  if(!span?.matches('[data-manual-morph-enunciation],.exam-form-enunciation')){

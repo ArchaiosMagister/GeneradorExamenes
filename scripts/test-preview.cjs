@@ -246,19 +246,21 @@ async function checkFile(browser,filename){
    });
    const fields=[...document.querySelectorAll('[data-editor-for="verb"] .exam-word-editor input[type="text"][data-exam-editor-key]')];
    const editorValues=fields.map(input=>input.value);
-   const first=tbl.querySelector('tbody td:first-child > i:first-child');
-   const lemma=first?.nextElementSibling;
-   if(fields.length&&first){
-    fields[0].value='forma revisada';
-    fields[0].dispatchEvent(new Event('input',{bubbles:true}));
+   // En UD9–10 editar una forma compuesta, aunque el sorteo la sitúe al final.
+   const editIndex=unit==='UD9–10'?rows.findIndex(row=>/\s/u.test(row.form)):0;
+   const target=tbl.querySelectorAll('tbody td:first-child > i:first-child')[editIndex];
+   const field=fields[editIndex],lemma=target?.nextElementSibling,original=lemma?.innerHTML;
+   if(field&&target){
+    field.value='forma revisada';
+    field.dispatchEvent(new Event('input',{bubbles:true}));
    }
-   const editWorked=first?.textContent==='forma revisada'&&lemma?.textContent===''&&
+   const editWorked=target?.textContent==='forma revisada'&&lemma?.textContent===''&&
     wordExamTable(tbl).includes('forma revisada');
-   if(fields.length&&first){
-    first.textContent=rows[0].form;
-    first.dispatchEvent(new Event('input',{bubbles:true}));
+   if(field&&target){
+    target.textContent=rows[editIndex].form;
+    target.dispatchEvent(new Event('input',{bubbles:true}));
    }
-   const reverseEditWorked=fields[0]?.value===rows[0]?.form&&!!lemma?.textContent;
+   const reverseEditWorked=field?.value===rows[editIndex]?.form&&!!original&&lemma?.innerHTML===original;
    const pool=latinMorphologyVerbPool(selectedUnits());
    const picked=examSelectionCache.get(examCacheSignature('verb'))||[];
    return {unit,rows,editorValues,editWorked,reverseEditWorked,picked: picked.map(({form,entry,voice,tense})=>({form,entry,voice,tense})),
