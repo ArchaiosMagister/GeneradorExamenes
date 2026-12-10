@@ -32,7 +32,8 @@
     "Tanda 19: 53 candidatas griegas, sin aprobar; 60 transcripciones de 27 páginas, 6 retenciones locales, 1 exclusión por proximidad interna. 24 páginas nuevas comparables, incluidas 4 promociones de OCR previo. 1270/3591 comparables; 1351/3591 con OCR pendiente (81). No se alcanza el 50%; no se declara agotamiento ni certificación. No activar.",
     "Tanda 20: nuevos DOCX docentes. 211 candidatas sin aprobar (uso original acreditado; 38 reasignaciones curriculares provisionales). 250 DOCX válidos, 244 únicos por huella; 1822 apariciones extraídas, 1519 grupos normalizados, 243 preseleccionados para cotejo remoto. Quedan grupos y documentos pendientes. Origen elaboracion_usuario separado de elaboracion_propia (IA) y fuente_aportada. Revisión léxica y ortográfica pendiente; ningún banco activado. No se procesaron PDF ni cambia la métrica T19.",
     "Tanda 21: 174 grupos DOCX de la cola T20 cotejados; 130 nuevas candidatas docentes sin aprobar (24 examen, 106 repaso); 44 retenciones/exclusiones, incluidas 7 coincidencias exactas con referencia cruzada sin reatribución. 390 grupos pendientes de la cola prioritaria, además de retenciones y segmentos fuera de bloque. Progresión 2027–2028 y revisión léxica preliminar: 62 reasignaciones, 35 normalizaciones/correcciones editoriales, 135 glosas de consulta, 128 ocurrencias de lemas sin resolver. No activar; no se han cotejado PDF.",
-    "Tanda 22: cierre de cotejo de la cola documental docente registrada: 390 grupos pendientes y 138 grupos editoriales/sin ámbito/externos o ejemplos fuera de bloque contrastados con 4149 registros. 238 nuevas candidatas docentes sin aprobar (34 examen, 204 repaso; 9 ejemplos/transformaciones fuera de bloque); 80 reasignaciones y 96 normalizaciones editoriales con original preservado. Las retenciones y textos continuos quedan en registro local de reserva, no son candidatas activas. 14 referencias cruzadas sin reatribución; 9 posibles conflictos de examen por exposición de repaso señalados para integración. Cierre del cotejo no equivale a certificación filológica/léxica ni extracción exhaustiva de imágenes o documentos omitidos. PDF y 13 DOCX externos anteriores sin cambios. No activar."
+    "Tanda 22: cierre de cotejo de la cola documental docente registrada: 390 grupos pendientes y 138 grupos editoriales/sin ámbito/externos o ejemplos fuera de bloque contrastados con 4149 registros. 238 nuevas candidatas docentes sin aprobar (34 examen, 204 repaso; 9 ejemplos/transformaciones fuera de bloque); 80 reasignaciones y 96 normalizaciones editoriales con original preservado. Las retenciones y textos continuos quedan en registro local de reserva, no son candidatas activas. 14 referencias cruzadas sin reatribución; 9 posibles conflictos de examen por exposición de repaso señalados para integración. Cierre del cotejo no equivale a certificación filológica/léxica ni extracción exhaustiva de imágenes o documentos omitidos. PDF y 13 DOCX externos anteriores sin cambios. No activar.",
+    "Tanda 23: cotejo documental de los 519 grupos extraídos de 13 DOCX externos, incluidos 215 registros antiguos localizados y seis imágenes sin oraciones adicionales. 263 coincidencias exactas y 28 próximas con registros/cuadernos/índice docente; seis candidatas nuevas de Latín I (una examen con leyenda acreditada, cinco repaso), contraste previo de repertorio ratificado, ninguna aprobada. 23 conflictos externos de exposición de repaso y nueve de T22 resueltos mediante reasignación de ámbito en borrador, sin cambiar origen, texto, ID ni banco histórico. Reservas locales conservadas, revisión léxica/editorial pendiente; no activar."
   ],
   "bankAudit": {
     "files": [
@@ -72,7 +73,7 @@
         "count": 350
       }
     ],
-    "candidateCount": 300,
+    "candidateCount": 1813,
     "rejectedCount": 4,
     "rejected": [
       {
@@ -4001,12 +4002,46 @@
         "certified": 0
       },
       "pdfComparablePagesUnchanged": 1270
+    },
+    "round23": {
+      "status": "external-docx-documentary-comparison-closed; reserves pending lexical/editorial review",
+      "baselineHead": "2743083fb7da68a71cd2f5f07f2b94a7ba82336f",
+      "documents": 13,
+      "paragraphs": 3525,
+      "groups": 519,
+      "occurrences": 543,
+      "previousLedgerLocated": 215,
+      "remoteRecordsCompared": 4387,
+      "remoteExact": 174,
+      "remoteNear": 14,
+      "localOrRemoteExact": 263,
+      "localOrRemoteNear": 28,
+      "selected": 6,
+      "selectedByScope": {
+        "exam": 1,
+        "review": 5
+      },
+      "retained": 222,
+      "scopeReassigned": {
+        "total": 32,
+        "external": 23,
+        "teacherRound22": 9,
+        "byCourse": {
+          "latin4": 7,
+          "latin1": 23,
+          "greek1": 2
+        }
+      },
+      "imagesInspected": 6,
+      "limitations": "No certificación exhaustiva de todas las reservas ni extracción de citas incidentales del texto teórico; no activar. PDF sin avance en este registro.",
+      "pdfComparedPages": 1270,
+      "pdfComparablePages": 3591
     }
   },
   "summary": {
     "latin4": {
-      "exam": 140,
-      "review": 266,
+      "exam": 133,
+      "review": 273,
       "units": {
         "1": {
           "exam": 4,
@@ -4017,12 +4052,12 @@
           "review": 25
         },
         "3": {
-          "exam": 18,
-          "review": 50
+          "exam": 15,
+          "review": 53
         },
         "4": {
-          "exam": 13,
-          "review": 23
+          "exam": 12,
+          "review": 24
         },
         "5": {
           "exam": 30,
@@ -4033,12 +4068,12 @@
           "review": 43
         },
         "7": {
-          "exam": 10,
-          "review": 35
+          "exam": 9,
+          "review": 36
         },
         "8": {
-          "exam": 24,
-          "review": 35
+          "exam": 22,
+          "review": 37
         }
       },
       "difficulty": {
@@ -4048,59 +4083,59 @@
       }
     },
     "latin1": {
-      "exam": 222,
-      "review": 423,
+      "exam": 200,
+      "review": 451,
       "units": {
         "1": {
           "exam": 9,
           "review": 17
         },
         "2": {
-          "exam": 19,
-          "review": 41
+          "exam": 17,
+          "review": 43
         },
         "3": {
           "exam": 10,
           "review": 37
         },
         "4": {
-          "exam": 15,
-          "review": 37
+          "exam": 14,
+          "review": 39
         },
         "5": {
-          "exam": 23,
-          "review": 37
+          "exam": 22,
+          "review": 39
         },
         "6": {
-          "exam": 34,
-          "review": 45
+          "exam": 29,
+          "review": 50
         },
         "7": {
           "exam": 30,
           "review": 50
         },
         "8": {
-          "exam": 31,
-          "review": 73
+          "exam": 26,
+          "review": 79
         },
         "9": {
-          "exam": 28,
-          "review": 56
+          "exam": 27,
+          "review": 59
         },
         "10": {
-          "exam": 23,
-          "review": 30
+          "exam": 16,
+          "review": 38
         }
       },
       "difficulty": {
-        "B": 133,
-        "M": 457,
+        "B": 136,
+        "M": 460,
         "A": 55
       }
     },
     "greek1": {
-      "exam": 260,
-      "review": 496,
+      "exam": 258,
+      "review": 498,
       "units": {
         "1": {
           "exam": 3,
@@ -4135,8 +4170,8 @@
           "review": 99
         },
         "9": {
-          "exam": 19,
-          "review": 60
+          "exam": 17,
+          "review": 62
         },
         "10": {
           "exam": 9,
@@ -4655,7 +4690,7 @@
       "course": "latin4",
       "unit": 3,
       "difficulty": "A",
-      "scope": "exam",
+      "scope": "review",
       "text": "Magister pigros pueros non laudat, sed impigris pueris libros pulchros dat.",
       "tags": [
         "Concordancia",
@@ -5075,7 +5110,7 @@
       "course": "latin4",
       "unit": 8,
       "difficulty": "M",
-      "scope": "exam",
+      "scope": "review",
       "text": "Cursus curruum in circo spectabamus.",
       "tags": [
         "Cuarta declinación",
@@ -5135,7 +5170,7 @@
       "course": "latin4",
       "unit": 8,
       "difficulty": "A",
-      "scope": "exam",
+      "scope": "review",
       "text": "Postero die exercitus contra aciem processerunt.",
       "tags": [
         "Cuarta y quinta declinaciones",
@@ -5575,7 +5610,7 @@
       "course": "latin1",
       "unit": 6,
       "difficulty": "M",
-      "scope": "exam",
+      "scope": "review",
       "text": "Multi sunt piratæ quos interfecimus aut cepimus.",
       "tags": [
         "Relativa",
@@ -7903,7 +7938,7 @@
       "course": "latin1",
       "unit": 6,
       "difficulty": "M",
-      "scope": "exam",
+      "scope": "review",
       "text": "Ille vir multa bona fecerat.",
       "tags": [
         "Demostrativo",
@@ -7924,7 +7959,7 @@
       "course": "latin1",
       "unit": 6,
       "difficulty": "M",
-      "scope": "exam",
+      "scope": "review",
       "text": "Dux laudavit militem qui in prœlio fortiter pugnaverat.",
       "tags": [
         "Relativa",
@@ -7984,7 +8019,7 @@
       "course": "latin1",
       "unit": 8,
       "difficulty": "B",
-      "scope": "exam",
+      "scope": "review",
       "text": "Cæsar ipse in hostes copias duxit.",
       "tags": [
         "Enfático",
@@ -9409,7 +9444,7 @@
       "course": "latin1",
       "unit": 6,
       "difficulty": "M",
-      "scope": "exam",
+      "scope": "review",
       "text": "Copias quæ trans flumen erant in acri prœlio viceramus.",
       "tags": [
         "Relativa",
@@ -9487,7 +9522,7 @@
       "course": "latin1",
       "unit": 10,
       "difficulty": "M",
-      "scope": "exam",
+      "scope": "review",
       "text": "Cæsare duce, nemo timuit.",
       "tags": [
         "Ablativo absoluto nominal"
@@ -9506,7 +9541,7 @@
       "course": "latin1",
       "unit": 10,
       "difficulty": "M",
-      "scope": "exam",
+      "scope": "review",
       "text": "Oppido capto, milites prædam diviserunt.",
       "tags": [
         "Ablativo absoluto",
@@ -9545,7 +9580,7 @@
       "course": "latin1",
       "unit": 9,
       "difficulty": "B",
-      "scope": "exam",
+      "scope": "review",
       "text": "Castra ab hostibus oppugnata sunt.",
       "tags": [
         "Perfecto pasivo"
@@ -9584,7 +9619,7 @@
       "course": "latin1",
       "unit": 9,
       "difficulty": "M",
-      "scope": "exam",
+      "scope": "review",
       "text": "Equites interfecti erant, sed legiones fortiter restiterunt.",
       "tags": [
         "Pluscuamperfecto pasivo",
@@ -9604,7 +9639,7 @@
       "course": "latin1",
       "unit": 10,
       "difficulty": "M",
-      "scope": "exam",
+      "scope": "review",
       "text": "Milites pugnantes fortissimi erant.",
       "tags": [
         "Participio concertado",
@@ -9643,7 +9678,7 @@
       "course": "latin1",
       "unit": 10,
       "difficulty": "A",
-      "scope": "exam",
+      "scope": "review",
       "text": "Militibus appropinquantibus, Galli ex oppido fugerunt.",
       "tags": [
         "Ablativo absoluto de presente"
@@ -9682,7 +9717,7 @@
       "course": "latin1",
       "unit": 10,
       "difficulty": "M",
-      "scope": "exam",
+      "scope": "review",
       "text": "In piratico bello Pompeius magnæ classi præfuit.",
       "tags": [
         "Régimen con dativo",
@@ -9722,7 +9757,7 @@
       "course": "latin1",
       "unit": 8,
       "difficulty": "M",
-      "scope": "exam",
+      "scope": "review",
       "text": "Ipse celer homo apprehendebatur a Cicerone.",
       "tags": [
         "Enfático",
@@ -9764,7 +9799,7 @@
       "course": "latin1",
       "unit": 5,
       "difficulty": "A",
-      "scope": "exam",
+      "scope": "review",
       "text": "Hannibal multas divites civitates Romanas cognoscebat ac eas delevit.",
       "tags": [
         "Adjetivo de tercera",
@@ -9805,7 +9840,7 @@
       "course": "latin4",
       "unit": 7,
       "difficulty": "M",
-      "scope": "exam",
+      "scope": "review",
       "text": "Brevi tempore libri a poetis scribuntur.",
       "tags": [
         "Adjetivo de tercera",
@@ -9845,7 +9880,7 @@
       "course": "latin4",
       "unit": 3,
       "difficulty": "B",
-      "scope": "exam",
+      "scope": "review",
       "text": "Dominus in villam intrat.",
       "tags": [
         "Preposición de dirección"
@@ -9864,7 +9899,7 @@
       "course": "latin1",
       "unit": 2,
       "difficulty": "B",
-      "scope": "exam",
+      "scope": "review",
       "text": "Dominus ab oppido venit.",
       "tags": [
         "Preposición de procedencia"
@@ -9902,7 +9937,7 @@
       "course": "latin4",
       "unit": 3,
       "difficulty": "B",
-      "scope": "exam",
+      "scope": "review",
       "text": "Dominus per silvam ambulat.",
       "tags": [
         "Preposición de tránsito"
@@ -9921,7 +9956,7 @@
       "course": "latin1",
       "unit": 2,
       "difficulty": "M",
-      "scope": "exam",
+      "scope": "review",
       "text": "Medus via Latina Romam ambulat.",
       "tags": [
         "Ablativo de tránsito",
@@ -9961,7 +9996,7 @@
       "course": "latin1",
       "unit": 8,
       "difficulty": "B",
-      "scope": "exam",
+      "scope": "review",
       "text": "Pater scit puerum ludere.",
       "tags": [
         "Acusativo con infinitivo"
@@ -10018,7 +10053,7 @@
       "course": "latin1",
       "unit": 10,
       "difficulty": "M",
-      "scope": "exam",
+      "scope": "review",
       "text": "Urbem captam hostes deleverunt.",
       "tags": [
         "Participio de perfecto concertado"
@@ -10057,7 +10092,7 @@
       "course": "latin1",
       "unit": 10,
       "difficulty": "M",
-      "scope": "exam",
+      "scope": "review",
       "text": "Romulo regnante, Romani Sabinas rapuerunt.",
       "tags": [
         "Ablativo absoluto de presente"
@@ -11007,7 +11042,7 @@
       "course": "latin4",
       "unit": 4,
       "difficulty": "M",
-      "scope": "exam",
+      "scope": "review",
       "text": "Studio imperii Romani magna bella gerebant.",
       "tags": [
         "Imperfecto",
@@ -24607,7 +24642,7 @@
       "course": "latin1",
       "unit": 4,
       "difficulty": "M",
-      "scope": "exam",
+      "scope": "review",
       "text": "Multi agricolæ in urbe permanebant.",
       "tags": [
         "Tercera declinación",
@@ -25853,7 +25888,7 @@
       "course": "latin1",
       "unit": 8,
       "difficulty": "M",
-      "scope": "exam",
+      "scope": "review",
       "text": "Puto leges ad hominum vitam necessarias esse.",
       "tags": [
         "Acusativo con infinitivo",
@@ -26925,7 +26960,7 @@
       "course": "latin1",
       "unit": 8,
       "difficulty": "M",
-      "scope": "exam",
+      "scope": "review",
       "text": "Hic puer idem est, de quo tibi dixi.",
       "tags": [
         "Demostrativo",
@@ -29154,7 +29189,7 @@
       "course": "latin1",
       "unit": 6,
       "difficulty": "M",
-      "scope": "exam",
+      "scope": "review",
       "text": "Hanc civitatem ego per multos annos defendi.",
       "tags": [
         "Demostrativo",
@@ -31948,7 +31983,7 @@
       "course": "greek1",
       "unit": 9,
       "difficulty": "M",
-      "scope": "exam",
+      "scope": "review",
       "text": "Ὁ παῖς ὃς δῶρον τῷ φίλῳ πέμπει ἀγαθός ἐστιν.",
       "tags": [
         "Relativo",
@@ -32010,7 +32045,7 @@
       "course": "greek1",
       "unit": 9,
       "difficulty": "M",
-      "scope": "exam",
+      "scope": "review",
       "text": "Ὁ ἄνθρωπος, ὃς καλὴν ψυχὴν ἔχει, δίκαιος εἶναι ἐθέλει.",
       "tags": [
         "Relativo",
@@ -90057,6 +90092,348 @@
         "status": "pending-ratified-lexical-review",
         "basis": "Revisión de progresión curricular y de la fuente; todavía falta contraste de lemas, acepciones y glosas con repertorio maestro ratificado.",
         "requiredLemmas": [],
+        "supportGlosses": []
+      }
+    },
+    {
+      "id": "source-20261209-r23-x0106",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Urbs quam videtis maxima in Italia est.",
+      "tags": [
+        "Relativo",
+        "Superlativo",
+        "Ablativo de lugar"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/frases pronombres.docx",
+        "paragraph": 12,
+        "originalText": "Vrbs quam videtis maxima in Italia est.",
+        "adaptation": "Normalización editorial: Vrbs > Urbs; sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "docx-xml",
+        "paragraphOrdinal": "nonempty-body-and-tables",
+        "sourceSegmentId": "P:12",
+        "scopeEvidence": "Material explícito de repaso o ejemplo del manual; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "basis": "Repertorio maestro ratificado Latín I 2027-2028 y programación; lemas de contenido contrastados con acepciones pertinentes; elementos gramaticales según unidad. Candidata no aprobada.",
+        "requiredLemmas": [
+          {
+            "lemma": "urbs",
+            "id": "lat1_urbs",
+            "firstUnit": 4,
+            "status": "obligatorio_negrita_cotejada"
+          },
+          {
+            "lemma": "video",
+            "id": "lat1_video",
+            "firstUnit": 2,
+            "status": "obligatorio_negrita_cotejada"
+          },
+          {
+            "lemma": "magnus",
+            "id": "lat1_magnus",
+            "firstUnit": 1,
+            "status": "obligatorio_negrita_cotejada"
+          },
+          {
+            "lemma": "italia",
+            "id": "lat1_italia",
+            "firstUnit": 2,
+            "status": "obligatorio_negrita_cotejada"
+          },
+          {
+            "lemma": "sum",
+            "id": "lat1_sum",
+            "firstUnit": 1,
+            "status": "obligatorio_negrita_cotejada"
+          }
+        ],
+        "grammarWords": {
+          "qui": "UD6 relativo; acusativo femenino singular quam",
+          "in": "UD2 preposiciones; ablativo estático"
+        },
+        "supportGlosses": []
+      }
+    },
+    {
+      "id": "source-20261209-r23-x0298",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Nostra castra ab hostibus vastata sunt.",
+      "tags": [
+        "Perfecto pasivo",
+        "Agente",
+        "Posesivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/perfectos pasivos, comparativos y superlat.docx",
+        "paragraph": 8,
+        "originalText": "Nostra castra ab hostibus vastata sunt.",
+        "adaptation": "ninguna",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "docx-xml",
+        "paragraphOrdinal": "nonempty-body-and-tables",
+        "sourceSegmentId": "G:8",
+        "scopeEvidence": "Azul = ya usadas en examen (leyenda original G:2)."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "basis": "Repertorio maestro ratificado Latín I 2027-2028 y programación; lemas de contenido contrastados con acepciones pertinentes; elementos gramaticales según unidad. Candidata no aprobada.",
+        "requiredLemmas": [
+          {
+            "lemma": "castra",
+            "id": "lat1_castra",
+            "firstUnit": 2,
+            "status": "obligatorio_negrita_cotejada"
+          },
+          {
+            "lemma": "hostis",
+            "id": "lat1_hostis",
+            "firstUnit": 4,
+            "status": "obligatorio_negrita_cotejada"
+          },
+          {
+            "lemma": "vasto",
+            "id": "lat1_vasto",
+            "firstUnit": 9,
+            "status": "obligatorio_ratificado_2026-12-07"
+          },
+          {
+            "lemma": "sum",
+            "id": "lat1_sum",
+            "firstUnit": 1,
+            "status": "obligatorio_negrita_cotejada"
+          }
+        ],
+        "grammarWords": {
+          "noster": "UD2 posesivos",
+          "ab": "UD3 complemento agente"
+        },
+        "supportGlosses": []
+      }
+    },
+    {
+      "id": "source-20261209-r23-x0404",
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Oppidum captum magnum erat.",
+      "tags": [
+        "Participio de perfecto concertado",
+        "Imperfecto",
+        "Concordancia"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/Repaso de participios.docx",
+        "paragraph": 22,
+        "originalText": "Oppidum captum magnum erat.",
+        "adaptation": "ninguna",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "docx-xml",
+        "paragraphOrdinal": "nonempty-body-and-tables",
+        "sourceSegmentId": "H:22",
+        "scopeEvidence": "Material explícito de repaso o ejemplo del manual; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "basis": "Repertorio maestro ratificado Latín I 2027-2028 y programación; lemas de contenido contrastados con acepciones pertinentes; elementos gramaticales según unidad. Candidata no aprobada.",
+        "requiredLemmas": [
+          {
+            "lemma": "oppidum",
+            "id": "lat1_oppidum",
+            "firstUnit": 1,
+            "status": "obligatorio_negrita_cotejada"
+          },
+          {
+            "lemma": "capio",
+            "id": "lat1_capio",
+            "firstUnit": 1,
+            "status": "obligatorio_negrita_cotejada"
+          },
+          {
+            "lemma": "magnus",
+            "id": "lat1_magnus",
+            "firstUnit": 1,
+            "status": "obligatorio_negrita_cotejada"
+          },
+          {
+            "lemma": "sum",
+            "id": "lat1_sum",
+            "firstUnit": 1,
+            "status": "obligatorio_negrita_cotejada"
+          }
+        ],
+        "grammarWords": {},
+        "supportGlosses": []
+      }
+    },
+    {
+      "id": "source-20261209-r23-x0432",
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Idem puer ab eadem puella amabatur.",
+      "tags": [
+        "Pronombre de identidad",
+        "Imperfecto pasivo",
+        "Agente"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "Oraciones de repaso UD5.docx",
+        "paragraph": 4,
+        "originalText": "Idem puer ab eadem puella amabatur.",
+        "adaptation": "ninguna",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "docx-xml",
+        "paragraphOrdinal": "nonempty-body-and-tables",
+        "sourceSegmentId": "U:4",
+        "scopeEvidence": "Material explícito de repaso o ejemplo del manual; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "basis": "Repertorio maestro ratificado Latín I 2027-2028 y programación; lemas de contenido contrastados con acepciones pertinentes; elementos gramaticales según unidad. Candidata no aprobada.",
+        "requiredLemmas": [
+          {
+            "lemma": "idem",
+            "id": "lat1_idem",
+            "firstUnit": 8,
+            "status": "obligatorio_ratificado_2026-12-07"
+          },
+          {
+            "lemma": "puer",
+            "id": "lat1_puer",
+            "firstUnit": 1,
+            "status": "obligatorio_negrita_cotejada"
+          },
+          {
+            "lemma": "puella",
+            "id": "lat1_puella",
+            "firstUnit": 1,
+            "status": "obligatorio_negrita_cotejada"
+          },
+          {
+            "lemma": "amo",
+            "id": "lat1_amo",
+            "firstUnit": 1,
+            "status": "obligatorio_negrita_cotejada"
+          }
+        ],
+        "grammarWords": {
+          "ab": "UD3 complemento agente"
+        },
+        "supportGlosses": []
+      }
+    },
+    {
+      "id": "source-20261209-r23-x0460",
+      "course": "latin1",
+      "unit": 4,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Dominus ad villam it.",
+      "tags": [
+        "Verbo eo",
+        "Acusativo de dirección",
+        "Preposición"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "latin_1_desarrollo 2023-03-16 16_56_40.docx",
+        "paragraph": 1003,
+        "originalText": "Dominus ad villam it.",
+        "adaptation": "ninguna",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "docx-xml",
+        "paragraphOrdinal": "nonempty-body-and-tables",
+        "sourceSegmentId": "D:1003",
+        "scopeEvidence": "Material explícito de repaso o ejemplo del manual; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "basis": "Repertorio maestro ratificado Latín I 2027-2028 y programación; lemas de contenido contrastados con acepciones pertinentes; elementos gramaticales según unidad. Candidata no aprobada.",
+        "requiredLemmas": [
+          {
+            "lemma": "dominus",
+            "id": "lat1_dominus",
+            "firstUnit": 3,
+            "status": "obligatorio_negrita_cotejada"
+          },
+          {
+            "lemma": "villa",
+            "id": "lat1_villa",
+            "firstUnit": 2,
+            "status": "obligatorio_negrita_cotejada"
+          }
+        ],
+        "grammarWords": {
+          "ad": "UD2 preposiciones; acusativo",
+          "eo": "UD4 irregulares frecuentes; presente 3.ª singular"
+        },
+        "supportGlosses": []
+      }
+    },
+    {
+      "id": "source-20261209-r23-x0504",
+      "course": "latin1",
+      "unit": 5,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Servus eam vidit.",
+      "tags": [
+        "Pronombre fórico",
+        "Perfecto activo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "latin_1_desarrollo 2023-03-16 16_56_40.docx",
+        "paragraph": 2687,
+        "originalText": "Servus eam vidit.",
+        "adaptation": "Extracto literal de oración autónoma del ejemplo bilingüe; párrafo íntegro en el registro local, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "docx-xml",
+        "paragraphOrdinal": "nonempty-body-and-tables",
+        "sourceSegmentId": "D:2687",
+        "scopeEvidence": "Material explícito de repaso o ejemplo del manual; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "basis": "Repertorio maestro ratificado Latín I 2027-2028 y programación; lemas de contenido contrastados con acepciones pertinentes; elementos gramaticales según unidad. Candidata no aprobada.",
+        "requiredLemmas": [
+          {
+            "lemma": "servus",
+            "id": "lat1_servus",
+            "firstUnit": 1,
+            "status": "obligatorio_negrita_cotejada"
+          },
+          {
+            "lemma": "video",
+            "id": "lat1_video",
+            "firstUnit": 2,
+            "status": "obligatorio_negrita_cotejada"
+          }
+        ],
+        "grammarWords": {
+          "is": "UD5 fórico; acusativo femenino singular eam"
+        },
         "supportGlosses": []
       }
     }
