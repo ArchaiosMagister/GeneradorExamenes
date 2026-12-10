@@ -8,6 +8,7 @@ const observer=createEditorObserver({core,notify:s=>{$('lexiconShadowCounts').te
 globalThis.ExaminaLexiconShadow=observer;
 $('lexiconShadowOn').onchange=e=>{observer.toggle(e.target.checked);status.textContent=e.target.checked?'Comparación activada. Los resultados docentes no cambian.':'Desactivado.';};
 let busy=false;
+// In-memory only; the user must explicitly enable every page load.
 async function install(language,file){
  if(busy)return;
  busy=true;for(const b of panel.querySelectorAll('button'))b.disabled=true;

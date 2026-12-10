@@ -11,6 +11,12 @@ if(await access(out).then(()=>true,()=>false))throw Error('Destination exists');
 const digest=b=>createHash('sha256').update(b).digest('hex');
 const manifestBytes=await readFile(join(core,'core-assets.json')),m=JSON.parse(manifestBytes);
 if(digest(manifestBytes)!=='3a53ec7a6a8627098927223a88947657898712dcaaef96adec3b5682a496d542'||m.version!=='0.1.0'||m.files.length!==37)throw Error('Unexpected Core manifest');
+const pins={
+ 'index.html':'9fdfa2f6631745872644043629d93cbc01ea2b0f5321edc839372e0f5dcd273d',
+ 'sw.js':'6e802c28a6f4f643ef39116df5f3d792b5617abb50dc8ad65b780cf4fabc3930',
+ 'offline.html':'70520b82a37d6b23aa498d91ac3bb91de4ee362c2e272a3af35459cbcd7df64b'
+};
+for(const [path,pin] of Object.entries(pins))if(digest(await readFile(join(src,path)))!==pin)throw Error('Host fixture differs from qualified build: '+path);
 const html=await readFile(join(src,'index.html'),'utf8'),sw=await readFile(join(src,'sw.js'),'utf8');
 const needle='function queryExamReader(name,request){\n return window.ExaminaMorphologyReaders.query(name,request);\n}';
 const replace=(s,a,b)=>{if(s.split(a).length!==2)throw Error('Host anchor changed: '+a.slice(0,50));return s.replace(a,b);};
