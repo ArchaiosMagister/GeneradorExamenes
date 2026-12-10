@@ -9,9 +9,9 @@ const {chromium,webkit}=require(process.env.PLAYWRIGHT_PATH||'playwright');
 const [site,name='chromium',greekFile]=process.argv.slice(2);
 if(!site||!['chromium','webkit'].includes(name))throw Error('Usage: node pilots/lexicon-core/browser-smoke.mjs /staged/site chromium|webkit [/private/eulexis-local.json]');
 const root=resolve(site),mime={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.gz':'application/octet-stream'};
-let denied=false,hits=0;
+let denied=false;const rejected=[];
 const server=createServer(async(req,res)=>{
- if(denied){hits++;res.writeHead(503).end();return;}
+ if(denied){rejected.push({method:req.method,path:req.url,worker:req.headers['service-worker']??null});res.writeHead(503).end();return;}
  const path=new URL(req.url,'http://127.0.0.1').pathname;
  if(!path.startsWith('/pilot/')){res.writeHead(404).end();return;}
  const file=resolve(root,path.slice(7)||'index.html');
@@ -46,6 +46,10 @@ try{
  denied=true;await page.reload();await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
  for(const [w,l] of lat)await query(w,'la',l);
  if(greekFile)for(const [w,l] of grc)await query(w,'grc',l);
- assert.deepEqual(outside,[]);assert.deepEqual(errors,[]);assert.equal(hits,0);
- console.log(JSON.stringify({browser:name,latin:lat.length,greek:greekFile?grc.length:0,restartOffline:true,outside:outside.length,serverRequestsOffline:hits}));
+ // Browser-managed SW update checks can bypass the active service worker on navigation.
+ // All requests still receive 503; no application asset or data may reach the server.
+ const maintenance=rejected.filter(x=>x.method==='GET'&&x.path==='/pilot/sw.js');
+ const application=rejected.filter(x=>!maintenance.includes(x));
+ assert.deepEqual(outside,[]);assert.deepEqual(errors,[]);assert.deepEqual(application,[],JSON.stringify(rejected));
+ console.log(JSON.stringify({browser:name,latin:lat.length,greek:greekFile?grc.length:0,restartOffline:true,outside:outside.length,serverRequestsOffline:application.length,rejectedServiceWorkerUpdates:maintenance}));
 }finally{await browser?.close();await new Promise(r=>server.close(r));}
