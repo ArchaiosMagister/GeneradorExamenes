@@ -34,7 +34,8 @@
     "Tanda 21: 174 grupos DOCX de la cola T20 cotejados; 130 nuevas candidatas docentes sin aprobar (24 examen, 106 repaso); 44 retenciones/exclusiones, incluidas 7 coincidencias exactas con referencia cruzada sin reatribución. 390 grupos pendientes de la cola prioritaria, además de retenciones y segmentos fuera de bloque. Progresión 2027–2028 y revisión léxica preliminar: 62 reasignaciones, 35 normalizaciones/correcciones editoriales, 135 glosas de consulta, 128 ocurrencias de lemas sin resolver. No activar; no se han cotejado PDF.",
     "Tanda 22: cierre de cotejo de la cola documental docente registrada: 390 grupos pendientes y 138 grupos editoriales/sin ámbito/externos o ejemplos fuera de bloque contrastados con 4149 registros. 238 nuevas candidatas docentes sin aprobar (34 examen, 204 repaso; 9 ejemplos/transformaciones fuera de bloque); 80 reasignaciones y 96 normalizaciones editoriales con original preservado. Las retenciones y textos continuos quedan en registro local de reserva, no son candidatas activas. 14 referencias cruzadas sin reatribución; 9 posibles conflictos de examen por exposición de repaso señalados para integración. Cierre del cotejo no equivale a certificación filológica/léxica ni extracción exhaustiva de imágenes o documentos omitidos. PDF y 13 DOCX externos anteriores sin cambios. No activar.",
     "Tanda 23: cotejo documental de los 519 grupos extraídos de 13 DOCX externos, incluidos 215 registros antiguos localizados y seis imágenes sin oraciones adicionales. 263 coincidencias exactas y 28 próximas con registros/cuadernos/índice docente; seis candidatas nuevas de Latín I (una examen con leyenda acreditada, cinco repaso), contraste previo de repertorio ratificado, ninguna aprobada. 23 conflictos externos de exposición de repaso y nueve de T22 resueltos mediante reasignación de ámbito en borrador, sin cambiar origen, texto, ID ni banco histórico. Reservas locales conservadas, revisión léxica/editorial pendiente; no activar.",
-    "Tanda 25: 15 candidatas de repaso sin aprobar, 14 de Griego I y una de Latín I, extraídas de cuatro páginas de Hélade y de un ejemplo de manual. Cotejo de 80 registros con índices docentes y 4394 registros de procedencia. 37 páginas retiradas de cola, 30 sin material objetivo y siete con textos revisados. Cinco páginas con selección computan en la métrica histórica. No activar."
+    "Tanda 25: 15 candidatas de repaso sin aprobar, 14 de Griego I y una de Latín I, extraídas de cuatro páginas de Hélade y de un ejemplo de manual. Cotejo de 80 registros con índices docentes y 4394 registros de procedencia. 37 páginas retiradas de cola, 30 sin material objetivo y siete con textos revisados. Cinco páginas con selección computan en la métrica histórica. No activar.",
+    "Tanda 26: 135 registros transcritos de 12 páginas físicas, cotejados con índices locales y registro remoto griego. Cinco nuevas candidatas de repaso sin aprobar, todas Griego I; cuatro candidatas previas reclasificadas de examen a repaso por exposición exacta acreditada, sin cambio de texto, identidad ni procedencia. No activar."
   ],
   "bankAudit": {
     "files": [
@@ -74,7 +75,7 @@
         "count": 350
       }
     ],
-    "candidateCount": 1829,
+    "candidateCount": 1834,
     "rejectedCount": 4,
     "rejected": [
       {
@@ -4110,6 +4111,106 @@
       "remainingTo50Comparable": 520,
       "activeQueueRemaining": 993,
       "note": "Cierre de páginas de la cola reducida, sin equiparar criba temática a cotejo. Los descartes y retenciones, las glosas provisionales y las transcripciones originales se conservan en el registro local. No certificar como aprobado; no activar."
+    },
+    "round26": {
+      "status": "draft-not-active",
+      "sourceQueue": "control/cola_activa_T25.tsv",
+      "manualRows": 135,
+      "pagesWithTextCompared": 12,
+      "localIndexNormalizedEntries": 38143,
+      "localGreekEntries": 9933,
+      "remoteRegistryRecords": 4409,
+      "remoteGreekRecordsCompared": 1681,
+      "localExactRows": 71,
+      "localContainedRows": 10,
+      "localNearRows": 55,
+      "remoteExactRows": 11,
+      "remoteNearRows": 1,
+      "scopeReclassifications": [
+        {
+          "row": "P002",
+          "id": "source-20261209-r7-080",
+          "sourceIndex": 25,
+          "fileId": "f034",
+          "pdfPage": 1,
+          "printedPage": 48,
+          "exercise": "1.2",
+          "previousScope": "exam",
+          "newScope": "review",
+          "resolution": "exact-duplicate-in-practice-material",
+          "note": "Mismo texto en ejercicios de repaso; no duplicar ni reatribuir. Se conserva localizador anterior."
+        },
+        {
+          "row": "P005",
+          "id": "source-20261209-r7-083",
+          "sourceIndex": 25,
+          "fileId": "f034",
+          "pdfPage": 1,
+          "printedPage": 48,
+          "exercise": "1.5",
+          "previousScope": "exam",
+          "newScope": "review",
+          "resolution": "exact-duplicate-in-practice-material",
+          "note": "Mismo texto en ejercicios de repaso; no duplicar ni reatribuir. Se conserva localizador anterior."
+        },
+        {
+          "row": "G017",
+          "id": "source-20261209-r11-25-004-063",
+          "sourceIndex": 26,
+          "fileId": "f035",
+          "pdfPage": 40,
+          "printedPage": 41,
+          "exercise": "4.3",
+          "previousScope": "exam",
+          "newScope": "review",
+          "resolution": "exact-duplicate-in-practice-material",
+          "note": "Mismo texto en ejercicios de repaso; no duplicar ni reatribuir. Se conserva localizador anterior."
+        },
+        {
+          "row": "G036",
+          "id": "source-20261209-r10-23-005-003",
+          "sourceIndex": 26,
+          "fileId": "f035",
+          "pdfPage": 58,
+          "printedPage": 59,
+          "exercise": "7.2",
+          "previousScope": "exam",
+          "newScope": "review",
+          "resolution": "exact-duplicate-in-practice-material",
+          "note": "Mismo texto en ejercicios de repaso; no duplicar ni reatribuir. Se conserva localizador anterior."
+        }
+      ],
+      "selected": 5,
+      "selectedByCourse": {
+        "greek1": 5
+      },
+      "selectedByScope": {
+        "review": 5,
+        "exam": 0
+      },
+      "notSelected": 130,
+      "selectedPages": [
+        [
+          25,
+          3
+        ],
+        [
+          26,
+          53
+        ],
+        [
+          26,
+          58
+        ]
+      ],
+      "newComparablePages": 3,
+      "comparablePages": 1279,
+      "ocrPagePromotions": 1,
+      "preliminaryIncludingOCRPages": 1358,
+      "ocrOnlyPendingVisualPages": 79,
+      "pdfComparablePages": 3591,
+      "remainingTo50Comparable": 517,
+      "note": "Métrica histórica conservadora: solo páginas con selección, sin sumar exclusiones. Cotejo de ejercicios íntegros, no certificación total del corpus. Retención por acepciones, régimen, poesía, similitud o progresión. No activar."
     }
   },
   "summary": {
@@ -4208,8 +4309,8 @@
       }
     },
     "greek1": {
-      "exam": 258,
-      "review": 513,
+      "exam": 254,
+      "review": 522,
       "units": {
         "1": {
           "exam": 3,
@@ -4220,28 +4321,28 @@
           "review": 8
         },
         "3": {
-          "exam": 14,
-          "review": 18
+          "exam": 13,
+          "review": 19
         },
         "4": {
           "exam": 13,
           "review": 23
         },
         "5": {
-          "exam": 52,
-          "review": 84
+          "exam": 51,
+          "review": 87
         },
         "6": {
           "exam": 16,
-          "review": 23
+          "review": 24
         },
         "7": {
-          "exam": 17,
-          "review": 22
+          "exam": 16,
+          "review": 23
         },
         "8": {
-          "exam": 47,
-          "review": 103
+          "exam": 46,
+          "review": 106
         },
         "9": {
           "exam": 17,
@@ -4270,8 +4371,8 @@
       },
       "difficulty": {
         "B": 231,
-        "M": 495,
-        "A": 45
+        "M": 496,
+        "A": 49
       }
     }
   },
@@ -29052,7 +29153,7 @@
       "course": "greek1",
       "unit": 3,
       "difficulty": "B",
-      "scope": "exam",
+      "scope": "review",
       "text": "Ἡ Ἀφροδίτη ἐστὶ θεός.",
       "tags": [
         "Primera declinación",
@@ -29152,7 +29253,7 @@
       "course": "greek1",
       "unit": 5,
       "difficulty": "B",
-      "scope": "exam",
+      "scope": "review",
       "text": "Ὁ θεὸς ἀθάνατός ἐστιν.",
       "tags": [
         "Adjetivo",
@@ -33319,7 +33420,7 @@
       "course": "greek1",
       "unit": 7,
       "difficulty": "M",
-      "scope": "exam",
+      "scope": "review",
       "text": "Οἱ νόμοι τὸ δίκαιον καὶ τὸ καλὸν βούλονται καὶ τοῦτο διώκουσιν.",
       "tags": [
         "Adjetivos sustantivados",
@@ -35879,7 +35980,7 @@
       "course": "greek1",
       "unit": 8,
       "difficulty": "M",
-      "scope": "exam",
+      "scope": "review",
       "text": "Τοῦ δικαίου ἀνδρὸς καὶ τῆς δικαίας γυναικός ἐστι τὰ ἔργα δίκαια.",
       "tags": [
         "Tercera declinación",
@@ -91448,6 +91549,392 @@
           }
         ],
         "note": "Repertorio maestro y progresión ratificada; glosas de consulta provisionales, no incorporación automática al vocabulario obligatorio. Candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r26-25-003-P043",
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Ὁ θεὸς τῶν καλῶν καὶ τῶν αἰσχρῶν ἀρχή ἐστιν· ὁ μὲν πόλεμος πολλῶν κακῶν ἀρχή ἐστιν, ἡ δ᾽ εἰρήνη πολλῶν ἀγαθῶν.",
+      "tags": [
+        "Genitivo adnominal",
+        "Adjetivo sustantivado",
+        "Coordinación",
+        "Elipsis de cópula"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/pragma completo.pdf",
+        "pdfPage": 3,
+        "printedPage": 52,
+        "exercise": "4.3",
+        "originalText": "Ὁ θεὸς τῶν καλῶν καὶ τῶν αἰσχρῶν ἀρχή ἐστιν· ὁ μὲν πόλεμος πολλῶν κακῶν ἀρχή ἐστιν, ἡ δ᾽ εἰρήνη πολλῶν ἀγαθῶν.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+        "scopeEvidence": "Ejercicio de traducción de manual o cuadernillo aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "θεός",
+            "unit": 1
+          },
+          {
+            "lemma": "καλός",
+            "unit": 5
+          },
+          {
+            "lemma": "καί",
+            "unit": 1
+          },
+          {
+            "lemma": "αἰσχρός",
+            "unit": 5
+          },
+          {
+            "lemma": "ἀρχή",
+            "unit": 3
+          },
+          {
+            "lemma": "εἰμί",
+            "unit": 1
+          },
+          {
+            "lemma": "πόλεμος",
+            "unit": 4
+          },
+          {
+            "lemma": "πολύς",
+            "unit": 5
+          },
+          {
+            "lemma": "κακός",
+            "unit": 5
+          },
+          {
+            "lemma": "εἰρήνη",
+            "unit": 3
+          },
+          {
+            "lemma": "ἀγαθός",
+            "unit": 5
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "μέν/δέ",
+            "unit": 5
+          }
+        ],
+        "supportGlosses": [],
+        "note": "Dos proposiciones coordinadas del mismo ejercicio, conservadas íntegramente; ἀρχή en acepción origen. Repertorio maestro ratificado; candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r26-25-003-P046",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Τῶν μὲν Ἑλλήνων ὁ νόμος κύριός ἐστιν, τῶν δὲ βαρβάρων ὁ τύραννος, τοῦ δὲ τυράννου ὁ φόβος· πάντων γὰρ τῶν ἀνθρώπων κύριός ἐστιν.",
+      "tags": [
+        "Genitivo adnominal",
+        "Adjetivo πᾶς",
+        "Coordinación",
+        "Elipsis de cópula",
+        "Tercera declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/pragma completo.pdf",
+        "pdfPage": 3,
+        "printedPage": 52,
+        "exercise": "4.6",
+        "originalText": "Τῶν μὲν Ἑλλήνων ὁ νόμος κύριός ἐστιν, τῶν δὲ βαρβάρων ὁ τύραννος, τοῦ δὲ τυράννου ὁ φόβος· πάντων γὰρ τῶν ἀνθρώπων κύριός ἐστιν.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+        "scopeEvidence": "Ejercicio de traducción de manual o cuadernillo aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "Ἕλλην",
+            "unit": 8
+          },
+          {
+            "lemma": "νόμος",
+            "unit": 1
+          },
+          {
+            "lemma": "κύριος",
+            "unit": 1
+          },
+          {
+            "lemma": "εἰμί",
+            "unit": 1
+          },
+          {
+            "lemma": "βάρβαρος",
+            "unit": 5
+          },
+          {
+            "lemma": "τύραννος",
+            "unit": 1
+          },
+          {
+            "lemma": "φόβος",
+            "unit": 1
+          },
+          {
+            "lemma": "γάρ",
+            "unit": 5
+          },
+          {
+            "lemma": "ἄνθρωπος",
+            "unit": 1
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "πᾶς",
+            "unit": 8
+          },
+          {
+            "lemma": "μέν/δέ",
+            "unit": 5
+          }
+        ],
+        "supportGlosses": [],
+        "note": "κύριος en acepción señor, soberano. Elipsis y genitivos encadenados; dificultad A. Repertorio maestro ratificado; candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r26-25-003-P054",
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Οἱ μὲν πολλοὶ τὴν εἰρήνην, οἱ δ᾽ ὀλίγοι τὸν πόλεμον διώκουσιν.",
+      "tags": [
+        "Adjetivo sustantivado",
+        "Coordinación",
+        "Objeto directo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/pragma completo.pdf",
+        "pdfPage": 3,
+        "printedPage": 53,
+        "exercise": "5.6",
+        "originalText": "Οἱ μὲν πολλοὶ τὴν εἰρήνην, οἱ δ᾽ ὀλίγοι τὸν πόλεμον διώκουσιν.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+        "scopeEvidence": "Ejercicio de traducción de manual o cuadernillo aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "πολύς",
+            "unit": 5
+          },
+          {
+            "lemma": "εἰρήνη",
+            "unit": 3
+          },
+          {
+            "lemma": "ὀλίγος",
+            "unit": 5
+          },
+          {
+            "lemma": "πόλεμος",
+            "unit": 4
+          },
+          {
+            "lemma": "διώκω",
+            "unit": 2
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "μέν/δέ",
+            "unit": 5
+          }
+        ],
+        "supportGlosses": [],
+        "note": "Verbo compartido y oposición coordinada; repaso. Repertorio maestro ratificado; candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r26-26-053-G027",
+      "course": "greek1",
+      "unit": 6,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Δεῖ τοὺς ἀνθρώπους οὐκ ἐν τῇ οἰκίᾳ τὸν πλοῦτον καὶ τὴν πενίαν ἔχειν, ἀλλ᾽ ἐν ταῖς ψυχαῖς.",
+      "tags": [
+        "Infinitivo no concertado",
+        "Impersonal",
+        "Coordinación adversativa"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/GR1ElenaGallardo.pdf",
+        "pdfPage": 53,
+        "printedPage": 54,
+        "exercise": "6.4",
+        "originalText": "Δεῖ τοὺς ἀνθρώπους οὐκ ἐν τῇ οἰκίᾳ τὸν πλοῦτον καὶ τὴν πενίαν ἔχειν, ἀλλ᾽ ἐν ταῖς ψυχαῖς.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+        "scopeEvidence": "Ejercicio de traducción de manual o cuadernillo aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "δεῖ",
+            "unit": 6
+          },
+          {
+            "lemma": "ἄνθρωπος",
+            "unit": 1
+          },
+          {
+            "lemma": "οἰκία",
+            "unit": 3
+          },
+          {
+            "lemma": "πλοῦτος",
+            "unit": 6
+          },
+          {
+            "lemma": "καί",
+            "unit": 1
+          },
+          {
+            "lemma": "πενία",
+            "unit": 3
+          },
+          {
+            "lemma": "ἔχω",
+            "unit": 2
+          },
+          {
+            "lemma": "ἀλλά",
+            "unit": 2
+          },
+          {
+            "lemma": "ψυχή",
+            "unit": 3
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "ἐν",
+            "unit": 4
+          },
+          {
+            "lemma": "οὐ",
+            "unit": 1
+          }
+        ],
+        "supportGlosses": [],
+        "note": "Infinitivo no concertado con sujeto acusativo; ambas acepciones léxicas acreditadas. Repertorio maestro ratificado; candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r26-26-058-G037",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Μάχεσθαι χρὴ τὸν δῆμον ὑπὲρ τοῦ νόμου καὶ τῆς δημοκρατίας· οἱ γὰρ νόμοι πολλῶν καὶ καλῶν ἀρχὴ γίγνονται τῇ πατρίδι.",
+      "tags": [
+        "Infinitivo no concertado",
+        "Presente medio",
+        "Tercera declinación",
+        "Dativo de interés"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/GR1ElenaGallardo.pdf",
+        "pdfPage": 58,
+        "printedPage": 59,
+        "exercise": "7.3",
+        "originalText": "Μάχεσθαι χρὴ τὸν δῆμον ὑπὲρ τοῦ νόμου καὶ τῆς δημοκρατίας· οἱ γὰρ νόμοι πολλῶν καὶ καλῶν ἀρχὴ γίγνονται τῇ πατρίδι.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+        "scopeEvidence": "Ejercicio de traducción de manual o cuadernillo aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "μάχομαι",
+            "unit": 6
+          },
+          {
+            "lemma": "χρή",
+            "unit": 6
+          },
+          {
+            "lemma": "δῆμος",
+            "unit": 1
+          },
+          {
+            "lemma": "νόμος",
+            "unit": 1
+          },
+          {
+            "lemma": "καί",
+            "unit": 1
+          },
+          {
+            "lemma": "δημοκρατία",
+            "unit": 3
+          },
+          {
+            "lemma": "γάρ",
+            "unit": 5
+          },
+          {
+            "lemma": "πολύς",
+            "unit": 5
+          },
+          {
+            "lemma": "καλός",
+            "unit": 5
+          },
+          {
+            "lemma": "ἀρχή",
+            "unit": 3
+          },
+          {
+            "lemma": "γίγνομαι",
+            "unit": 6
+          },
+          {
+            "lemma": "πατρίς",
+            "unit": 8
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "ὑπέρ",
+            "unit": 4
+          }
+        ],
+        "supportGlosses": [],
+        "note": "γίγνομαι copulativo (llegar a ser), ἀρχή origen; no anticipa tercera declinación. Repertorio maestro ratificado; candidata no aprobada."
       }
     }
   ],

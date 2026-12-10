@@ -7,12 +7,12 @@
     "fuente_aportada": "Extraída de un material aportado, con localizador y texto original registrados; no se presenta como elaboración propia, aunque se normalice o corrija.",
     "origen_no_acreditado": "No se atribuye autoría por ausencia de evidencia.",
     "transformation": "Distingue identidad literal, normalización, corrección ortográfica, corrección ratificada, adaptación textual y extracto autónomo.",
-    "coverage": "2580 oraciones históricas distintas y 1829 candidatas documentales. Se conserva la evidencia histórica y los localizadores de cada candidata, incluida la tanda 25.",
+    "coverage": "2580 oraciones históricas distintas y 1834 candidatas documentales. Se conserva la evidencia histórica y los localizadores de cada candidata, incluida la tanda 26.",
     "elaboracion_usuario": "Materiales docentes aportados y declarados propios por el usuario: procedencia docente, no certificación de autoría literaria exclusiva. No se reatribuye una cita externa identificada ni se cambia el origen previamente acreditado de otro registro."
   },
   "snapshot": {
     "proposalPath": "data/proposals/ampliacion-fuentes-20261209.json",
-    "proposalBlob": "2fb1e82b04e01a58168ff8bd6b7ab83814c9d91a",
+    "proposalBlob": "d1f18a15ffa1d4be6ec99fdfa87a741cc487f665",
     "banks": [
       {
         "path": "data/latin4-sentences.json",
@@ -1782,15 +1782,15 @@
     }
   },
   "summary": {
-    "total": 4409,
+    "total": 4414,
     "byOrigin": {
       "elaboracion_propia": 2580,
-      "fuente_aportada": 1250,
+      "fuente_aportada": 1255,
       "elaboracion_usuario": 579
     },
     "byState": {
       "bank": 2580,
-      "proposal": 1829
+      "proposal": 1834
     },
     "byCourse": {
       "latin4": {
@@ -1829,18 +1829,18 @@
         }
       },
       "greek1": {
-        "total": 1681,
+        "total": 1686,
         "origins": {
           "elaboracion_propia": 910,
-          "fuente_aportada": 622,
+          "fuente_aportada": 627,
           "elaboracion_usuario": 149
         },
         "scopes": {
-          "exam": 608,
-          "review": 1073
+          "exam": 604,
+          "review": 1082
         },
         "sourceTransformations": {
-          "transcripcion_o_normalizacion": 523,
+          "transcripcion_o_normalizacion": 528,
           "literal": 124,
           "adaptacion_textual": 1,
           "correccion_ratificada": 3,
@@ -1849,7 +1849,7 @@
       }
     },
     "sourceTransformations": {
-      "transcripcion_o_normalizacion": 1293,
+      "transcripcion_o_normalizacion": 1298,
       "literal": 380,
       "correccion_ortografica": 150,
       "adaptacion_textual": 1,
@@ -42391,7 +42391,7 @@
       "course": "greek1",
       "unit": 3,
       "difficulty": "B",
-      "scope": "exam",
+      "scope": "review",
       "state": "proposal",
       "path": "data/proposals/ampliacion-fuentes-20261209.json",
       "text": "Ἡ Ἀφροδίτη ἐστὶ θεός.",
@@ -42429,7 +42429,7 @@
       "course": "greek1",
       "unit": 5,
       "difficulty": "B",
-      "scope": "exam",
+      "scope": "review",
       "state": "proposal",
       "path": "data/proposals/ampliacion-fuentes-20261209.json",
       "text": "Ὁ θεὸς ἀθάνατός ἐστιν.",
@@ -45143,7 +45143,7 @@
       "course": "greek1",
       "unit": 7,
       "difficulty": "M",
-      "scope": "exam",
+      "scope": "review",
       "state": "proposal",
       "path": "data/proposals/ampliacion-fuentes-20261209.json",
       "text": "Οἱ νόμοι τὸ δίκαιον καὶ τὸ καλὸν βούλονται καὶ τοῦτο διώκουσιν.",
@@ -46205,7 +46205,7 @@
       "course": "greek1",
       "unit": 8,
       "difficulty": "M",
-      "scope": "exam",
+      "scope": "review",
       "state": "proposal",
       "path": "data/proposals/ampliacion-fuentes-20261209.json",
       "text": "Τοῦ δικαίου ἀνδρὸς καὶ τῆς δικαίας γυναικός ἐστι τὰ ἔργα δίκαια.",
@@ -73611,6 +73611,111 @@
       "adaptation": "Extracto literal del ejemplo latino de un manual griego.",
       "referenceStatus": "procedencia_registrada_en_borrador",
       "scopeEvidence": "Ejemplo explicativo del manual; solo repaso."
+    },
+    "source-20261209-r26-25-003-P043": {
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "A",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ὁ θεὸς τῶν καλῶν καὶ τῶν αἰσχρῶν ἀρχή ἐστιν· ὁ μὲν πόλεμος πολλῶν κακῶν ἀρχή ἐστιν, ἡ δ᾽ εἰρήνη πολλῶν ἀγαθῶν.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f034",
+      "locator": {
+        "pdfPage": 3,
+        "printedPage": 52,
+        "exercise": "4.3"
+      },
+      "originalText": "Ὁ θεὸς τῶν καλῶν καὶ τῶν αἰσχρῶν ἀρχή ἐστιν· ὁ μὲν πόλεμος πολλῶν κακῶν ἀρχή ἐστιν, ἡ δ᾽ εἰρήνη πολλῶν ἀγαθῶν.",
+      "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de traducción de manual o cuadernillo aportado; solo repaso."
+    },
+    "source-20261209-r26-25-003-P046": {
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "A",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Τῶν μὲν Ἑλλήνων ὁ νόμος κύριός ἐστιν, τῶν δὲ βαρβάρων ὁ τύραννος, τοῦ δὲ τυράννου ὁ φόβος· πάντων γὰρ τῶν ἀνθρώπων κύριός ἐστιν.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f034",
+      "locator": {
+        "pdfPage": 3,
+        "printedPage": 52,
+        "exercise": "4.6"
+      },
+      "originalText": "Τῶν μὲν Ἑλλήνων ὁ νόμος κύριός ἐστιν, τῶν δὲ βαρβάρων ὁ τύραννος, τοῦ δὲ τυράννου ὁ φόβος· πάντων γὰρ τῶν ἀνθρώπων κύριός ἐστιν.",
+      "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de traducción de manual o cuadernillo aportado; solo repaso."
+    },
+    "source-20261209-r26-25-003-P054": {
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Οἱ μὲν πολλοὶ τὴν εἰρήνην, οἱ δ᾽ ὀλίγοι τὸν πόλεμον διώκουσιν.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f034",
+      "locator": {
+        "pdfPage": 3,
+        "printedPage": 53,
+        "exercise": "5.6"
+      },
+      "originalText": "Οἱ μὲν πολλοὶ τὴν εἰρήνην, οἱ δ᾽ ὀλίγοι τὸν πόλεμον διώκουσιν.",
+      "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de traducción de manual o cuadernillo aportado; solo repaso."
+    },
+    "source-20261209-r26-26-053-G027": {
+      "course": "greek1",
+      "unit": 6,
+      "difficulty": "A",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Δεῖ τοὺς ἀνθρώπους οὐκ ἐν τῇ οἰκίᾳ τὸν πλοῦτον καὶ τὴν πενίαν ἔχειν, ἀλλ᾽ ἐν ταῖς ψυχαῖς.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f035",
+      "locator": {
+        "pdfPage": 53,
+        "printedPage": 54,
+        "exercise": "6.4"
+      },
+      "originalText": "Δεῖ τοὺς ἀνθρώπους οὐκ ἐν τῇ οἰκίᾳ τὸν πλοῦτον καὶ τὴν πενίαν ἔχειν, ἀλλ᾽ ἐν ταῖς ψυχαῖς.",
+      "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de traducción de manual o cuadernillo aportado; solo repaso."
+    },
+    "source-20261209-r26-26-058-G037": {
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "A",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Μάχεσθαι χρὴ τὸν δῆμον ὑπὲρ τοῦ νόμου καὶ τῆς δημοκρατίας· οἱ γὰρ νόμοι πολλῶν καὶ καλῶν ἀρχὴ γίγνονται τῇ πατρίδι.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f035",
+      "locator": {
+        "pdfPage": 58,
+        "printedPage": 59,
+        "exercise": "7.3"
+      },
+      "originalText": "Μάχεσθαι χρὴ τὸν δῆμον ὑπὲρ τοῦ νόμου καὶ τῆς δημοκρατίας· οἱ γὰρ νόμοι πολλῶν καὶ καλῶν ἀρχὴ γίγνονται τῇ πατρίδι.",
+      "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de traducción de manual o cuadernillo aportado; solo repaso."
     }
   },
   "teacherSourceCrossReferences": {
@@ -74415,6 +74520,60 @@
         "resolution": "proposal-scope-changed-to-review",
         "previousScope": "exam",
         "newScope": "review"
+      }
+    ],
+    "tanda26": [
+      {
+        "row": "P002",
+        "id": "source-20261209-r7-080",
+        "sourceIndex": 25,
+        "fileId": "f034",
+        "pdfPage": 1,
+        "printedPage": 48,
+        "exercise": "1.2",
+        "previousScope": "exam",
+        "newScope": "review",
+        "resolution": "exact-duplicate-in-practice-material",
+        "note": "Mismo texto en ejercicios de repaso; no duplicar ni reatribuir. Se conserva localizador anterior."
+      },
+      {
+        "row": "P005",
+        "id": "source-20261209-r7-083",
+        "sourceIndex": 25,
+        "fileId": "f034",
+        "pdfPage": 1,
+        "printedPage": 48,
+        "exercise": "1.5",
+        "previousScope": "exam",
+        "newScope": "review",
+        "resolution": "exact-duplicate-in-practice-material",
+        "note": "Mismo texto en ejercicios de repaso; no duplicar ni reatribuir. Se conserva localizador anterior."
+      },
+      {
+        "row": "G017",
+        "id": "source-20261209-r11-25-004-063",
+        "sourceIndex": 26,
+        "fileId": "f035",
+        "pdfPage": 40,
+        "printedPage": 41,
+        "exercise": "4.3",
+        "previousScope": "exam",
+        "newScope": "review",
+        "resolution": "exact-duplicate-in-practice-material",
+        "note": "Mismo texto en ejercicios de repaso; no duplicar ni reatribuir. Se conserva localizador anterior."
+      },
+      {
+        "row": "G036",
+        "id": "source-20261209-r10-23-005-003",
+        "sourceIndex": 26,
+        "fileId": "f035",
+        "pdfPage": 58,
+        "printedPage": 59,
+        "exercise": "7.2",
+        "previousScope": "exam",
+        "newScope": "review",
+        "resolution": "exact-duplicate-in-practice-material",
+        "note": "Mismo texto en ejercicios de repaso; no duplicar ni reatribuir. Se conserva localizador anterior."
       }
     ]
   },
