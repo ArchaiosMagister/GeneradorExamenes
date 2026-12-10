@@ -36,7 +36,8 @@
     "Tanda 23: cotejo documental de los 519 grupos extraídos de 13 DOCX externos, incluidos 215 registros antiguos localizados y seis imágenes sin oraciones adicionales. 263 coincidencias exactas y 28 próximas con registros/cuadernos/índice docente; seis candidatas nuevas de Latín I (una examen con leyenda acreditada, cinco repaso), contraste previo de repertorio ratificado, ninguna aprobada. 23 conflictos externos de exposición de repaso y nueve de T22 resueltos mediante reasignación de ámbito en borrador, sin cambiar origen, texto, ID ni banco histórico. Reservas locales conservadas, revisión léxica/editorial pendiente; no activar.",
     "Tanda 25: 15 candidatas de repaso sin aprobar, 14 de Griego I y una de Latín I, extraídas de cuatro páginas de Hélade y de un ejemplo de manual. Cotejo de 80 registros con índices docentes y 4394 registros de procedencia. 37 páginas retiradas de cola, 30 sin material objetivo y siete con textos revisados. Cinco páginas con selección computan en la métrica histórica. No activar.",
     "Tanda 26: 135 registros transcritos de 12 páginas físicas, cotejados con índices locales y registro remoto griego. Cinco nuevas candidatas de repaso sin aprobar, todas Griego I; cuatro candidatas previas reclasificadas de examen a repaso por exposición exacta acreditada, sin cambio de texto, identidad ni procedencia. No activar.",
-    "Tanda 27: 40 enunciados griegos transcritos y cotejados en ocho páginas físicas; cuatro candidatas nuevas de repaso sin aprobar, con comprobación del repertorio ratificado. Se retiran páginas no pertinentes y copias de pliegos Pragma verificadas, sin contabilizarlas como cotejos comparables. No activar."
+    "Tanda 27: 40 enunciados griegos transcritos y cotejados en ocho páginas físicas; cuatro candidatas nuevas de repaso sin aprobar, con comprobación del repertorio ratificado. Se retiran páginas no pertinentes y copias de pliegos Pragma verificadas, sin contabilizarlas como cotejos comparables. No activar.",
+    "Tanda 28: 72 enunciados griegos transcritos de once páginas físicas; diez nuevas candidatas de repaso sin aprobar, con comprobación del repertorio ratificado. Dos candidatas previas se reclasifican a repaso por exposición acreditada (una literal, otra con idénticas formas y distinto orden). No activar."
   ],
   "bankAudit": {
     "files": [
@@ -4257,6 +4258,78 @@
       "remainingTo50Comparable": 513,
       "scopeReclassifications": [],
       "note": "Métrica histórica conservadora: solo páginas con nueva selección. Se retienen las variantes próximas; la equivalencia parcial de R008 con una propuesta de examen no es identidad exacta y no implica reclasificación automática."
+    },
+    "round28": {
+      "status": "draft-not-active",
+      "sourceQueue": "control/cola_activa_T27.tsv",
+      "manualRows": 72,
+      "pagesWithTextCompared": 11,
+      "localGreekEntries": 9424,
+      "remoteRegistryRecords": 4418,
+      "remoteGreekRecordsCompared": 1690,
+      "selected": 10,
+      "selectedByCourse": {
+        "greek1": 10
+      },
+      "selectedByScope": {
+        "review": 10,
+        "exam": 0
+      },
+      "notSelected": 62,
+      "selectedPages": [
+        [
+          27,
+          50
+        ],
+        [
+          26,
+          55
+        ],
+        [
+          26,
+          61
+        ],
+        [
+          26,
+          65
+        ]
+      ],
+      "newComparablePages": 4,
+      "comparablePages": 1287,
+      "ocrPagePromotions": 1,
+      "preliminaryIncludingOCRPages": 1363,
+      "ocrOnlyPendingVisualPages": 76,
+      "pdfComparablePages": 3591,
+      "remainingTo50Comparable": 509,
+      "scopeReclassifications": [
+        {
+          "row": "R012",
+          "id": "source-20261209-r10-23-005-004",
+          "sourceIndex": 27,
+          "fileId": "f031",
+          "pdfPage": 43,
+          "printedPage": 43,
+          "exercise": "1.5.4",
+          "previousScope": "exam",
+          "newScope": "review",
+          "resolution": "exact-duplicate-in-practice-material",
+          "note": "Identidad textual confirmada visualmente, sin cambiar texto ni procedencia."
+        },
+        {
+          "row": "R058",
+          "id": "teacher-20261210-D210-50",
+          "sourceIndex": 26,
+          "fileId": "f035",
+          "pdfPage": 61,
+          "printedPage": 62,
+          "exercise": "5.6",
+          "previousScope": "exam",
+          "newScope": "review",
+          "resolution": "same-words-and-forms-reordered-in-practice-material",
+          "note": "Mismas palabras y formas, solo cambia el orden: τὰ τέκνα παιδεύεται ὑπὸ τοῦ διδασκάλου / Ὑπὸ τοῦ διδασκάλου παιδεύεται τὰ τέκνα. No reatribuir autoría docente. Excluir de examen por exposición equivalente."
+        }
+      ],
+      "note": "Métrica histórica conservadora: solo páginas con nueva selección. No contabiliza páginas sin material objetivo o cotejadas sin selección. No activar."
     }
   },
   "summary": {
@@ -4355,8 +4428,8 @@
       }
     },
     "greek1": {
-      "exam": 254,
-      "review": 526,
+      "exam": 252,
+      "review": 538,
       "units": {
         "1": {
           "exam": 3,
@@ -4376,27 +4449,27 @@
         },
         "5": {
           "exam": 51,
-          "review": 87
+          "review": 89
         },
         "6": {
-          "exam": 16,
-          "review": 24
+          "exam": 14,
+          "review": 27
         },
         "7": {
           "exam": 16,
-          "review": 23
+          "review": 24
         },
         "8": {
           "exam": 46,
-          "review": 107
+          "review": 108
         },
         "9": {
           "exam": 17,
-          "review": 65
+          "review": 69
         },
         "10": {
           "exam": 9,
-          "review": 30
+          "review": 31
         },
         "11": {
           "exam": 34,
@@ -4416,8 +4489,8 @@
         }
       },
       "difficulty": {
-        "B": 234,
-        "M": 497,
+        "B": 240,
+        "M": 501,
         "A": 49
       }
     }
@@ -33499,7 +33572,7 @@
       "course": "greek1",
       "unit": 6,
       "difficulty": "M",
-      "scope": "exam",
+      "scope": "review",
       "text": "Αἰσχρᾶς ἀπὸ ἀρχῆς γίγνεται τελευτὴ αἰσχρά.",
       "tags": [
         "Presente medio",
@@ -71248,7 +71321,7 @@
       "course": "greek1",
       "unit": 6,
       "difficulty": "M",
-      "scope": "exam",
+      "scope": "review",
       "text": "τὰ τέκνα παιδεύεται ὑπὸ τοῦ διδασκάλου.",
       "tags": [
         "Sujeto neutro plural",
@@ -92182,6 +92255,491 @@
         ],
         "supportGlosses": [],
         "note": "Repertorio maestro ratificado; los interrogativos pertenecen a la UD8. No se anticipa la tercera declinación. Candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r28-27-050-R022",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Ὁ παῖς τοῦ πατρὸς πλουσιώτερός ἐστιν.",
+      "tags": [
+        "Comparativo",
+        "Genitivo de comparación",
+        "Tercera declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/ejercicios pragma.pdf",
+        "pdfPage": 50,
+        "printedPage": 50,
+        "exercise": "1.5.0",
+        "originalText": "Ὁ παῖς τοῦ πατρὸς πλουσιώτερός ἐστιν.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+        "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "παῖς",
+            "unit": 8
+          },
+          {
+            "lemma": "πατήρ",
+            "unit": 8
+          },
+          {
+            "lemma": "πλούσιος",
+            "unit": 5
+          },
+          {
+            "lemma": "εἰμί",
+            "unit": 1
+          }
+        ],
+        "grammar": [],
+        "supportGlosses": [],
+        "note": "Repertorio maestro ratificado; aplicar los límites gramaticales de la unidad. Candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r28-27-050-R023",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Οἱ φιλόσοφοι τῶν ποιητῶν σοφώτεροί εἰσιν.",
+      "tags": [
+        "Comparativo",
+        "Genitivo de comparación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/ejercicios pragma.pdf",
+        "pdfPage": 50,
+        "printedPage": 50,
+        "exercise": "1.5.1",
+        "originalText": "Οἱ φιλόσοφοι τῶν ποιητῶν σοφώτεροί εἰσιν.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+        "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "φιλόσοφος",
+            "unit": 1
+          },
+          {
+            "lemma": "ποιητής",
+            "unit": 3
+          },
+          {
+            "lemma": "σοφός",
+            "unit": 5
+          },
+          {
+            "lemma": "εἰμί",
+            "unit": 1
+          }
+        ],
+        "grammar": [],
+        "supportGlosses": [],
+        "note": "Repertorio maestro ratificado; aplicar los límites gramaticales de la unidad. Candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r28-27-050-R025",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Οἱ ἰατροὶ τῶν στρατηγῶν δικαιότεροί εἰσιν.",
+      "tags": [
+        "Comparativo",
+        "Genitivo de comparación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/ejercicios pragma.pdf",
+        "pdfPage": 50,
+        "printedPage": 50,
+        "exercise": "1.5.3",
+        "originalText": "Οἱ ἰατροὶ τῶν στρατηγῶν δικαιότεροί εἰσιν.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+        "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "ἰατρός",
+            "unit": 1
+          },
+          {
+            "lemma": "στρατηγός",
+            "unit": 4
+          },
+          {
+            "lemma": "δίκαιος",
+            "unit": 5
+          },
+          {
+            "lemma": "εἰμί",
+            "unit": 1
+          }
+        ],
+        "grammar": [],
+        "supportGlosses": [],
+        "note": "Repertorio maestro ratificado; aplicar los límites gramaticales de la unidad. Candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r28-27-050-R027",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Πάντες τὸν τύραννον τοῦ σοφοῦ πλουσιώτερον νομίζουσιν.",
+      "tags": [
+        "Comparativo",
+        "Genitivo de comparación",
+        "Predicativo",
+        "Adjetivo πᾶς"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/ejercicios pragma.pdf",
+        "pdfPage": 50,
+        "printedPage": 50,
+        "exercise": "1.5.5",
+        "originalText": "Πάντες τὸν τύραννον τοῦ σοφοῦ πλουσιώτερον νομίζουσιν.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+        "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "τύραννος",
+            "unit": 1
+          },
+          {
+            "lemma": "σοφός",
+            "unit": 1
+          },
+          {
+            "lemma": "πλούσιος",
+            "unit": 5
+          },
+          {
+            "lemma": "νομίζω",
+            "unit": 6
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "πᾶς",
+            "unit": 8
+          }
+        ],
+        "supportGlosses": [],
+        "note": "Repertorio maestro ratificado; aplicar los límites gramaticales de la unidad. Candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r28-26-055-R041",
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Τὸ ἀγαθὸν καλόν ἐστιν.",
+      "tags": [
+        "Adjetivo sustantivado",
+        "Oración copulativa"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/GR1ElenaGallardo.pdf",
+        "pdfPage": 55,
+        "printedPage": 56,
+        "exercise": "4.1",
+        "originalText": "Τὸ ἀγαθὸν καλόν ἐστιν.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+        "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "ἀγαθός",
+            "unit": 5
+          },
+          {
+            "lemma": "καλός",
+            "unit": 5
+          },
+          {
+            "lemma": "εἰμί",
+            "unit": 1
+          }
+        ],
+        "grammar": [],
+        "supportGlosses": [],
+        "note": "Repertorio maestro ratificado; aplicar los límites gramaticales de la unidad. Candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r28-26-055-R043",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Ὁ παῖς τοὺς ἵππους ἔχει.",
+      "tags": [
+        "Tercera declinación",
+        "Presente activo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/GR1ElenaGallardo.pdf",
+        "pdfPage": 55,
+        "printedPage": 56,
+        "exercise": "4.3",
+        "originalText": "Ὁ παῖς τοὺς ἵππους ἔχει.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+        "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "παῖς",
+            "unit": 8
+          },
+          {
+            "lemma": "ἵππος",
+            "unit": 1
+          },
+          {
+            "lemma": "ἔχω",
+            "unit": 2
+          }
+        ],
+        "grammar": [],
+        "supportGlosses": [],
+        "note": "Repertorio maestro ratificado; aplicar los límites gramaticales de la unidad. Candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r28-26-055-R046",
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Ὁ ἄδικος πονηρός ἐστιν.",
+      "tags": [
+        "Adjetivo sustantivado",
+        "Oración copulativa"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/GR1ElenaGallardo.pdf",
+        "pdfPage": 55,
+        "printedPage": 56,
+        "exercise": "5.1",
+        "originalText": "Ὁ ἄδικος πονηρός ἐστιν.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+        "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "ἄδικος",
+            "unit": 5
+          },
+          {
+            "lemma": "πονηρός",
+            "unit": 5
+          },
+          {
+            "lemma": "εἰμί",
+            "unit": 1
+          }
+        ],
+        "grammar": [],
+        "supportGlosses": [],
+        "note": "Repertorio maestro ratificado; aplicar los límites gramaticales de la unidad. Candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r28-26-061-R053",
+      "course": "greek1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ἄγγελος πέμπεται ὑπὸ τῶν Ἀθηναίων εἰς τὴν νῆσον.",
+      "tags": [
+        "Presente pasivo",
+        "Complemento agente",
+        "Complemento de dirección"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/GR1ElenaGallardo.pdf",
+        "pdfPage": 61,
+        "printedPage": 62,
+        "exercise": "5.1",
+        "originalText": "Ἄγγελος πέμπεται ὑπὸ τῶν Ἀθηναίων εἰς τὴν νῆσον.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+        "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "ἄγγελος",
+            "unit": 2
+          },
+          {
+            "lemma": "πέμπω",
+            "unit": 2
+          },
+          {
+            "lemma": "Ἀθηναῖος",
+            "unit": 1
+          },
+          {
+            "lemma": "νῆσος",
+            "unit": 3
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "ὑπό",
+            "unit": 4
+          },
+          {
+            "lemma": "εἰς",
+            "unit": 4
+          }
+        ],
+        "supportGlosses": [],
+        "note": "Repertorio maestro ratificado; aplicar los límites gramaticales de la unidad. Candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r28-26-061-R055",
+      "course": "greek1",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ἡμεῖς οἱ φιλόσοφοι τὴν ἀλήθειαν ζητοῦμεν.",
+      "tags": [
+        "Pronombre personal",
+        "Aposición",
+        "Presente activo contracto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/GR1ElenaGallardo.pdf",
+        "pdfPage": 61,
+        "printedPage": 62,
+        "exercise": "5.3",
+        "originalText": "Ἡμεῖς οἱ φιλόσοφοι τὴν ἀλήθειαν ζητοῦμεν.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+        "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "φιλόσοφος",
+            "unit": 1
+          },
+          {
+            "lemma": "ἀλήθεια",
+            "unit": 3
+          },
+          {
+            "lemma": "ζητέω",
+            "unit": 4
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "ἡμεῖς",
+            "unit": 7
+          }
+        ],
+        "supportGlosses": [],
+        "note": "Repertorio maestro ratificado; aplicar los límites gramaticales de la unidad. Candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r28-26-065-R065",
+      "course": "greek1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Οἱ τὰ ἄδικα πράττοντες ἄδικοί εἰσιν.",
+      "tags": [
+        "Participio de presente activo",
+        "Participio sustantivado",
+        "Adjetivo sustantivado"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/GR1ElenaGallardo.pdf",
+        "pdfPage": 65,
+        "printedPage": 66,
+        "exercise": "2b",
+        "originalText": "Οἱ τὰ ἄδικα πράττοντες ἄδικοί εἰσιν.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+        "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "ἄδικος",
+            "unit": 5
+          },
+          {
+            "lemma": "πράττω",
+            "unit": 2
+          },
+          {
+            "lemma": "εἰμί",
+            "unit": 1
+          }
+        ],
+        "grammar": [],
+        "supportGlosses": [],
+        "note": "Repertorio maestro ratificado; aplicar los límites gramaticales de la unidad. Candidata no aprobada."
       }
     }
   ],

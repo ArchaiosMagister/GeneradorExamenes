@@ -7,12 +7,12 @@
     "fuente_aportada": "Extraída de un material aportado, con localizador y texto original registrados; no se presenta como elaboración propia, aunque se normalice o corrija.",
     "origen_no_acreditado": "No se atribuye autoría por ausencia de evidencia.",
     "transformation": "Distingue identidad literal, normalización, corrección ortográfica, corrección ratificada, adaptación textual y extracto autónomo.",
-    "coverage": "2580 oraciones históricas distintas y 1838 candidatas documentales. Se conserva la evidencia histórica y los localizadores de cada candidata, incluida la tanda 27.",
+    "coverage": "2580 oraciones históricas distintas y 1848 candidatas documentales. Se conserva la evidencia histórica y los localizadores de cada candidata, incluida la tanda 28.",
     "elaboracion_usuario": "Materiales docentes aportados y declarados propios por el usuario: procedencia docente, no certificación de autoría literaria exclusiva. No se reatribuye una cita externa identificada ni se cambia el origen previamente acreditado de otro registro."
   },
   "snapshot": {
     "proposalPath": "data/proposals/ampliacion-fuentes-20261209.json",
-    "proposalBlob": "94c57d1aede63a4de24167678aec7408e336bce8",
+    "proposalBlob": "2bdfae867a001d4a632a513e9a3ecb5e05abb20c",
     "banks": [
       {
         "path": "data/latin4-sentences.json",
@@ -1782,15 +1782,15 @@
     }
   },
   "summary": {
-    "total": 4418,
+    "total": 4428,
     "byOrigin": {
       "elaboracion_propia": 2580,
-      "fuente_aportada": 1259,
+      "fuente_aportada": 1269,
       "elaboracion_usuario": 579
     },
     "byState": {
       "bank": 2580,
-      "proposal": 1838
+      "proposal": 1848
     },
     "byCourse": {
       "latin4": {
@@ -1829,18 +1829,18 @@
         }
       },
       "greek1": {
-        "total": 1690,
+        "total": 1700,
         "origins": {
           "elaboracion_propia": 910,
-          "fuente_aportada": 631,
+          "fuente_aportada": 641,
           "elaboracion_usuario": 149
         },
         "scopes": {
-          "exam": 604,
-          "review": 1086
+          "exam": 602,
+          "review": 1098
         },
         "sourceTransformations": {
-          "transcripcion_o_normalizacion": 532,
+          "transcripcion_o_normalizacion": 542,
           "literal": 124,
           "adaptacion_textual": 1,
           "correccion_ratificada": 3,
@@ -1849,7 +1849,7 @@
       }
     },
     "sourceTransformations": {
-      "transcripcion_o_normalizacion": 1302,
+      "transcripcion_o_normalizacion": 1312,
       "literal": 380,
       "correccion_ortografica": 150,
       "adaptacion_textual": 1,
@@ -45164,7 +45164,7 @@
       "course": "greek1",
       "unit": 6,
       "difficulty": "M",
-      "scope": "exam",
+      "scope": "review",
       "state": "proposal",
       "path": "data/proposals/ampliacion-fuentes-20261209.json",
       "text": "Αἰσχρᾶς ἀπὸ ἀρχῆς γίγνεται τελευτὴ αἰσχρά.",
@@ -60901,7 +60901,7 @@
       "course": "greek1",
       "unit": 6,
       "difficulty": "M",
-      "scope": "exam",
+      "scope": "review",
       "state": "proposal",
       "path": "data/proposals/ampliacion-fuentes-20261209.json",
       "text": "τὰ τέκνα παιδεύεται ὑπὸ τοῦ διδασκάλου.",
@@ -73800,6 +73800,216 @@
       "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
       "referenceStatus": "procedencia_registrada_en_borrador",
       "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r28-27-050-R022": {
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ὁ παῖς τοῦ πατρὸς πλουσιώτερός ἐστιν.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f031",
+      "locator": {
+        "pdfPage": 50,
+        "printedPage": 50,
+        "exercise": "1.5.0"
+      },
+      "originalText": "Ὁ παῖς τοῦ πατρὸς πλουσιώτερός ἐστιν.",
+      "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r28-27-050-R023": {
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Οἱ φιλόσοφοι τῶν ποιητῶν σοφώτεροί εἰσιν.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f031",
+      "locator": {
+        "pdfPage": 50,
+        "printedPage": 50,
+        "exercise": "1.5.1"
+      },
+      "originalText": "Οἱ φιλόσοφοι τῶν ποιητῶν σοφώτεροί εἰσιν.",
+      "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r28-27-050-R025": {
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Οἱ ἰατροὶ τῶν στρατηγῶν δικαιότεροί εἰσιν.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f031",
+      "locator": {
+        "pdfPage": 50,
+        "printedPage": 50,
+        "exercise": "1.5.3"
+      },
+      "originalText": "Οἱ ἰατροὶ τῶν στρατηγῶν δικαιότεροί εἰσιν.",
+      "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r28-27-050-R027": {
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Πάντες τὸν τύραννον τοῦ σοφοῦ πλουσιώτερον νομίζουσιν.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f031",
+      "locator": {
+        "pdfPage": 50,
+        "printedPage": 50,
+        "exercise": "1.5.5"
+      },
+      "originalText": "Πάντες τὸν τύραννον τοῦ σοφοῦ πλουσιώτερον νομίζουσιν.",
+      "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r28-26-055-R041": {
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Τὸ ἀγαθὸν καλόν ἐστιν.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f035",
+      "locator": {
+        "pdfPage": 55,
+        "printedPage": 56,
+        "exercise": "4.1"
+      },
+      "originalText": "Τὸ ἀγαθὸν καλόν ἐστιν.",
+      "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r28-26-055-R043": {
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ὁ παῖς τοὺς ἵππους ἔχει.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f035",
+      "locator": {
+        "pdfPage": 55,
+        "printedPage": 56,
+        "exercise": "4.3"
+      },
+      "originalText": "Ὁ παῖς τοὺς ἵππους ἔχει.",
+      "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r28-26-055-R046": {
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ὁ ἄδικος πονηρός ἐστιν.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f035",
+      "locator": {
+        "pdfPage": 55,
+        "printedPage": 56,
+        "exercise": "5.1"
+      },
+      "originalText": "Ὁ ἄδικος πονηρός ἐστιν.",
+      "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r28-26-061-R053": {
+      "course": "greek1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ἄγγελος πέμπεται ὑπὸ τῶν Ἀθηναίων εἰς τὴν νῆσον.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f035",
+      "locator": {
+        "pdfPage": 61,
+        "printedPage": 62,
+        "exercise": "5.1"
+      },
+      "originalText": "Ἄγγελος πέμπεται ὑπὸ τῶν Ἀθηναίων εἰς τὴν νῆσον.",
+      "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r28-26-061-R055": {
+      "course": "greek1",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ἡμεῖς οἱ φιλόσοφοι τὴν ἀλήθειαν ζητοῦμεν.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f035",
+      "locator": {
+        "pdfPage": 61,
+        "printedPage": 62,
+        "exercise": "5.3"
+      },
+      "originalText": "Ἡμεῖς οἱ φιλόσοφοι τὴν ἀλήθειαν ζητοῦμεν.",
+      "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r28-26-065-R065": {
+      "course": "greek1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Οἱ τὰ ἄδικα πράττοντες ἄδικοί εἰσιν.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f035",
+      "locator": {
+        "pdfPage": 65,
+        "printedPage": 66,
+        "exercise": "2b"
+      },
+      "originalText": "Οἱ τὰ ἄδικα πράττοντες ἄδικοί εἰσιν.",
+      "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
     }
   },
   "teacherSourceCrossReferences": {
@@ -74658,6 +74868,34 @@
         "newScope": "review",
         "resolution": "exact-duplicate-in-practice-material",
         "note": "Mismo texto en ejercicios de repaso; no duplicar ni reatribuir. Se conserva localizador anterior."
+      }
+    ],
+    "tanda28": [
+      {
+        "row": "R012",
+        "id": "source-20261209-r10-23-005-004",
+        "sourceIndex": 27,
+        "fileId": "f031",
+        "pdfPage": 43,
+        "printedPage": 43,
+        "exercise": "1.5.4",
+        "previousScope": "exam",
+        "newScope": "review",
+        "resolution": "exact-duplicate-in-practice-material",
+        "note": "Identidad textual confirmada visualmente, sin cambiar texto ni procedencia."
+      },
+      {
+        "row": "R058",
+        "id": "teacher-20261210-D210-50",
+        "sourceIndex": 26,
+        "fileId": "f035",
+        "pdfPage": 61,
+        "printedPage": 62,
+        "exercise": "5.6",
+        "previousScope": "exam",
+        "newScope": "review",
+        "resolution": "same-words-and-forms-reordered-in-practice-material",
+        "note": "Mismas palabras y formas, solo cambia el orden: τὰ τέκνα παιδεύεται ὑπὸ τοῦ διδασκάλου / Ὑπὸ τοῦ διδασκάλου παιδεύεται τὰ τέκνα. No reatribuir autoría docente. Excluir de examen por exposición equivalente."
       }
     ]
   },
