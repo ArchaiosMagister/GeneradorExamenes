@@ -20,7 +20,14 @@ for(const [path,pin] of Object.entries(pins))if(digest(await readFile(join(src,p
 const html=await readFile(join(src,'index.html'),'utf8'),sw=await readFile(join(src,'sw.js'),'utf8');
 const needle='function queryExamReader(name,request){\n return window.ExaminaMorphologyReaders.query(name,request);\n}';
 const replace=(s,a,b)=>{if(s.split(a).length!==2)throw Error('Host anchor changed: '+a.slice(0,50));return s.replace(a,b);};
-const patched=replace(html,needle,'function queryExamReader(name,request){\n const result=window.ExaminaMorphologyReaders.query(name,request);\n try{window.ExaminaLexiconShadow?.observe(name,request,result)}catch{}\n return result;\n}');
+const observed=replace(html,needle,'function queryExamReader(name,request){\n const result=window.ExaminaMorphologyReaders.query(name,request);\n try{window.ExaminaLexiconShadow?.observe(name,request,result)}catch{}\n return result;\n}');
+// The pinned host ships only lat-v.json. Avoid the seven optional 404s in
+// this staged copy; no morphology data or fallback logic changes.
+const optional=['lat-n','lat-adj','lat-pro','grc-v','grc-n','grc-adj','grc-pro'].map(x=>'data/unimorph/'+x+'.json');
+for(const p of optional)if(await access(join(src,p)).then(()=>true,()=>false))throw Error('Host optional resource changed: '+p);
+await access(join(src,'data/unimorph/lat-v.json'));
+const absentGuard="if(location.protocol==='file:')return;\n    const response=await fetch(path,{cache:'force-cache'});";
+const patched=replace(observed,absentGuard,"if(location.protocol==='file:'||"+JSON.stringify(optional)+".includes(path))return;\n    const response=await fetch(path,{cache:'force-cache'});");
 if(!/<\/html>\s*$/u.test(patched))throw Error('Host terminal HTML marker changed');
 const entry=patched.replace(/<\/html>(\s*)$/u,'<script type="module" src="./editor-shadow-ui.mjs"></script>\n</html>$1');
 const shell=['./editor-shadow-ui.mjs','./editor-observer.mjs','./compare.mjs',...m.shell.map(x=>'./lexicon-core/'+x)];

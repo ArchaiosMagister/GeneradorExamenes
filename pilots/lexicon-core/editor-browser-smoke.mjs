@@ -144,6 +144,7 @@ try{
  await edit('ἀπολιπεῖν',/ἀπολείπω/u,true,true);
  await page.waitForFunction(()=>ExaminaLexiconShadow.snapshot().comparisons>0);
  assert.equal((await snapshot()).status.unavailable??0,0);checks.push({offlineEditor:true,stats:await snapshot()});
+ console.log(JSON.stringify({browser:name,completedChecks:checks,rejected,outside,errors},null,2));
  // SW update checks are browser maintenance, not application requests.
  assert.deepEqual(rejected.filter(r=>r.method!=='GET'||r.path!==prefix+'sw.js'),[],JSON.stringify(rejected));
  assert.deepEqual(outside,[]);assert.deepEqual(errors,[]);
