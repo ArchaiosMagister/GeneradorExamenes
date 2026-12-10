@@ -2528,9 +2528,13 @@ function openAcceptedGlossEditor(identity){
  dialog.querySelector('[data-gloss-close]').onclick=()=>dialog.close();
  const restore=dialog.querySelector('[data-gloss-restore]');
  restore.hidden=!window.ExaminaLexicon.has(base.lexicalIdentity,field)&&!base.teacherEdited;
- const active=()=>dialog.open&&context===sentenceContext()&&lang===$('lang').value&&examGlossCandidates.has(identity);
+ const active=()=>{
+  const latest=currentChoice();
+  return dialog.open&&context===sentenceContext()&&lang===$('lang').value&&examGlossCandidates.has(identity)&&
+   latest?.lexicalIdentity===base.lexicalIdentity&&latest?.entry===base.entry&&latest?.source===base.source;
+ };
  restore.onclick=async()=>{
-  if(currentChoice()!==base||!active())return;
+  if(!active())return;
   restore.disabled=submit.disabled=true;
   try{
    if(base.lexicalIdentity)await window.ExaminaLexicon.prepare(base.lexicalIdentity);
@@ -2553,8 +2557,7 @@ function openAcceptedGlossEditor(identity){
   const next={...saved,entry:citation,lemma:examKey(citation),category:glossType(citation),automatic:false,teacherEdited:true,
    [field]:translation};
   // Evitar aplicar una edición a otra oración, curso o idioma.
-  if(context!==sentenceContext()||lang!==$('lang').value||
-     !examGlossCandidates.has(identity)||currentChoice()!==base){
+  if(!active()){
    status.textContent=t('La lectura ya no pertenece al examen actual. Vuelve a abrirla.',
     'La lectura ja no pertany a l’examen actual. Torna a obrir-la.');return;
   }

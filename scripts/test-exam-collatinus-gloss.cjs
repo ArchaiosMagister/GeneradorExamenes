@@ -79,7 +79,12 @@ async function sumoRegression(page){
   await row.waitFor();
   await row.press('Shift+F10');await dialog.waitFor();
   await dialog.locator('#externalGlossMeaning').fill(translation);
+  // El lector puede reconstruir el glosario mientras el formulario está abierto.
+  await page.evaluate(()=>refreshSentenceGlossary());
   await dialog.getByRole('button',{name:label}).click();
+  await dialog.waitFor({state:'hidden',timeout:15000}).catch(async error=>{
+   throw Error(await dialog.getByRole('status').textContent(),{cause:error});
+  });
   await check(translation);
  };
  // Corrección ya escrita por la versión anterior bajo la identidad de un documento.
