@@ -73,7 +73,7 @@
         "count": 350
       }
     ],
-    "candidateCount": 1813,
+    "candidateCount": 1814,
     "rejectedCount": 4,
     "rejected": [
       {
@@ -4033,9 +4033,29 @@
         }
       },
       "imagesInspected": 6,
-      "limitations": "No certificación exhaustiva de todas las reservas ni extracción de citas incidentales del texto teórico; no activar. PDF sin avance en este registro.",
-      "pdfComparedPages": 1270,
-      "pdfComparablePages": 3591
+      "limitations": "No certificación exhaustiva de todas las reservas ni extracción de citas incidentales del texto teórico; no activar. Avance PDF limitado a una página con selección realmente cotejada.",
+      "pdfComparedPages": 1271,
+      "pdfComparablePages": 3591,
+      "pdfRound": {
+        "sourceIndex": 22,
+        "pagesVisuallySampled": 13,
+        "transcriptions": 13,
+        "localExact": 2,
+        "lexicalReservations": 10,
+        "remoteRecordsCompared": 4393,
+        "remoteExact": 0,
+        "remoteNear": 0,
+        "selectedPages": [
+          36
+        ],
+        "selected": 1,
+        "promotedOCR": 1,
+        "comparable": 1271,
+        "preliminaryIncludingOCR": 1351,
+        "ocrOnly": 80,
+        "total": 3591,
+        "remainingTo50": 525
+      }
     }
   },
   "summary": {
@@ -4135,7 +4155,7 @@
     },
     "greek1": {
       "exam": 258,
-      "review": 498,
+      "review": 499,
       "units": {
         "1": {
           "exam": 3,
@@ -4171,7 +4191,7 @@
         },
         "9": {
           "exam": 17,
-          "review": 62
+          "review": 63
         },
         "10": {
           "exam": 9,
@@ -4196,7 +4216,7 @@
       },
       "difficulty": {
         "B": 222,
-        "M": 490,
+        "M": 491,
         "A": 44
       }
     }
@@ -90435,6 +90455,77 @@
           "is": "UD5 fórico; acusativo femenino singular eam"
         },
         "supportGlosses": []
+      }
+    },
+    {
+      "id": "source-20261209-r23-22-036-H036e",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ἐγὼ νομίζω κοινὸν ἐχθρὸν πάντων τῶν Ἑλλήνων εἶναι βασιλέα.",
+      "tags": [
+        "Infinitivo no concertado",
+        "Atributo",
+        "Tercera declinación",
+        "Genitivo adnominal"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "pdfPage": 36,
+        "printedPage": 72,
+        "exercise": "I. Versión 7",
+        "originalText": "Ἐγὼ νομίζω κοινὸν ἐχθρὸν πάντων τῶν Ἑλλήνων εἶναι βασιλέα.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin cambios.",
+        "scopeEvidence": "Ejercicio de versión de manual; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "νομίζω",
+            "unit": 6
+          },
+          {
+            "lemma": "κοινός",
+            "unit": 5
+          },
+          {
+            "lemma": "ἐχθρός",
+            "unit": 5
+          },
+          {
+            "lemma": "Ἕλλην",
+            "unit": 8
+          },
+          {
+            "lemma": "εἰμί",
+            "unit": 1
+          },
+          {
+            "lemma": "βασιλεύς",
+            "unit": 9
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "ἐγώ",
+            "unit": 7
+          },
+          {
+            "lemma": "πᾶς",
+            "unit": 8
+          },
+          {
+            "lemma": "εἰμί",
+            "unit": 1
+          }
+        ],
+        "supportGlosses": [],
+        "note": "Contraste con repertorio maestro y programación ratificada. ἐχθρός predicativo sustantivado; acusativo con infinitivo, sujeto βασιλέα."
       }
     }
   ],

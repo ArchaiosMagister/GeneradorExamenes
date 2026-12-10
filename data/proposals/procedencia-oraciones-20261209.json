@@ -12,7 +12,7 @@
   },
   "snapshot": {
     "proposalPath": "data/proposals/ampliacion-fuentes-20261209.json",
-    "proposalBlob": "028bac1b5973eed7924d5eadbbd71acd7e79e200",
+    "proposalBlob": "99107d5d12d124c04bffff422a5e9cc3c2eddaf7",
     "banks": [
       {
         "path": "data/latin4-sentences.json",
@@ -1782,15 +1782,15 @@
     }
   },
   "summary": {
-    "total": 4393,
+    "total": 4394,
     "byOrigin": {
       "elaboracion_propia": 2580,
-      "fuente_aportada": 1234,
+      "fuente_aportada": 1235,
       "elaboracion_usuario": 579
     },
     "byState": {
       "bank": 2580,
-      "proposal": 1813
+      "proposal": 1814
     },
     "byCourse": {
       "latin4": {
@@ -1829,18 +1829,18 @@
         }
       },
       "greek1": {
-        "total": 1666,
+        "total": 1667,
         "origins": {
           "elaboracion_propia": 910,
-          "fuente_aportada": 607,
+          "fuente_aportada": 608,
           "elaboracion_usuario": 149
         },
         "scopes": {
           "exam": 608,
-          "review": 1058
+          "review": 1059
         },
         "sourceTransformations": {
-          "transcripcion_o_normalizacion": 508,
+          "transcripcion_o_normalizacion": 509,
           "literal": 124,
           "adaptacion_textual": 1,
           "correccion_ratificada": 3,
@@ -1849,7 +1849,7 @@
       }
     },
     "sourceTransformations": {
-      "transcripcion_o_normalizacion": 1278,
+      "transcripcion_o_normalizacion": 1279,
       "literal": 379,
       "correccion_ortografica": 150,
       "adaptacion_textual": 1,
@@ -73275,6 +73275,27 @@
       "referenceStatus": "procedencia_registrada_en_borrador",
       "sourceSegmentId": "D:2687",
       "scopeEvidence": "Material explícito de repaso o ejemplo del manual; solo repaso."
+    },
+    "source-20261209-r23-22-036-H036e": {
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ἐγὼ νομίζω κοινὸν ἐχθρὸν πάντων τῶν Ἑλλήνων εἶναι βασιλέα.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f012",
+      "locator": {
+        "pdfPage": 36,
+        "printedPage": 72,
+        "exercise": "I. Versión 7"
+      },
+      "originalText": "Ἐγὼ νομίζω κοινὸν ἐχθρὸν πάντων τῶν Ἑλλήνων εἶναι βασιλέα.",
+      "adaptation": "Transcripción visual de la edición impresa, sin cambios.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de versión de manual; solo repaso."
     }
   },
   "teacherSourceCrossReferences": {
