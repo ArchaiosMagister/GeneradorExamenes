@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piloto local · Lexicon Core</title>
+<style>body{font-family:system-ui;max-width:70rem;margin:2rem auto;padding:0 1rem}fieldset{margin:1rem 0}label,button{margin:.25rem}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:36rem;overflow:auto}input[type=text]{font-size:1.2rem}</style>
+<h1>Piloto local · GeneradorExamenes</h1>
+<p>Comparación de lectores; no modifica el vocabulario, las preguntas ni las soluciones.</p>
+<fieldset><legend>Instalación explícita</legend><button id="offline">Preparar caché del piloto</button><button id="latin">Instalar Collatinus Core</button><label>Eulexis local <input id="greek" type="file" accept=".json"></label><button id="installGreek">Instalar Eulexis Core</button></fieldset>
+<form id="query"><label>Lengua <select id="language"><option value="la">Latín</option><option value="grc">Griego</option></select></label><label>Forma <input id="word" type="text" required maxlength="64" spellcheck="false" autocomplete="off"></label><button>Comparar</button></form>
+<p id="status" role="status"></p><pre id="result"></pre>
+<script src="./morphology-readers.js"></script><script type="module" src="./pilot.mjs"></script>
+</html>
