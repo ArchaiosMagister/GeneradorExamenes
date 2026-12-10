@@ -17,3 +17,5 @@ jobs:
           node-version: '22'
       - run: node --test pilots/lexicon-core/compare.test.mjs
       - run: node --check pilots/lexicon-core/stage.mjs && node --check pilots/lexicon-core/pilot.mjs && node --check pilots/lexicon-core/browser-smoke.mjs
+      - run: node --test pilots/lexicon-core/editor-observer.test.mjs
+      - run: node --check pilots/lexicon-core/stage-editor.mjs && node --check pilots/lexicon-core/editor-shadow-ui.mjs
