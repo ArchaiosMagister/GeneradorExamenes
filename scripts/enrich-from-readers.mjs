@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Amplía, durante la COMPILACIÓN, el índice morfológico docente.
+/* Prepara un candidato de ampliación del índice morfológico docente.
  * Collatinus 11 y Eulexis se consultan como fuentes contrastables, sin copiar
  * ni cargar sus motores en la PWA. Los resultados son análisis de referencia,
  * nunca soluciones automáticas de examen.
@@ -13,9 +13,10 @@ import os from 'node:os';
 import vm from 'node:vm';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
+import {parseArgs} from 'node:util';
+import {readApprovedIndex,validateIndex,writeIndexCandidate} from './lemma-index-maintenance.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
-const target=path.join(root,'data/lemmas/teacher-forms.json');
 const REVISIONS={
  latin:['genuensis/lector-latino','6e3a05c55dfd0514d1bd507a246172f103b49e92'],
  greek:['genuensis/lector-griego','e3ca505b0e028af68a800673f5dc4565b0b05104']
@@ -143,8 +144,11 @@ async function greekIndex(data,dir,seen,counts){
  return {matchedTeacherEntries:new Set(idToLemma.values()).size,formShards:usedFormShards};
 }
 async function main(){
- const data=JSON.parse(await fs.readFile(target,'utf8'));
- if(data.schema!==1||!data.vocabulary?.lat||!data.vocabulary?.grc)throw Error('Índice base inválido');
+ const {values:{input,output}}=parseArgs({options:{input:{type:'string'},output:{type:'string'}}});
+ if(!output)throw Error('Uso: node scripts/enrich-from-readers.mjs --output <directorio nuevo> [--input <índice candidato>]');
+ const data=input?JSON.parse(await fs.readFile(input,'utf8')):(await readApprovedIndex()).data;
+ await validateIndex(data);
+ if(data.source.readers)throw Error('El índice de partida ya incluye el enriquecimiento de lectores');
  // El corpus compartido original no incluye algunos lemas que sí figuran
  // literalmente en el banco editable de la aplicación, sobre todo griegos.
  // Incorporar solo palabras individuales con grafía inequívoca: los nombres
@@ -196,7 +200,7 @@ async function main(){
   data.scope+=' Incluye formas de Collatinus y Eulexis filtradas por lemas de clase; no es un diccionario exhaustivo.';
   for(const lang of ['lat','grc'])data.rows[lang].sort((a,b)=>
    a[0].localeCompare(b[0])||normalize(a[1]).localeCompare(normalize(b[1]))||a[2].localeCompare(b[2]));
-  await fs.writeFile(target,JSON.stringify(data)+'\n');
+  await writeIndexCandidate(output,data);
   console.log('Ampliación Collatinus/Eulexis:',JSON.stringify({counts,latin,greek,
    total:{lat:data.rows.lat.length,grc:data.rows.grc.length}}));
  }finally{await fs.rm(tmp,{recursive:true,force:true})}

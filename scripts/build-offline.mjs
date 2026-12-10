@@ -2,6 +2,7 @@ import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {dirname,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {erroresBancoFonetico,erroresProgramacionFonetica} from '../data/fonetica/criterios-docentes.mjs';
+import {readApprovedIndex} from './lemma-index-maintenance.mjs';
 
 const projectRoot=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 
@@ -74,7 +75,7 @@ export async function renderOffline(root=projectRoot){
  if(!html.includes('function examinaEmbeddedAsset(path)')){
   throw new Error('index.html no admite bancos morfológicos embebidos');
  }
- const lemmatizer=JSON.parse(await readFile(resolve(root,'data/lemmas/teacher-forms.json'),'utf8'));
+ const {data:lemmatizer}=await readApprovedIndex(root);
  if(lemmatizer.schema!==1||!Array.isArray(lemmatizer.rows?.lat)||!Array.isArray(lemmatizer.rows?.grc)||
     lemmatizer.rows.lat.length<10000||lemmatizer.rows.grc.length<1400){
   throw new Error('Falta el índice bilingüe para la versión autónoma');
