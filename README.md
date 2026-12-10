@@ -115,7 +115,7 @@ Consulta [cómo funcionan los lectores](docs/lematizacion-lectores.md).
 
 ## Licencias y fuentes
 
-El vocabulario incluido procede de materiales docentes aportados al proyecto. Antes de incorporar diccionarios o bases morfológicas de terceros se revisarán sus condiciones de licencia y redistribución. **No se ha asignado aún una licencia de código abierto al repositorio**.
+El vocabulario incluido procede de materiales docentes aportados al proyecto. Los motores y sus datos conservan los avisos y las condiciones de sus fuentes. El repositorio carece de una licencia general de código abierto. [Avisos y procedencia de los motores](vendor/morphology/NOTICE.md).
 
 ## Arquitectura y comprobaciones de la webapp
 

@@ -165,6 +165,7 @@ Las voces fuera del vocabulario de Griego I no se incorporan al generador.
 La adaptación de Collatinus y Eulexis de genuensis se conserva con sus
 revisiones y huellas en el manifiesto local. Se mantienen los créditos
 de Yves Ouvrard, Philippe Verkerk, Biblissima, Peter J. Heslin y Perseus.
-La autorización del autor de los lectores cubre su implementación.
-La documentación de la licencia de los fragmentos exactos de Eulexis
-sigue pendiente para la redistribución pública. [Avisos y procedencia](../vendor/morphology/NOTICE.md).
+La autorización del autor de los lectores cubre su implementación. Los
+análisis griegos se contrastaron con la tabla de Eulexis de escritorio y
+conservan la atribución y la licencia CC BY-SA 3.0 Estados Unidos de Morpheus.
+[Avisos y procedencia](../vendor/morphology/NOTICE.md).
