@@ -33,7 +33,8 @@
     "Tanda 20: nuevos DOCX docentes. 211 candidatas sin aprobar (uso original acreditado; 38 reasignaciones curriculares provisionales). 250 DOCX válidos, 244 únicos por huella; 1822 apariciones extraídas, 1519 grupos normalizados, 243 preseleccionados para cotejo remoto. Quedan grupos y documentos pendientes. Origen elaboracion_usuario separado de elaboracion_propia (IA) y fuente_aportada. Revisión léxica y ortográfica pendiente; ningún banco activado. No se procesaron PDF ni cambia la métrica T19.",
     "Tanda 21: 174 grupos DOCX de la cola T20 cotejados; 130 nuevas candidatas docentes sin aprobar (24 examen, 106 repaso); 44 retenciones/exclusiones, incluidas 7 coincidencias exactas con referencia cruzada sin reatribución. 390 grupos pendientes de la cola prioritaria, además de retenciones y segmentos fuera de bloque. Progresión 2027–2028 y revisión léxica preliminar: 62 reasignaciones, 35 normalizaciones/correcciones editoriales, 135 glosas de consulta, 128 ocurrencias de lemas sin resolver. No activar; no se han cotejado PDF.",
     "Tanda 22: cierre de cotejo de la cola documental docente registrada: 390 grupos pendientes y 138 grupos editoriales/sin ámbito/externos o ejemplos fuera de bloque contrastados con 4149 registros. 238 nuevas candidatas docentes sin aprobar (34 examen, 204 repaso; 9 ejemplos/transformaciones fuera de bloque); 80 reasignaciones y 96 normalizaciones editoriales con original preservado. Las retenciones y textos continuos quedan en registro local de reserva, no son candidatas activas. 14 referencias cruzadas sin reatribución; 9 posibles conflictos de examen por exposición de repaso señalados para integración. Cierre del cotejo no equivale a certificación filológica/léxica ni extracción exhaustiva de imágenes o documentos omitidos. PDF y 13 DOCX externos anteriores sin cambios. No activar.",
-    "Tanda 23: cotejo documental de los 519 grupos extraídos de 13 DOCX externos, incluidos 215 registros antiguos localizados y seis imágenes sin oraciones adicionales. 263 coincidencias exactas y 28 próximas con registros/cuadernos/índice docente; seis candidatas nuevas de Latín I (una examen con leyenda acreditada, cinco repaso), contraste previo de repertorio ratificado, ninguna aprobada. 23 conflictos externos de exposición de repaso y nueve de T22 resueltos mediante reasignación de ámbito en borrador, sin cambiar origen, texto, ID ni banco histórico. Reservas locales conservadas, revisión léxica/editorial pendiente; no activar."
+    "Tanda 23: cotejo documental de los 519 grupos extraídos de 13 DOCX externos, incluidos 215 registros antiguos localizados y seis imágenes sin oraciones adicionales. 263 coincidencias exactas y 28 próximas con registros/cuadernos/índice docente; seis candidatas nuevas de Latín I (una examen con leyenda acreditada, cinco repaso), contraste previo de repertorio ratificado, ninguna aprobada. 23 conflictos externos de exposición de repaso y nueve de T22 resueltos mediante reasignación de ámbito en borrador, sin cambiar origen, texto, ID ni banco histórico. Reservas locales conservadas, revisión léxica/editorial pendiente; no activar.",
+    "Tanda 25: 15 candidatas de repaso sin aprobar, 14 de Griego I y una de Latín I, extraídas de cuatro páginas de Hélade y de un ejemplo de manual. Cotejo de 80 registros con índices docentes y 4394 registros de procedencia. 37 páginas retiradas de cola, 30 sin material objetivo y siete con textos revisados. Cinco páginas con selección computan en la métrica histórica. No activar."
   ],
   "bankAudit": {
     "files": [
@@ -73,7 +74,7 @@
         "count": 350
       }
     ],
-    "candidateCount": 1814,
+    "candidateCount": 1829,
     "rejectedCount": 4,
     "rejected": [
       {
@@ -4056,6 +4057,59 @@
         "total": 3591,
         "remainingTo50": 525
       }
+    },
+    "round25": {
+      "status": "draft-not-active",
+      "sourceQueue": "control/cola_activa_T24.tsv",
+      "pagesClosed": 37,
+      "pagesWithoutTarget": 30,
+      "pagesWithTextCompared": 7,
+      "selectedPages": [
+        [
+          22,
+          45
+        ],
+        [
+          22,
+          46
+        ],
+        [
+          22,
+          77
+        ],
+        [
+          22,
+          78
+        ],
+        [
+          10,
+          9
+        ]
+      ],
+      "manualRows": 80,
+      "remoteRegistryRecordsCompared": 4394,
+      "localIndexNormalizedEntries": 38055,
+      "selected": 15,
+      "selectedByCourse": {
+        "latin1": 1,
+        "greek1": 14
+      },
+      "selectedByScope": {
+        "review": 15,
+        "exam": 0
+      },
+      "notSelected": 65,
+      "exactLocal": 1,
+      "remoteExact": 0,
+      "remoteNear": 3,
+      "newComparablePages": 5,
+      "comparablePages": 1276,
+      "preliminaryIncludingOCRPages": 1356,
+      "ocrOnlyPendingVisualPages": 80,
+      "pdfComparablePages": 3591,
+      "remainingTo50Comparable": 520,
+      "activeQueueRemaining": 993,
+      "note": "Cierre de páginas de la cola reducida, sin equiparar criba temática a cotejo. Los descartes y retenciones, las glosas provisionales y las transcripciones originales se conservan en el registro local. No certificar como aprobado; no activar."
     }
   },
   "summary": {
@@ -4104,7 +4158,7 @@
     },
     "latin1": {
       "exam": 200,
-      "review": 451,
+      "review": 452,
       "units": {
         "1": {
           "exam": 9,
@@ -4112,7 +4166,7 @@
         },
         "2": {
           "exam": 17,
-          "review": 43
+          "review": 44
         },
         "3": {
           "exam": 10,
@@ -4148,14 +4202,14 @@
         }
       },
       "difficulty": {
-        "B": 136,
+        "B": 137,
         "M": 460,
         "A": 55
       }
     },
     "greek1": {
       "exam": 258,
-      "review": 499,
+      "review": 513,
       "units": {
         "1": {
           "exam": 3,
@@ -4179,15 +4233,15 @@
         },
         "6": {
           "exam": 16,
-          "review": 21
+          "review": 23
         },
         "7": {
           "exam": 17,
-          "review": 21
+          "review": 22
         },
         "8": {
           "exam": 47,
-          "review": 99
+          "review": 103
         },
         "9": {
           "exam": 17,
@@ -4199,11 +4253,11 @@
         },
         "11": {
           "exam": 34,
-          "review": 51
+          "review": 52
         },
         "12": {
           "exam": 10,
-          "review": 22
+          "review": 23
         },
         "13": {
           "exam": 4,
@@ -4211,13 +4265,13 @@
         },
         "14": {
           "exam": 10,
-          "review": 26
+          "review": 31
         }
       },
       "difficulty": {
-        "B": 222,
-        "M": 491,
-        "A": 44
+        "B": 231,
+        "M": 495,
+        "A": 45
       }
     }
   },
@@ -90526,6 +90580,874 @@
         ],
         "supportGlosses": [],
         "note": "Contraste con repertorio maestro y programación ratificada. ἐχθρός predicativo sustantivado; acusativo con infinitivo, sujeto βασιλέα."
+      }
+    },
+    {
+      "id": "source-20261209-r25-22-045-T25-005",
+      "course": "greek1",
+      "unit": 12,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Οἱ ἄριστοι τῶν στρατιωτῶν πρὸ τοῦ στρατηγοῦ ἐφονεύθησαν.",
+      "tags": [
+        "Aoristo pasivo",
+        "Superlativo sustantivado",
+        "Genitivo partitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "pdfPage": 45,
+        "printedPage": 90,
+        "exercise": "Versión 5",
+        "originalText": "Οἱ ἄριστοι τῶν στρατιωτῶν πρὸ τοῦ στρατηγοῦ ἐφονεύθησαν.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica.",
+        "scopeEvidence": "Ejercicio de versión del manual; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "στρατιώτης",
+            "unit": 3
+          },
+          {
+            "lemma": "στρατηγός",
+            "unit": 4
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "ἄριστος",
+            "unit": 9
+          },
+          {
+            "lemma": "πρό",
+            "unit": 4
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "φονεύω",
+            "gloss": "matar",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Repertorio maestro y progresión ratificada; glosas de consulta provisionales, no incorporación automática al vocabulario obligatorio. Candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r25-22-046-T25-014",
+      "course": "greek1",
+      "unit": 14,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Σὺ δέ, ὦ παῖ, πολλὰ ἔχεις ἃ οἱ ἄλλοι οὐκ ἔχουσιν· ἐπιμελῶς γὰρ πεπαίδευσαι.",
+      "tags": [
+        "Perfecto medio-pasivo",
+        "Oración de relativo",
+        "Vocativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "pdfPage": 46,
+        "printedPage": 92,
+        "exercise": "Versión 2",
+        "originalText": "Σὺ δέ, ὦ παῖ, πολλὰ ἔχεις ἃ οἱ ἄλλοι οὐκ ἔχουσιν· ἐπιμελῶς γὰρ πεπαίδευσαι.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica.",
+        "scopeEvidence": "Ejercicio de versión del manual; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "παῖς",
+            "unit": 8
+          },
+          {
+            "lemma": "πολύς",
+            "unit": 5
+          },
+          {
+            "lemma": "ἔχω",
+            "unit": 2
+          },
+          {
+            "lemma": "ἄλλος",
+            "unit": 7
+          },
+          {
+            "lemma": "γάρ",
+            "unit": 5
+          },
+          {
+            "lemma": "παιδεύω",
+            "unit": 2
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "σύ",
+            "unit": 7
+          },
+          {
+            "lemma": "ὅς",
+            "unit": 9
+          },
+          {
+            "lemma": "δέ",
+            "unit": 5
+          },
+          {
+            "lemma": "οὐ",
+            "unit": 1
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "ἐπιμελῶς",
+            "gloss": "cuidadosamente",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Repertorio maestro y progresión ratificada; glosas de consulta provisionales, no incorporación automática al vocabulario obligatorio. Candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r25-22-046-T25-015",
+      "course": "greek1",
+      "unit": 14,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Ἡ γέφυρα ὑπὸ τῶν πολεμίων λέλυται.",
+      "tags": [
+        "Perfecto medio-pasivo",
+        "Complemento agente"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "pdfPage": 46,
+        "printedPage": 92,
+        "exercise": "Versión 3",
+        "originalText": "Ἡ γέφυρα ὑπὸ τῶν πολεμίων λέλυται.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica.",
+        "scopeEvidence": "Ejercicio de versión del manual; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "πολέμιος",
+            "unit": 5
+          },
+          {
+            "lemma": "λύω",
+            "unit": 2
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "ὑπό",
+            "unit": 4
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "γέφυρα",
+            "gloss": "puente",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Repertorio maestro y progresión ratificada; glosas de consulta provisionales, no incorporación automática al vocabulario obligatorio. Candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r25-22-046-T25-019",
+      "course": "greek1",
+      "unit": 14,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Γρύλλος, ὁ Ξενοφῶντος υἱός, ἐν Σπάρτῃ ἐπεπαίδευτο.",
+      "tags": [
+        "Pluscuamperfecto medio-pasivo",
+        "Aposición",
+        "Genitivo adnominal"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "pdfPage": 46,
+        "printedPage": 92,
+        "exercise": "Versión 7",
+        "originalText": "Γρύλλος, ὁ Ξενοφῶντος υἱός, ἐν Σπάρτῃ ἐπεπαίδευτο.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica.",
+        "scopeEvidence": "Ejercicio de versión del manual; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "υἱός",
+            "unit": 3
+          },
+          {
+            "lemma": "παιδεύω",
+            "unit": 2
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "ἐν",
+            "unit": 4
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "Γρύλλος",
+            "gloss": "Grilo",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "Ξενοφῶν",
+            "gloss": "Jenofonte",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "Σπάρτη",
+            "gloss": "Esparta",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Repertorio maestro y progresión ratificada; glosas de consulta provisionales, no incorporación automática al vocabulario obligatorio. Candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r25-22-046-T25-022",
+      "course": "greek1",
+      "unit": 14,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Οἱ πεπαιδευμένοι εἰσὶν εὐδαιμονέστεροι τῶν ἀπαιδεύτων.",
+      "tags": [
+        "Participio sustantivado",
+        "Perfecto medio-pasivo",
+        "Comparativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "pdfPage": 46,
+        "printedPage": 92,
+        "exercise": "Versión 10",
+        "originalText": "Οἱ πεπαιδευμένοι εἰσὶν εὐδαιμονέστεροι τῶν ἀπαιδεύτων.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica.",
+        "scopeEvidence": "Ejercicio de versión del manual; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "παιδεύω",
+            "unit": 2
+          },
+          {
+            "lemma": "εἰμί",
+            "unit": 1
+          },
+          {
+            "lemma": "εὐδαίμων",
+            "unit": 9
+          }
+        ],
+        "grammar": [],
+        "supportGlosses": [
+          {
+            "lemma": "ἀπαίδευτος",
+            "gloss": "no instruido",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Repertorio maestro y progresión ratificada; glosas de consulta provisionales, no incorporación automática al vocabulario obligatorio. Candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r25-22-077-T25-035",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Ἆρα νοσεῖ ὁ ἀδελφός μου; — Οὔ.",
+      "tags": [
+        "Interrogativa directa",
+        "Pronombre personal"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "pdfPage": 77,
+        "printedPage": 154,
+        "exercise": "Versión interrogación 2",
+        "originalText": "Ἆρα νοσεῖ ὁ ἀδελφός μου; — Οὔ.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica.",
+        "scopeEvidence": "Ejercicio de versión del manual; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "ἀδελφός",
+            "unit": 1
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "ἆρα",
+            "unit": 8
+          },
+          {
+            "lemma": "ἐγώ",
+            "unit": 7
+          },
+          {
+            "lemma": "οὐ",
+            "unit": 1
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "νοσέω",
+            "gloss": "estar enfermo",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Repertorio maestro y progresión ratificada; glosas de consulta provisionales, no incorporación automática al vocabulario obligatorio. Candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r25-22-077-T25-036",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Ἆρ᾽ οὐ τοῦτο δίκαιόν ἐστιν; — Δίκαιόν γε.",
+      "tags": [
+        "Interrogativa directa",
+        "Demostrativo",
+        "Atributo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "pdfPage": 77,
+        "printedPage": 154,
+        "exercise": "Versión interrogación 3",
+        "originalText": "Ἆρ᾽ οὐ τοῦτο δίκαιόν ἐστιν; — Δίκαιόν γε.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica.",
+        "scopeEvidence": "Ejercicio de versión del manual; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "δίκαιος",
+            "unit": 5
+          },
+          {
+            "lemma": "εἰμί",
+            "unit": 1
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "ἆρα",
+            "unit": 8
+          },
+          {
+            "lemma": "οὗτος",
+            "unit": 7
+          },
+          {
+            "lemma": "οὐ",
+            "unit": 1
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "γε",
+            "gloss": "partícula de refuerzo",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Repertorio maestro y progresión ratificada; glosas de consulta provisionales, no incorporación automática al vocabulario obligatorio. Candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r25-22-077-T25-040",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Ἆρ᾽ οὐ ὑγιαίνει ὁ σὸς πατήρ; — Ναί.",
+      "tags": [
+        "Interrogativa directa",
+        "Posesivo",
+        "Tercera declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "pdfPage": 77,
+        "printedPage": 154,
+        "exercise": "Versión interrogación 7",
+        "originalText": "Ἆρ᾽ οὐ ὑγιαίνει ὁ σὸς πατήρ; — Ναί.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica.",
+        "scopeEvidence": "Ejercicio de versión del manual; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "πατήρ",
+            "unit": 8
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "ἆρα",
+            "unit": 8
+          },
+          {
+            "lemma": "οὐ",
+            "unit": 1
+          },
+          {
+            "lemma": "σός",
+            "unit": 7
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "ὑγιαίνω",
+            "gloss": "estar sano",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "ναί",
+            "gloss": "sí",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Repertorio maestro y progresión ratificada; glosas de consulta provisionales, no incorporación automática al vocabulario obligatorio. Candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r25-22-078-T25-044",
+      "course": "greek1",
+      "unit": 6,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Ἀντὶ πολέμου εἰρήνην αἱρούμεθα.",
+      "tags": [
+        "Presente medio",
+        "Preposición con genitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "pdfPage": 78,
+        "printedPage": 156,
+        "exercise": "Versión I 1",
+        "originalText": "Ἀντὶ πολέμου εἰρήνην αἱρούμεθα.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica.",
+        "scopeEvidence": "Ejercicio de versión del manual; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "πόλεμος",
+            "unit": 4
+          },
+          {
+            "lemma": "εἰρήνη",
+            "unit": 3
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "ἀντί",
+            "unit": 4
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "αἱρέομαι",
+            "gloss": "elegir, preferir",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Repertorio maestro y progresión ratificada; glosas de consulta provisionales, no incorporación automática al vocabulario obligatorio. Candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r25-22-078-T25-049",
+      "course": "greek1",
+      "unit": 7,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Ἐν ταῖς ἀτυχίαις φαίνεται ἡ φιλία.",
+      "tags": [
+        "Presente medio-pasivo",
+        "Preposición con dativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "pdfPage": 78,
+        "printedPage": 156,
+        "exercise": "Versión I 6",
+        "originalText": "Ἐν ταῖς ἀτυχίαις φαίνεται ἡ φιλία.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica.",
+        "scopeEvidence": "Ejercicio de versión del manual; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "φαίνω",
+            "unit": 7
+          },
+          {
+            "lemma": "φιλία",
+            "unit": 3
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "ἐν",
+            "unit": 4
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "ἀτυχία",
+            "gloss": "desgracia",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Repertorio maestro y progresión ratificada; glosas de consulta provisionales, no incorporación automática al vocabulario obligatorio. Candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r25-22-078-T25-052",
+      "course": "greek1",
+      "unit": 6,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Ἔρχεται ὁ στρατηγὸς σὺν τοῖς πελτασταῖς καὶ ὁπλίταις.",
+      "tags": [
+        "Presente medio deponente",
+        "Preposición con dativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "pdfPage": 78,
+        "printedPage": 156,
+        "exercise": "Versión I 9",
+        "originalText": "Ἔρχεται ὁ στρατηγὸς σὺν τοῖς πελτασταῖς καὶ ὁπλίταις.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica.",
+        "scopeEvidence": "Ejercicio de versión del manual; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "ἔρχομαι",
+            "unit": 6
+          },
+          {
+            "lemma": "στρατηγός",
+            "unit": 4
+          },
+          {
+            "lemma": "ὁπλίτης",
+            "unit": 3
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "σύν",
+            "unit": 4
+          },
+          {
+            "lemma": "καί",
+            "unit": 1
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "πελταστής",
+            "gloss": "peltasta, soldado de infantería ligera",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Repertorio maestro y progresión ratificada; glosas de consulta provisionales, no incorporación automática al vocabulario obligatorio. Candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r25-22-078-T25-053",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Νῆσον ἀντὶ χρημάτων παραλαμβάνουσιν.",
+      "tags": [
+        "Tercera declinación",
+        "Preposición con genitivo",
+        "Presente activo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "pdfPage": 78,
+        "printedPage": 156,
+        "exercise": "Versión I 10",
+        "originalText": "Νῆσον ἀντὶ χρημάτων παραλαμβάνουσιν.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica.",
+        "scopeEvidence": "Ejercicio de versión del manual; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "νῆσος",
+            "unit": 3
+          },
+          {
+            "lemma": "χρῆμα",
+            "unit": 8
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "ἀντί",
+            "unit": 4
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "παραλαμβάνω",
+            "gloss": "recibir, tomar posesión de",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Repertorio maestro y progresión ratificada; glosas de consulta provisionales, no incorporación automática al vocabulario obligatorio. Candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r25-22-078-T25-057",
+      "course": "greek1",
+      "unit": 14,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Μετὰ τῶν νόμων καὶ τοῦ δικαίου διὰ παντὸς τοῦ βίου ἀεὶ ἐκινδύνευσεν ὁ Ἀριστείδης.",
+      "tags": [
+        "Aoristo sigmático",
+        "Preposición con genitivo",
+        "Adjetivo sustantivado"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "pdfPage": 78,
+        "printedPage": 157,
+        "exercise": "Versión II 4",
+        "originalText": "Μετὰ τῶν νόμων καὶ τοῦ δικαίου διὰ παντὸς τοῦ βίου ἀεὶ ἐκινδύνευσεν ὁ Ἀριστείδης.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica.",
+        "scopeEvidence": "Ejercicio de versión del manual; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "νόμος",
+            "unit": 1
+          },
+          {
+            "lemma": "δίκαιος",
+            "unit": 5
+          },
+          {
+            "lemma": "βίος",
+            "unit": 1
+          },
+          {
+            "lemma": "ἀεί",
+            "unit": 2
+          },
+          {
+            "lemma": "κινδυνεύω",
+            "unit": 14
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "μετά",
+            "unit": 4
+          },
+          {
+            "lemma": "καί",
+            "unit": 1
+          },
+          {
+            "lemma": "διά",
+            "unit": 4
+          },
+          {
+            "lemma": "πᾶς",
+            "unit": 8
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "Ἀριστείδης",
+            "gloss": "Arístides",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Repertorio maestro y progresión ratificada; glosas de consulta provisionales, no incorporación automática al vocabulario obligatorio. Candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r25-22-078-T25-062",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Ὁ ἥλιος ὑπὲρ τῶν κεφαλῶν ἡμῶν ἔλαμπεν.",
+      "tags": [
+        "Imperfecto activo",
+        "Pronombre personal",
+        "Preposición con genitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "pdfPage": 78,
+        "printedPage": 157,
+        "exercise": "Versión II 9",
+        "originalText": "Ὁ ἥλιος ὑπὲρ τῶν κεφαλῶν ἡμῶν ἔλαμπεν.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica.",
+        "scopeEvidence": "Ejercicio de versión del manual; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "ἥλιος",
+            "unit": 7
+          },
+          {
+            "lemma": "κεφαλή",
+            "unit": 3
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "ὑπέρ",
+            "unit": 4
+          },
+          {
+            "lemma": "ἐγώ",
+            "unit": 7
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "λάμπω",
+            "gloss": "brillar",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "ὑπέρ con genitivo",
+            "gloss": "por encima de",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Repertorio maestro y progresión ratificada; glosas de consulta provisionales, no incorporación automática al vocabulario obligatorio. Candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r25-10-009-T25-079",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Video Marcum.",
+      "tags": [
+        "Presente activo",
+        "Acusativo de objeto directo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/Cuadernillogriego I MUY BUENO.pdf",
+        "pdfPage": 9,
+        "printedPage": 9,
+        "exercise": "Ejemplo acusativo",
+        "originalText": "Video Marcum.",
+        "transcribedFromScan": false,
+        "adaptation": "Extracto literal del ejemplo latino de un manual griego.",
+        "scopeEvidence": "Ejemplo explicativo del manual; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "video",
+            "unit": 2
+          }
+        ],
+        "grammar": [],
+        "supportGlosses": [
+          {
+            "lemma": "Marcus",
+            "gloss": "Marco",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Repertorio maestro y progresión ratificada; glosas de consulta provisionales, no incorporación automática al vocabulario obligatorio. Candidata no aprobada."
       }
     }
   ],

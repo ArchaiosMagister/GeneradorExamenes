@@ -7,12 +7,12 @@
     "fuente_aportada": "Extraída de un material aportado, con localizador y texto original registrados; no se presenta como elaboración propia, aunque se normalice o corrija.",
     "origen_no_acreditado": "No se atribuye autoría por ausencia de evidencia.",
     "transformation": "Distingue identidad literal, normalización, corrección ortográfica, corrección ratificada, adaptación textual y extracto autónomo.",
-    "coverage": "2580 oraciones históricas distintas y 924 candidatas documentales. Se conserva la evidencia histórica y los localizadores de cada candidata, incluida la tanda 14.",
+    "coverage": "2580 oraciones históricas distintas y 1829 candidatas documentales. Se conserva la evidencia histórica y los localizadores de cada candidata, incluida la tanda 25.",
     "elaboracion_usuario": "Materiales docentes aportados y declarados propios por el usuario: procedencia docente, no certificación de autoría literaria exclusiva. No se reatribuye una cita externa identificada ni se cambia el origen previamente acreditado de otro registro."
   },
   "snapshot": {
     "proposalPath": "data/proposals/ampliacion-fuentes-20261209.json",
-    "proposalBlob": "99107d5d12d124c04bffff422a5e9cc3c2eddaf7",
+    "proposalBlob": "2fb1e82b04e01a58168ff8bd6b7ab83814c9d91a",
     "banks": [
       {
         "path": "data/latin4-sentences.json",
@@ -1782,15 +1782,15 @@
     }
   },
   "summary": {
-    "total": 4394,
+    "total": 4409,
     "byOrigin": {
       "elaboracion_propia": 2580,
-      "fuente_aportada": 1235,
+      "fuente_aportada": 1250,
       "elaboracion_usuario": 579
     },
     "byState": {
       "bank": 2580,
-      "proposal": 1814
+      "proposal": 1829
     },
     "byCourse": {
       "latin4": {
@@ -1811,36 +1811,36 @@
         }
       },
       "latin1": {
-        "total": 1801,
+        "total": 1802,
         "origins": {
           "elaboracion_propia": 1150,
-          "fuente_aportada": 385,
+          "fuente_aportada": 386,
           "elaboracion_usuario": 266
         },
         "scopes": {
           "exam": 950,
-          "review": 851
+          "review": 852
         },
         "sourceTransformations": {
           "correccion_ortografica": 25,
           "transcripcion_o_normalizacion": 461,
-          "literal": 163,
+          "literal": 164,
           "extracto_de_oracion_autonoma": 2
         }
       },
       "greek1": {
-        "total": 1667,
+        "total": 1681,
         "origins": {
           "elaboracion_propia": 910,
-          "fuente_aportada": 608,
+          "fuente_aportada": 622,
           "elaboracion_usuario": 149
         },
         "scopes": {
           "exam": 608,
-          "review": 1059
+          "review": 1073
         },
         "sourceTransformations": {
-          "transcripcion_o_normalizacion": 509,
+          "transcripcion_o_normalizacion": 523,
           "literal": 124,
           "adaptacion_textual": 1,
           "correccion_ratificada": 3,
@@ -1849,8 +1849,8 @@
       }
     },
     "sourceTransformations": {
-      "transcripcion_o_normalizacion": 1279,
-      "literal": 379,
+      "transcripcion_o_normalizacion": 1293,
+      "literal": 380,
       "correccion_ortografica": 150,
       "adaptacion_textual": 1,
       "correccion_ratificada": 3,
@@ -73296,6 +73296,321 @@
       "adaptation": "Transcripción visual de la edición impresa, sin cambios.",
       "referenceStatus": "procedencia_registrada_en_borrador",
       "scopeEvidence": "Ejercicio de versión de manual; solo repaso."
+    },
+    "source-20261209-r25-22-045-T25-005": {
+      "course": "greek1",
+      "unit": 12,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Οἱ ἄριστοι τῶν στρατιωτῶν πρὸ τοῦ στρατηγοῦ ἐφονεύθησαν.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f012",
+      "locator": {
+        "pdfPage": 45,
+        "printedPage": 90,
+        "exercise": "Versión 5"
+      },
+      "originalText": "Οἱ ἄριστοι τῶν στρατιωτῶν πρὸ τοῦ στρατηγοῦ ἐφονεύθησαν.",
+      "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de versión del manual; solo repaso."
+    },
+    "source-20261209-r25-22-046-T25-014": {
+      "course": "greek1",
+      "unit": 14,
+      "difficulty": "A",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Σὺ δέ, ὦ παῖ, πολλὰ ἔχεις ἃ οἱ ἄλλοι οὐκ ἔχουσιν· ἐπιμελῶς γὰρ πεπαίδευσαι.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f012",
+      "locator": {
+        "pdfPage": 46,
+        "printedPage": 92,
+        "exercise": "Versión 2"
+      },
+      "originalText": "Σὺ δέ, ὦ παῖ, πολλὰ ἔχεις ἃ οἱ ἄλλοι οὐκ ἔχουσιν· ἐπιμελῶς γὰρ πεπαίδευσαι.",
+      "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de versión del manual; solo repaso."
+    },
+    "source-20261209-r25-22-046-T25-015": {
+      "course": "greek1",
+      "unit": 14,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ἡ γέφυρα ὑπὸ τῶν πολεμίων λέλυται.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f012",
+      "locator": {
+        "pdfPage": 46,
+        "printedPage": 92,
+        "exercise": "Versión 3"
+      },
+      "originalText": "Ἡ γέφυρα ὑπὸ τῶν πολεμίων λέλυται.",
+      "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de versión del manual; solo repaso."
+    },
+    "source-20261209-r25-22-046-T25-019": {
+      "course": "greek1",
+      "unit": 14,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Γρύλλος, ὁ Ξενοφῶντος υἱός, ἐν Σπάρτῃ ἐπεπαίδευτο.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f012",
+      "locator": {
+        "pdfPage": 46,
+        "printedPage": 92,
+        "exercise": "Versión 7"
+      },
+      "originalText": "Γρύλλος, ὁ Ξενοφῶντος υἱός, ἐν Σπάρτῃ ἐπεπαίδευτο.",
+      "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de versión del manual; solo repaso."
+    },
+    "source-20261209-r25-22-046-T25-022": {
+      "course": "greek1",
+      "unit": 14,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Οἱ πεπαιδευμένοι εἰσὶν εὐδαιμονέστεροι τῶν ἀπαιδεύτων.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f012",
+      "locator": {
+        "pdfPage": 46,
+        "printedPage": 92,
+        "exercise": "Versión 10"
+      },
+      "originalText": "Οἱ πεπαιδευμένοι εἰσὶν εὐδαιμονέστεροι τῶν ἀπαιδεύτων.",
+      "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de versión del manual; solo repaso."
+    },
+    "source-20261209-r25-22-077-T25-035": {
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ἆρα νοσεῖ ὁ ἀδελφός μου; — Οὔ.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f012",
+      "locator": {
+        "pdfPage": 77,
+        "printedPage": 154,
+        "exercise": "Versión interrogación 2"
+      },
+      "originalText": "Ἆρα νοσεῖ ὁ ἀδελφός μου; — Οὔ.",
+      "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de versión del manual; solo repaso."
+    },
+    "source-20261209-r25-22-077-T25-036": {
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ἆρ᾽ οὐ τοῦτο δίκαιόν ἐστιν; — Δίκαιόν γε.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f012",
+      "locator": {
+        "pdfPage": 77,
+        "printedPage": 154,
+        "exercise": "Versión interrogación 3"
+      },
+      "originalText": "Ἆρ᾽ οὐ τοῦτο δίκαιόν ἐστιν; — Δίκαιόν γε.",
+      "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de versión del manual; solo repaso."
+    },
+    "source-20261209-r25-22-077-T25-040": {
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ἆρ᾽ οὐ ὑγιαίνει ὁ σὸς πατήρ; — Ναί.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f012",
+      "locator": {
+        "pdfPage": 77,
+        "printedPage": 154,
+        "exercise": "Versión interrogación 7"
+      },
+      "originalText": "Ἆρ᾽ οὐ ὑγιαίνει ὁ σὸς πατήρ; — Ναί.",
+      "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de versión del manual; solo repaso."
+    },
+    "source-20261209-r25-22-078-T25-044": {
+      "course": "greek1",
+      "unit": 6,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ἀντὶ πολέμου εἰρήνην αἱρούμεθα.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f012",
+      "locator": {
+        "pdfPage": 78,
+        "printedPage": 156,
+        "exercise": "Versión I 1"
+      },
+      "originalText": "Ἀντὶ πολέμου εἰρήνην αἱρούμεθα.",
+      "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de versión del manual; solo repaso."
+    },
+    "source-20261209-r25-22-078-T25-049": {
+      "course": "greek1",
+      "unit": 7,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ἐν ταῖς ἀτυχίαις φαίνεται ἡ φιλία.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f012",
+      "locator": {
+        "pdfPage": 78,
+        "printedPage": 156,
+        "exercise": "Versión I 6"
+      },
+      "originalText": "Ἐν ταῖς ἀτυχίαις φαίνεται ἡ φιλία.",
+      "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de versión del manual; solo repaso."
+    },
+    "source-20261209-r25-22-078-T25-052": {
+      "course": "greek1",
+      "unit": 6,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ἔρχεται ὁ στρατηγὸς σὺν τοῖς πελτασταῖς καὶ ὁπλίταις.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f012",
+      "locator": {
+        "pdfPage": 78,
+        "printedPage": 156,
+        "exercise": "Versión I 9"
+      },
+      "originalText": "Ἔρχεται ὁ στρατηγὸς σὺν τοῖς πελτασταῖς καὶ ὁπλίταις.",
+      "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de versión del manual; solo repaso."
+    },
+    "source-20261209-r25-22-078-T25-053": {
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Νῆσον ἀντὶ χρημάτων παραλαμβάνουσιν.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f012",
+      "locator": {
+        "pdfPage": 78,
+        "printedPage": 156,
+        "exercise": "Versión I 10"
+      },
+      "originalText": "Νῆσον ἀντὶ χρημάτων παραλαμβάνουσιν.",
+      "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de versión del manual; solo repaso."
+    },
+    "source-20261209-r25-22-078-T25-057": {
+      "course": "greek1",
+      "unit": 14,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Μετὰ τῶν νόμων καὶ τοῦ δικαίου διὰ παντὸς τοῦ βίου ἀεὶ ἐκινδύνευσεν ὁ Ἀριστείδης.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f012",
+      "locator": {
+        "pdfPage": 78,
+        "printedPage": 157,
+        "exercise": "Versión II 4"
+      },
+      "originalText": "Μετὰ τῶν νόμων καὶ τοῦ δικαίου διὰ παντὸς τοῦ βίου ἀεὶ ἐκινδύνευσεν ὁ Ἀριστείδης.",
+      "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de versión del manual; solo repaso."
+    },
+    "source-20261209-r25-22-078-T25-062": {
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ὁ ἥλιος ὑπὲρ τῶν κεφαλῶν ἡμῶν ἔλαμπεν.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f012",
+      "locator": {
+        "pdfPage": 78,
+        "printedPage": 157,
+        "exercise": "Versión II 9"
+      },
+      "originalText": "Ὁ ἥλιος ὑπὲρ τῶν κεφαλῶν ἡμῶν ἔλαμπεν.",
+      "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de versión del manual; solo repaso."
+    },
+    "source-20261209-r25-10-009-T25-079": {
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Video Marcum.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f009",
+      "locator": {
+        "pdfPage": 9,
+        "printedPage": 9,
+        "exercise": "Ejemplo acusativo"
+      },
+      "originalText": "Video Marcum.",
+      "adaptation": "Extracto literal del ejemplo latino de un manual griego.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejemplo explicativo del manual; solo repaso."
     }
   },
   "teacherSourceCrossReferences": {
