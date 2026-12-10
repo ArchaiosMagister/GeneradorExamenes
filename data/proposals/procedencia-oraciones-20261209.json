@@ -11,7 +11,7 @@
   },
   "snapshot": {
     "proposalPath": "data/proposals/ampliacion-fuentes-20261209.json",
-    "proposalBlob": "2f03bd8b268494b23a15ef8acf782a0680cf5edf",
+    "proposalBlob": "5ddf3432b8b0f24f3187c0e71871557af78a88ab",
     "banks": [
       {
         "path": "data/latin4-sentences.json",
@@ -472,62 +472,62 @@
     }
   },
   "summary": {
-    "total": 3564,
+    "total": 3618,
     "byOrigin": {
       "elaboracion_propia": 2580,
-      "fuente_aportada": 984
+      "fuente_aportada": 1038
     },
     "byState": {
       "bank": 2580,
-      "proposal": 984
+      "proposal": 1038
     },
     "byCourse": {
       "latin4": {
-        "total": 748,
+        "total": 762,
         "origins": {
           "elaboracion_propia": 520,
-          "fuente_aportada": 228
+          "fuente_aportada": 242
         },
         "scopes": {
-          "exam": 300,
-          "review": 448
+          "exam": 305,
+          "review": 457
         },
         "sourceTransformations": {
-          "transcripcion_o_normalizacion": 143,
-          "literal": 83,
+          "transcripcion_o_normalizacion": 148,
+          "literal": 92,
           "correccion_ortografica": 2
         }
       },
       "latin1": {
-        "total": 1505,
+        "total": 1529,
         "origins": {
           "elaboracion_propia": 1150,
-          "fuente_aportada": 355
+          "fuente_aportada": 379
         },
         "scopes": {
-          "exam": 907,
-          "review": 598
+          "exam": 916,
+          "review": 613
         },
         "sourceTransformations": {
           "correccion_ortografica": 4,
-          "transcripcion_o_normalizacion": 206,
-          "literal": 144,
+          "transcripcion_o_normalizacion": 215,
+          "literal": 159,
           "extracto_de_oracion_autonoma": 1
         }
       },
       "greek1": {
-        "total": 1311,
+        "total": 1327,
         "origins": {
           "elaboracion_propia": 910,
-          "fuente_aportada": 401
+          "fuente_aportada": 417
         },
         "scopes": {
-          "exam": 526,
-          "review": 785
+          "exam": 529,
+          "review": 798
         },
         "sourceTransformations": {
-          "transcripcion_o_normalizacion": 302,
-          "literal": 82,
+          "transcripcion_o_normalizacion": 305,
+          "literal": 95,
           "adaptacion_textual": 1,
           "correccion_ratificada": 3,
           "correccion_ortografica": 13
@@ -535,8 +535,8 @@
       }
     },
     "sourceTransformations": {
-      "transcripcion_o_normalizacion": 651,
-      "literal": 309,
+      "transcripcion_o_normalizacion": 668,
+      "literal": 346,
       "correccion_ortografica": 19,
       "adaptacion_textual": 1,
       "correccion_ratificada": 3,
@@ -48095,6 +48095,1136 @@
       "originalText": "ὁ δοῦλος οὐ βοηθεῖ ἀλλὰ καθεύδει ὑπὸ τῷ δένδρῳ.",
       "adaptation": "Normalización de mayúscula inicial y/o puntuación terminal, sin cambio léxico.",
       "referenceStatus": "visual_tanda15"
+    },
+    "source-20261209-r16-5-018-L5-018-01": {
+      "course": "latin4",
+      "unit": 7,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Puella a domina laudatur.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 18,
+        "printedPage": 17,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "sourceSegmentId": "R16:L5-018-01"
+      },
+      "originalText": "Puella a domina laudatur.",
+      "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+      "referenceStatus": "text_layer_tanda16"
+    },
+    "source-20261209-r16-5-021-L5-021-03": {
+      "course": "latin4",
+      "unit": 4,
+      "difficulty": "B",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Servos bonos dominus liberat.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 21,
+        "printedPage": 20,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "sourceSegmentId": "R16:L5-021-03"
+      },
+      "originalText": "Servos bonos dominus liberat.",
+      "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+      "referenceStatus": "text_layer_tanda16"
+    },
+    "source-20261209-r16-5-021-L5-021-07": {
+      "course": "latin4",
+      "unit": 6,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Agri a servis arantur.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 21,
+        "printedPage": 20,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "sourceSegmentId": "R16:L5-021-07"
+      },
+      "originalText": "Agri a servis arantur.",
+      "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+      "referenceStatus": "text_layer_tanda16"
+    },
+    "source-20261209-r16-5-021-L5-021-08": {
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "B",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Barbari victoriam nuntiant.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 21,
+        "printedPage": 20,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "sourceSegmentId": "R16:L5-021-08"
+      },
+      "originalText": "Barbari victoriam nuntiant.",
+      "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+      "referenceStatus": "text_layer_tanda16"
+    },
+    "source-20261209-r16-5-021-L5-021-11": {
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "B",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Insula a barbaris expugnatur.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 21,
+        "printedPage": 20,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "sourceSegmentId": "R16:L5-021-11"
+      },
+      "originalText": "Insula a barbaris expugnatur.",
+      "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+      "referenceStatus": "text_layer_tanda16"
+    },
+    "source-20261209-r16-5-024-L5-024-04": {
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Pueri agricolæ libros legunt et a magistro laudantur.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 24,
+        "printedPage": 23,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "sourceSegmentId": "R16:L5-024-04"
+      },
+      "originalText": "Pueri agricolae libros legunt et a magistro laudantur.",
+      "adaptation": "Normalización de ligaduras æ/œ, sin cambio léxico.",
+      "referenceStatus": "text_layer_tanda16"
+    },
+    "source-20261209-r16-5-027-L5-027-02": {
+      "course": "latin4",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "In prœliis primum pila iacebant, deinde gladiis scutisque pugnabant.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 27,
+        "printedPage": 26,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "sourceSegmentId": "R16:L5-027-02"
+      },
+      "originalText": "In proeliis primum pila iacebant, deinde gladiis scutisque pugnabant.",
+      "adaptation": "Normalización de ligaduras æ/œ, sin cambio léxico.",
+      "referenceStatus": "text_layer_tanda16"
+    },
+    "source-20261209-r16-5-027-L5-027-05": {
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Malorum animæ damnabantur, puniebantur et multis modis cruciabantur.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 27,
+        "printedPage": 26,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "sourceSegmentId": "R16:L5-027-05"
+      },
+      "originalText": "Malorum animae damnabantur, puniebantur et multis modis cruciabantur.",
+      "adaptation": "Normalización de ligaduras æ/œ, sin cambio léxico.",
+      "referenceStatus": "text_layer_tanda16"
+    },
+    "source-20261209-r16-5-030-L5-030-01": {
+      "course": "latin4",
+      "unit": 3,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Medicus est doctus.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 30,
+        "printedPage": 29,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "sourceSegmentId": "R16:L5-030-01"
+      },
+      "originalText": "Medicus est doctus.",
+      "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+      "referenceStatus": "text_layer_tanda16"
+    },
+    "source-20261209-r16-5-030-L5-030-02": {
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Servi sunt fidi.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 30,
+        "printedPage": 29,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "sourceSegmentId": "R16:L5-030-02"
+      },
+      "originalText": "Servi sunt fidi.",
+      "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+      "referenceStatus": "text_layer_tanda16"
+    },
+    "source-20261209-r16-5-030-L5-030-04": {
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "A",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Afros bellis asperis populus Romanus subiget, nam dei boni bonis et strenuis semper favebunt.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 30,
+        "printedPage": 29,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "sourceSegmentId": "R16:L5-030-04"
+      },
+      "originalText": "Afros bellis asperis populus Romanus subiget, nam dei boni bonis et strenuis semper favebunt.",
+      "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+      "referenceStatus": "text_layer_tanda16"
+    },
+    "source-20261209-r16-5-030-L5-030-10": {
+      "course": "latin1",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Miseri agricolæ bello terrentur et in oppida fugient.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 30,
+        "printedPage": 29,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "sourceSegmentId": "R16:L5-030-10"
+      },
+      "originalText": "Miseri agricolae bello terrentur et in oppida fugient.",
+      "adaptation": "Normalización de ligaduras æ/œ, sin cambio léxico.",
+      "referenceStatus": "text_layer_tanda16"
+    },
+    "source-20261209-r16-5-030-L5-030-11": {
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Multa ædificia publica privataque incendiis delentur; agri a barbaris vastabuntur.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 30,
+        "printedPage": 29,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "sourceSegmentId": "R16:L5-030-11"
+      },
+      "originalText": "Multa aedificia publica privataque incendiis delentur; agri a barbaris vastabuntur.",
+      "adaptation": "Normalización de ligaduras æ/œ, sin cambio léxico.",
+      "referenceStatus": "text_layer_tanda16"
+    },
+    "source-20261209-r16-5-030-L5-030-14": {
+      "course": "latin1",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "At patria semper vivet, nam a viris strenuis defendetur.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 30,
+        "printedPage": 29,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "sourceSegmentId": "R16:L5-030-14"
+      },
+      "originalText": "At patria semper vivet, nam a viris strenuis defendetur.",
+      "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+      "referenceStatus": "text_layer_tanda16"
+    },
+    "source-20261209-r16-5-030-L5-030-16": {
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Nos patriam amabimus et memoriam clarorum virorum numquam amittemus.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 30,
+        "printedPage": 29,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "sourceSegmentId": "R16:L5-030-16"
+      },
+      "originalText": "Nos patriam amabimus et memoriam clarorum virorum numquam amittemus.",
+      "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+      "referenceStatus": "text_layer_tanda16"
+    },
+    "source-20261209-r16-5-046-L5-046-05": {
+      "course": "latin4",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Sanguinem hominum humi videbant.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 46,
+        "printedPage": 45,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "sourceSegmentId": "R16:L5-046-05"
+      },
+      "originalText": "Sanguinem hominum humi videbant.",
+      "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+      "referenceStatus": "text_layer_tanda16"
+    },
+    "source-20261209-r16-5-046-L5-046-10": {
+      "course": "latin4",
+      "unit": 5,
+      "difficulty": "B",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "In provinciam legiones mittit.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 46,
+        "printedPage": 45,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "sourceSegmentId": "R16:L5-046-10"
+      },
+      "originalText": "In provinciam legiones mittit.",
+      "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+      "referenceStatus": "text_layer_tanda16"
+    },
+    "source-20261209-r16-5-046-L5-046-12": {
+      "course": "latin1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Feræ rationis et orationis expertes sunt.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 46,
+        "printedPage": 45,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "sourceSegmentId": "R16:L5-046-12"
+      },
+      "originalText": "Ferae rationis et orationis expertes sunt.",
+      "adaptation": "Normalización de ligaduras æ/œ, sin cambio léxico.",
+      "referenceStatus": "text_layer_tanda16"
+    },
+    "source-20261209-r16-5-049-L5-049-02": {
+      "course": "latin4",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Iura divina humanaque defendebant.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 49,
+        "printedPage": 48,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "sourceSegmentId": "R16:L5-049-02"
+      },
+      "originalText": "Iura divina humanaque defendebant.",
+      "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+      "referenceStatus": "text_layer_tanda16"
+    },
+    "source-20261209-r16-5-049-L5-049-03": {
+      "course": "latin4",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Milites in pectore vulnera pro patria accipiebant.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 49,
+        "printedPage": 48,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "sourceSegmentId": "R16:L5-049-03"
+      },
+      "originalText": "Milites in pectore vulnera pro patria accipiebant.",
+      "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+      "referenceStatus": "text_layer_tanda16"
+    },
+    "source-20261209-r16-5-049-L5-049-04": {
+      "course": "latin1",
+      "unit": 4,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Nocturnis temporibus sidera cælum suis luminibus illustrant.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 49,
+        "printedPage": 48,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "sourceSegmentId": "R16:L5-049-04"
+      },
+      "originalText": "Nocturnis temporibus sidera caelum suis luminibus illustrant.",
+      "adaptation": "Normalización de ligaduras æ/œ, sin cambio léxico.",
+      "referenceStatus": "text_layer_tanda16"
+    },
+    "source-20261209-r16-5-049-L5-049-06": {
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "B",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Voluptates nostro corpori nocent.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 49,
+        "printedPage": 48,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "sourceSegmentId": "R16:L5-049-06"
+      },
+      "originalText": "Voluptates nostro corpori nocent.",
+      "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+      "referenceStatus": "text_layer_tanda16"
+    },
+    "source-20261209-r16-5-052-L5-052-09": {
+      "course": "latin4",
+      "unit": 5,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "In ædibus est canis.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 52,
+        "printedPage": 51,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "sourceSegmentId": "R16:L5-052-09"
+      },
+      "originalText": "In aedibus est canis.",
+      "adaptation": "Normalización de ligaduras æ/œ, sin cambio léxico.",
+      "referenceStatus": "text_layer_tanda16"
+    },
+    "source-20261209-r16-5-052-L5-052-10": {
+      "course": "latin1",
+      "unit": 4,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Plebis et optimatium certamina multa videmus.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 52,
+        "printedPage": 51,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "sourceSegmentId": "R16:L5-052-10"
+      },
+      "originalText": "Plebis et optimatium certamina multa videmus.",
+      "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+      "referenceStatus": "text_layer_tanda16"
+    },
+    "source-20261209-r16-5-052-L5-052-14": {
+      "course": "latin4",
+      "unit": 6,
+      "difficulty": "A",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Deus creavit maria et flumina, valles collesque, nubes et imbres, pisces marium atque aves cæli.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 52,
+        "printedPage": 51,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "sourceSegmentId": "R16:L5-052-14"
+      },
+      "originalText": "Deus creavit maria et flumina, valles collesque, nubes et imbres, pisces marium atque aves caeli.",
+      "adaptation": "Normalización de ligaduras æ/œ, sin cambio léxico.",
+      "referenceStatus": "text_layer_tanda16"
+    },
+    "source-20261209-r16-5-055-L5-055-02": {
+      "course": "latin4",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Fontium numina poetæ sæpe canunt.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 55,
+        "printedPage": 54,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "sourceSegmentId": "R16:L5-055-02"
+      },
+      "originalText": "Fontium numina poetae saepe canunt.",
+      "adaptation": "Normalización de ligaduras æ/œ, sin cambio léxico.",
+      "referenceStatus": "text_layer_tanda16"
+    },
+    "source-20261209-r16-5-055-L5-055-06": {
+      "course": "latin1",
+      "unit": 4,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Pars Optimatium in urbe mansit.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 55,
+        "printedPage": 54,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "sourceSegmentId": "R16:L5-055-06"
+      },
+      "originalText": "Pars Optimatium in urbe mansit.",
+      "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+      "referenceStatus": "text_layer_tanda16"
+    },
+    "source-20261209-r16-5-055-L5-055-12": {
+      "course": "latin1",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Bella gentibus funesta et fuerunt et erunt.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 55,
+        "printedPage": 54,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "sourceSegmentId": "R16:L5-055-12"
+      },
+      "originalText": "Bella gentibus funesta et fuerunt et erunt.",
+      "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+      "referenceStatus": "text_layer_tanda16"
+    },
+    "source-20261209-r16-5-055-L5-055-17": {
+      "course": "latin1",
+      "unit": 4,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Tempus nostræ mortis nescimus.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 55,
+        "printedPage": 54,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "sourceSegmentId": "R16:L5-055-17"
+      },
+      "originalText": "Tempus nostrae mortis nescimus.",
+      "adaptation": "Normalización de ligaduras æ/œ, sin cambio léxico.",
+      "referenceStatus": "text_layer_tanda16"
+    },
+    "source-20261209-r16-5-063-L5-063-09": {
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Homo corpore brevi erat.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 63,
+        "printedPage": 62,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "sourceSegmentId": "R16:L5-063-09"
+      },
+      "originalText": "Homo corpore brevi erat.",
+      "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+      "referenceStatus": "text_layer_tanda16"
+    },
+    "source-20261209-r16-5-063-L5-063-11": {
+      "course": "latin1",
+      "unit": 4,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Cæsar fuit nigris oculis, capite calvo.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 63,
+        "printedPage": 62,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "sourceSegmentId": "R16:L5-063-11"
+      },
+      "originalText": "Caesar fuit nigris oculis, capite calvo.",
+      "adaptation": "Normalización de ligaduras æ/œ, sin cambio léxico.",
+      "referenceStatus": "text_layer_tanda16"
+    },
+    "source-20261209-r16-5-063-L5-063-16": {
+      "course": "latin1",
+      "unit": 5,
+      "difficulty": "B",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Divitiæ a sapiente contemnuntur.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f001",
+      "locator": {
+        "pdfPage": 63,
+        "printedPage": 62,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "sourceSegmentId": "R16:L5-063-16"
+      },
+      "originalText": "Divitiae a sapiente contemnuntur.",
+      "adaptation": "Normalización de ligaduras æ/œ, sin cambio léxico.",
+      "referenceStatus": "text_layer_tanda16"
+    },
+    "source-20261209-r16-4-033-L4-033-09": {
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Anci filii Tarquinium Priscum occidunt.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f002",
+      "locator": {
+        "pdfPage": 33,
+        "printedPage": 29,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "sourceSegmentId": "R16:L4-033-09"
+      },
+      "originalText": "Anci filii Tarquinium Priscum occidunt.",
+      "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+      "referenceStatus": "text_layer_tanda16"
+    },
+    "source-20261209-r16-4-102-L4-102-02": {
+      "course": "latin4",
+      "unit": 6,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Servi servæque a domino vocantur.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f002",
+      "locator": {
+        "pdfPage": 102,
+        "printedPage": 98,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "sourceSegmentId": "R16:L4-102-02"
+      },
+      "originalText": "Servi servaeque a domino vocantur. c.",
+      "adaptation": "Delimitación de la frase autónoma: retirada del marcador siguiente c.; normalización de ligaduras.",
+      "referenceStatus": "text_layer_tanda16"
+    },
+    "source-20261209-r16-7-021-L7-021-04": {
+      "course": "latin1",
+      "unit": 4,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Milites in urbem ibant.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f003",
+      "locator": {
+        "pdfPage": 21,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "sourceSegmentId": "R16:L7-021-04"
+      },
+      "originalText": "Milites in urbem ibant.",
+      "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+      "referenceStatus": "text_layer_tanda16"
+    },
+    "source-20261209-r16-7-022-L7-022-09": {
+      "course": "latin4",
+      "unit": 3,
+      "difficulty": "B",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Romani cum Sabinis in bello pugnant.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f003",
+      "locator": {
+        "pdfPage": 22,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "sourceSegmentId": "R16:L7-022-09"
+      },
+      "originalText": "Romani cum Sabinis in bello pugnant.",
+      "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+      "referenceStatus": "text_layer_tanda16"
+    },
+    "source-20261209-r16-7-022-L7-022-12": {
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Romanum imperium a Romulo exordium habet.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f003",
+      "locator": {
+        "pdfPage": 22,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "sourceSegmentId": "R16:L7-022-12"
+      },
+      "originalText": "Romanum imperium a Romulo exordium habet.",
+      "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+      "referenceStatus": "text_layer_tanda16"
+    },
+    "source-20261209-r16-7-023-L7-023-08": {
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Flamma fumo proxima est.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f003",
+      "locator": {
+        "pdfPage": 23,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "sourceSegmentId": "R16:L7-023-08"
+      },
+      "originalText": "Flamma fumo proxima est.",
+      "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+      "referenceStatus": "text_layer_tanda16"
+    },
+    "source-20261209-r16-17-028-G1701": {
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Οἱ στέφανοι οὐ χρυσίου ἔσονται, ἀλλὰ ῥόδων.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f033",
+      "locator": {
+        "pdfPage": 28,
+        "printedPage": 29,
+        "exercise": "Actividad 1",
+        "sourceSegmentId": "R16:G1701"
+      },
+      "originalText": "Οἱ στέφανοι οὐ χρυσίου ἔσονται, ἀλλὰ ῥόδων.",
+      "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+      "referenceStatus": "visual_tanda16"
+    },
+    "source-20261209-r16-17-028-G1702": {
+      "course": "greek1",
+      "unit": 2,
+      "difficulty": "B",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ὁ γεωργός ἐστι φίλος τῶν δένδρων.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f033",
+      "locator": {
+        "pdfPage": 28,
+        "printedPage": 29,
+        "exercise": "Actividad 1",
+        "sourceSegmentId": "R16:G1702"
+      },
+      "originalText": "Ὁ γεωργός ἐστι φίλος τῶν δένδρων.",
+      "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+      "referenceStatus": "visual_tanda16"
+    },
+    "source-20261209-r16-17-028-G1703": {
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "B",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Τῇ παρθένῳ ἐστι καλὸς ἀδελφός.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f033",
+      "locator": {
+        "pdfPage": 28,
+        "printedPage": 29,
+        "exercise": "Actividad 1",
+        "sourceSegmentId": "R16:G1703"
+      },
+      "originalText": "Τῇ παρθένῳ ἐστι καλὸς ἀδελφός.",
+      "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+      "referenceStatus": "visual_tanda16"
+    },
+    "source-20261209-r16-17-028-G1704": {
+      "course": "greek1",
+      "unit": 1,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Τῶν ἀνθρώπων ὁ λόγος ἐστί.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f033",
+      "locator": {
+        "pdfPage": 28,
+        "printedPage": 29,
+        "exercise": "Actividad 1",
+        "sourceSegmentId": "R16:G1704"
+      },
+      "originalText": "Τῶν ἀνθρώπων ὁ λόγος ἐστί.",
+      "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+      "referenceStatus": "visual_tanda16"
+    },
+    "source-20261209-r16-17-029-G1705": {
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Τῶν ψευδολόγων ἀνθρώπων ἔλεγχός ἐστι τὰ ἔργα.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f033",
+      "locator": {
+        "pdfPage": 29,
+        "printedPage": 30,
+        "exercise": "Ejemplo",
+        "sourceSegmentId": "R16:G1705"
+      },
+      "originalText": "Τῶν ψευδολόγων ἀνθρώπων ἔλεγχός ἐστι τὰ ἔργα.",
+      "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+      "referenceStatus": "visual_tanda16"
+    },
+    "source-20261209-r16-14-054-G1404": {
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ὁ ἥλιος λάμπει πᾶσαν ἡμέραν.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f026",
+      "locator": {
+        "pdfPage": 54,
+        "printedPage": 54,
+        "exercise": "Ejemplo",
+        "sourceSegmentId": "R16:G1404"
+      },
+      "originalText": "Ὁ ἥλιος λάμπει πᾶσαν ἡμέραν.",
+      "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+      "referenceStatus": "visual_tanda16"
+    },
+    "source-20261209-r16-14-054-G1405": {
+      "course": "greek1",
+      "unit": 7,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ὁ ἥλιος ἐλαύνει μακρὰν ὁδόν.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f026",
+      "locator": {
+        "pdfPage": 54,
+        "printedPage": 54,
+        "exercise": "Ejemplo",
+        "sourceSegmentId": "R16:G1405"
+      },
+      "originalText": "Ὁ ἥλιος ἐλαύνει μακρὰν ὁδόν.",
+      "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+      "referenceStatus": "visual_tanda16"
+    },
+    "source-20261209-r16-14-065-G1406": {
+      "course": "greek1",
+      "unit": 4,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Μετέχω τῆς ἑορτῆς.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f026",
+      "locator": {
+        "pdfPage": 65,
+        "printedPage": 65,
+        "exercise": "Ejemplo",
+        "sourceSegmentId": "R16:G1406"
+      },
+      "originalText": "Μετέχω τῆς ἑορτῆς,",
+      "adaptation": "Normalización de puntuación final del ejemplo, sin cambio léxico.",
+      "referenceStatus": "visual_tanda16"
+    },
+    "source-20261209-r16-14-065-G1407": {
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ἀκούω τῶν δικαίων καὶ τῶν ἀδίκων.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f026",
+      "locator": {
+        "pdfPage": 65,
+        "printedPage": 65,
+        "exercise": "Ejemplo",
+        "sourceSegmentId": "R16:G1407"
+      },
+      "originalText": "Ἀκούω τῶν δικαίων καὶ τῶν ἀδίκων,",
+      "adaptation": "Normalización de puntuación final del ejemplo, sin cambio léxico.",
+      "referenceStatus": "visual_tanda16"
+    },
+    "source-20261209-r16-14-065-G1408": {
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Χρημάτων εὐπορεῖ.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f026",
+      "locator": {
+        "pdfPage": 65,
+        "printedPage": 65,
+        "exercise": "Ejemplo",
+        "sourceSegmentId": "R16:G1408"
+      },
+      "originalText": "Χρημάτων εὐπορεῖ,",
+      "adaptation": "Normalización de puntuación final del ejemplo, sin cambio léxico.",
+      "referenceStatus": "visual_tanda16"
+    },
+    "source-20261209-r16-14-067-G1410": {
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ὁ φόβος τοῦ θανάτου τοὺς ἀνθρώπους ταράττει.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f026",
+      "locator": {
+        "pdfPage": 67,
+        "printedPage": 67,
+        "exercise": "Ejercicio 1",
+        "sourceSegmentId": "R16:G1410"
+      },
+      "originalText": "Ὁ φόβος τοῦ θανάτου τοὺς ἀνθρώπους ταράττει.",
+      "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+      "referenceStatus": "visual_tanda16"
+    },
+    "source-20261209-r16-14-067-G1411": {
+      "course": "greek1",
+      "unit": 4,
+      "difficulty": "B",
+      "scope": "exam",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ἡ κολακεία διαφέρει τῆς φιλίας.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f026",
+      "locator": {
+        "pdfPage": 67,
+        "printedPage": 67,
+        "exercise": "Ejercicio 1",
+        "sourceSegmentId": "R16:G1411"
+      },
+      "originalText": "Ἡ κολακεία διαφέρει τῆς φιλίας.",
+      "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+      "referenceStatus": "visual_tanda16"
+    },
+    "source-20261209-r16-14-067-G1412": {
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Αἱ συμφοραὶ τῶν ἀνθρώπων ἄρχουσι καὶ οὐκ οἱ ἄνθρωποι τῶν συμφορῶν.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f026",
+      "locator": {
+        "pdfPage": 67,
+        "printedPage": 67,
+        "exercise": "Ejercicio 1",
+        "sourceSegmentId": "R16:G1412"
+      },
+      "originalText": "Αἱ συμφοραὶ τῶν ἀνθρώπων ἄρχουσι καὶ οὐκ οἱ ἄνθρωποι τῶν συμφορῶν.",
+      "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+      "referenceStatus": "visual_tanda16"
+    },
+    "source-20261209-r16-14-067-G1413": {
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ἐθαύμαζον τῆς τόλμης τοῦ ἀνθρώπου.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f026",
+      "locator": {
+        "pdfPage": 67,
+        "printedPage": 67,
+        "exercise": "Ejercicio 1",
+        "sourceSegmentId": "R16:G1413"
+      },
+      "originalText": "Ἐθαύμαζον τῆς τόλμης τοῦ ἀνθρώπου.",
+      "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+      "referenceStatus": "visual_tanda16"
+    },
+    "source-20261209-r16-14-067-G1414": {
+      "course": "greek1",
+      "unit": 14,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Οἱ πολῖται νίκης τε καὶ σωτηρίας τυγχάνουσι.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f026",
+      "locator": {
+        "pdfPage": 67,
+        "printedPage": 67,
+        "exercise": "Ejercicio 1",
+        "sourceSegmentId": "R16:G1414"
+      },
+      "originalText": "Οἱ πολῖται νίκης τε καὶ σωτηρίας τυγχάνουσι.",
+      "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+      "referenceStatus": "visual_tanda16"
+    },
+    "source-20261209-r16-14-067-G1415": {
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Οἱ στρατηγοὶ ἤκουον τοῦ ἀγγέλου τὰ τῆς εἰρήνης ἀγαθά.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f026",
+      "locator": {
+        "pdfPage": 67,
+        "printedPage": 67,
+        "exercise": "Ejercicio 1",
+        "sourceSegmentId": "R16:G1415"
+      },
+      "originalText": "Οἱ στρατηγοὶ ἤκουον τοῦ ἀγγέλου τὰ τῆς εἰρήνης ἀγαθά.",
+      "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+      "referenceStatus": "visual_tanda16"
     }
   }
 }
