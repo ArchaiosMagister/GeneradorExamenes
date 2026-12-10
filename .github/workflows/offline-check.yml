@@ -29,6 +29,7 @@ jobs:
         run: |
           node scripts/validate-lemma-index.mjs
           node scripts/test-lemma-index-integrity.mjs
+          node scripts/test-local-lemma-index-reconciliation.mjs
           node scripts/build-review-sentence-glosses.cjs --check
           node scripts/build-offline.mjs
           git diff --exit-code -- offline.html
