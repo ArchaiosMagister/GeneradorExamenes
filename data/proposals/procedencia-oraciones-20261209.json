@@ -7,12 +7,12 @@
     "fuente_aportada": "Extraída de un material aportado, con localizador y texto original registrados; no se presenta como elaboración propia, aunque se normalice o corrija.",
     "origen_no_acreditado": "No se atribuye autoría por ausencia de evidencia.",
     "transformation": "Distingue identidad literal, normalización, corrección ortográfica, corrección ratificada, adaptación textual y extracto autónomo.",
-    "coverage": "2580 oraciones históricas distintas y 1848 candidatas documentales. Se conserva la evidencia histórica y los localizadores de cada candidata, incluida la tanda 28.",
+    "coverage": "2580 oraciones históricas distintas y 1854 candidatas documentales. Se conserva la evidencia histórica y los localizadores de cada candidata, incluida la tanda 29.",
     "elaboracion_usuario": "Materiales docentes aportados y declarados propios por el usuario: procedencia docente, no certificación de autoría literaria exclusiva. No se reatribuye una cita externa identificada ni se cambia el origen previamente acreditado de otro registro."
   },
   "snapshot": {
     "proposalPath": "data/proposals/ampliacion-fuentes-20261209.json",
-    "proposalBlob": "2bdfae867a001d4a632a513e9a3ecb5e05abb20c",
+    "proposalBlob": "4749e1574052293e5f07e22a21e4fa0c730a189f",
     "banks": [
       {
         "path": "data/latin4-sentences.json",
@@ -1782,15 +1782,15 @@
     }
   },
   "summary": {
-    "total": 4428,
+    "total": 4434,
     "byOrigin": {
       "elaboracion_propia": 2580,
-      "fuente_aportada": 1269,
+      "fuente_aportada": 1275,
       "elaboracion_usuario": 579
     },
     "byState": {
       "bank": 2580,
-      "proposal": 1848
+      "proposal": 1854
     },
     "byCourse": {
       "latin4": {
@@ -1829,18 +1829,18 @@
         }
       },
       "greek1": {
-        "total": 1700,
+        "total": 1706,
         "origins": {
           "elaboracion_propia": 910,
-          "fuente_aportada": 641,
+          "fuente_aportada": 647,
           "elaboracion_usuario": 149
         },
         "scopes": {
-          "exam": 602,
-          "review": 1098
+          "exam": 601,
+          "review": 1105
         },
         "sourceTransformations": {
-          "transcripcion_o_normalizacion": 542,
+          "transcripcion_o_normalizacion": 548,
           "literal": 124,
           "adaptacion_textual": 1,
           "correccion_ratificada": 3,
@@ -1849,7 +1849,7 @@
       }
     },
     "sourceTransformations": {
-      "transcripcion_o_normalizacion": 1312,
+      "transcripcion_o_normalizacion": 1318,
       "literal": 380,
       "correccion_ortografica": 150,
       "adaptacion_textual": 1,
@@ -41327,7 +41327,7 @@
       "course": "greek1",
       "unit": 10,
       "difficulty": "M",
-      "scope": "exam",
+      "scope": "review",
       "state": "proposal",
       "path": "data/proposals/ampliacion-fuentes-20261209.json",
       "text": "Ταῦτα λέγοντες οἱ στρατηγοὶ πείθουσι τὸν δῆμον.",
@@ -74010,6 +74010,131 @@
       "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
       "referenceStatus": "procedencia_registrada_en_borrador",
       "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r29-26-057-R035": {
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Κελεύω τοὺς ἄνδρας διώκεσθαι ὑπὸ τῶν στρατιωτῶν.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f035",
+      "locator": {
+        "pdfPage": 57,
+        "printedPage": 58,
+        "exercise": "B.1"
+      },
+      "originalText": "Κελεύω τοὺς ἄνδρας διώκεσθαι ὑπὸ τῶν στρατιωτῶν.",
+      "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r29-26-063-R043": {
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Οὐ πάντες οἱ ἄνδρες ποιοῦσιν ἃ χρὴ ποιεῖν.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f035",
+      "locator": {
+        "pdfPage": 63,
+        "printedPage": 64,
+        "exercise": "7"
+      },
+      "originalText": "Οὐ πάντες οἱ ἄνδρες ποιοῦσιν ἃ χρὴ ποιεῖν.",
+      "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r29-26-064-R047": {
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Οἱ θεοὶ σῴζουσιν τὴν πόλιν.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f035",
+      "locator": {
+        "pdfPage": 64,
+        "printedPage": 65,
+        "exercise": "3.subord.1a"
+      },
+      "originalText": "Οἱ θεοὶ σῴζουσιν τὴν πόλιν.",
+      "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r29-26-064-R052": {
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Τοὺς νόμους ἡ πόλις φιλεῖ.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f035",
+      "locator": {
+        "pdfPage": 64,
+        "printedPage": 65,
+        "exercise": "3.subord.3b"
+      },
+      "originalText": "Τοὺς νόμους ἡ πόλις φιλεῖ.",
+      "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r29-26-092-R066": {
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ἐκεῖνος ὁ νεανίας, ὃς ἐν τῇ ἐκκλησίᾳ ταῦτα ἔλεγεν, στρατιώτης ἐστίν.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f035",
+      "locator": {
+        "pdfPage": 92,
+        "exercise": "4f"
+      },
+      "originalText": "Ἐκεῖνος ὁ νεανίας, ὃς ἐν τῇ ἐκκλησίᾳ ταῦτα ἔλεγεν, στρατιώτης ἐστίν.",
+      "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r29-26-111-R070": {
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ἐν δὲ ταῖς πλείσταις τῶν χωρῶν, οἱ πλούσιοι ἄρχουσι τῶν ἄλλων.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f035",
+      "locator": {
+        "pdfPage": 111,
+        "printedPage": 110,
+        "exercise": "7"
+      },
+      "originalText": "Ἐν δὲ ταῖς πλείσταις τῶν χωρῶν, οἱ πλούσιοι ἄρχουσι τῶν ἄλλων.",
+      "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
     }
   },
   "teacherSourceCrossReferences": {
@@ -74896,6 +75021,20 @@
         "newScope": "review",
         "resolution": "same-words-and-forms-reordered-in-practice-material",
         "note": "Mismas palabras y formas, solo cambia el orden: τὰ τέκνα παιδεύεται ὑπὸ τοῦ διδασκάλου / Ὑπὸ τοῦ διδασκάλου παιδεύεται τὰ τέκνα. No reatribuir autoría docente. Excluir de examen por exposición equivalente."
+      }
+    ],
+    "tanda29": [
+      {
+        "row": "R061",
+        "id": "source-20261209-r6-064",
+        "sourceIndex": 26,
+        "fileId": "f035",
+        "pdfPage": 92,
+        "exercise": "4a",
+        "previousScope": "exam",
+        "newScope": "review",
+        "resolution": "movable-nu-variant-in-practice-material",
+        "note": "Mismas palabras y formas, solo ν móvil: πείθουσι / πείθουσιν. Identidad didáctica; no cambiar texto, ID ni procedencia. Número de página impresa no visible."
       }
     ]
   },

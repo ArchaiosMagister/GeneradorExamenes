@@ -37,7 +37,8 @@
     "Tanda 25: 15 candidatas de repaso sin aprobar, 14 de Griego I y una de Latín I, extraídas de cuatro páginas de Hélade y de un ejemplo de manual. Cotejo de 80 registros con índices docentes y 4394 registros de procedencia. 37 páginas retiradas de cola, 30 sin material objetivo y siete con textos revisados. Cinco páginas con selección computan en la métrica histórica. No activar.",
     "Tanda 26: 135 registros transcritos de 12 páginas físicas, cotejados con índices locales y registro remoto griego. Cinco nuevas candidatas de repaso sin aprobar, todas Griego I; cuatro candidatas previas reclasificadas de examen a repaso por exposición exacta acreditada, sin cambio de texto, identidad ni procedencia. No activar.",
     "Tanda 27: 40 enunciados griegos transcritos y cotejados en ocho páginas físicas; cuatro candidatas nuevas de repaso sin aprobar, con comprobación del repertorio ratificado. Se retiran páginas no pertinentes y copias de pliegos Pragma verificadas, sin contabilizarlas como cotejos comparables. No activar.",
-    "Tanda 28: 72 enunciados griegos transcritos de once páginas físicas; diez nuevas candidatas de repaso sin aprobar, con comprobación del repertorio ratificado. Dos candidatas previas se reclasifican a repaso por exposición acreditada (una literal, otra con idénticas formas y distinto orden). No activar."
+    "Tanda 28: 72 enunciados griegos transcritos de once páginas físicas; diez nuevas candidatas de repaso sin aprobar, con comprobación del repertorio ratificado. Dos candidatas previas se reclasifican a repaso por exposición acreditada (una literal, otra con idénticas formas y distinto orden). No activar.",
+    "Tanda 29: 71 enunciados griegos transcritos de doce páginas físicas, seis nuevas candidatas de repaso sin aprobar, con comprobación del repertorio ratificado. Una candidata previa se reclasifica a repaso por exposición acreditada con ν móvil. Otras 86 páginas sin oraciones objetivo se retiran sin contabilizarlas en el cotejo comparable. No activar."
   ],
   "bankAudit": {
     "files": [
@@ -4330,6 +4331,68 @@
         }
       ],
       "note": "Métrica histórica conservadora: solo páginas con nueva selección. No contabiliza páginas sin material objetivo o cotejadas sin selección. No activar."
+    },
+    "round29": {
+      "status": "draft-not-active",
+      "sourceQueue": "control/cola_activa_T28.tsv",
+      "manualRows": 71,
+      "pagesWithTextCompared": 12,
+      "localGreekEntries": 9491,
+      "remoteRegistryRecords": 4428,
+      "remoteGreekRecordsCompared": 1700,
+      "selected": 6,
+      "selectedByCourse": {
+        "greek1": 6
+      },
+      "selectedByScope": {
+        "review": 6,
+        "exam": 0
+      },
+      "notSelected": 65,
+      "selectedPages": [
+        [
+          26,
+          57
+        ],
+        [
+          26,
+          63
+        ],
+        [
+          26,
+          64
+        ],
+        [
+          26,
+          92
+        ],
+        [
+          26,
+          111
+        ]
+      ],
+      "newComparablePages": 5,
+      "comparablePages": 1292,
+      "ocrPagePromotions": 0,
+      "preliminaryIncludingOCRPages": 1368,
+      "ocrOnlyPendingVisualPages": 76,
+      "pdfComparablePages": 3591,
+      "remainingTo50Comparable": 504,
+      "scopeReclassifications": [
+        {
+          "row": "R061",
+          "id": "source-20261209-r6-064",
+          "sourceIndex": 26,
+          "fileId": "f035",
+          "pdfPage": 92,
+          "exercise": "4a",
+          "previousScope": "exam",
+          "newScope": "review",
+          "resolution": "movable-nu-variant-in-practice-material",
+          "note": "Mismas palabras y formas, solo ν móvil: πείθουσι / πείθουσιν. Identidad didáctica; no cambiar texto, ID ni procedencia. Número de página impresa no visible."
+        }
+      ],
+      "note": "Métrica histórica conservadora: solo páginas con nueva selección. No contabiliza 86 páginas sin material objetivo o cotejadas sin selección. No activar."
     }
   },
   "summary": {
@@ -4428,8 +4491,8 @@
       }
     },
     "greek1": {
-      "exam": 252,
-      "review": 538,
+      "exam": 251,
+      "review": 545,
       "units": {
         "1": {
           "exam": 3,
@@ -4461,19 +4524,19 @@
         },
         "8": {
           "exam": 46,
-          "review": 108
+          "review": 109
         },
         "9": {
           "exam": 17,
-          "review": 69
+          "review": 73
         },
         "10": {
-          "exam": 9,
-          "review": 31
+          "exam": 8,
+          "review": 32
         },
         "11": {
           "exam": 34,
-          "review": 52
+          "review": 53
         },
         "12": {
           "exam": 10,
@@ -4489,8 +4552,8 @@
         }
       },
       "difficulty": {
-        "B": 240,
-        "M": 501,
+        "B": 242,
+        "M": 505,
         "A": 49
       }
     }
@@ -26279,7 +26342,7 @@
       "course": "greek1",
       "unit": 10,
       "difficulty": "M",
-      "scope": "exam",
+      "scope": "review",
       "text": "Ταῦτα λέγοντες οἱ στρατηγοὶ πείθουσι τὸν δῆμον.",
       "tags": [
         "Participio concertado",
@@ -92738,6 +92801,339 @@
           }
         ],
         "grammar": [],
+        "supportGlosses": [],
+        "note": "Repertorio maestro ratificado; aplicar los límites gramaticales de la unidad. Candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r29-26-057-R035",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Κελεύω τοὺς ἄνδρας διώκεσθαι ὑπὸ τῶν στρατιωτῶν.",
+      "tags": [
+        "Infinitivo no concertado",
+        "Infinitivo de presente medio-pasivo",
+        "Complemento agente",
+        "Tercera declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/GR1ElenaGallardo.pdf",
+        "pdfPage": 57,
+        "printedPage": 58,
+        "exercise": "B.1",
+        "originalText": "Κελεύω τοὺς ἄνδρας διώκεσθαι ὑπὸ τῶν στρατιωτῶν.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+        "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "κελεύω",
+            "unit": 6
+          },
+          {
+            "lemma": "ἀνήρ",
+            "unit": 8
+          },
+          {
+            "lemma": "διώκω",
+            "unit": 2
+          },
+          {
+            "lemma": "στρατιώτης",
+            "unit": 3
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "ὑπό",
+            "unit": 4
+          }
+        ],
+        "supportGlosses": [],
+        "note": "Repertorio maestro ratificado; aplicar los límites gramaticales de la unidad. Candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r29-26-063-R043",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Οὐ πάντες οἱ ἄνδρες ποιοῦσιν ἃ χρὴ ποιεῖν.",
+      "tags": [
+        "Pronombre relativo",
+        "Relativa sustantivada",
+        "Infinitivo no concertado",
+        "Presente activo contracto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/GR1ElenaGallardo.pdf",
+        "pdfPage": 63,
+        "printedPage": 64,
+        "exercise": "7",
+        "originalText": "Οὐ πάντες οἱ ἄνδρες ποιοῦσιν ἃ χρὴ ποιεῖν.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+        "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "οὐ",
+            "unit": 1
+          },
+          {
+            "lemma": "ἀνήρ",
+            "unit": 8
+          },
+          {
+            "lemma": "ποιέω",
+            "unit": 4
+          },
+          {
+            "lemma": "χρή",
+            "unit": 6
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "πᾶς",
+            "unit": 8
+          },
+          {
+            "lemma": "ὅς",
+            "unit": 9
+          }
+        ],
+        "supportGlosses": [],
+        "note": "Repertorio maestro ratificado; aplicar los límites gramaticales de la unidad. Candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r29-26-064-R047",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Οἱ θεοὶ σῴζουσιν τὴν πόλιν.",
+      "tags": [
+        "Presente activo",
+        "Tercera declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/GR1ElenaGallardo.pdf",
+        "pdfPage": 64,
+        "printedPage": 65,
+        "exercise": "3.subord.1a",
+        "originalText": "Οἱ θεοὶ σῴζουσιν τὴν πόλιν.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+        "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "θεός",
+            "unit": 1
+          },
+          {
+            "lemma": "σῴζω",
+            "unit": 6
+          },
+          {
+            "lemma": "πόλις",
+            "unit": 9
+          }
+        ],
+        "grammar": [],
+        "supportGlosses": [],
+        "note": "Repertorio maestro ratificado; aplicar los límites gramaticales de la unidad. Candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r29-26-064-R052",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Τοὺς νόμους ἡ πόλις φιλεῖ.",
+      "tags": [
+        "Presente activo contracto",
+        "Tercera declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/GR1ElenaGallardo.pdf",
+        "pdfPage": 64,
+        "printedPage": 65,
+        "exercise": "3.subord.3b",
+        "originalText": "Τοὺς νόμους ἡ πόλις φιλεῖ.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+        "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "νόμος",
+            "unit": 1
+          },
+          {
+            "lemma": "πόλις",
+            "unit": 9
+          },
+          {
+            "lemma": "φιλέω",
+            "unit": 4
+          }
+        ],
+        "grammar": [],
+        "supportGlosses": [],
+        "note": "Repertorio maestro ratificado; aplicar los límites gramaticales de la unidad. Candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r29-26-092-R066",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ἐκεῖνος ὁ νεανίας, ὃς ἐν τῇ ἐκκλησίᾳ ταῦτα ἔλεγεν, στρατιώτης ἐστίν.",
+      "tags": [
+        "Imperfecto activo",
+        "Pronombre relativo",
+        "Pronombre demostrativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/GR1ElenaGallardo.pdf",
+        "pdfPage": 92,
+        "exercise": "4f",
+        "originalText": "Ἐκεῖνος ὁ νεανίας, ὃς ἐν τῇ ἐκκλησίᾳ ταῦτα ἔλεγεν, στρατιώτης ἐστίν.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+        "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "νεανίας",
+            "unit": 3
+          },
+          {
+            "lemma": "ἐκκλησία",
+            "unit": 3
+          },
+          {
+            "lemma": "λέγω",
+            "unit": 2
+          },
+          {
+            "lemma": "στρατιώτης",
+            "unit": 3
+          },
+          {
+            "lemma": "εἰμί",
+            "unit": 1
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "ἐκεῖνος",
+            "unit": 7
+          },
+          {
+            "lemma": "ἐν",
+            "unit": 4
+          },
+          {
+            "lemma": "οὗτος",
+            "unit": 7
+          },
+          {
+            "lemma": "ὅς",
+            "unit": 9
+          }
+        ],
+        "supportGlosses": [],
+        "note": "Repertorio maestro ratificado; aplicar los límites gramaticales de la unidad. Candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r29-26-111-R070",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ἐν δὲ ταῖς πλείσταις τῶν χωρῶν, οἱ πλούσιοι ἄρχουσι τῶν ἄλλων.",
+      "tags": [
+        "Superlativo irregular",
+        "Genitivo partitivo",
+        "Genitivo de régimen"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/GR1ElenaGallardo.pdf",
+        "pdfPage": 111,
+        "printedPage": 110,
+        "exercise": "7",
+        "originalText": "Ἐν δὲ ταῖς πλείσταις τῶν χωρῶν, οἱ πλούσιοι ἄρχουσι τῶν ἄλλων.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+        "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "πολύς",
+            "unit": 5
+          },
+          {
+            "lemma": "χώρα",
+            "unit": 3
+          },
+          {
+            "lemma": "πλούσιος",
+            "unit": 5
+          },
+          {
+            "lemma": "ἄρχω",
+            "unit": 4
+          },
+          {
+            "lemma": "ἄλλος",
+            "unit": 7
+          },
+          {
+            "lemma": "δέ",
+            "unit": 5
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "ἐν",
+            "unit": 4
+          }
+        ],
         "supportGlosses": [],
         "note": "Repertorio maestro ratificado; aplicar los límites gramaticales de la unidad. Candidata no aprobada."
       }
