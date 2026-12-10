@@ -1,5 +1,5 @@
 // Stage only a local copy of the validated site; never patch repository files.
-import {readFile,writeFile,mkdir,mkdtemp,rename,rm,access,cp,stat} from 'node:fs/promises';
+import {readFile,writeFile,mkdir,mkdtemp,rename,rm,access,cp} from 'node:fs/promises';
 import {resolve,dirname,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
@@ -25,7 +25,7 @@ if(!/<\/html>\s*$/u.test(patched))throw Error('Host terminal HTML marker changed
 const entry=patched.replace(/<\/html>(\s*)$/u,'<script type="module" src="./editor-shadow-ui.mjs"></script>\n</html>$1');
 const shell=['./editor-shadow-ui.mjs','./editor-observer.mjs','./compare.mjs',...m.shell.map(x=>'./lexicon-core/'+x)];
 const worker=replace(replace(sw,'const CORE_FILES=[','const CORE_FILES=[\n ...'+JSON.stringify(shell)+','),"const CACHE_PREFIX='examina-pwa-';","const CACHE_PREFIX='examina-shadow-pilot-';");
-await mkdir(dirname(out),{recursive:true});const tmp=await mkdtemp(join(dirname(out),'.editor-shadow-'));
+await mkdir(dirname(out),{recursive:true});const tmpRoot=await mkdtemp(join(dirname(out),'.editor-shadow-')),tmp=join(tmpRoot,'site');
 try{
  await cp(src,tmp,{recursive:true,errorOnExist:true,force:false});
  for(const f of m.files){
@@ -36,5 +36,7 @@ try{
  await writeFile(join(tmp,'lexicon-core/core-assets.json'),manifestBytes,{flag:'wx'});
  for(const p of ['compare.mjs','editor-observer.mjs','editor-shadow-ui.mjs'])await writeFile(join(tmp,p),await readFile(join(here,p)),{flag:'wx'});
  await writeFile(join(tmp,'index.html'),entry);await writeFile(join(tmp,'sw.js'),worker);
+ for(const p of shell)await access(join(tmp,p));
+ if(await access(out).then(()=>true,()=>false))throw Error('Destination appeared during stage');
  await rename(tmp,out);console.log(JSON.stringify({version:m.version,shell:shell.length,output:out,offlineHtmlUntouched:true}));
-}catch(e){await rm(tmp,{recursive:true,force:true});throw e;}
+}finally{await rm(tmpRoot,{recursive:true,force:true});}
