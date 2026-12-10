@@ -207,7 +207,11 @@ export async function renderOffline(root=projectRoot){
  const lexiconManifest=JSON.parse(await readFile(resolve(root,'lexicon-core/core-assets.json'),'utf8'));
  if(lexiconManifest.files.find(f=>f.path==='collatinus-school-glosses.json')?.sha256!==createHash('sha256').update(lexicon).digest('hex'))
   throw Error('Catálogo Lexicon modificado');
- const compressed=gzipSync(lexicon,{level:9}).toString('base64');
+ const gzip=gzipSync(lexicon,{level:9});
+ // RFC 1952: el byte OS solo describe el sistema que comprimió el archivo.
+ // Usar «desconocido» para obtener el mismo HTML en macOS y Linux.
+ gzip[9]=255;
+ const compressed=gzip.toString('base64');
  const modules={};
  const imports=/\b(?:from|import) (['"])(\.[^'"\n]+)\1/gu;
  const readModule=async path=>{
