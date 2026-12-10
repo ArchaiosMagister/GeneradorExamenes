@@ -14,14 +14,19 @@ const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
   const page=await browser.newPage({viewport:{width:1100,height:900}});
   const errors=[];let downloads=0;
   page.on('pageerror',e=>errors.push(String(e)));
-  await page.route('https://raw.githubusercontent.com/genuensis/lector-griego/**',async route=>{
+  await page.route(/^https?:\/\/(?!127\.0\.0\.1:)/u,route=>{
    downloads++;
-   const url=route.request().url();
-   const data=url.endsWith('/data/morph.json')?'["nom sg masc","gen sg masc","voc sg masc"]':
-    /\/data\/l\/\d+\.txt$/.test(url)?'a\tlo/gos\tia\n':
-    /\/data\/f\/\d+\.txt$/.test(url)?'lo/gos\ta.0;a.2\nlo/gou\ta.1\n':'';
-   await route.fulfill({status:200,contentType:'text/plain; charset=utf-8',
-    headers:{'Access-Control-Allow-Origin':'*'},body:data});
+   return route.abort('blockedbyclient');
+  });
+  await page.addInitScript(()=>{
+   addEventListener('DOMContentLoaded',()=>{
+    const source=ExaminaMorphologyReaders.readText;
+    window.__morphologyReads=0;
+    ExaminaMorphologyReaders.readText=(...args)=>{
+     window.__morphologyReads++;
+     return source(...args);
+    };
+   },{once:true});
   });
   const url='http://127.0.0.1:'+server.address().port+'/offline.html';
   await page.goto(url,{waitUntil:'load'});
@@ -39,7 +44,8 @@ const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
   assert.equal(downloads,0,'No debe descargarse el corpus al abrir la PWA');
   await page.locator('#grReviewInstallEulexis').click();
   await page.locator('#grReviewInstallStatus').filter({hasText:/Eulexis instalado:/}).waitFor({timeout:60000});
-  assert.equal(downloads,161,'Se consultan 32 fragmentos de lemas, 128 de formas y etiquetas');
+  assert.equal(await page.evaluate(()=>window.__morphologyReads),161);
+  assert.equal(downloads,0,'La preparación solo puede leer activos incrustados');
   assert.match(await page.locator('#grReviewInstallStatus').textContent(),/análisis del vocabulario/);
   assert.ok(await page.locator('#grReviewCard .greek-review-option').count()>1,
    'La tarjeta debe mostrar las interpretaciones locales');
@@ -66,6 +72,6 @@ const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
   });
   assert.equal(cached,null,'El usuario puede borrar el índice personal');
   assert.deepEqual(errors,[],'No debe haber errores JavaScript');
-  console.log('Chromium: una activación, 161 fragmentos remotos, caché offline y eliminación funcionan.');
+  console.log('Chromium: 161 fragmentos locales de Eulexis, persistencia offline y eliminación verificadas.');
  }finally{await browser.close();await new Promise(resolve=>server.close(resolve))}
 })().catch(e=>{console.error(e);process.exitCode=1});

@@ -753,7 +753,7 @@ updateExamDataNotice();
 <label class="check"><input type="checkbox" id="vgWordAlternatives"> Incluir las lecturas posibles en Word, marcadas para revisión</label><label class="check"><input type="checkbox" id="vgGroupTypes"> Agrupar el vocabulario de cada unidad en cuatro categorías en Word</label>
 <div class="buttons"><button id="vgAnalyzeAll" type="button">Analizar y revisar vocabulario</button><button id="vgCollatinus" class="secondary" type="button" hidden>Completar vocabulario con Collatinus</button><button id="vgWord" type="button">Exportar a Word</button></div>
 <div class="buttons" role="group" aria-label="Copias del proyecto"><button id="vgBackup" type="button" class="secondary">Guardar copia JSON</button><button id="vgRestore" type="button" class="secondary">Recuperar copia JSON</button><input id="vgImport" type="file" accept=".json,application/json" hidden><button id="vgClearAll" type="button" class="vg-danger" title="Vaciar todas las unidades del proyecto">Limpiar todo</button></div>
-<p id="vgStatus" role="status" aria-live="polite">Los textos y correcciones se guardan en este navegador. Reducir el número de unidades las oculta sin borrarlas. Editar el texto requiere volver a analizar esa unidad.</p><details id="vgEulexisPanel" class="vg-eulexis-panel"><summary>Griego I · Sugerencias de Eulexis en el vocabulario</summary><p class="vm-help">Instalación opcional de una fuente externa en este dispositivo. Descarga los datos del proyecto original una sola vez (aproximadamente 30 MB) y conserva únicamente las propuestas aplicables al banco de Griego I. No convierte las flexiones en verificadas.</p><div class="buttons"><button type="button" id="vgEulexisInstall">Instalar o actualizar Eulexis</button><button type="button" id="vgEulexisRemove" class="secondary">Borrar índice local</button></div><p class="vm-help" id="vgEulexisStatus" role="status" aria-live="polite">Comprobando Eulexis local…</p><p class="vm-help">Fuente: <a href="https://github.com/genuensis/lector-griego" target="_blank" rel="noopener noreferrer">lector-griego / Eulexis</a>. Las propuestas se revisan junto al contexto real de tus unidades y solo se aceptan manualmente.</p></details></div><div id="vgResults" aria-label="Revisión de vocabulario"></div></div>
+<p id="vgStatus" role="status" aria-live="polite">Los textos y correcciones se guardan en este navegador. Reducir el número de unidades las oculta sin borrarlas. Editar el texto requiere volver a analizar esa unidad.</p><details id="vgEulexisPanel" class="vg-eulexis-panel"><summary>Griego I · Sugerencias de Eulexis en el vocabulario</summary><p class="vm-help">Preparación opcional de las propuestas de Eulexis para el vocabulario de Griego I. Usa los datos incluidos en la aplicación. Las propuestas quedan disponibles para revisión.</p><div class="buttons"><button type="button" id="vgEulexisInstall">Instalar o actualizar Eulexis</button><button type="button" id="vgEulexisRemove" class="secondary">Borrar índice local</button></div><p class="vm-help" id="vgEulexisStatus" role="status" aria-live="polite">Comprobando Eulexis local…</p><p class="vm-help">Fuente: <a href="docs/lematizacion-lectores.md" target="_blank" rel="noopener noreferrer">lector-griego / Eulexis</a>. Las propuestas se revisan junto al contexto real de tus unidades y solo se aceptan manualmente.</p></details></div><div id="vgResults" aria-label="Revisión de vocabulario"></div></div>
 <details id="vgQualityPanel"><summary><strong>Diagnóstico del banco docente</strong></summary><h3>Cobertura y revisión por unidades</h3><p class="vm-help">«Documentada» indica al menos una forma contrastada: no equivale a paradigma completo. Las candidatas no pasan a verificadas automáticamente.</p><button type="button" id="vgQualityRefresh" class="secondary">Actualizar auditoría</button> <button type="button" id="vgQualityExport" class="secondary">Exportar informe JSON</button> <button type="button" id="vgReviewExport" class="secondary">Exportar pendientes JSON</button><p id="vgQualityTotals" class="vm-help" role="status" aria-live="polite">Pulsa «Actualizar auditoría» para consultar el banco.</p><div class="vm-scroll"><table class="vm-table"><thead><tr><th>Unidad</th><th>Fichas</th><th>Con forma contrastada</th><th>Solo candidatas</th><th>Sin flexión contrastada</th><th>Glosas pendientes (ES / VA)</th></tr></thead><tbody id="vgQualityRows"></tbody></table></div><label for="vgReviewUnit">Pendientes de revisión por unidad<select id="vgReviewUnit"><option value="">Todas las unidades</option></select></label><p id="vgQualityQueueSummary" class="vm-help"></p><div id="vgQualityQueue"></div></details></section>
 <section class="vocab-manager" id="vocabManager" aria-label="Gestor de vocabulario exigible">
 <h2>Vocabulario exigible para examen</h2><p class="vm-help">Este listado es independiente del vocabulario general. Puedes añadir, corregir, cambiar de unidad o eliminar entradas. Las palabras exigibles en esta unidad o anteriores se muestran sin traducción en el vocabulario final del examen.</p>
@@ -1176,15 +1176,7 @@ function liveExamEditorTarget(input){
  if(!input?.isConnected)return null;
  return findLiveExamEditor($('paper'),'[data-exam-editor-key]',input);
 }
-// Resolver la entrada léxica de las formas manuales sin volver a sortear el examen.
-let manualMorphLookup=new Map();
-const pendingManualMorphLookups=new WeakSet();
-document.addEventListener('examina-lemmas-ready',()=>{
- manualMorphLookup.clear();
- for(const target of $('paper').querySelectorAll('[data-exam-editor-link]')){
-  if(pendingManualMorphLookups.delete(target))syncManualMorphEnunciation(target);
- }
-});
+const manualMorphRequests=new Map();
 function manualMorphAnalysisKind(target){
  if(target.matches('.reference-verb-table tbody td:first-child > i:first-child'))return 'verb';
  if(target.matches('[data-analysis-slot] > i:first-of-type,[data-greek-form-surface]'))return 'forms';
@@ -1194,68 +1186,93 @@ function manualMorphFormKey(value,greek){
  const text=String(value||'').trim().replace(/\s+/gu,' ').toLowerCase();
  return greek?text.normalize('NFC'):mNormalize(text).toLowerCase();
 }
-function manualMorphEnunciations(kind){
- const greek=currentCourse()==='greek1';
- const signature=JSON.stringify([currentCourse(),$('model').value,selectedUnits(),kind,
-  ...['n','adj','pro'].map(c=>$('morphCategory-'+c)?.checked)]);
- if(manualMorphLookup.has(signature))return manualMorphLookup.get(signature);
- const index=new Map(),chosen=selectedUnits();
- const add=(form,html)=>{
-  const key=manualMorphFormKey(form,greek);
-  if(!key)return;
-  if(!index.has(key))index.set(key,new Set());
-  index.get(key).add(html);
- };
- if(greek){
-  const pool=kind==='verb'?greekMorphologyReplacementPool(kind):
-   greekChoicePool('forms').concat(greekMorphologyReplacementPool('forms'));
-  for(const item of pool)add(item.prompt,greekAnalysisEnunciation(item));
- }else{
-  const pool=kind==='verb'?latinMorphologyVerbPool(chosen).map(x=>({...x,category:'verbs'})):
-   latinExamFormCandidates(chosen,true).flat().concat(latinMorphologyVerbPool(chosen).map(x=>({...x,category:'verbs'})));
-  for(const item of pool)add(latinExamSurface(item.form,item.entry),latinMorphologyEnunciationHtml(item,chosen));
- }
- manualMorphLookup.set(signature,index);
- return index;
+function manualMorphChoicesHtml(choices){
+ const unique=[...new Set(choices.filter(Boolean))];
+ return unique.length===1?unique[0]:unique.length?
+  ' ('+unique.map(x=>x.trim().replace(/^\(|\)$/g,'')).join(' / ')+')':'';
 }
-function documentedManualMorphEnunciations(value,kind){
- const lemmatizer=window.ExaminaOfflineLemmatizer,data=lemmatizer?.currentData();
- if(!data)return [];
- const course={latin1:'lat1',latin4:'lat4',greek1:'gr1'}[currentCourse()];
- const greek=course==='gr1',written=manualMorphFormKey(value,greek);
- const verbal=tags=>/^(?:V(?:[.;]|$)|DOCENTE;(?!nominal;))/u.test(tags);
- const items=lemmatizer.query(data,{course,text:value,max:Number.MAX_SAFE_INTEGER}).items
-  .filter(item=>!item.provisional&&!item.citation&&(kind!=='verb'||verbal(item.tags)));
- const readings=greek&&/\p{M}/u.test(written.normalize('NFD'))?
-  items.filter(item=>manualMorphFormKey(item.surface,true)===written):items;
- const chosen=selectedUnits();
- return [...new Set(readings.map(item=>{
-  const entry=item.info[course].entry;
-  if(!entry)return '';
+function manualMorphCitation(entry,category,course,chosen){
+ if(course==='greek1')return greekAnalysisEnunciation({
+  lemmas:[entry],kind:category==='nouns'?'declension':'forms'
+ });
+ return latinMorphologyEnunciationHtml({entry:latinExamSurface(entry,entry),category},chosen);
+}
+function manualLocalMorphChoices(word,kind,course,chosen){
+ const reader=examReader(course);
+ if(!isExamReaderWord(word,reader))return [];
+ const bank=examMorphologyBank(course);
+ const row=analyzeExamMorphology(word,course,bank,{isolated:true})[0];
+ const options=(row?.candidates||[]).filter(candidate=>{
+  const category=glossType(candidate.entry);
+  return (kind!=='verb'||category==='verbs')&&
+   (candidate.attested||candidate.lexicalCitation)&&
+   (reader!=='Eulexis'||candidate.exactSpelling||candidate.lexicalCitation);
+ });
+ return options.map(candidate=>manualMorphCitation(candidate.entry,glossType(candidate.entry),course,chosen));
+}
+function manualReaderChoices(readings,kind,course,chosen){
+ const greek=course==='greek1',bank=examMorphologyBank(course);
+ return readings.filter(reading=>reading.exact&&(kind!=='verb'||reading.verbal)).flatMap(reading=>{
+  const teacher=teacherRowsForReading(reading,course,bank);
+  if(teacher.length)return teacher.map(row=>manualMorphCitation(row.entry,glossType(row.entry),course,chosen));
   if(greek){
-   const lemma=greekNominalEnunciation({lemmas:[entry],kind:/^N;/.test(item.tags)?'declension':'forms'});
-   return ' ('+esc(lemma)+')';
+   const citation=greekReaderCitation(reading);
+   const category=reading.verbal?'verbs':glossType(citation);
+   return [manualMorphCitation(citation,category,course,chosen)];
   }
-  const category=verbal(item.tags)?'verbs':/^PRO;/.test(item.tags)?'pronouns':'nouns';
-  return latinMorphologyEnunciationHtml({entry,category},chosen);
- }).filter(Boolean))];
+  const school=reading.school;
+  const short=reading.verbal&&shortExternalVerbCitation(course,chosen);
+  const entry=(short?school?.shortComplete:school?.complete)?
+   (short?school.short:school.entry):reading.lemme;
+  return entry?[manualMorphCitation(entry,reading.verbal?'verbs':glossType(entry),course,chosen)]:[];
+ });
 }
+function scheduleManualMorphology(target,span,kind,word,course,chosen){
+ const reader=examReader(course),words=word.split(/\s+/u);
+ if(words.length>4||!words.every(value=>isExamReaderWord(value,reader)))return;
+ const signature=morphSyntagmScope(),initial=span.innerHTML;
+ const request={};
+ const active=()=>manualMorphRequests.get(target)===request&&target.isConnected&&
+  target.nextElementSibling===span&&target.textContent.trim().normalize('NFC')===word&&
+  span.innerHTML===initial&&morphSyntagmScope()===signature;
+ request.run=()=>{
+  if(request.task)return request.task;
+  clearTimeout(request.timer);
+  request.task=(async()=>{
+   if(!active())return;
+   await window.ExaminaOfflineLemmatizer?.load().catch(()=>null);
+   if(!active())return;
+   let choices=manualLocalMorphChoices(word,kind,course,chosen);
+   if(!choices.length){
+    const readings=await queryExamReader(reader,word);
+    if(!active())return;
+    choices=manualReaderChoices(readings,kind,course,chosen);
+   }
+   if(active())span.innerHTML=manualMorphChoicesHtml(choices);
+  })().catch(error=>console.warn('Consulta morfológica:',error.message)).finally(()=>{
+   if(manualMorphRequests.get(target)===request)manualMorphRequests.delete(target);
+  });
+  return request.task;
+ };
+ request.timer=setTimeout(request.run,450);
+ manualMorphRequests.set(target,request);
+}
+window.ExaminaFlushManualMorphology=function flushManualMorphology(){
+ const pending=[...manualMorphRequests].filter(([target])=>target.isConnected);
+ return pending.length?Promise.all(pending.map(([,request])=>request.run())).then(flushManualMorphology):null;
+};
 function examFormEnunciationMarkup(html){
  return '<span class="exam-form-enunciation" contenteditable="false">'+html+'</span>';
 }
 function syncManualMorphEnunciation(target){
  const kind=manualMorphAnalysisKind(target);
  if(!kind||!target.closest('#paper')||target.closest('#answerkey'))return;
- const greek=currentCourse()==='greek1',value=target.textContent;
- const key=manualMorphFormKey(value,greek);
- const indexed=key?manualMorphEnunciations(kind).get(key):null;
- if(key&&!indexed&&!window.ExaminaOfflineLemmatizer?.currentData())pendingManualMorphLookups.add(target);
- else pendingManualMorphLookups.delete(target);
- const choices=indexed?[...indexed].filter(Boolean):key?documentedManualMorphEnunciations(value,kind):[];
- // No conservar el lema anterior si la forma es desconocida. Si hay varios
- // lemas documentados, mostrarlos todos en vez de elegir uno arbitrariamente.
- const html=choices.length===1?choices[0]:choices.length?
-  ' ('+choices.map(x=>x.trim().replace(/^\(|\)$/g,'')).join(' / ')+')':'';
+ const previous=manualMorphRequests.get(target);
+ if(previous)clearTimeout(previous.timer);
+ manualMorphRequests.delete(target);
+ const course=currentCourse(),chosen=selectedUnits(),word=target.textContent.trim().normalize('NFC');
+ const choices=manualLocalMorphChoices(word,kind,course,chosen);
+ const html=manualMorphChoicesHtml(choices);
  let span=target.nextElementSibling;
  if(!span?.matches('[data-manual-morph-enunciation],.exam-form-enunciation')){
   span=document.createElement('span');
@@ -1279,6 +1296,7 @@ function syncManualMorphEnunciation(target){
  // No sustituir los hijos del enunciado si la lectura no ha cambiado.
  // La selección/caret de la forma debe sobrevivir a todas las pulsaciones.
  if(span.innerHTML!==html)span.innerHTML=html;
+ if(!choices.length&&word)scheduleManualMorphology(target,span,kind,word,course,chosen);
 }
 // El texto del editor pertenece a un curso, modelo y selección curricular concretos.
 function morphSyntagmScope(){
@@ -1354,7 +1372,6 @@ function refreshManualMorphWordsCore(forceGreekDraft=false){
  const host=$('manualMorphWords');
  if(!host)return;
  examEditorLinks=new WeakMap(); // IDs persist to prevent stale menu-field collisions.
- manualMorphLookup.clear();
  host.replaceChildren();
  // Griego completo mantiene su editor especializado en generación normal.
  // Solo la restauración fuerza enlaces genéricos al HTML conservado.
@@ -2235,222 +2252,12 @@ $('paper').addEventListener('focusout',event=>{
  if(event.target.closest?.('[data-sentence-slot]'))refreshSentenceGlossary();
 });
 const examReader=course=>course==='greek1'?'Eulexis':'Collatinus';
-const examReaderSources={
- Collatinus:{
-  base:'https://raw.githubusercontent.com/genuensis/lector-latino/6e3a05c55dfd0514d1bd507a246172f103b49e92/',
-  file:'latin.js',integrity:'sha384-AulMMldCHGGnxvdaMbgPv5JqO4PZQ5U63zuqdn6jjvI8//mJJNz3oJL8S5OQqIBw'
- },
- Eulexis:{
-  base:'https://raw.githubusercontent.com/genuensis/lector-griego/e3ca505b0e028af68a800673f5dc4565b0b05104/',
-  file:'greek.js',integrity:'sha384-qz7HUFA38JwZVi8fNun7oAe2mqQ3A0842Y9jyhsZAtNTbtP2ZpSC2z1obqlN96ha'
- }
-};
-// Los lectores se descargan al pulsar Consultar y se ejecutan en un marco
-// de origen opaco. Solo el marco recibe la palabra. La red sirve archivos fijos.
-// Cita escolar a partir de formas del modelo enlazado por Collatinus,
-// incluidas sus excepciones. Se ejecuta dentro del marco del lector.
-function collatinusSchoolCitation(core,lemma){
- const plain=value=>String(value||'').normalize('NFD').replace(/\p{M}/gu,'').normalize('NFC');
- const head=plain(lemma.grq.split(',')[0]);
- const pos=lemma.pos||'';
- const models=[];
- for(let model=lemma.modele;model;model=model.pere)models.push(model.gr);
- const forms=(id,hint='')=>{
-  const values=new Map();
-  const add=(form,rank)=>{
-   const word=plain(form);
-   if(word)values.set(word,Math.max(rank,values.get(word)||0));
-  };
-  for(const endings of core.irregs.values())for(const ending of endings)
-   if(ending.lemme===lemma&&ending.morphos.includes(id))add(ending.grq,11);
-  if(!lemma.irrExcl.has(id))for(const ending of lemma.modele.des.get(id)||[])
-   for(const radical of lemma.radicaux.get(ending.numRad)||[])
-    add(radical.grq+ending.grq,ending.rarete);
-  const preferred=plain(hint).trim().toLowerCase();
-  const explicit=[...values.keys()].filter(word=>word.toLowerCase()===preferred);
-  if(explicit.length===1)return explicit[0];
-  const highest=Math.max(0,...values.values());
-  const standard=[...values].filter(([,rank])=>rank===highest);
-  return standard.length===1?standard[0][0]:'';
- };
- const hints=plain(lemma.indMorph).split(',').map(value=>value.trim());
- if(pos.includes('v')){
-  const classes={amo:'1ª',do:'1ª',moneo:'2ª',lego:'3ª',capio:'mx.',audio:'4ª',
-   imitor:'1ª',uereor:'2ª',sequor:'3ª',patior:'mx.',morior:'mx.',potior:'4ª',
-   sum:'irr.',fero:'irr.',eo:'irr.',uolo:'irr.',nolo:'irr.',malo:'irr.',fio:'irr.',aio:'irr.',edo:'irr.'};
-  const conjugation=models.map(model=>classes[model]).find(Boolean);
-  const present=forms(121,head)||head;
-  const perfect=forms(139,hints[2])||hints.find(value=>/^[a-zæœ]+(?:us|a|um) sum$/iu.test(value));
-  const supine=forms(265,hints[3]);
-  const suffix=conjugation?' ('+conjugation+')':'';
-  return {entry:[present,perfect,supine].filter(Boolean).join(', ')+suffix,
-   short:present+suffix,category:'verb',complete:!!(conjugation&&perfect&&supine)};
- }
- if(pos.includes('n')){
-  const singular=forms(1,head);
-  const nominative=singular||forms(7,head)||head;
-  const genitive=singular?forms(4,hints[0]):forms(10,hints[0]);
-  const third=models.includes('miles')||models.includes('ciuis')||/is$/i.test(genitive);
-  const gender=hints.slice(1).join(', ').match(/^[mfn]\.?(?:\s+(?:y|o)\s+[mfn]\.?)?/i)?.[0]
-   ?.replace(/\b([mfn])\.?/gi,(_,value)=>value.toLowerCase()+'.');
-  const abbreviated=/^(?:ae|i|us|ei|orum|arum)$/i.test(hints[0])&&genitive.endsWith(hints[0])?
-   '–'+hints[0]:genitive;
-  return {entry:[nominative,third?genitive:abbreviated].filter(Boolean).join(', ')+
-    (third&&gender?' ('+gender+')':''),
-   category:third?'third':'noun',complete:!!(genitive&&(!third||gender))};
- }
- if(/[ap]/.test(pos)){
-  const masculine=forms(13,head),feminine=forms(25,hints[0]),neuter=forms(37,hints[1]||hints[0]);
-  const oneEnding=pos.includes('a')&&models.includes('fortis')&&/^[a-z]+is$/i.test(hints[0])&&
-   masculine===head&&feminine===head;
-  const personal=pos.includes('p')&&models.some(model=>['ego','tu','nos','uos','se'].includes(model));
-  if(personal)return {entry:head+' (pron.)',complete:true};
-  const genders=[masculine||forms(19,head)||head,feminine||forms(31,hints[0]),
-   oneEnding?head:neuter||forms(43,hints[1]||hints[0])];
-  return {entry:genders.filter(Boolean).join(', ')+(pos.includes('p')?' (pron.)':''),
-   category:'genders',complete:genders.every(Boolean)};
- }
- return {entry:plain(lemma.grq),complete:true};
+function isExamReaderWord(word,reader){
+ return (reader==='Eulexis'?/^\p{Script=Greek}[\p{Script=Greek}\p{M}]{0,63}[’']?$/u:
+  /^\p{Script=Latin}[\p{Script=Latin}\p{M}]{0,63}$/u).test(word);
 }
-function createExamReaderFrame(name,source){
- function start(name,{base,file,integrity},schoolCitation){
-  async function read(path,integrity){
-   const response=await fetch(base+path,{credentials:'omit',integrity,cache:'force-cache'});
-   if(!response.ok)throw Error();
-   return response.text();
-  }
-  async function load(){
-   const script=document.createElement('script');
-   script.textContent=await read(file,integrity);
-   document.head.append(script);
-   if(name==='Eulexis')return new GreekCore(read).init();
-   const [models,lexicon,extra,regimen]=await Promise.all(
-    ['modeles.txt','lexique.txt','extra.json','regimen.txt'].map(path=>read('data/'+path))
-   );
-   const core=new LatinCore();
-   core.load(models,lexicon,JSON.parse(extra),regimen);
-   return core;
-  }
-  let engine,tags;
-  function contextualLatin(core,words,index,results,plainClause){
-   const plain=word=>word.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
-   const est=plain(words[index])==='est';
-   // El etiquetador puede dar la misma etiqueta a sum y edo. Para est
-   // solo se preseleccionan construcciones escolares con indicios de caso.
-   if(est&&results.length>1){
-    if(!plainClause||index!==words.length-1||words.length<2||words.length>3)return null;
-    const nominal=(word,pos,positive,allowed)=> {
-     const analyses=[...(core.lemmatiseTout(word)||[])];
-     return analyses.length>0&&analyses.every(([lemma,forms])=>lemma.pos===pos&&
-      forms.some(form=>positive.test(core.morphosEn[form.morpho-1]||''))&&
-      forms.every(form=>allowed.test(core.morphosEn[form.morpho-1]||'')));
-    };
-    const subject=word=>nominal(word,'n',/nominative singular/i,/(?:nominative|vocative|ablative) singular/i);
-    const previous=words[index-1];
-    const head=index===2&&subject(words[0])&&
-     [...(core.lemmatiseTout(previous)||[])].some(([lemma,forms])=>lemma.pos.includes('a')&&
-      forms.some(form=>/nominative singular/i.test(core.morphosEn[form.morpho-1]||'')))?'sum':
-     (index===1||subject(words[0]))&&nominal(previous,'n',/accusative singular/i,/accusative singular/i)?'edo':'';
-    return results.find(item=>head&&plain(item.lemme.split(',')[0].trim())===head)?.lid??null;
-   }
-   const reading=core.contexte(words,index);
-   if(!reading?.lid)return null;
-   const compatible=results.filter(item=>item.formes.some(form=>form.t?.split(',').includes(reading.tag)));
-   return compatible.length===1&&compatible[0].lid===reading.lid?reading.lid:null;
-  }
-  const allowed=name==='Eulexis'?/^[\p{Script=Greek}\p{M}’']{1,64}$/u:/^[\p{Script=Latin}\p{M}]{1,64}$/u;
-  addEventListener('message',async event=>{
-   if(event.source!==parent||event.data?.type!=='examina-reader-query')return;
-   const {id,word,jobs}=event.data;
-   const batch=Array.isArray(jobs);
-   const validWord=value=>typeof value==='string'&&allowed.test(value);
-   if(batch?jobs.length>80||jobs.some(job=>!Array.isArray(job.words)||job.words.length>60||
-    !Number.isInteger(job.index)||!validWord(job.words[job.index])||!job.words.every(validWord)):
-    !validWord(word))return;
-   try{
-    const core=await (engine??=load());
-    if(batch){
-     // Las etiquetas de contexto son un complemento: una descarga fallida
-     // nunca debe impedir una lematización inequívoca.
-     const analyses=new Map(),answers=[];
-     for(const {words,index,plainClause} of jobs){
-      const token=words[index];
-      if(!analyses.has(token))analyses.set(token,await core.analyse(token));
-      const readings=analyses.get(token);
-      let preferred=null;
-      if(name==='Collatinus'&&readings.length>1){
-       try{
-        await (tags??=read('data/tags.txt').then(value=>core.loadTags(value)));
-        preferred=contextualLatin(core,words,index,readings,plainClause);
-       }catch{tags=null}
-      }
-      const eligible=name==='Eulexis'?readings.filter(item=>item.exact):readings;
-      const winner=preferred!=null?eligible.find(item=>item.lid===preferred):
-       eligible.length===1?eligible[0]:null;
-      let school=null;
-      if(name==='Collatinus'&&winner){
-       const lemma=[...(core.lemmatiseTout(token)?.keys()||[])].find(item=>item.uid===winner.lid);
-       if(lemma)school=schoolCitation(core,lemma);
-      }
-      answers.push({preferred,readings:readings.map(result=>({
-       lid:result.lid,lemme:result.lemme,exact:result.exact
-      })),winner:winner&&{lemme:winner.lemme,citation:school?.entry||
-       winner.lemme+(name==='Eulexis'?winner.indMorph||'':''),lang:winner.lang,trad:winner.trad}});
-     }
-     parent.postMessage({type:'examina-reader-result',id,results:answers},'*');
-     return;
-    }
-    const latinLemmas=name==='Collatinus'?new Map([...core.lemmatiseTout(word).keys()].map(lemma=>[lemma.uid,lemma])):null;
-    const results=(await core.analyse(word)).map(result=>({
-     lemme:name==='Eulexis'?result.lemme+result.indMorph:result.lemme,
-     indMorph:result.formes?.[0]?.morpho||'',
-     trad:result.trad,lang:result.lang,
-     school:latinLemmas?.has(result.lid)?schoolCitation(core,latinLemmas.get(result.lid)):null
-    }));
-    parent.postMessage({type:'examina-reader-result',id,results},'*');
-   }catch{
-    parent.postMessage({type:'examina-reader-result',id},'*');
-   }
-  });
- }
- const frame=document.createElement('iframe');
- frame.hidden=true;frame.title=name;
- frame.setAttribute('sandbox','allow-scripts');
- frame.referrerPolicy='no-referrer';
- frame.srcdoc=`<meta name="referrer" content="no-referrer">
- <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; connect-src https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
- <script>(${start.toString()})(${JSON.stringify(name)},${JSON.stringify(source)},${collatinusSchoolCitation.toString()});<\/script>`;
- return frame;
-}
-const examReaderFrames=new Map();
-let examReaderRequest=0;
 function queryExamReader(name,request){
- if(!examReaderFrames.has(name)){
-  const frame=createExamReaderFrame(name,examReaderSources[name]);
-  const ready=new Promise(resolve=>frame.addEventListener('load',resolve,{once:true}));
-  examReaderFrames.set(name,{frame,ready});
-  document.body.append(frame);
- }
- const {frame,ready}=examReaderFrames.get(name),id=++examReaderRequest;
- return new Promise((resolve,reject)=>{
-  const finish=results=>{
-   clearTimeout(timeout);window.removeEventListener('message',receive);
-   if(Array.isArray(results))resolve(results);
-   else{
-    if(examReaderFrames.get(name)?.frame===frame){frame.remove();examReaderFrames.delete(name)}
-    reject(Error('No se pudo cargar '+name+'. Comprueba la conexión y vuelve a intentarlo.'));
-   }
-  };
-  const receive=event=>{
-   if(event.source===frame.contentWindow&&event.data?.type==='examina-reader-result'&&event.data.id===id)
-    finish(event.data.results);
-  };
-  const timeout=setTimeout(()=>finish(),25000);
-  window.addEventListener('message',receive);
-  ready.then(()=>{
-   if(frame.isConnected)frame.contentWindow.postMessage({type:'examina-reader-query',id,...(typeof request==='string'?{word:request}:{jobs:request})},'*');
-  });
- });
+ return window.ExaminaMorphologyReaders.query(name,request);
 }
 // El artículo en un enunciado procedente de Eulexis solo se conserva como
 // indicación de género cuando la declinación no es claramente la 1.ª o 2.ª.
@@ -2464,10 +2271,21 @@ function greekEulexisCitation(value){
  const bare=x=>x.normalize('NFD').replace(/\p{M}/gu,'').toLocaleLowerCase('el');
  const nom=bare(parts[0].replace(/^(?:ὁ|ἡ|τό|τὸ)\s+/u,'').trim());
  const gen=bare(parts[1].replace(/[.\s]/gu,''));
- if(!/(?:ος|ον|α|η|ας|ης)$/u.test(nom)||!/(?:ου|ης|ας)$/u.test(gen))return raw;
- return nucleus.replace(/^(?:ὁ|ἡ|τό|τὸ)\s+/u,'').replace(/[,\s]+$/u,'').trim();
+ if(!/(?:ος|ον|α|η|ας|ης)$/u.test(nom)||!/^[-–]?(?:ου|ης|ας)$/u.test(gen))
+  return trailing?nucleus.replace(/,\s*-\s*(?=\p{Script=Greek})/gu,', –')+' ('+trailing[2]+')':raw;
+ return nucleus.replace(/^(?:ὁ|ἡ|τό|τὸ)\s+/u,'').replace(/[,\s]+$/u,'')
+  .replace(/,\s*(?:[-–]\s*)?(ου|ης|ας|ᾶς)$/u,', –$1').trim();
 }
 window.ExaminaGreekEulexisCitation=greekEulexisCitation;
+function greekReaderLemma(reading){
+ // Algunas formas supletivas llevan una remisión morfológica explícita.
+ // La cita escolar de un verbo es el lema, como en el banco de Griego I.
+ const referred=reading.verbal&&reading.citation?.match(/,\s*aor\. de ([\p{Script=Greek}\p{M}]+)$/u);
+ return referred?.[1]||reading.lemme;
+}
+function greekReaderCitation(reading){
+ return reading.verbal?greekReaderLemma(reading):greekEulexisCitation(reading.citation||reading.lemme);
+}
 function validExternalGloss(choice){
  return ['collatinus','eulexis','review','exam-bank','teacher'].includes(choice?.source)&&
   typeof choice.entry==='string'&&choice.entry.length<=240&&examKey(choice.entry)&&
@@ -2487,22 +2305,37 @@ function saveExamGlossDecisions(){
  try{localStorage.setItem(examGlossDecisionsKey,JSON.stringify(examGlossDecisions))}catch{}
  document.dispatchEvent(new Event('examina-gloss-decision-change'));
 }
-function shortExternalVerbCitation(course,chosen){
- const firstPerfect=course==='latin4'?LATIN4_PERFECT_FROM_UNIT:4;
- const last=Math.max(0,...chosen.map(examUnitNumber).filter(Number.isInteger));
- return last<firstPerfect;
+function teacherRowsForReading(reading,course,bank){
+ const greek=course==='greek1',category=reading.school?.category;
+ const key=value=>greek?headLex(value).normalize('NFC'):
+  examKey(value).replace(/v/g,'u').replace(/j/g,'i');
+ const head=key(greek?greekReaderLemma(reading):reading.lemme);
+ const matches=bank.filter(row=>{
+  if(key(row.entry)!==head)return false;
+  const type=glossType(row.entry);
+  if(typeof reading.verbal==='boolean'&&(type==='verbs')!==reading.verbal)return false;
+  return category==='third'||category==='noun'?type==='nouns':
+   category==='genders'?type==='adjectives'||type==='pronouns':true;
+ });
+ if(greek||!matches.length)return matches;
+ const local=matches.filter(row=>courseOf(row)===course);
+ const candidates=local.length?local:matches;
+ const size=row=>row.entry.split(',').length;
+ const longest=Math.max(...candidates.map(size));
+ return candidates.filter(row=>size(row)===longest);
 }
 function externalCitationForExam(entry,course,chosen){
  if(course==='greek1'||!shortExternalVerbCitation(course,chosen))return entry;
- const conjugation=entry.match(/\s\((?:[1-4]ª|mx\.|irr\.)\)$/u)?.[0];
- return conjugation?headLex(entry)+conjugation:entry;
+ const conjugation=latinVerbCitationClass(entry);
+ return conjugation?headLex(entry)+' ('+conjugation+')':entry;
 }
 function externalCitationComplete(citation,school,short){
  if(!school?.category)return !!examKey(citation);
  const conjugation=/\s\((?:[1-4]ª|mx\.|irr\.)\)$/u;
  const parts=citation.replace(/\s*\([^)]*\)\s*$/u,'').split(',').map(part=>part.trim());
  if(parts.some(part=>!part))return false;
- if(school.category==='verb')return conjugation.test(citation)&&(short?parts.length>=1:parts.length>=3);
+ if(school.category==='verb')return conjugation.test(citation)&&
+  (short?parts.length>=1:parts.length>=3||/\bsum$|\s–$/u.test(parts.at(-1)));
  if(school.category==='third')return parts.length>=2&&/\(\s*[mfn]\.(?:\s+(?:y|o)\s+[mfn]\.)?\s*\)$/iu.test(citation);
  return parts.length>=(school.category==='genders'?3:2);
 }
@@ -2549,7 +2382,7 @@ async function openExternalGlossLookup(identity){
   for(const [index,result] of results.entries()){
    const option=document.createElement('option');
    option.value=index;
-   option.textContent=[result.school?.entry||result.lemme,result.indMorph,result.trad].filter(Boolean).join(' · ');
+   option.textContent=[result.citation||result.school?.entry||result.lemme,result.indMorph].filter(Boolean).join(' · ');
    choice.append(option);
   }
   let chosen=null,proposed='';
@@ -2566,12 +2399,13 @@ async function openExternalGlossLookup(identity){
    chosen=choice.value===''?null:results[Number(choice.value)];
    if(!chosen){entry.value='';gloss.value='';checkCitation();return}
    const school=chosen.school;
-   proposed=school?(short&&school.short?school.short:school.entry):
-    row.status==='documented'&&examKey(row.entry)===examKey(chosen.lemme)?row.entry:chosen.lemme;
-   if(reader==='Eulexis')proposed=greekEulexisCitation(proposed);
+   const candidates=teacherRowsForReading(chosen,course,examMorphologyBank(course));
+   const teacher=candidates.length===1?candidates[0]:null;
+   const full=teacher?.entry||(reader==='Eulexis'?greekReaderCitation(chosen):
+    chosen.citation||school?.entry||chosen.lemme);
+   proposed=reader==='Eulexis'?greekEulexisCitation(full):externalCitationForExam(full,course,selectedUnits());
    entry.value=proposed;
-   const known=examKey(row.entry)===examKey(chosen.lemme);
-   gloss.value=(known?localizedGloss(row).value:'')||(reader==='Eulexis'||(lang==='es'&&chosen.lang==='es')?chosen.trad||'':'');
+   gloss.value=(teacher?localizedGloss(teacher).value:'')||chosen.trad||'';
    checkCitation();
    if(reader==='Eulexis'&&gloss.value&&chosen.lang!==lang)status.textContent=t(
     'Significado de Eulexis. Revisa la glosa y su idioma antes de añadirla al examen.',
@@ -2584,7 +2418,9 @@ async function openExternalGlossLookup(identity){
    event.preventDefault();
    const visibleCitation=entry.value.trim(),meaning=gloss.value.trim();
    if(!chosen||!externalCitationComplete(visibleCitation,chosen.school,short))return;
-   const citation=visibleCitation===proposed&&chosen.school?.complete?chosen.school.entry:visibleCitation;
+   const teacher=teacherRowsForReading(chosen,course,examMorphologyBank(course));
+   const citation=visibleCitation===proposed?(teacher.length===1?teacher[0].entry:
+    chosen.school?.complete?chosen.school.entry:visibleCitation):visibleCitation;
    const latest=examGlossCandidates.get(identity);
    if(!latest||!externalGlossRows.has(identity)||!examKey(citation)||$('lang').value!==lang){
     status.textContent=t('La consulta pertenece a otra versión del examen. Vuelve a abrirla desde el glosario.',
@@ -2593,7 +2429,7 @@ async function openExternalGlossLookup(identity){
    }
    const known=examKey(row.entry)===examKey(citation);
    window.ExaminaSavePreviousExam?.();
-   examGlossDecisions[identity]={source:reader.toLowerCase(),lemma:examKey(citation),entry:citation,
+   examGlossDecisions[identity]={source:reader.toLowerCase(),lemma:examKey(citation),entry:citation,teacherEdited:true,
     meaning:lang==='es'?meaning:known?row.meaning||'':'',
     meaning_va:lang==='va'?meaning:known?row.meaning_va||'':''};
    saveExamGlossDecisions();
@@ -2601,8 +2437,8 @@ async function openExternalGlossLookup(identity){
    refreshSentenceGlossary();
   };
  }catch{
-  if(dialog.open)status.textContent=t('No se pudo cargar '+reader+'. Comprueba la conexión y vuelve a intentarlo.',
-   'No s’ha pogut carregar '+reader+'. Comprova la connexió i torna-ho a provar.');
+  if(dialog.open)status.textContent=t('No se pudo cargar '+reader+' desde los datos locales.',
+   'No s’ha pogut carregar '+reader+' des de les dades locals.');
  }
 }
 // Editar una lectura YA aceptada no es una consulta nueva. El glosario
@@ -2677,7 +2513,7 @@ function preferredExamReading(row,result,greek){
   examKey(entry).replace(/v/g,'u');
  const eligible=result.readings.filter(reading=>!greek||reading.exact);
  const best=result.preferred==null?eligible:eligible.filter(reading=>reading.lid===result.preferred);
- const heads=new Set(best.map(reading=>key(reading.lemme)));
+ const heads=new Set(best.map(reading=>key(greek?greekReaderLemma(reading):reading.lemme)));
  if(heads.size!==1)return null;
  const matches=row.candidates.filter(candidate=>heads.has(key(candidate.entry)));
  return matches.length===1?matches[0]:null;
@@ -2689,13 +2525,24 @@ function automaticExamGlossChoice(row,result,course,bank){
  if(!reading||row.warning)return null;
  const key=entry=>greek?headLex(entry).split(/\s+\+\s+(?:genitivo|acusativo|dativo)/u)[0]
   .toLowerCase().normalize('NFC'):examKey(entry).replace(/v/g,'u');
- const lemma=key(reading.lemme);
- const inRow=row.candidates.filter(candidate=>key(candidate.entry)===lemma);
+ // El lector puede omitir un homógrafo docente. Para reducir las
+ // alternativas debe distinguirlas y aportar evidencia contextual.
+ if(row.candidates.length>1){
+  const compared=new Set(local.map(item=>key(greek?greekReaderLemma(item):item.lemme)));
+  if(result.preferred==null||row.candidates.some(item=>!compared.has(key(item.entry))))return null;
+ }
+ const lemma=key(greek?greekReaderLemma(reading):reading.lemme);
+ const inRow=row.candidates.filter(candidate=>key(candidate.entry)===lemma&&
+  (typeof reading.verbal!=='boolean'||(glossType(candidate.entry)==='verbs')===reading.verbal));
  // Un mismo enunciado breve del lector puede corresponder a varias
  // fichas docentes (por ejemplo un adjetivo y un sustantivo).
  if(inRow.length>1)return null;
- const teacher=inRow[0]||bank.find(candidate=>key(candidate.entry)===lemma);
- const entry=teacher?.entry||(greek?greekEulexisCitation(reading.citation):reading.citation);
+ const matches=teacherRowsForReading(reading,course,bank);
+ const sameCitation=matches.find(item=>normLex(item.entry)===normLex(reading.citation));
+ if(!inRow.length&&!sameCitation&&new Set(matches.map(item=>normLex(item.entry))).size>1)return null;
+ const teacher=inRow[0]||sameCitation||matches[0];
+ const entry=teacher?.entry||(greek?greekReaderCitation(reading):
+  reading.school&&!reading.school.complete?reading.lemme:reading.citation);
  if(!entry)return null;
  const supplied=reading.lang==='es'?String(reading.trad||''):'';
  const choice={source:examReader(course).toLowerCase(),automatic:true,entry,
@@ -2716,64 +2563,42 @@ function currentExamGlossTargets(automatic){
 // Las consultas automáticas y el diálogo comparten la misma caché y se
 // serializan para no repetir un análisis que todavía está en curso.
 let examGlossReadingQueue=Promise.resolve();
-function loadExamGlossReadings(...args){
- const run=examGlossReadingQueue.then(()=>args[4]()?loadExamGlossReadingsCore(...args):false);
+function loadExamGlossReadings(reader,pending,automatic,active){
+ const run=examGlossReadingQueue.then(()=>active()?loadExamGlossReadingsCore(reader,pending,automatic,active):false);
  examGlossReadingQueue=run.catch(()=>{});
  return run;
 }
-async function loadExamGlossReadingsCore(reader,greek,pending,automatic,active){
-  // Una respuesta completa sin ganador significa ambigüedad, no fallo de red.
-  // El índice local de Eulexis puede aportar un lema, pero no un enunciado.
-  const course=currentCourse(),bank=greek?vocab.filter(row=>courseOf(row)===course):latinSentenceGlossaryBank(course);
-  const localRows=new Map(pending.filter(item=>item.job).map(item=>
-   [reader+JSON.stringify(item.job),examGlossCandidates.get(item.identity)]));
-  const hasRanking=(result,key)=>!!result?.readerComplete||
-   !!(localRows.get(key)&&automaticExamGlossChoice(localRows.get(key),result,course,bank));
-  const jobs=new Map();
-  for(const {job} of pending)if(job){
-   const key=reader+JSON.stringify(job);
-   if(!examContextReadings.has(key)||(automatic&&!hasRanking(examContextReadings.get(key),key)))jobs.set(key,job);
+async function loadExamGlossReadingsCore(reader,pending,automatic,active){
+ const jobs=new Map();
+ for(const {job} of pending)if(job){
+  const key=reader+JSON.stringify(job);
+  if(!examContextReadings.has(key))jobs.set(key,job);
+ }
+ const entries=[...jobs];
+ let incomplete=false;
+ for(let start=0;start<entries.length&&active();start+=80){
+  const batch=entries.slice(start,start+80);
+  try{
+   const results=await queryExamReader(reader,batch.map(([,job])=>job));
+   if(results.length!==batch.length||results.some(result=>!Array.isArray(result?.readings)))
+    throw Error('Respuesta morfológica incompleta');
+   batch.forEach(([key],i)=>examContextReadings.set(key,results[i]));
+  }catch(error){
+   if(!automatic)throw error;
+   incomplete=true;break;
   }
-   const entries=[...jobs];
-  const data=window.ExaminaOfflineLemmatizer.currentData();
-  const installed=greek&&entries.length&&data?
-   await window.ExaminaEulexisLocal?.load(data).catch(()=>null):null;
-  if(installed){
-   const exact=v=>v.toLowerCase().normalize('NFC');
-   const forms=new Map(entries.map(([,job])=>[exact(job.words[job.index]),[]]));
-   for(const row of installed.rows){
-    const readings=forms.get(exact(row.form));
-    if(readings&&!readings.some(item=>item.lemme===row.lemma))
-     readings.push({lemme:row.lemma,exact:true});
-   }
-   for(const [key,job] of entries)examContextReadings.set(key,{
-    readings:forms.get(exact(job.words[job.index]))
-   });
-  }
-  let incomplete=false;
-  const remote=installed?(automatic?entries.filter(([key])=>!hasRanking(examContextReadings.get(key),key)):[]):entries;
-  for(let start=0;start<remote.length&&active();start+=80){
-   const batch=remote.slice(start,start+80);
-   try{
-    const results=await queryExamReader(reader,batch.map(([,job])=>job));
-    if(results.length!==batch.length)throw Error('Respuesta incompleta');
-    if(results.some(result=>!result||!Array.isArray(result.readings)))throw Error('Respuesta inválida');
-    batch.forEach(([key],i)=>examContextReadings.set(key,{...results[i],readerComplete:true}));
-   }catch(error){
-    if(!automatic)throw error;
-    incomplete=true;break;
-   }
-  }
+ }
   return incomplete;
 }
 let automaticSentenceGlossTimer=null,automaticSentenceGlossRunning=false;
 let lastAutomaticSentenceGloss='',automaticGlossRetry={signature:'',count:0,at:0};
 const automaticGlossManualReview=new Set();
 function automaticGlossPending(greek){
- return [...currentExamGlossTargets(true)].flatMap(identity=>{
+ const words=[...currentExamGlossTargets(true)].flatMap(identity=>{
   const row=examGlossCandidates.get(identity),job=row&&!row.warning&&examReaderJob(row,greek);
   return job&&!examGlossDecisions[identity]&&!automaticGlossManualReview.has(identity)?[{identity,job}]:[];
  });
+ return words.concat([...examCompoundJobs].map(([identity,job])=>({identity,job})));
 }
 function automaticGlossSignature(context,pending){
  return JSON.stringify([context,pending.map(x=>x.identity)]);
@@ -2781,7 +2606,7 @@ function automaticGlossSignature(context,pending){
 function queueAutomaticSentenceGloss(){
  const panel=$('examSentenceGlossary');
  if(automaticSentenceGlossTimer!==null){clearTimeout(automaticSentenceGlossTimer);automaticSentenceGlossTimer=null}
- if(!panel||!$('autoGloss').checked||sentenceSelection().mode!=='automatic'||automaticSentenceGlossRunning||$('examContextGlossDialog')||$('examExternalGlossDialog'))return;
+ if(!panel||!$('autoGloss').checked||automaticSentenceGlossRunning||$('examContextGlossDialog')||$('examExternalGlossDialog'))return;
  const pending=automaticGlossPending(currentCourse()==='greek1');
  if(!pending.length)return;
  const signature=automaticGlossSignature(sentenceContext(),pending);
@@ -2800,7 +2625,7 @@ window.addEventListener('online',()=>{
 });
 async function completeSentenceGlossInBackground(){
  if(automaticSentenceGlossRunning||$('examContextGlossDialog')||$('examExternalGlossDialog')||!$('autoGloss').checked||
-    sentenceSelection().mode!=='automatic'||!$('examSentenceGlossary'))return;
+    !$('examSentenceGlossary'))return;
  const course=currentCourse(),context=sentenceContext(),greek=course==='greek1',reader=examReader(course);
  const pending=automaticGlossPending(greek);
  if(!pending.length)return;
@@ -2809,21 +2634,26 @@ async function completeSentenceGlossInBackground(){
  if(automaticGlossRetry.signature!==signature)automaticGlossRetry={signature,count:0,at:0};
  if(automaticGlossRetry.count>=3)return;
  automaticSentenceGlossRunning=true;
- const active=()=>sentenceContext()===context&&sentenceSelection().mode==='automatic'&&$('autoGloss').checked&&!$('examContextGlossDialog')&&!$('examExternalGlossDialog');
- let incomplete=false,changed=false;
+ const active=()=>sentenceContext()===context&&$('autoGloss').checked&&!$('examContextGlossDialog')&&!$('examExternalGlossDialog');
+ let incomplete=false,changed=false,compoundsReady=false;
  try{
-  incomplete=await loadExamGlossReadings(reader,greek,pending,true,active);
+  incomplete=await loadExamGlossReadings(reader,pending,true,active);
   if(!active()||!$('examSentenceGlossary'))return;
   const current=currentExamGlossTargets(true);
-  const bank=greek?vocab.filter(row=>courseOf(row)===course):latinSentenceGlossaryBank(course);
+  const bank=examMorphologyBank(course);
   for(const {identity,job} of pending){
+   if(job.pair){
+    if(examCompoundJobs.has(identity)&&examContextReadings.has(reader+JSON.stringify(job)))compoundsReady=true;
+    continue;
+   }
    if(!current.has(identity)||examGlossDecisions[identity]||automaticGlossManualReview.has(identity))continue;
    const row=examGlossCandidates.get(identity);
    const result=examContextReadings.get(reader+JSON.stringify(job));
    const choice=row&&automaticExamGlossChoice(row,result,course,bank);
    if(choice){examGlossDecisions[identity]=choice;changed=true}
   }
-  if(changed){saveExamGlossDecisions();refreshSentenceGlossary()}
+  if(changed)saveExamGlossDecisions();
+  if(changed||compoundsReady)refreshSentenceGlossary();
  }catch{
   incomplete=true; // no confundir fallo de red con ambigüedad lingüística
  }finally{
@@ -2868,13 +2698,13 @@ async function openContextGlossLookup(automatic=false){
  document.body.append(dialog);dialog.showModal();
  if(automatic)form.querySelector('[type=submit]').hidden=true;
  try{
-  const incomplete=await loadExamGlossReadings(reader,greek,pending,automatic,()=>dialog.open);
+  const incomplete=await loadExamGlossReadings(reader,pending,automatic,()=>dialog.open);
   if(!dialog.open)return;
   if(automatic){
    if(course!==currentCourse()||lang!==$('lang').value)return dialog.close();
    refreshSentenceGlossary();
    const current=currentExamGlossTargets(true);
-   const bank=greek?vocab.filter(row=>courseOf(row)===course):latinSentenceGlossaryBank(course);
+   const bank=examMorphologyBank(course);
    let applied=0,left=0;
    window.ExaminaSavePreviousExam?.();
    for(const {identity,job} of pending){
@@ -3064,6 +2894,7 @@ try{
  if(stored&&typeof stored==='object'&&!Array.isArray(stored))examPassiveChoices=stored;
 }catch{}
 let examPassiveChoicesShown=new Map();
+let examCompoundJobs=new Map();
 const examPassiveIdentity=(course,identity)=>examGlossPrefix(course)+'passive|'+identity;
 glossReviewDialog.addEventListener('change',event=>{
  const control=event.target.closest('.exam-passive-choice');
@@ -3146,14 +2977,47 @@ function applyReviewGloss(row,context,course){
  reviewGlossRows.set(examGlossIdentity(course,row.identity||row.form),choice);
  return choice;
 }
+function supplementalExamCompounds(rows,course,bank,known){
+ const reader=examReader(course),greek=course==='greek1',found=[];
+ const auxiliary=row=>row.candidates.some(item=>greek?
+  headLex(item.entry).normalize('NFC')==='εἰμί':examKey(item.entry)==='sum')||
+  !greek&&/^(?:iri|noli|nolite)$/iu.test(row.form);
+ const connects=(left,right)=>left.context===right.context&&
+  /^\s+$/u.test(left.context.slice(left.offset+left.form.length,right.offset));
+ const intervening=row=>row.candidates.some(item=>['adverbs','particles'].includes(glossType(item.entry)));
+ for(let i=0;i<rows.length-1;i++)for(let j=i+1;j<Math.min(rows.length,i+4);j++){
+  const left=rows[i],right=rows[j];
+  if(!connects(rows[j-1],right)||j>i+1&&!intervening(rows[j-1]))break;
+  if(!(auxiliary(left)||auxiliary(right)))continue;
+  const pair=rows.slice(i,j+1).map(row=>row.form),identity=JSON.stringify([left.identity,right.identity]);
+  if(known.has(identity)||pair.some(word=>!isExamReaderWord(word,reader)))continue;
+  const job={pair},result=examContextReadings.get(reader+JSON.stringify(job));
+  if(!result){examCompoundJobs.set(identity,job);continue}
+  const candidates=result.readings.flatMap(reading=>{
+   const teacher=teacherRowsForReading(reading,course,bank);
+   const defaultEntry=greek?greekReaderCitation(reading):
+    reading.school?.complete?reading.citation:reading.lemme;
+   return (teacher.length?teacher:[{entry:defaultEntry}]).filter(item=>item.entry).map(item=>({
+    lemma:examKey(item.entry),entry:item.entry,meaning:item.meaning||'',meaning_va:item.meaning_va||'',
+    verifiedParticiple:true
+   }));
+  });
+  const unique=[...new Map(candidates.map(item=>[item.entry,item])).values()];
+  if(unique.length)found.push({identity,partIdentity:left.identity,auxIdentity:right.identity,
+   form:pair.join(' '),context:left.context,tense:examUiText('Forma compuesta','Forma composta'),candidates:unique});
+ }
+ return found;
+}
 function analyzeExamVocabulary(text,course,bank,phraseChoices=[],reviewContexts=new Map()){
  if(!text.trim())return [];
  const engine=window.ExaminaVocabulary;
  if(!engine)return [];
  const data=window.ExaminaOfflineLemmatizer.currentData()||emptyExamLemmaIndex;
  const code=({latin1:'lat1',latin4:'lat4',greek1:'gr1'})[course];
- const analyzed=engine.analyze(data,text,code,bank,{contextual:true,sentenceGlossary:true});
- const combinations=engine.passivePhrases?.(data,analyzed,code,bank)||[];
+ const analyzed=analyzeExamMorphology(text,course,bank);
+ const local=engine.passivePhrases?.(data,analyzed,code,bank)||[];
+ const combinations=local.concat(supplementalExamCompounds(analyzed,course,bank,
+  new Set(local.map(phrase=>phrase.identity))));
  const joined=[],consumed=new Set();
  for(const phrase of combinations){
   const identity=examPassiveIdentity(course,phrase.identity);
@@ -3164,6 +3028,7 @@ function analyzeExamVocabulary(text,course,bank,phraseChoices=[],reviewContexts=
    saved?.mode==='separate'?'separate':''});
   // Sin elegir, conservar provisionalmente las lecturas individuales previas.
   if(!candidate)continue;
+  if(consumed.has(phrase.partIdentity)||consumed.has(phrase.auxIdentity))continue;
   consumed.add(phrase.partIdentity);consumed.add(phrase.auxIdentity);
   joined.push({form:phrase.form,identity,context:phrase.context,
    lemma:candidate.lemma,entry:candidate.entry,meaning:candidate.meaning,
@@ -3210,6 +3075,50 @@ const LATIN4_SENTENCE_GLOSS_SUPPLEMENTS=Object.freeze([
 // CADA vez para invalidar la caché también ante ediciones de fichas in situ,
 // importaciones, cambios de acepción y modificaciones del exigible.
 const latinSentenceGlossaryCache=new Map();
+let greekSentenceGlossaryCache;
+function examMorphologyBank(course){
+ if(course!=='greek1')return latinSentenceGlossaryBank(course);
+ const rows=vocab.filter(row=>courseOf(row)===course),signature=JSON.stringify(rows);
+ if(greekSentenceGlossaryCache?.signature!==signature)greekSentenceGlossaryCache={signature,rows};
+ return greekSentenceGlossaryCache.rows;
+}
+let ratifiedGreekFormIndex;
+function ratifiedGreekForms(value){
+ if(!ratifiedGreekFormIndex){
+  ratifiedGreekFormIndex=new Map();
+  const rows=greekVerifiedCorpus.filter(item=>item.verified&&item.kind==='forms')
+   .concat(examAuthorizedProposals('greek1',Infinity),greekVerbAnalysisCandidates(greekVerifiedCorpus));
+  for(const item of rows){
+   const key=manualMorphFormKey(item.prompt,true);
+   if(!key)continue;
+   if(!ratifiedGreekFormIndex.has(key))ratifiedGreekFormIndex.set(key,new Map());
+   for(const entry of item.lemmas||[item.lemma]){
+    if(!entry)continue;
+    const lemma=window.ExaminaOfflineLemmatizer.normalize(headLex(entry));
+    ratifiedGreekFormIndex.get(key).set(entry.normalize('NFC'),{lemma,entry,attested:true,exactSpelling:true});
+   }
+  }
+ }
+ return [...(ratifiedGreekFormIndex.get(manualMorphFormKey(value,true))?.values()||[])];
+}
+function analyzeExamMorphology(text,course,bank,options={}){
+ const engine=window.ExaminaVocabulary;
+ if(!engine)return [];
+ const data=window.ExaminaOfflineLemmatizer?.currentData()||emptyExamLemmaIndex;
+ const code={latin1:'lat1',latin4:'lat4',greek1:'gr1'}[course];
+ const rows=engine.analyze(data,text,code,bank,{contextual:true,sentenceGlossary:true,...options});
+ if(course!=='greek1')return rows;
+ return rows.map(row=>{
+  if(row.warning||row.candidates.some(item=>item.attested&&(!options.isolated||item.exactSpelling)))return row;
+  const candidates=ratifiedGreekForms(row.form);
+  if(!candidates.length)return row;
+  if(candidates.length!==1)return {...row,candidates,status:'review'};
+  const [candidate]=candidates;
+  const teacher=bank.find(item=>item.entry.normalize('NFC')===candidate.entry.normalize('NFC'));
+  const reading={...candidate,meaning:teacher?.meaning||'',meaning_va:teacher?.meaning_va||''};
+  return {...row,...reading,candidates:[reading],status:'documented'};
+ });
+}
 function latinSentenceGlossaryBank(course){
  if(course!=='latin1'&&course!=='latin4')return [];
  const other=course==='latin1'?'latin4':'latin1';
@@ -3253,10 +3162,18 @@ function latinSentenceGlossaryBank(course){
 // La UD6 introduce el perfecto en Latín de 4.º: identificar la forma
 // con el paradigma completo no implica mostrar al alumno sus tres temas.
 const LATIN4_PERFECT_FROM_UNIT=6;
+function latinVerbCitationClass(entry){
+ return String(entry||'').match(/\(\s*([1-4]ª|mx\.|irr\.?|dep\.?|semidep\.?)\s*\)\s*$/iu)?.[1]||'';
+}
+function shortExternalVerbCitation(course,chosen){
+ const firstPerfect=course==='latin4'?LATIN4_PERFECT_FROM_UNIT:4;
+ const last=Math.max(0,...chosen.map(examUnitNumber).filter(Number.isInteger));
+ return last<firstPerfect;
+}
 function latinExamGlossEntry(entry,course,chosen){
- if(course!=='latin4')return entry;
+ if(course==='greek1'||!shortExternalVerbCitation(course,chosen))return entry;
+ if(course==='latin1')return externalCitationForExam(entry,course,chosen);
  const last=Math.max(-1,...chosen.map(examUnitNumber).filter(n=>n!==null));
- if(last>=LATIN4_PERFECT_FROM_UNIT)return entry;
  const classify=window.ExaminaVocabulary?.classifyVocabularyEntry;
  if(!classify||classify(entry,'lat4')!=='verbs')return entry;
  // Hasta UD5, respetar el enunciado más reciente que figura en el curso
@@ -3274,13 +3191,12 @@ function latinExamGlossEntry(entry,course,chosen){
   local=row.entry;localUnit=n;
  }
  const citation=local||entry;
- const conjugation=citation.match(/\((?:[1-4]ª|mx\.|irr\.?|dep\.?|semidep\.?)\)/iu)?.[0]||'';
- return headLex(citation)+(conjugation?' '+conjugation:'');
+ const conjugation=latinVerbCitationClass(citation)||latinVerbCitationClass(entry);
+ return headLex(citation)+(conjugation?' ('+conjugation+')':'');
 }
 function examReaderButton(course,row){
  const identity=examGlossIdentity(course,row.identity||row.form);
- const allowed=course==='greek1'?/^[\p{Script=Greek}\p{M}’']{1,64}$/u:/^[\p{Script=Latin}\p{M}]{1,64}$/u;
- if(!examGlossCandidates.has(identity)||!allowed.test(row.form))return '';
+ if(!examGlossCandidates.has(identity)||!isExamReaderWord(row.form,examReader(course)))return '';
  externalGlossRows.add(identity);
  const label=$('lang').value==='va'?'Consulta '+row.form+' en ':'Consultar '+row.form+' en ';
  return ' <button type="button" class="secondary exam-reader-lookup" data-identity="'+esc(identity)+'">'+
@@ -3289,10 +3205,11 @@ function examReaderButton(course,row){
 function buildFinalLexicon(chosen,sentences){
  if(!$('autoGloss').checked){renderExamGlossReview();return ''}
  const course=currentCourse(),greek=course==='greek1';
- const bank=greek?vocab.filter(row=>courseOf(row)===course):latinSentenceGlossaryBank(course);
+ const bank=examMorphologyBank(course);
  const found=new Map(),unresolved=new Set(),pendingChoices=new Map(),selectedChoices=[];
  const passiveChoices=[],unknownRows=[];
- examGlossCandidates=new Map();examPassiveChoicesShown=new Map();externalGlossRows=new Set();reviewGlossRows=new Map();documentedGlossRows=new Map();
+ examGlossCandidates=new Map();examPassiveChoicesShown=new Map();examCompoundJobs=new Map();
+ externalGlossRows=new Set();reviewGlossRows=new Map();documentedGlossRows=new Map();
  // Variantes de un mismo lema y clase siguen siendo una sola ficha;
  // sustantivo/adjetivo o adjetivo/preposición son lecturas léxicas distintas.
  // Respetar en el glosario las elecciones que conserva el lematizador.
@@ -4189,13 +4106,11 @@ function latinVerbExamEnunciation(entry,chosen,paradigm=null){
  // Hasta la unidad de introducción del perfecto se presenta solo el
  // presente con la conjugación; los datos del banco NO se recortan.
  const raw=String(entry||''),source=String(paradigm?.sourceEntry||'');
- const evidence=/\([1-4]ª\)/.test(raw)?raw:source||raw;
- const conj=(evidence.match(/\(\s*((?:[1-4]ª|mx\.|irr\.))\s*\)/i)||[])[1];
+ const conj=latinVerbCitationClass(raw)||latinVerbCitationClass(source);
  const lemma=headLex(raw)||headLex(source);
- const max=Math.max(0,...chosen.map(examUnitNumber).filter(Number.isInteger));
- const perfectIntroduced={latin1:4,latin4:4}[currentCourse()]||Infinity;
- if(max<perfectIntroduced)return lemma+(conj?', '+conj:'');
- return latinDisplayEnunciation(raw.includes(',')?raw:source||raw);
+ if(shortExternalVerbCitation(currentCourse(),chosen))return lemma+(conj?', '+conj:'');
+ return latinDisplayEnunciation(raw.includes(',')?raw:source||raw)
+  .replace(/,\s*–(?=\s*\(irr\.?\)\s*$)/iu,' –');
 }
 function latinMorphologyEnunciation(item,chosen){
  if(item.category==='pronouns')return '';
@@ -4215,7 +4130,7 @@ function latinMorphologyEnunciationHtml(item,chosen){
    ' (<i>'+esc(enunciation.slice(0,gender.index).trim())+'</i>, '+esc(gender[1])+')':
    ' ('+latinGenderMarkup(enunciation,true)+')';
  }
- const match=enunciation.match(/^(.*?)\s*(?:\(\s*([1-4]ª|mx\.|irr\.)\s*\)|,\s*([1-4]ª|mx\.|irr\.))$/i);
+ const match=enunciation.match(/^(.*?)\s*(?:\(\s*([1-4]ª|mx\.|irr\.?|dep\.?|semidep\.?)\s*\)|,\s*([1-4]ª|mx\.|irr\.?|dep\.?|semidep\.?))$/i);
  const forms=match?match[1].trim():enunciation;
  const conjugation=match?(match[2]||match[3]):'';
  return ' (<i>'+esc(forms)+'</i>'+(conjugation?', '+esc(conjugation):'')+')';
@@ -5834,6 +5749,10 @@ function wordExamGloss(el){
   '</w:pPr>'+wordInline(item)+'</w:p>').join('');
 }
 function exportWord(){
+ const pending=window.ExaminaFlushManualMorphology();
+ return pending?pending.then(exportWordResolved):exportWordResolved();
+}
+function exportWordResolved(){
  window.ExaminaFlushSentenceGlossary?.();
  const paper=$('paper');
  if(!paper||!paper.textContent.trim()){alert('Genera primero un examen.');return;}
@@ -5869,7 +5788,13 @@ function exportWord(){
  downloadBlob(filename,zip(files));
 }
 $('docx').onclick=exportWord;
-$('print').onclick=()=>{if(window.ExaminaTeacherReview?.evidenceMayExport?.($('paper'),{latin1:'lat1',latin4:'lat4',greek1:'gr1'}[currentCourse()])!==false&&window.ExaminaScoring?.canExport?.()!==false)window.print()};$('lang').onchange=()=>{translateUI();generate()};$('term').onchange=()=>{if(!refreshExamHeaderFields({term:true}))generate()};$('cumulative').onchange=generate;document.querySelectorAll('.unit-choice').forEach(e=>e.onchange=generate);$('allUnits').onclick=()=>{document.querySelectorAll('.unit-choice').forEach(e=>e.checked=true);generate()};$('clearUnits').onclick=()=>{document.querySelectorAll('.unit-choice').forEach(e=>e.checked=false);generate()};$('amount').onchange=generate;for(const id of ['decl','verb','lex','sent'])$('count-'+id).onchange=generate;for(let id of ['decl','verb','lex','sent'])$(id).onchange=generate;translateUI();
+$('print').onclick=async()=>{
+ const pending=window.ExaminaFlushManualMorphology();
+ if(pending)await pending;
+ window.ExaminaFlushSentenceGlossary?.();
+ if(window.ExaminaTeacherReview?.evidenceMayExport?.($('paper'),{latin1:'lat1',latin4:'lat4',greek1:'gr1'}[currentCourse()])!==false&&
+    window.ExaminaScoring?.canExport?.()!==false)window.print();
+};$('lang').onchange=()=>{translateUI();generate()};$('term').onchange=()=>{if(!refreshExamHeaderFields({term:true}))generate()};$('cumulative').onchange=generate;document.querySelectorAll('.unit-choice').forEach(e=>e.onchange=generate);$('allUnits').onclick=()=>{document.querySelectorAll('.unit-choice').forEach(e=>e.checked=true);generate()};$('clearUnits').onclick=()=>{document.querySelectorAll('.unit-choice').forEach(e=>e.checked=false);generate()};$('amount').onchange=generate;for(const id of ['decl','verb','lex','sent'])$('count-'+id).onchange=generate;for(let id of ['decl','verb','lex','sent'])$(id).onchange=generate;translateUI();
 // V4: conservative, inspectable, dependency-free morphology workbench.
 // These are implemented rules, NOT imported Collatinus/Morpheus/Eulexis datasets.
 const M_CASES=['Nominativo','Vocativo','Acusativo','Genitivo','Dativo','Ablativo'];
@@ -7678,7 +7603,6 @@ function greekExamControls(){
  const host=$('manualMorphWords');
  if(!host||currentCourse()!=='greek1'||$('model').value!=='complete'||!greekExamState)return;
  examEditorLinks=new WeakMap(); // IDs persist to prevent stale menu-field collisions.
- manualMorphLookup.clear();
  host.replaceChildren();
  // El editor especializado de Griego completo debe conservar también el
  // enlace bidireccional entre el título del Word y su campo de menú.
@@ -10985,7 +10909,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  labels();
  sync();
 })();
-</script><script src="offline-lemmas.js" defer></script>
+</script><script src="morphology-readers.js"></script>
+<script src="offline-lemmas.js" defer></script>
 <script src="verification-review.js" defer></script><script src="eulexis-local.js" defer></script><script src="greek-review.js" defer></script><script src="vocabulary-quality.js" defer></script>
 <script src="vocabulary-generator.js" defer></script><script src="greek-choice-number.js" defer></script><script src="greek-choice-retroversion.js" defer></script><script src="greek-choice-etymology.js" defer></script><script src="greek-choice-groups.js" defer></script><script src="exam-scoring.js" defer></script><script src="unified-backup.js" defer></script><script src="pwa.js" defer></script><style id="examina-exam-redesign-css">
 /* Rediseño aislado del generador; los gestores de vocabulario no se modifican. */

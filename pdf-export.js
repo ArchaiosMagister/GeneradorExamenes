@@ -187,7 +187,7 @@
   if(button)button.disabled=true;
   announce(lang()?'Generant el PDF sense connexió…':'Generando el PDF sin conexión…',false);
   try{
-   await ensurePdfEngine();
+   await Promise.all([ensurePdfEngine(),root.ExaminaFlushManualMorphology?.()]);
    if(root.document.fonts?.ready)await root.document.fonts.ready;
    const stage=prepareDocument();
    const filename=root.ExaminaExportFilename('pdf');

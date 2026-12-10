@@ -6,6 +6,7 @@
 const browserTimings=[
  ['test-academic-evidence-browser.cjs',5],
  ['test-auditoria-ui.cjs',4],
+ ['test-autonomous-morphology-browser.cjs',40],
  ['test-approved-sentence-exports.cjs',72],
  ['test-approved-sentence-glossary.cjs',8],
  ['test-approved-sentence-isolation.cjs',13],

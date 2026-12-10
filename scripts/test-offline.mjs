@@ -4,6 +4,7 @@ import {resolve,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {Script} from 'node:vm';
 import {renderOffline} from './build-offline.mjs';
+import {morphologyManifest} from './morphology-assets.mjs';
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const html=await readFile(resolve(root,'offline.html'),'utf8');
@@ -48,7 +49,6 @@ assert(!html.includes('pwa.js')&&!html.includes('manifest.webmanifest'),
  'El HTML autónomo no debe depender de recursos PWA');
 assert(html.includes("if(location.protocol==='file:')return"),'No consultar archivos al abrir file://');
 assert(html.includes('r.length>=4'),'Se admiten filas de cuatro campos UniMorph');
-const localSentenceFetch="await fetch(path).then(response=>response.ok?response.json():null)";
 assert(html.includes('"data/latin4-sentences.json":['));
 assert(html.includes('"data/latin1-sentences.json":['));
 assert(html.includes('"data/greek1-sentences.json":['),'Falta Griego I en HTML autónomo');
@@ -62,10 +62,11 @@ for(const [course,count] of [['latin4',320],['latin1',400],['greek1',560]]){
  const glosses=payload['data/review/sentence-glosses.json'][course];
  assert(glosses.entries.every(([,entry,es,va])=>entry&&es&&va));
 }
-const network=[...html.replace(localSentenceFetch,'').matchAll(/\bfetch\(/g)];
-assert.equal(network.length,6,'El acceso opcional a los lectores comparte una función de descarga');
-assert(html.includes('Instalar Eulexis (un clic)'),
- 'El acceso externo de Eulexis debe depender de una acción explícita del docente');
+assert(!/raw\.githubusercontent\.com\/(?:genuensis|ArchaiosMagister)/u.test(html),
+ 'El HTML autónomo no debe solicitar recursos de otros repositorios');
+const readerAssets=[...html.matchAll(/<template id="examina-morphology:([^"]+)">/gu)].map(match=>match[1]);
+assert.deepEqual(readerAssets,['morphology-engine.js',...Object.entries(morphologyManifest).flatMap(([lang,{files}])=>
+ Object.keys(files).map(path=>'vendor/morphology/'+lang+'/'+path))]);
 assert(!html.includes('src="eulexis-local.js"'),
  'El adaptador debe quedar incrustado en el HTML autónomo');
 console.log('Pruebas offline superadas: HTML reproducible, dos scripts válidos y',

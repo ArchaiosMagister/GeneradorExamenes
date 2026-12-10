@@ -68,6 +68,7 @@ Las personalizaciones se guardan por identificador en este navegador. Las actual
 La edición autónoma incorpora un **lematizador de consulta** para los lemas del vocabulario docente, alimentado por UniMorph y modelos explícitos de las dos lenguas. El generador y el glosario utilizan este índice local para consultar formas y flexiones incluso sin Internet. En griego se conservan los diacríticos de las formas documentadas.
 
 El índice se genera desde una instantánea fijada de `VocabulaLatinaGraecaque` y se incluye dentro de `offline.html`; no afecta automáticamente a la selección de respuestas de los exámenes.
+La fuente histórica exacta se conserva en `sources/vocabula-historical/` y queda fuera de la publicación. Para generar un candidato local: `node scripts/build-lemma-index.mjs --output /ruta/nueva/candidato`. Véase [custodia de la fuente](docs/custodia-fuente-vocabula.md).
 
 La **consulta** muestra las formas de cita, los registros documentados y las candidaturas. La
 **generación evaluable** utiliza los bancos y reglas curriculares del curso. Las propuestas que
@@ -87,7 +88,7 @@ Consulta [el control de evidencia](docs/control-evidencia-academica.md) y
 
 `offline.html` incluye toda la interfaz, el vocabulario y los paradigmas escolares de los tres cursos. Incluye también **16.988 formas latinas de UniMorph para consulta morfológica**, procedentes del archivo local `data/unimorph/lat-v.json`. Esas formas no se incorporan automáticamente a preguntas evaluables sin la validación necesaria. El banco griego sigue siendo el ya incorporado en la webapp: **Morpheus y AGLDT aún no están integrados**.
 
-`index.html` continúa siendo la interfaz de la web publicada. Puede utilizar archivos locales adicionales si el servidor los ofrece; `offline.html` es la versión empaquetada en un solo archivo y arranca desde el disco sin conexiones externas. Las consultas opcionales solicitadas a los lectores pueden necesitar Internet.
+`index.html` es la entrada de la PWA. `offline.html` reúne la misma aplicación en un archivo. Ambas distribuciones incluyen Collatinus y Eulexis. El glosario y la edición manual de análisis consultan los motores sin conexión una vez preparada la PWA o descargado el HTML. [Lematización, cobertura y procedencia](docs/lematizacion-lectores.md).
 
 ### Mantenimiento y comprobación
 

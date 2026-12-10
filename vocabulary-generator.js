@@ -5,7 +5,10 @@ const linguistic=()=>window.ExaminaOfflineLemmatizer;
 const key=s=>linguistic().normalize(s);
 const latinKey=s=>key(s).replace(/v/g,'u'); // u/v gráficas, sin cambiar los enunciados.
 const head=s=>String(s).split(',')[0].replace(/\s*\([^)]*\).*/,'').trim();
-const greekSpelling=value=>value.toLowerCase().normalize('NFC');
+// Los signos editoriales de cantidad no cambian la identidad de la forma.
+// Los acentos, espíritus, diéresis e iota suscrita sí intervienen en el cotejo.
+const greekSpelling=value=>value.toLowerCase().normalize('NFD')
+ .replace(/[\u0304\u0306]/gu,'').normalize('NFC');
 // El grave contextual equivale al agudo final. Se conservan espíritu,
 // circunflejo e iota suscrita para distinguir lecturas homógrafas.
 const greekAccentKey=value=>greekSpelling(value).normalize('NFD')
@@ -225,6 +228,10 @@ function latinExpandedForms(bank){
   if(!existing||score(record)>score(existing))stored.set(record.lemma,record);
  };
  const addMany=(stem,ends,record)=>{for(const end of ends)add(stem+end,record)};
+ const subjunctiveStem={'1ª':'e','2ª':'ea','3ª':'a','4ª':'ia','mx.':'ia'};
+ const imperfectSubjunctive={'1ª':'are','2ª':'ere','3ª':'ere','4ª':'ire','mx.':'ere'};
+ const subjunctiveActive=['m','s','t','mus','tis','nt'];
+ const subjunctivePassive=['r','ris','re','tur','mur','mini','ntur'];
  const decl12=(stem,record,kind='all')=>{
   // Sólo terminaciones de primera/segunda y concordancia transparente.
   if(kind==='all'||kind==='m')addMany(stem,['us','i','o','um','e','orum','is','os'],record);
@@ -535,6 +542,8 @@ function latinExpandedForms(bank){
    addMany(stem,deponent.present,record);
    addMany(stem+deponent.imperfect,
     ['ar','aris','atur','amur','amini','antur'],record);
+   addMany(stem+subjunctiveStem[group],subjunctivePassive,record);
+   addMany(stem+imperfectSubjunctive[group],subjunctivePassive,record);
    const participleStem=stem+(group==='1ª'?'ant':['4ª','mx.'].includes(group)?'ient':'ent');
    add(participleStem.slice(0,-1)+'s',record);
    addMany(participleStem,['is','em','i','e','es','ibus'],record);
@@ -572,6 +581,8 @@ function latinExpandedForms(bank){
    'mx.':['io','is','it','imus','itis','iunt']
   }[group];
   addMany(stem,present,record);
+  addMany(stem+subjunctiveStem[group],subjunctiveActive,record);
+  addMany(stem+imperfectSubjunctive[group],subjunctiveActive,record);
   add(stem+rule.inf,record);
   if(l!=='facio'&&!latinNoPersonalPassive.has(l))add(stem+({
    '1ª':'ari','2ª':'eri','3ª':'i','4ª':'iri','mx.':'i'
@@ -596,6 +607,8 @@ function latinExpandedForms(bank){
    const pfx=rule.imperf;
    for(const form of pres)add(stem+form,record);
    for(const form of ipf)add(stem+pfx+form,record);
+   addMany(stem+subjunctiveStem[group],subjunctivePassive,record);
+   addMany(stem+imperfectSubjunctive[group],subjunctivePassive,record);
   }
   if(rule.future==='ab'||rule.future==='eb'){
    const p=rule.future;
@@ -614,6 +627,8 @@ function latinExpandedForms(bank){
    for(const end of ['i','isti','it','imus','istis','erunt','eram','eras','erat','eramus','eratis','erant','ero','eris','erit','erimus','eritis','erint','isse']){
     add(root+end,record);
    }
+   addMany(root+'eri',subjunctiveActive,record);
+   addMany(root+'isse',subjunctiveActive,record);
    const sup=fields[2]||'';
    if(sup.endsWith('um')&&sup.length>3&&!latinNoPersonalPassive.has(l)){
     // Un error en el supino docente no puede validar un falso participio.
@@ -626,11 +641,17 @@ function latinExpandedForms(bank){
 
  }
  // Modos y perfectos irregulares de enorme frecuencia, explícitos.
+ // Collatinus documenta las mismas seis formas de imperfecto para sum y edo.
+ const esseSubjunctive=subjunctiveActive.map(ending=>'esse'+ending);
  const irregular=[
-  {lemma:'sum',entry:'sum, fui, – (irr.)',meaning:'ser, estar, haber',
+  {lemma:'sum',entry:'sum, fui – (irr.)',minimumParts:2,meaning:'ser, estar, haber',
    forms:['sum','es','est','sumus','estis','sunt','eram','eras','erat','eramus','eratis','erant',
     'ero','eris','erit','erimus','eritis','erunt','esse','fui','fuisti','fuit','fuimus','fuistis','fuerunt',
-    'fueram','fueras','fuerat','fueramus','fueratis','fuerant','fuisse']},
+    'fueram','fueras','fuerat','fueramus','fueratis','fuerant','fuisse',
+    'sim','sis','sit','simus','sitis','sint',...esseSubjunctive,
+    ...subjunctiveActive.flatMap(ending=>['fueri'+ending,'fuisse'+ending])]},
+  {lemma:'edo',entry:'edo, edi, esum (irr.)',minimumParts:3,meaning:'comer',meaning_va:'menjar',
+   forms:esseSubjunctive},
   {lemma:'possum',entry:'possum, potui, – (irr.)',meaning:'poder',
    forms:['possum','potes','potest','possumus','potestis','possunt','poteram','poteras','poterat',
     'poteramus','poteratis','poterant','potero','poteris','poterit','poterimus','poteritis','poterunt',
@@ -744,9 +765,12 @@ function latinExpandedForms(bank){
    forms:['servavit']}
  ];
  for(const info of irregular){
-  const existing=bank.find(row=>latinKey(head(row.entry))===latinKey(info.lemma));
+  const entries=bank.filter(row=>latinKey(head(row.entry))===latinKey(info.lemma));
+  const existing=info.minimumParts?
+   entries.find(row=>row.entry.split(',').length>=info.minimumParts):entries[0];
+  const gloss=existing||entries[0];
   const rec={lemma:latinKey(info.lemma),entry:existing?.entry||info.entry,
-   meaning:existing?existing.meaning||'':info.meaning,meaning_va:existing?.meaning_va||'',
+   meaning:gloss?gloss.meaning||'':info.meaning,meaning_va:gloss?.meaning_va||info.meaning_va||'',
    attested:!info.provisional,
    origin:info.provisional?'participio futuro derivado del supino: confirmar con contexto':
     'paradigma irregular escolar explícito; sin nuevas flexiones verificadas en índice'};
@@ -1385,7 +1409,8 @@ const sentenceGlossReferenceRows={
   ["solitus, –a, –um","habitual, acostumbrado","habitual, acostumat","soliti",true],
   ["firmus, –a, –um","firme","ferm","firmissimum"],
   ["reparo, reparavi, reparatum (1ª)","reparar, restablecer","reparar, restablir","reparatum"],
-  ["audeo, ausus sum (2ª)","atreverse","atrevir-se","ausæ"],
+  // Allen y Greenough §183.3, subjuntivo antiguo equivalente a ausus sim.
+  ["audeo, ausus sum (2ª)","atreverse","atrevir-se","ausæ ausim"],
   ["intellego, intellexi, intellectum (3ª)","comprender","comprendre","intellexerunt"],
   ["bonus, –a, –um","bueno","bo","meliorem"],
   ["viator, viatoris (m.)","viajero","viatger","viator"],
@@ -1484,7 +1509,7 @@ function sentenceReferenceCandidates(form,lang){
  const normal=lang==='lat'?latinKey:greekAccentKey;
  return sentenceGlossReference.get(lang).get(normal(form))||[];
 }
-function analyze(data,text,course,bank,{contextual=false,unit='',sentenceGlossary=false}={}){
+function analyze(data,text,course,bank,{contextual=false,unit='',sentenceGlossary=false,isolated=false}={}){
  const lang=course==='gr1'?'grc':'lat';
  const catalog=data.vocabulary?.[lang]||{};
  const scope=unitRange(unit);
@@ -1792,6 +1817,13 @@ function analyze(data,text,course,bank,{contextual=false,unit='',sentenceGlossar
    }
    candidates=[...preferred.values()];
   }
+  if(isolated&&lang==='grc'&&/\p{M}/u.test(written.normalize('NFD'))){
+   candidates=candidates.map(candidate=>{
+    const exactSpelling=candidate.exactForms?.has(written)||candidate.exactForms?.has(accentKey)||
+     candidate.lexicalCitation;
+    return {...candidate,exactSpelling,attested:!!exactSpelling&&candidate.attested};
+   });
+  }else if(isolated)candidates=candidates.map(candidate=>({...candidate,exactSpelling:true}));
   const resolved=candidates.length===1&&candidates[0].attested;
   const spellingHint=lang==='grc'?Object.entries(greekSpellingNotes)
    .find(([sample])=>greekSpelling(sample)===written)?.[1]:

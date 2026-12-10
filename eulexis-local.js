@@ -1,11 +1,7 @@
-/* Eulexis local opcional de Griego I: instalación personal desde el origen.
- * No se redistribuyen corpus ni glosas de Diogenes/Perseus en la webapp.
- * Los análisis son PROPUESTAS, nunca soluciones/verificaciones automáticas.
- */
+/* Índice opcional de revisión de Griego I, creado con el corpus Eulexis local. */
 (function(root){
 'use strict';
 const REVISION='e3ca505b0e028af68a800673f5dc4565b0b05104';
-const BASE='https://raw.githubusercontent.com/genuensis/lector-griego/'+REVISION+'/';
 const DB='examina-eulexis-personal-v1', TABLE='indexes', SLOT='gr1';
 const NF=128,NL=32;
 const latin='abgdezhqiklmncoprstufxywv',greek='αβγδεζηθικλμνξοπρστυφχψωϝ';
@@ -152,14 +148,8 @@ async function load(data){
   cached.fingerprint!==fingerprint(data)||!Array.isArray(cached.rows))return null;
  return convert(cached);
 }
-async function requestText(path){
- const controller=new AbortController();
- const timeout=setTimeout(()=>controller.abort(),45000);
- try{
-  const response=await fetch(BASE+path,{signal:controller.signal,cache:'force-cache'});
-  if(!response.ok)throw Error('No se pudo leer '+path+' (HTTP '+response.status+')');
-  return await response.text();
- }finally{clearTimeout(timeout)}
+function requestText(path){
+ return root.ExaminaMorphologyReaders.readText('Eulexis',path);
 }
 async function pool(n,path,consume,onProgress,phase,fetcher){
  let cursor=0,done=0;
@@ -170,7 +160,7 @@ async function pool(n,path,consume,onProgress,phase,fetcher){
    try{value=await fetcher(name)}
    catch(e){
     try{value=await fetcher(name)}
-    catch(other){throw Error('Descarga interrumpida en '+name+': '+other.message)}
+    catch(other){throw Error('Lectura interrumpida en '+name+': '+other.message)}
    }
    consume(value);done++;
    onProgress?.(phase+' '+done+'/'+n);

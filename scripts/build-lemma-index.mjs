@@ -2,7 +2,8 @@
 /**
  * Builds an OFFLINE, reference-only lemmatization index for both classical
  * languages using the teacher-vocabulary-sharded UniMorph source.
- * The explicitly selected source commit must already be in a local repository.
+ * Uses the authenticated historical snapshot in this repository by default.
+ * Alternative sources require an explicit, local repository and exact commit.
  * This maintenance command writes a candidate and a report for review.
  */
 import fs from 'node:fs/promises';
@@ -12,6 +13,7 @@ import {execFileSync} from 'node:child_process';
 import {parseArgs} from 'node:util';
 import {proposeRegularLatin} from './regular-latin.mjs';
 import {writeIndexCandidate} from './lemma-index-maintenance.mjs';
+import {loadHistoricalLemmaSource} from './historical-lemma-source.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const greekCandidatePath=path.join(root,'data/lemmas/greek-nominal-candidates.json');
 const verifiedOverridesPath=path.join(root,'data/lemmas/verified-overrides.json');
@@ -29,17 +31,25 @@ function arrayLiteral(source,marker){
  return JSON.parse(source.slice(left,right+1));
 }
 async function main(){
- const {values:{checkout,repository,revision:commit,output}}=parseArgs({
+ const {values:{checkout,repository:externalRepo,revision:externalRevision,output}}=parseArgs({
   options:{checkout:{type:'string'},repository:{type:'string'},revision:{type:'string'},output:{type:'string'}}
  });
- if(!checkout||!output||!/^[\w.-]+\/[\w.-]+$/.test(repository||'')||!/^[0-9a-f]{40}$/.test(commit||''))
-  throw Error('Uso: node scripts/build-lemma-index.mjs --checkout <repositorio local> --repository <titular/repositorio> --revision <SHA completo> --output <directorio nuevo>');
- const git=(...args)=>execFileSync('git',['-C',checkout,'--no-replace-objects',...args],{
-  encoding:'utf8',env:{...process.env,GIT_NO_LAZY_FETCH:'1'},maxBuffer:32*1024*1024
- });
- if(git('rev-parse','--verify',commit+'^{commit}').trim()!==commit)
-  throw Error('La revisión debe identificar un commit exacto del repositorio local');
- const readSource=name=>git('show',commit+':'+name);
+ if(!output)throw Error('Uso: node scripts/build-lemma-index.mjs --output <directorio nuevo>');
+ let repository,commit,readSource;
+ if(checkout||externalRepo||externalRevision){
+  if(!checkout||!/^[\w.-]+\/[\w.-]+$/.test(externalRepo||'')||!/^[0-9a-f]{40}$/.test(externalRevision||''))
+   throw Error('Para otro origen indicar --checkout <repositorio local> --repository <titular/repositorio> --revision <SHA completo>');
+  repository=externalRepo;commit=externalRevision;
+  const git=(...args)=>execFileSync('git',['-C',checkout,'--no-replace-objects',...args],{
+   encoding:'utf8',env:{...process.env,GIT_NO_LAZY_FETCH:'1'},maxBuffer:32*1024*1024
+  });
+  if(git('rev-parse','--verify',commit+'^{commit}').trim()!==commit)
+   throw Error('La revisión debe identificar un commit exacto del repositorio local');
+  readSource=name=>git('show',commit+':'+name);
+ }else{
+  const snapshot=loadHistoricalLemmaSource();
+  repository=snapshot.repository;commit=snapshot.revision;readSource=snapshot.readSource;
+ }
  const [vocabSource,manifestSource,paradigmSource,latinSource,greekSource]=[
   'data.js','data/unimorph-syllabus/manifest.json','gramatica-paradigmas.js',
   'gramatica-latin-imperfectos.js','gramatica-griego-ampliacion.js'
