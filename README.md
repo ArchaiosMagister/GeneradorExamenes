@@ -68,6 +68,7 @@ Las personalizaciones se guardan por identificador en este navegador. Las actual
 La edición autónoma incorpora un **lematizador de consulta** para los lemas del vocabulario docente, alimentado por UniMorph y modelos explícitos de las dos lenguas. El generador y el glosario utilizan este índice local para consultar formas y flexiones incluso sin Internet. En griego se conservan los diacríticos de las formas documentadas.
 
 El índice se genera desde una instantánea fijada de `VocabulaLatinaGraecaque` y se incluye dentro de `offline.html`; no afecta automáticamente a la selección de respuestas de los exámenes.
+La fuente histórica exacta se conserva en `sources/vocabula-historical/` y queda fuera de la publicación. Para generar un candidato local: `node scripts/build-lemma-index.mjs --output /ruta/nueva/candidato`. Véase [custodia de la fuente](docs/custodia-fuente-vocabula.md).
 
 La **consulta** muestra las formas de cita, los registros documentados y las candidaturas. La
 **generación evaluable** utiliza los bancos y reglas curriculares del curso. Las propuestas que
