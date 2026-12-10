@@ -1979,7 +1979,7 @@ function entries(rows){
   form:'-que',lemma:'-que',entry:'–que (conj.)',meaning:'y',meaning_va:'i',
   status:'documented',candidates:[],origin:'conjunción enclítica identificada'}]:rows;
  const seen=new Set();return withEnclitic.filter(r=>{
-  const id=r.status==='manual'||r.status==='documented'?key(r.lemma||head(r.entry))+'|'+r.entry+'|'+r.meaning+'|'+(r.source==='collatinus'?r.lexicalIdentity||'':''):'?'+(r.identity||r.form);
+  const id=r.status==='manual'||r.status==='documented'?key(r.lemma||head(r.entry))+'|'+r.entry+'|'+r.meaning+'|'+(r.lexicalIdentity||''):'?'+(r.identity||r.form);
   if(seen.has(id))return false;seen.add(id);return true;
  }).sort((a,b)=>key(a.entry).localeCompare(key(b.entry),'el'));
 }

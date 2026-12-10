@@ -56,6 +56,109 @@ async function withDictionary(page,source,file){
  assert((await lookup.locator('[lang=fr]').last().textContent()).trim(),source);
  return true;
 }
+async function sumoRegression(page){
+ const key='examina_lexical_corrections_v1';
+ const legacyTranslation='tomar según la corrección antigua';
+ const revised='tomar según la corrección castellana';
+ const valencian='prendre segons la correcció valenciana';
+ const citation=/\bs[uū]mo(?:,|\s*\()/iu;
+ const row=getGloss(page,citation);
+ const dialog=page.locator('#examExternalGlossDialog');
+ const check=expected=>page.waitForFunction(({pattern,text})=>
+  [...document.querySelectorAll('#examSentenceGlossary .gloss-item')].some(item=>
+   new RegExp(pattern,'iu').test(item.textContent)&&item.textContent.includes(text)),{pattern:citation.source,text:expected},{timeout:20000}).catch(async error=>{
+   throw Error('Esperado '+expected+' en '+await page.locator('#examSentenceGlossary').allTextContents()+
+    ' · '+await page.locator('#paper .exam-sentences').allTextContents(),{cause:error});
+  });
+ const regenerate=async()=>{
+  const button=page.locator('#quickGenerate');
+  if(await button.isVisible())await button.click();
+  else await page.locator('#generate').evaluate(control=>control.click());
+ };
+ const edit=async(translation,label)=>{
+  await row.waitFor();
+  await row.press('Shift+F10');await dialog.waitFor();
+  await dialog.locator('#externalGlossMeaning').fill(translation);
+  await dialog.getByRole('button',{name:label}).click();
+  await check(translation);
+ };
+ // Corrección ya escrita por la versión anterior bajo la identidad de un documento.
+ const readings=await page.evaluate(async({key,legacyTranslation})=>{
+  const legacy=JSON.stringify(['teacher','latin1','sūmo, sumpsi, sumptum (3ª)','tomar','']);
+  const data=JSON.parse(localStorage.getItem(key)||'{}');
+  data[legacy]={entry:'sūmo, sumpsi, sumptum (3ª)',meaning:legacyTranslation};
+  localStorage.setItem(key,JSON.stringify(data));
+  return Promise.all(['sumo','sumit','sumpsit','sumpsimus','sumptum'].map(async word=>
+   (await queryExamReader('Collatinus',word)).find(result=>result.lemme==='sumo')?.sourceFingerprint));
+ },{key,legacyTranslation});
+ assert(readings[0]&&readings.every(id=>id===readings[0]));
+ await setSentence(page,'Sumpsit.','latin4');
+ await regenerate();await check(legacyTranslation);
+ // Simula la glosa escolar documentada para un lema ajeno al banco de la prueba.
+ await page.evaluate(()=>{
+  const original=window.applyReviewGloss;
+  window.applyReviewGloss=(row,context,course)=>original(row,row.form==='sumit'?{
+   words:{sumit:0},entries:[['sumo','sumo, sumpsi, sumptum (3ª)','tomar','prendre']],source:'exam-bank'
+  }:context,course);
+ });
+ await setSentence(page,'Miles sumit.','latin1');
+ await check(legacyTranslation);
+ await edit(revised,'Guardar cambios');
+ await setSentence(page,'Sumimus. Sumpserunt.','latin4');
+ await page.evaluate(()=>{
+  const unit=[...document.querySelectorAll('#unitChoices .unit-choice')].find(input=>units[Number(input.value)]==='UD6');
+  if(!unit)throw Error('Falta la UD6 de Latín de 4.º');
+  unit.checked=true;unit.dispatchEvent(new Event('change',{bubbles:true}));
+ });
+ await regenerate();await check(revised);
+ await setSentence(page,'Sumpsimus.','latin1','va');
+ await row.waitFor();assert.doesNotMatch(await row.textContent(),/corrección castellana/u);
+ await edit(valencian,'Guarda els canvis');
+ await page.reload();
+ await page.waitForFunction(()=>window.ExaminaOfflineLemmatizer?.currentData());
+ if(await page.locator('#examPreviewTab').isVisible())await page.locator('#examPreviewTab').click();
+ await setSentence(page,'Sumebant.','latin4','va');
+ await regenerate();await check(valencian);
+ await setSentence(page,'Sumebant.','latin4','es');await check(revised);
+ // Un borrador conserva la identidad y el original para poder restablecerlo.
+ const draft=await page.evaluate(()=>window.ExaminaUnifiedCurrentExam());
+ const snapshot=Object.values(draft.externalGloss).find(choice=>choice.meaning===revised);
+ const bare=await page.evaluate(async()=>{
+  const lexicalIdentity=ExaminaLexicon.documentIdentity({entry:'sumo'},'latin1');
+  await ExaminaLexicon.prepare(lexicalIdentity);
+  return ExaminaLexicon.apply({entry:'sumo',meaning:'tomar',meaning_va:'',lexicalIdentity}).meaning;
+ });
+ assert.equal(bare,revised);
+ assert.equal(JSON.parse(snapshot.lexicalIdentity)[0],'Collatinus');
+ assert.equal(snapshot.lexicalOriginal.meaning,'tomar, cogerse de');
+ assert.equal(snapshot.meaning_va,valencian);
+ await page.evaluate(data=>{window.ExaminaUnifiedRestoreDraft(data);refreshSentenceGlossary();},draft);
+ await check(revised);
+ await row.press('Shift+F10');await dialog.waitFor();
+ await dialog.getByRole('button',{name:'Restablecer'}).click();
+ await dialog.waitFor({state:'hidden'});
+ await check('tomar');
+ assert.doesNotMatch(await row.textContent(),/corrección/u);
+ await setSentence(page,'Sumpserant.','latin1','va');await check(valencian);
+ await row.press('Shift+F10');await dialog.waitFor();
+ await dialog.getByRole('button',{name:'Restablix'}).click();
+ await dialog.waitFor({state:'hidden'});
+ assert(!((await row.textContent())||'').includes(valencian));
+ // Los dos verbos de Collatinus con cabecera accido mantienen glosas distintas.
+ const homographs=await page.evaluate(async()=>{
+  const [a,b]=(await queryExamReader('Collatinus','accido')).filter(result=>result.lemme==='accido');
+  const first=ExaminaLexicon.identity('Collatinus',a),second=ExaminaLexicon.identity('Collatinus',b);
+  await ExaminaLexicon.prepare(first);
+  ExaminaLexicon.save(first,null,'meaning','primera acepción');
+  const apply=(reading,lexicalIdentity)=>ExaminaLexicon.apply({entry:reading.citation,meaning:'original',lexicalIdentity}).meaning;
+  const documented=entry=>ExaminaLexicon.documentIdentity({entry},'latin4');
+  const result=[apply(a,first),apply(b,second),apply(a,documented(a.citation)),
+   apply(b,documented(b.citation)),apply(b,documented('accido (3ª)'))];
+  ExaminaLexicon.reset(first,'meaning');
+  return result;
+ });
+ assert.deepEqual(homographs,['primera acepción','original','primera acepción','original','original']);
+}
 async function run(browser,location,{touch=false,gaffiot,bailly}={}){
  const context=await browser.newContext(touch?devices['iPad (gen 7)']:{viewport:{width:1250,height:940}});
  const page=await context.newPage(),errors=[];
@@ -94,7 +197,7 @@ async function run(browser,location,{touch=false,gaffiot,bailly}={}){
    if(!isRequired('puella, –æ',selectedUnits()))throw Error('Puella debe ser exigible en esta prueba');
   });
   const row=getGloss(page,'flagito');
-  await row.waitFor();assert((await row.textContent()).includes(expected.trad.split(',')[0]));
+  await page.waitForFunction(text=>document.getElementById('examSentenceGlossary')?.textContent.includes(text),expected.trad.split(',')[0]);
   assert.doesNotMatch(await getGloss(page,'puella').textContent(),/[:‘]/u);
   const stores=await page.evaluate(()=>[localStorage.getItem('examina_required_v9'),localStorage.getItem('examina_lexical_banks_v1')]);
   const dialog=page.locator('#examExternalGlossDialog');
@@ -119,6 +222,7 @@ async function run(browser,location,{touch=false,gaffiot,bailly}={}){
   await page.waitForFunction(()=>document.getElementById('examSentenceGlossary').textContent.includes('glosa docente de prueba'));
   await row.press('Shift+F10');await dialog.waitFor();
   await dialog.getByRole('button',{name:'Restablecer'}).click();
+  await dialog.waitFor({state:'hidden'});
   assert((await row.textContent()).includes(expected.trad.split(',')[0]));
   assert.deepEqual(await page.evaluate(()=>[localStorage.getItem('examina_required_v9'),localStorage.getItem('examina_lexical_banks_v1')]),stores);
   let baillyChecked=false;
@@ -136,6 +240,8 @@ async function run(browser,location,{touch=false,gaffiot,bailly}={}){
    assert.equal(await dialog.locator('#externalGlossMeaning').inputValue(),'');
    await dialog.getByRole('button',{name:/^(Cancelar|Cerrar)$/}).click();
   }
+  await sumoRegression(page);
+  assert.deepEqual(await page.evaluate(()=>[localStorage.getItem('examina_required_v9'),localStorage.getItem('examina_lexical_banks_v1')]),stores);
   assert.deepEqual(errors,[]);
   console.log({browser:browser.browserType().name(),distribution:location.startsWith('file')?'HTML':'PWA',
    touch,gaffiot:gaffiotChecked,bailly:baillyChecked,nativeGloss:expected.trad});
