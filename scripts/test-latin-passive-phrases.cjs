@@ -102,6 +102,18 @@ const server=http.createServer((req,res)=>{
   res.end(buffer);
  });
 });
+async function selectCourseUnit(page,course,unit){
+ await page.evaluate(({course,unit})=>{
+  const control=document.getElementById('course');
+  control.value=course;
+  control.dispatchEvent(new Event('change',{bubbles:true}));
+  const choices=[...document.querySelectorAll('#unitChoices .unit-choice')];
+  const target=choices.find(choice=>units[Number(choice.value)]===unit);
+  if(!target)throw Error('Unidad no disponible: '+course+'/'+unit);
+  for(const choice of choices)choice.checked=choice===target;
+  target.dispatchEvent(new Event('change',{bubbles:true}));
+ },{course,unit});
+}
 async function main(){
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const browser=await chromium.launch({headless:true});
@@ -111,10 +123,9 @@ async function main(){
    const errors=[];page.on('pageerror',e=>errors.push(e.message));
    await page.goto('http://127.0.0.1:'+server.address().port+'/'+filename,{waitUntil:'load'});
    await page.waitForFunction(()=>!!window.ExaminaOfflineLemmatizer?.currentData?.(),null,{timeout:45000});
+   await selectCourseUnit(page,'latin1','UD9–10');
    const initial=await page.evaluate(()=>{
-    document.getElementById('course').value='latin1';
     document.getElementById('lang').value='es';
-    document.querySelectorAll('.unit-choice').forEach(x=>x.checked=units[Number(x.value)]==='UD9');
     const paper=document.getElementById('paper');
     paper.innerHTML='<div class="exam-sheet"><i data-sentence-slot="0" contenteditable="plaintext-only">Pastor ab ovibus occisus est.</i>'+
      '<i data-sentence-slot="1" contenteditable="plaintext-only">Ædificata erant.</i>'+
@@ -166,7 +177,7 @@ async function main(){
      if(review)review.evidenceMayExport=()=>true;
      if(score)score.canExport=()=>true;
      downloadBlob=(name,blob)=>{result={name,blob}};
-     exportWord(false);
+     await exportWord();
      if(!result)return null;
      const bytes=new Uint8Array(await result.blob.arrayBuffer());
      const xml=new TextDecoder().decode(bytes);
@@ -200,8 +211,8 @@ async function main(){
     'cambiar la primera frase alteró la segunda');
    await page.reload({waitUntil:'load'});
    await page.waitForFunction(()=>!!window.ExaminaOfflineLemmatizer?.currentData?.(),null,{timeout:45000});
+   await selectCourseUnit(page,'latin1','UD9–10');
    const persisted=await page.evaluate(()=>{
-    document.getElementById('course').value='latin1';
     document.getElementById('paper').innerHTML='<div class="exam-sheet">'+
      '<i data-sentence-slot="0">Pastor ab ovibus occisus est.</i>'+
      '<i data-sentence-slot="1">Ædificata erant.</i>'+
@@ -220,8 +231,8 @@ async function main(){
    // El banco integrado aporta el supino que el índice de lemas abrevia.
    // Comprobar el desplegable real y la edición sin regenerar otras preguntas.
    for(const course of ['latin1','latin4']){
-    const impersonal=await page.evaluate(course=>{
-     document.getElementById('course').value=course;
+    await selectCourseUnit(page,course,course==='latin1'?'UD9–10':'UD6');
+    const impersonal=await page.evaluate(()=>{
      const paper=document.getElementById('paper');
      paper.innerHTML='<div class="exam-sheet">'+
       '<i data-sentence-slot="0" contenteditable="plaintext-only">Pugnatum est.</i>'+
@@ -232,7 +243,7 @@ async function main(){
       options:select?[...select.options].map(x=>x.textContent):[],
       selected:select?.value,
       before:paper.querySelector('[data-sentence-slot="0"]').textContent};
-    },course);
+    });
     assert.equal(impersonal.count,1,filename+' '+course+': falta selector para pugnatum est');
     assert(impersonal.options.some(x=>noQuantities(x).includes('pugno')&&x.includes('perfecto')),
      filename+' '+course+': falta lema pugno en lectura compuesta '+JSON.stringify(impersonal));
@@ -254,8 +265,8 @@ async function main(){
    }
    // Reproducción real: la UD6 solo conserva el paradigma abreviado.
    // El selector existe en la versión online y autónoma y no elige por el docente.
+   await selectCourseUnit(page,'latin4','UD6');
    const abbreviated=await page.evaluate(()=>{
-    document.getElementById('course').value='latin4';
     document.getElementById('lang').value='es';
     const paper=document.getElementById('paper');
     paper.innerHTML='<div class="exam-sheet">'+
