@@ -7,12 +7,12 @@
     "fuente_aportada": "Extraída de un material aportado, con localizador y texto original registrados; no se presenta como elaboración propia, aunque se normalice o corrija.",
     "origen_no_acreditado": "No se atribuye autoría por ausencia de evidencia.",
     "transformation": "Distingue identidad literal, normalización, corrección ortográfica, corrección ratificada, adaptación textual y extracto autónomo.",
-    "coverage": "2580 oraciones históricas distintas y 1854 candidatas documentales. Se conserva la evidencia histórica y los localizadores de cada candidata, incluida la tanda 29.",
+    "coverage": "2580 oraciones históricas distintas y 1856 candidatas documentales. Se conserva la evidencia histórica y los localizadores de cada candidata, incluida la tanda 30.",
     "elaboracion_usuario": "Materiales docentes aportados y declarados propios por el usuario: procedencia docente, no certificación de autoría literaria exclusiva. No se reatribuye una cita externa identificada ni se cambia el origen previamente acreditado de otro registro."
   },
   "snapshot": {
     "proposalPath": "data/proposals/ampliacion-fuentes-20261209.json",
-    "proposalBlob": "4749e1574052293e5f07e22a21e4fa0c730a189f",
+    "proposalBlob": "ea4995f36a607fcca18b283de8a9e854cffd2bcb",
     "banks": [
       {
         "path": "data/latin4-sentences.json",
@@ -1782,15 +1782,15 @@
     }
   },
   "summary": {
-    "total": 4434,
+    "total": 4436,
     "byOrigin": {
       "elaboracion_propia": 2580,
-      "fuente_aportada": 1275,
+      "fuente_aportada": 1277,
       "elaboracion_usuario": 579
     },
     "byState": {
       "bank": 2580,
-      "proposal": 1854
+      "proposal": 1856
     },
     "byCourse": {
       "latin4": {
@@ -1829,18 +1829,18 @@
         }
       },
       "greek1": {
-        "total": 1706,
+        "total": 1708,
         "origins": {
           "elaboracion_propia": 910,
-          "fuente_aportada": 647,
+          "fuente_aportada": 649,
           "elaboracion_usuario": 149
         },
         "scopes": {
           "exam": 601,
-          "review": 1105
+          "review": 1107
         },
         "sourceTransformations": {
-          "transcripcion_o_normalizacion": 548,
+          "transcripcion_o_normalizacion": 550,
           "literal": 124,
           "adaptacion_textual": 1,
           "correccion_ratificada": 3,
@@ -1849,7 +1849,7 @@
       }
     },
     "sourceTransformations": {
-      "transcripcion_o_normalizacion": 1318,
+      "transcripcion_o_normalizacion": 1320,
       "literal": 380,
       "correccion_ortografica": 150,
       "adaptacion_textual": 1,
@@ -74132,6 +74132,48 @@
         "exercise": "7"
       },
       "originalText": "Ἐν δὲ ταῖς πλείσταις τῶν χωρῶν, οἱ πλούσιοι ἄρχουσι τῶν ἄλλων.",
+      "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r30-14-135-R044": {
+      "course": "greek1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ὁρῶμεν πάντα ἀληθῆ ὄντα, ἃ λέγεις.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f026",
+      "locator": {
+        "pdfPage": 135,
+        "printedPage": 135,
+        "exercise": "1.3"
+      },
+      "originalText": "Ὁρῶμεν πάντα ἀληθῆ ὄντα, ἃ λέγεις.",
+      "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r30-14-148-R053": {
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Οἱ φιλόσοφοι μανθάνουσιν αὐτὴν τὴν ἀλήθειαν.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f026",
+      "locator": {
+        "pdfPage": 148,
+        "printedPage": 148,
+        "exercise": "1.2"
+      },
+      "originalText": "Οἱ φιλόσοφοι μανθάνουσιν αὐτὴν τὴν ἀλήθειαν.",
       "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
       "referenceStatus": "procedencia_registrada_en_borrador",
       "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
