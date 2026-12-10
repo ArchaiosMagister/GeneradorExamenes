@@ -15988,7 +15988,7 @@ function apply(row){
  if(!correctedFields.length)return row;
  const original=row.lexicalOriginal||row;
  return {...row,...correction,uncorrectedMeaning:original.meaning,uncorrectedEntry:original.entry,
-  correctedFields,teacherEdited:true};
+  correctedFields,automatic:false,teacherEdited:true};
 }
 function save(id,entry,key,value,dictionarySense){
  const {corrections,id:target,target:verified}=related(id);
