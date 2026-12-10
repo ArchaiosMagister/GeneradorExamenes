@@ -36,6 +36,8 @@ async function configure(page,course,model,text,count){
   await page.goto(pathToFileURL(path.resolve(__dirname,'../offline.html')).href);
   await page.waitForFunction(()=>!!document.getElementById('examPreviewActions')&&!!window.ExaminaOfflineLemmatizer.currentData());
   if(phone)await page.locator('#examPreviewTab').click();
+  await page.route(/^https?:\/\//u,route=>route.abort('blockedbyclient'));
+  await page.evaluate(()=>{window.queueAutomaticSentenceGloss=()=>{}});
   const initialNetwork=seen.length;
 
   if(live){
@@ -109,10 +111,9 @@ async function configure(page,course,model,text,count){
   if(!live){
    await configure(page,'greek1','complete','δια.');
    await page.evaluate(()=>{
-    window.ExaminaEulexisLocal.load=async()=>({rows:[
-     {form:'δια',lemma:'διά'},{form:'δια',lemma:'Ζεύς'}
-    ]});
-    window.queryExamReader=async()=>{throw Error('La copia instalada debe evitar la red')};
+    window.queryExamReader=async()=>[{readings:[
+     {lemme:'διά',exact:true},{lemme:'Ζεύς',exact:true}
+    ],winner:null}];
    });
    const review=page.locator('#examGlossReviewDialog');
    await page.locator('#examRefinementReview').click();
@@ -157,7 +158,7 @@ async function configure(page,course,model,text,count){
     assert(await dialog.getByRole('button',{name:'Añadir al glosario'}).isDisabled());
     await dialog.locator('#externalGlossEntry').fill('lupus, –i');
    }
-   if(reader==='Eulexis')assert(await dialog.locator('#externalGlossMeaning').inputValue());
+   if(reader==='Eulexis'&&live)assert.equal(await dialog.locator('#externalGlossMeaning').inputValue(),'');
    await dialog.locator('#externalGlossMeaning').fill(translation);
    assert.equal(await glossary.locator('.gloss-item').filter({hasText:translation}).count(),0,
     'Propuesta externa aplicada antes de confirmarla');
@@ -205,8 +206,7 @@ async function configure(page,course,model,text,count){
   await review.getByRole('button',{name:'Consulta κροκόδειλον en Eulexis',exact:true}).click();
   const dialog=page.locator('#examExternalGlossDialog');
   await dialog.getByLabel('Traducció (valencià)',{exact:true}).waitFor();
-  assert(await dialog.locator('#externalGlossMeaning').inputValue(),
-   'La glosa de Eulexis debe aparecer en el campo editable');
+  assert.equal(await dialog.locator('#externalGlossMeaning').inputValue(),live?'':'cocodrilo');
   await dialog.getByRole('button',{name:'Tancar',exact:true}).click();
   await review.locator('[data-close-review]').click();
   const short=await page.evaluate(()=>[
@@ -260,13 +260,8 @@ async function configure(page,course,model,text,count){
     }
     assert.equal(await page.locator('#newSentences').inputValue(),text);
    }
-   const downloads=seen.slice(initialNetwork).map(value=>new URL(value))
-    .filter(url=>url.origin!==new URL(page.url()).origin);
-   assert(downloads.some(url=>url.pathname.endsWith('/latin.js')));
-   assert(downloads.some(url=>url.pathname.endsWith('/greek.js')));
-   assert(downloads.every(url=>url.hostname==='raw.githubusercontent.com'&&!url.search&&
-    /\/(?:latin\.js|greek\.js|modeles\.txt|lexique\.txt|extra\.json|regimen\.txt|tags\.txt|morph\.json|[fl]\/\d+\.txt)$/.test(url.pathname)));
-  }else assert.equal(seen.length,initialNetwork);
-  console.log('Consultas externas: propuesta explícita, borradores y exportación sin perder separación.');
+  }
+  assert.equal(seen.length,initialNetwork,'La consulta y las exportaciones deben funcionar sin red');
+  console.log('Lecturas de los motores locales: propuesta explícita, borradores y exportación sin perder separación.');
  }finally{await browser.close()}
 })().catch(error=>{console.error(error);process.exitCode=1});

@@ -1,42 +1,23 @@
 #!/usr/bin/env node
-/* Prepara un candidato de ampliación del índice morfológico docente.
- * Collatinus 11 y Eulexis se consultan como fuentes contrastables, sin copiar
- * ni cargar sus motores en la PWA. Los resultados son análisis de referencia,
- * nunca soluciones automáticas de examen.
- * Revisiones inmóviles: genuensis/lector-latino 6e3a05c55dfd0514d1bd507a246172f103b49e92
- *                    genuensis/lector-griego e3ca505b0e028af68a800673f5dc4565b0b05104
- * Origen/licencia indicada en docs/lematizacion-lectores.md.
+/* Prepara un candidato de ampliación con los motores locales.
+ * Los análisis son evidencia de referencia para revisión docente.
  */
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import os from 'node:os';
 import vm from 'node:vm';
-import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {parseArgs} from 'node:util';
 import {readApprovedIndex,validateIndex,writeIndexCandidate} from './lemma-index-maintenance.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
-const REVISIONS={
- latin:['genuensis/lector-latino','6e3a05c55dfd0514d1bd507a246172f103b49e92'],
- greek:['genuensis/lector-griego','e3ca505b0e028af68a800673f5dc4565b0b05104']
-};
+import {morphologyManifest as readers,readMorphology as read} from './morphology-assets.mjs';
 const normalize=s=>String(s||'').toLocaleLowerCase('el').normalize('NFD')
  .replace(/\u0345/g,'ι').replace(/\p{M}/gu,'').replace(/æ/g,'ae').replace(/œ/g,'oe')
  .replace(/ς/g,'σ').replace(/[^\p{L}]/gu,'');
 const keyLat=s=>normalize(s).replace(/v/g,'u').replace(/j/g,'i');
 const latinSurface=s=>String(s||'').normalize('NFD').replace(/\p{M}/gu,'').replace(/[˘¯]/g,'').normalize('NFC');
 const greekHead=s=>normalize(s.split(/[,+(]/)[0].trim().split('/')[0]);
-const read=(dir,file)=>fs.readFile(path.join(dir,file),'utf8');
 const warn=message=>process.stderr.write('[enriquecimiento] '+message+'\n');
-function checkout(rootDir,label,[repository,revision]){
- const dest=path.join(rootDir,label);
- execFileSync('git',['init','-q',dest],{stdio:'pipe',timeout:20000});
- execFileSync('git',['-C',dest,'fetch','-q','--depth=1','https://github.com/'+repository+'.git',revision],
-  {stdio:'pipe',timeout:240000});
- execFileSync('git',['-C',dest,'checkout','-q','--detach','FETCH_HEAD'],{stdio:'pipe',timeout:30000});
- return dest;
-}
 function add(rows,catalog,lang,lemma,surface,tags,source,seen,counts){
  if(!catalog[lang]?.[lemma]||typeof surface!=='string')return false;
  const form=surface.normalize('NFC').trim();
@@ -54,11 +35,11 @@ async function latinIndex(data,dir,seen,counts){
  vm.runInNewContext(source,sandbox,{filename:'latin.js',timeout:30000});
  const LatinCore=sandbox.window.LatinCore||sandbox.module.exports.LemCore;
  if(!LatinCore)throw Error('Collatinus no expone LatinCore');
- const [modeles,lexique,extra,regimen]=await Promise.all([
-  read(dir,'data/modeles.txt'),read(dir,'data/lexique.txt'),read(dir,'data/extra.json'),read(dir,'data/regimen.txt')
+ const [modeles,lexique,extra]=await Promise.all([
+  read(dir,'data/modeles.txt'),read(dir,'data/lexique.txt'),read(dir,'data/extra.json')
  ]);
  const core=new LatinCore();
- core.load(modeles,lexique,JSON.parse(extra),regimen);
+ core.load(modeles,lexique,JSON.parse(extra));
  const teacherKeys=new Map();
  for(const lemma of Object.keys(data.vocabulary.lat)){
   const k=keyLat(lemma);
@@ -173,8 +154,8 @@ async function main(){
   }
   if(!data.vocabulary[lang][lemma][course])
    data.vocabulary[lang][lemma][course]={entry:record.entry,units:[]};
-  const unit=String(record.unit||'');
-  if(/^UD\s*\d+/i.test(unit)){
+  const unit=String(record.unit||'').replace(/^UD\s*/iu,'UD ');
+  if(/^UD [1-9]\d*(?:[–-][1-9]\d*)?$/u.test(unit)){
    const units=data.vocabulary[lang][lemma][course].units;
    if(!units.includes(unit))units.push(unit);
   }
@@ -182,27 +163,22 @@ async function main(){
  const seen={lat:new Set(),grc:new Set()};
  for(const lang of ['lat','grc'])for(const [lemma,form,tags,source] of data.rows[lang])
   seen[lang].add([lemma,normalize(form),tags,source].join('\u0001'));
- const tmp=await fs.mkdtemp(path.join(os.tmpdir(),'examina-lector-'));
  const counts={lat:0,grc:0};
- try{
-  const latinDir=checkout(tmp,'latin',REVISIONS.latin);
-  const greekDir=checkout(tmp,'greek',REVISIONS.greek);
-  const latin=await latinIndex(data,latinDir,seen,counts);
-  const greek=await greekIndex(data,greekDir,seen,counts);
-  data.source.readers={
-   latin:{repository:REVISIONS.latin[0],revision:REVISIONS.latin[1],
-    engine:'Collatinus 11',license:'GNU GPL-3.0',sourceCode:6},
-   grc:{repository:REVISIONS.greek[0],revision:REVISIONS.greek[1],
-    engine:'Eulexis / Diogenes / Perseus',license:'GNU GPL-3.0 (ver documentación de procedencia)',sourceCode:7}
-  };
-  data.extensions.readerEnrichment={counts,latin,greek,additions,
-   note:'Análisis de fuentes externas: no son decisiones docentes ni soluciones automáticas de exámenes.'};
-  data.scope+=' Incluye formas de Collatinus y Eulexis filtradas por lemas de clase; no es un diccionario exhaustivo.';
-  for(const lang of ['lat','grc'])data.rows[lang].sort((a,b)=>
-   a[0].localeCompare(b[0])||normalize(a[1]).localeCompare(normalize(b[1]))||a[2].localeCompare(b[2]));
-  await writeIndexCandidate(output,data);
-  console.log('Ampliación Collatinus/Eulexis:',JSON.stringify({counts,latin,greek,
-   total:{lat:data.rows.lat.length,grc:data.rows.grc.length}}));
- }finally{await fs.rm(tmp,{recursive:true,force:true})}
+ const latin=await latinIndex(data,'latin',seen,counts);
+ const greek=await greekIndex(data,'greek',seen,counts);
+ data.source.readers={
+  latin:{repository:readers.latin.repository,revision:readers.latin.revision,
+   engine:'Collatinus 11',license:'GNU GPL-3.0',sourceCode:6},
+  grc:{repository:readers.greek.repository,revision:readers.greek.revision,
+   engine:'Eulexis / Diogenes / Perseus',license:'Véase vendor/morphology/NOTICE.md',sourceCode:7}
+ };
+ data.extensions.readerEnrichment={counts,latin,greek,additions,
+  note:'Análisis de fuentes externas: no son decisiones docentes ni soluciones automáticas de exámenes.'};
+ data.scope+=' Incluye formas de Collatinus y Eulexis filtradas por lemas de clase; no es un diccionario exhaustivo.';
+ for(const lang of ['lat','grc'])data.rows[lang].sort((a,b)=>
+  a[0].localeCompare(b[0])||normalize(a[1]).localeCompare(normalize(b[1]))||a[2].localeCompare(b[2]));
+ await writeIndexCandidate(output,data);
+ console.log('Ampliación Collatinus/Eulexis:',JSON.stringify({counts,latin,greek,
+  total:{lat:data.rows.lat.length,grc:data.rows.grc.length}}));
 }
 main().catch(e=>{warn(e.stack||e.message);process.exitCode=1});

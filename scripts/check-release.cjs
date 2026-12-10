@@ -46,7 +46,7 @@ switch(suite){
   }
   break;
  case 'compatibility':
-  checks=[['test-pwa.cjs'],['test-device-compat.cjs'],['test-export-workspace.cjs'],['test-suite-teacher-bank-browser.cjs'],
+  checks=[['test-pwa.cjs'],['test-autonomous-morphology-browser.cjs'],['test-device-compat.cjs'],['test-export-workspace.cjs'],['test-suite-teacher-bank-browser.cjs'],
    ['test-exam-external-gloss.cjs'],['test-phase-two-fields.cjs'],['test-phase-three-menu.cjs'],['test-phase-four-locks.cjs'],['test-phase-five-editing.cjs'],['test-latin-third-declension-table.cjs'],
    ['test-latin-verb-row-regeneration.cjs'],['test-latin4-nominal-options.cjs']];
   break;

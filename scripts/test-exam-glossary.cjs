@@ -552,11 +552,11 @@ assert(!engine.documentXml({...project,groupTypes:false}).includes('Sustantivos 
   assert.equal(schoolCitations.earlyAro,'aro (1ª)');
   assert.equal(schoolCitations.earlySum,'sŭm (irr.)');
   assert.equal(schoolCitations.earlyAmo,'ămo (1ª)');
-  assert.equal(schoolCitations.earlyUd1Sum,'sŭm');
+  assert.equal(schoolCitations.earlyUd1Sum,'sŭm (irr.)');
   assert.equal(schoolCitations.lateAro,'aro, aravi, aratum (1ª)');
   assert.equal(schoolCitations.lateSum,'sum, fŭī – (irr.)');
-  assert.equal(schoolCitations.latin1,'aro, aravi, aratum (1ª)',
-   'No modificar la secuenciación de Latín I');
+  assert.equal(schoolCitations.latin1,'aro (1ª)',
+   'Latín I debe abreviar la cita antes de la unidad del perfecto');
   assert.equal(schoolCitations.adjective,'bonus, –a, –um',
    'La abreviación no afecta a adjetivos');
   assert(schoolCitations.early.includes('aro (1ª)')&&

@@ -2,6 +2,15 @@
 'use strict';
 const CACHE_PREFIX='examina-pwa-';
 const CACHE_NAME=CACHE_PREFIX+'__PWA_BUILD_VERSION__';
+const MORPHOLOGY_FILES=[
+ './morphology-readers.js','./morphology-engine.js',
+ './vendor/morphology/latin/latin.js','./vendor/morphology/greek/greek.js',
+ ...['modeles.txt','lexique.txt','extra.json','tags.txt'].map(file=>
+  './vendor/morphology/latin/data/'+file+'.gz'),
+ './vendor/morphology/greek/data/morph.json.gz',
+ ...[['f',128],['l',32]].flatMap(([kind,count])=>Array.from({length:count},(_,i)=>
+  './vendor/morphology/greek/data/'+kind+'/'+i+'.txt.gz'))
+];
 const CORE_FILES=[
  // Una sola copia del documento principal: la navegación a ./ usa index.html.
  './index.html','./offline.html','./offline-lemmas.js','./verification-review.js','./greek-review.js','./eulexis-local.js',
@@ -20,7 +29,8 @@ const CORE_FILES=[
  './data/review/sentence-glosses.json',
  './data/latinismos-docente.json','./data/prefijos-docente.json','./data/modificacion-preverbial-docente.json',
  './data/modificacion-preverbial-unidades-lat1.json','./data/lat4-progresion-lexico.json',
- './data/fonetica/banco_examenes.json','./data/fonetica/lat1-programacion.json'
+ './data/fonetica/banco_examenes.json','./data/fonetica/lat1-programacion.json',
+ ...MORPHOLOGY_FILES
 ];
 const scopedUrl=path=>new URL(path,self.registration.scope).href;
 const cacheable=new Set(CORE_FILES.map(scopedUrl));
@@ -54,6 +64,7 @@ self.addEventListener('activate',event=>{
 });
 self.addEventListener('message',event=>{
  if(event.data?.type==='SKIP_WAITING')self.skipWaiting();
+ if(event.data?.type==='EXAMINA_MORPHOLOGY_CACHE')event.ports[0]?.postMessage({cacheName:CACHE_NAME});
 });
 self.addEventListener('fetch',event=>{
  const request=event.request;

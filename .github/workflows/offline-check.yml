@@ -26,9 +26,13 @@ jobs:
         with:
           node-version: '22'
       - name: Validar el índice local y reconstruir la distribución
+        env:
+          GIT_ALLOW_PROTOCOL: file
         run: |
           node scripts/validate-lemma-index.mjs
           node scripts/test-lemma-index-integrity.mjs
+          node scripts/test-historical-lemma-source.mjs
+          node scripts/test-morphology-engines.mjs
           node scripts/build-review-sentence-glosses.cjs --check
           node scripts/build-offline.mjs
           git diff --exit-code -- offline.html

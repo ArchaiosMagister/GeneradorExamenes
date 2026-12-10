@@ -1,25 +1,18 @@
 # Lematizador bilingüe sin conexión
 
-## Objetivo y alcance
+## Objetivo y construcción
 
-El generador de exámenes incorpora una **consulta auxiliar de lemas y análisis**, disponible tanto en la web publicada como en el documento autónomo `offline.html`. Se construye a partir de los **lemas del vocabulario docente** de `ArchaiosMagister/VocabulaLatinaGraecaque`, y de las formas expresas de UniMorph y los paradigmas docentes allí mantenidos.
+El índice bilingüe es una referencia de las formas efectivamente documentadas
+o propuestas para el vocabulario docente. El glosario y la edición de
+formas de análisis pueden consultar, además, los dos motores locales.
+La consulta de referencia conserva la procedencia y las lecturas múltiples.
+[Integración de Collatinus y Eulexis](lematizacion-lectores.md).
 
-**No es un lematizador de todo el latín ni de todo el griego**: su cobertura se limita al vocabulario y a las formas efectivamente documentadas. Puede devolver varias lecturas para una misma forma y no selecciona automáticamente la «correcta» en una frase.
-
-El índice sirve para consultar, no para sustituir ni ampliar automáticamente las respuestas o los paradigmas de los exámenes. Una respuesta de examen solo debe proceder de su banco curricular validado.
-
-## Construcción y procedencia
-
-La distribución usa el índice histórico versionado en `data/lemmas/teacher-forms.json`. La revisión original `8f1a7a3985e0bb60231d83daa85e422868c97683` de `VocabulaLatinaGraecaque` ya no está disponible en su ubicación de origen. Sin una copia de ese commit y de todos sus fragmentos se puede verificar el índice conservado, pero no reproducir su reconstrucción histórica desde las fuentes. La revisión posterior de ScholaClassica contiene diferencias filológicas y curriculares y no se ha utilizado para sustituirla.
-
-- Datos UniMorph originales: <https://github.com/unimorph/lat> y <https://github.com/unimorph/grc>.
-- Licencia de los derivados de UniMorph: **CC BY-SA 3.0**. Conservar atribución y condiciones de compartir igual al distribuir el índice.
-- Paradigmas docentes: se distinguen de las filas UniMorph por el atributo de fuente. No se les atribuye falsamente origen UniMorph.
-- `data/lemmas/teacher-forms.manifest.json` guarda la procedencia histórica, el SHA-256, las revisiones UniMorph y los expedientes locales. El validador también coteja con el SHA-256 aprobado que se conserva por separado en `scripts/lemma-index-maintenance.mjs`, vinculado al commit que introdujo estos bytes. Cambiar el JSON y recalcular su manifiesto provoca un fallo.
-- Se respetan las variantes explícitas y la iota suscrita. Solo se eliminan acentos y marcas de cantidad para la **búsqueda**, no para la representación del análisis.
-- La segmentación conservadora del lema procede de los enunciados originales. No se adivinan lemas por terminaciones.
-
-El formato JSON `data/lemmas/teacher-forms.json` contiene `vocabulary` (lemas, enunciados y cursos) y `rows` (lema, forma, etiquetas, fuente). El módulo `offline-lemmas.js` normaliza e indexa esos registros en el navegador y muestra **todas** las interpretaciones registradas.
+El índice aprobado se verifica con `node scripts/validate-lemma-index.mjs`.
+La reconstrucción usa la instantánea interna de la revisión histórica de
+Vocabula y produce un candidato separado del índice aprobado. El manifiesto
+conserva las revisiones y atribuciones de los datos UniMorph y los paradigmas
+docentes. [Custodia de la instantánea](custodia-fuente-vocabula.md).
 
 ## Uso docente
 
@@ -75,28 +68,16 @@ Los datos intermedios se conservan en `data/lemmas/greek-nominal-candidates.json
 ## Validar y compilar sin red
 
 ```sh
+node scripts/test-historical-lemma-source.mjs
+node scripts/build-lemma-index.mjs --output /ruta/nueva/al/candidato
 node scripts/validate-lemma-index.mjs
-node scripts/test-lemma-index-integrity.mjs
-node scripts/build-review-sentence-glosses.cjs --check
-npm run offline:build
-npm run offline:test
+node scripts/build-offline.mjs
+node scripts/test-offline.mjs
 ```
 
-La validación local comprueba los cursos, las unidades, la estructura de las filas, los recuentos por fuente y la correspondencia exacta de las formas contrastadas y los enunciados con el expediente local. La CI conserva las pruebas filológicas de los demás expedientes, currículo, exportación, funcionamiento sin conexión y compatibilidad. `offline.html`, las glosas de repaso y el paquete de distribución se reconstruyen con los archivos del propio repositorio. La publicación recibe el paquete probado de la CI del mismo commit.
-
-## Proponer una actualización del índice
-
-Solo para una actualización expresamente solicitada, facilita un repositorio local con el commit completo y el formato de la fuente histórica. El comando usa los archivos de ese SHA, incluidas las partes del manifiesto UniMorph. Conserva los controles de inventario, las correcciones editoriales, el cotejo de cantidades y las reglas de cuarentena y procedencia.
-
-```sh
-node scripts/build-lemma-index.mjs \
-  --checkout /ruta/a/la/copia-local \
-  --repository titular/repositorio \
-  --revision SHA_COMPLETO \
-  --output /ruta/a/un-directorio-nuevo
-```
-
-El comando produce un candidato y `differences.json` con las lecturas añadidas y retiradas, los enunciados y unidades anteriores y propuestos, y los cambios de metadatos. La revisión debe evaluar esas diferencias antes de incorporar datos al índice autorizado. La aprobación requiere actualizar explícitamente el ancla del validador y el manifiesto, reconstruir el HTML y superar toda la CI. Si la nueva fuente no supera los controles filológicos o curriculares, se mantiene el índice anterior hasta revisar las diferencias.
+Estos pasos se ejecutan sin red. La actualización opcional de candidatos de
+Wikcionario/Wiktextract tiene su propio importador y queda fuera de esta
+compilación. El índice aprobado se conserva aunque se prepare un candidato.
 
 ## Reconocimiento común para glosarios de Latín I y Latín de 4.º
 
@@ -130,6 +111,6 @@ el programa escolar:
 - Desde UD6: se permite mostrar el enunciado completo que haya en el banco,
   sin fabricar temas verbales inexistentes (por ejemplo, *sum* carece de supino).
 
-Esta adaptación afecta solo al **glosario de oraciones** (vista previa y Word),
-no al banco original, la morfología verificada, las lematizaciones internas,
-las preguntas, las unidades ni el vocabulario exigible. No modifica Latín I.
+La edición manual de análisis aplica el mismo umbral de UD6. En Latín I el
+umbral es UD4. Se conserva el enunciado íntegro en los datos para las unidades
+posteriores.

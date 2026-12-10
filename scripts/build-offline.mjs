@@ -1,6 +1,7 @@
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {dirname,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {createHash} from 'node:crypto';
 import {erroresBancoFonetico,erroresProgramacionFonetica} from '../data/fonetica/criterios-docentes.mjs';
 import {readApprovedIndex} from './lemma-index-maintenance.mjs';
 
@@ -27,7 +28,8 @@ export async function renderOffline(root=projectRoot){
  const noHead=metadata.reduce((html,tag)=>html.replace(tag,''),sourceHtml);
  const noPanel=noHead.slice(0,noHead.indexOf(begin))+noHead.slice(noHead.indexOf(end)+end.length);
  let html=noPanel.replace('<script src="pwa.js" defer></script>','');
- for(const file of ['sentence-bank.js','latin-gloss-quantities.js','data/lemmas/latin-gloss-quantity-data.js','sentence-bank-ui.js','suite.js']){
+ for(const file of ['sentence-bank.js','latin-gloss-quantities.js','data/lemmas/latin-gloss-quantity-data.js',
+  'morphology-readers.js','sentence-bank-ui.js','suite.js']){
   const loading=['sentence-bank-ui.js','suite.js'].includes(file)?' defer':'';
   const tag='<script src="'+file+'"'+loading+'></script>';
   if(!html.includes(tag))throw new Error('Falta el módulo: '+file);
@@ -188,6 +190,22 @@ export async function renderOffline(root=projectRoot){
    bundled=bundled.replace(tag,'<script>'+code.replace(/<\/script/gi,'<\\/script')+'</script>');
   }
  }
+ const readers=JSON.parse(await readFile(resolve(root,'vendor/morphology/manifest.json'),'utf8'));
+ const readerAssets=['morphology-engine.js'];
+ for(const [language,{files}] of Object.entries(readers))
+  for(const path of Object.keys(files))readerAssets.push('vendor/morphology/'+language+'/'+path);
+ const embeddedReaders=await Promise.all(readerAssets.map(async path=>{
+  const bytes=await readFile(resolve(root,path));
+  const match=path.match(/^vendor\/morphology\/([^/]+)\/(.+)$/u);
+  if(match&&createHash('sha256').update(bytes).digest('hex')!==readers[match[1]].files[match[2]].sha256)
+   throw Error('Recurso morfológico modificado: '+path);
+  return '<template id="examina-morphology:'+path+'">'+bytes.toString('base64')+'</template>';
+ }));
+ const notices=await readFile(resolve(root,'vendor/morphology/NOTICE.md'),'utf8');
+ const gpl=await readFile(resolve(root,'THIRD_PARTY_LICENSES/GPL-3.0.txt'),'utf8');
+ const documentEnd=bundled.lastIndexOf('</html>');
+ if(documentEnd<0)throw Error('Falta el cierre del documento autónomo');
+ bundled=bundled.slice(0,documentEnd)+'\n<!--\n'+notices+gpl+'\n-->\n'+embeddedReaders.join('\n')+'\n'+bundled.slice(documentEnd);
  return {content:bundled,datasetCount:Object.keys(assets).length,latinRows:latin.rows.length,lemmaRows:lemmatizer.rows.lat.length+lemmatizer.rows.grc.length};
 }
 export async function buildOffline(output=resolve(projectRoot,'offline.html')){

@@ -169,11 +169,11 @@ async function init(){
   '<div class="greek-review-tools"><button type="button" id="grReviewExport" class="secondary">Exportar decisiones</button>'+
   '<label class="greek-file-label">Importar decisiones<input type="file" id="grReviewDecisionsFile" accept=".json,application/json"></label></div>'+
   '<details><summary>Activar Eulexis en este dispositivo</summary>'+
-  '<p class="hint">Una única descarga aproximada de 30 MB desde el repositorio original de lector-griego. Solo se guardan los análisis correspondientes a Griego I. Una vez instalado funcionará sin red, también en la PWA. Es una fuente externa de propuestas, no un solucionario.</p>'+
+  '<p class="hint">La preparación lee los fragmentos locales de Eulexis y guarda los análisis de Griego I para las tarjetas de revisión. Funciona sin conexión.</p>'+
   '<div class="greek-review-tools"><button type="button" id="grReviewInstallEulexis">Instalar Eulexis (un clic)</button>'+
   '<button type="button" id="grReviewRemoveEulexis" class="secondary">Borrar datos de Eulexis</button></div>'+
   '<p id="grReviewInstallStatus" class="hint" role="status" aria-live="polite">Sin instalación local detectada.</p>'+
-  '<p class="hint">Descarga directamente de genuensis/lector-griego (revisión fijada). La app no republica sus tablas; se muestran <a href="https://github.com/genuensis/lector-griego" target="_blank" rel="noopener noreferrer">procedencia y atribución</a>. Las decisiones docentes se guardan aparte.</p>'+
+  '<p class="hint">Prepara el índice de revisión a partir de Eulexis incluido en la aplicación. Consulta la <a href="docs/lematizacion-lectores.md" target="_blank" rel="noopener noreferrer">procedencia y atribución</a>. Las decisiones docentes se guardan aparte.</p>'+
   '</details>'+
   '<details><summary>Importar manualmente un índice JSON (alternativa)</summary>'+
   '<p class="hint">Los análisis de Eulexis no se descargan de servidores externos. Puedes cargar un JSON local con esquema examina-eulexis-review/v1 y filas form, lemma, analysis. No se almacena el corpus: las decisiones sí quedan en este navegador. La procedencia y la licencia del corpus deben ser comprobadas antes de redistribuirlo.</p>'+
@@ -318,7 +318,7 @@ async function init(){
     ' análisis del vocabulario de Griego I, disponibles sin conexión en este navegador.';
    refresh();
   }catch(e){installed.textContent='No se ha instalado Eulexis: '+e.message+
-   '. Comprueba la conexión y el almacenamiento del navegador.'}
+   '. Comprueba los recursos locales y el almacenamiento del navegador.'}
   finally{button.disabled=false}
  });
  byId('grReviewRemoveEulexis').addEventListener('click',async()=>{

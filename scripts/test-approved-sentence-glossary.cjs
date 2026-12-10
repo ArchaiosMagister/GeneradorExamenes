@@ -113,7 +113,8 @@ async function run(browser,file,courseId){
   assert.equal(restored.choices,before.choices,label+': el borrador alteró las decisiones léxicas');
   // Simula una lectura inequívoca del lector y otra con dos candidatos.
   await page.evaluate(()=>{
-   queryExamReader=async (_reader,jobs)=>jobs.map(({words,index})=>{
+   queryExamReader=async (_reader,jobs)=>jobs.map(({words,index,pair})=>{
+    if(pair)return {readings:[]};
     if(words[index].toLowerCase()==='testivam')return {readings:[{lemme:'silva'}],
      winner:{lemme:'silva',citation:'silva, –ae',lang:'es',trad:'bosque'}};
     return {readings:[{lemme:'sum'},{lemme:'edo'}]};
