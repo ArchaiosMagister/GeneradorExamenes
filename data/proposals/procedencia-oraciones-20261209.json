@@ -7,12 +7,12 @@
     "fuente_aportada": "Extraída de un material aportado, con localizador y texto original registrados; no se presenta como elaboración propia, aunque se normalice o corrija.",
     "origen_no_acreditado": "No se atribuye autoría por ausencia de evidencia.",
     "transformation": "Distingue identidad literal, normalización, corrección ortográfica, corrección ratificada, adaptación textual y extracto autónomo.",
-    "coverage": "2580 oraciones históricas distintas y 1857 candidatas documentales. Se conserva la evidencia histórica y los localizadores de cada candidata, incluida la tanda 31.",
+    "coverage": "2580 oraciones históricas distintas y 1860 candidatas documentales. Se conserva la evidencia histórica y los localizadores de cada candidata, incluida la tanda 32.",
     "elaboracion_usuario": "Materiales docentes aportados y declarados propios por el usuario: procedencia docente, no certificación de autoría literaria exclusiva. No se reatribuye una cita externa identificada ni se cambia el origen previamente acreditado de otro registro."
   },
   "snapshot": {
     "proposalPath": "data/proposals/ampliacion-fuentes-20261209.json",
-    "proposalBlob": "f9bf1eb05d319cfafd6df2cd3077cce117f03ec6",
+    "proposalBlob": "4bf805a89e94e5decffe376757529e03f09b3cb5",
     "banks": [
       {
         "path": "data/latin4-sentences.json",
@@ -1782,15 +1782,15 @@
     }
   },
   "summary": {
-    "total": 4437,
+    "total": 4440,
     "byOrigin": {
       "elaboracion_propia": 2580,
-      "fuente_aportada": 1278,
+      "fuente_aportada": 1281,
       "elaboracion_usuario": 579
     },
     "byState": {
       "bank": 2580,
-      "proposal": 1857
+      "proposal": 1860
     },
     "byCourse": {
       "latin4": {
@@ -1829,18 +1829,18 @@
         }
       },
       "greek1": {
-        "total": 1709,
+        "total": 1712,
         "origins": {
           "elaboracion_propia": 910,
-          "fuente_aportada": 650,
+          "fuente_aportada": 653,
           "elaboracion_usuario": 149
         },
         "scopes": {
           "exam": 597,
-          "review": 1112
+          "review": 1115
         },
         "sourceTransformations": {
-          "transcripcion_o_normalizacion": 551,
+          "transcripcion_o_normalizacion": 554,
           "literal": 124,
           "adaptacion_textual": 1,
           "correccion_ratificada": 3,
@@ -1849,7 +1849,7 @@
       }
     },
     "sourceTransformations": {
-      "transcripcion_o_normalizacion": 1321,
+      "transcripcion_o_normalizacion": 1324,
       "literal": 380,
       "correccion_ortografica": 150,
       "adaptacion_textual": 1,
@@ -74195,6 +74195,69 @@
         "exercise": "2.2"
       },
       "originalText": "Κεκινδυνεύκαμεν κατὰ γῆν καὶ κατὰ θάλατταν.",
+      "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r32-17-051-R006": {
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ἡ εἰρήνη ἐστὶ ἀγαθὸν τοῖς ἀνθρώποις, ὁ δὲ πόλεμος κακόν.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f033",
+      "locator": {
+        "pdfPage": 51,
+        "printedPage": 52,
+        "exercise": "6.3"
+      },
+      "originalText": "Ἡ εἰρήνη ἐστὶ ἀγαθὸν τοῖς ἀνθρώποις, ὁ δὲ πόλεμος κακόν.",
+      "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r32-17-163-R041": {
+      "course": "greek1",
+      "unit": 14,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Τετελεύτηκεν ὁ ἀδελφός μου.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f033",
+      "locator": {
+        "pdfPage": 163,
+        "printedPage": 164,
+        "exercise": "5.1"
+      },
+      "originalText": "Τετελεύτηκεν ὁ ἀδελφός μου.",
+      "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r32-17-163-R045": {
+      "course": "greek1",
+      "unit": 14,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Τὴν Ἑλλάδα πεπαίδευκεν οὗτος ὁ ποιητής.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f033",
+      "locator": {
+        "pdfPage": 163,
+        "printedPage": 164,
+        "exercise": "5.5"
+      },
+      "originalText": "Τὴν Ἑλλάδα πεπαίδευκεν οὗτος ὁ ποιητής.",
       "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
       "referenceStatus": "procedencia_registrada_en_borrador",
       "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."

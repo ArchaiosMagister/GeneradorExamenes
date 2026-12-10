@@ -40,7 +40,8 @@
     "Tanda 28: 72 enunciados griegos transcritos de once páginas físicas; diez nuevas candidatas de repaso sin aprobar, con comprobación del repertorio ratificado. Dos candidatas previas se reclasifican a repaso por exposición acreditada (una literal, otra con idénticas formas y distinto orden). No activar.",
     "Tanda 29: 71 enunciados griegos transcritos de doce páginas físicas, seis nuevas candidatas de repaso sin aprobar, con comprobación del repertorio ratificado. Una candidata previa se reclasifica a repaso por exposición acreditada con ν móvil. Otras 86 páginas sin oraciones objetivo se retiran sin contabilizarlas en el cotejo comparable. No activar.",
     "Tanda 30: 114 enunciados griegos transcritos de 13 páginas físicas de Santillana; dos candidatas de repaso sin aprobar, con comprobación del repertorio ratificado. Se retiran otras 142 páginas sin material objetivo. Se conservan las decisiones de reserva; no se reintroducen descartes ni se activa el banco.",
-    "Tanda 31: revisión visual de las 179 páginas activas de SM; 114 páginas sin oraciones objetivo retiradas y 42 enunciados transcritos de 12 páginas físicas, cotejados con índices locales y registro remoto. Una candidata nueva de repaso sin aprobar, cuatro reclasificaciones a repaso por exposición acreditada (tres literales, una con ν móvil). Se señala discrepancia curricular previa de θύω (UD11 vs UD2), sin corregir silenciosamente la unidad. No activar."
+    "Tanda 31: revisión visual de las 179 páginas activas de SM; 114 páginas sin oraciones objetivo retiradas y 42 enunciados transcritos de 12 páginas físicas, cotejados con índices locales y registro remoto. Una candidata nueva de repaso sin aprobar, cuatro reclasificaciones a repaso por exposición acreditada (tres literales, una con ν móvil). Se señala discrepancia curricular previa de θύω (UD11 vs UD2), sin corregir silenciosamente la unidad. No activar.",
+    "Tanda 32: cotejo visual y documental de 73 enunciados de 23 páginas de SM, tres nuevas candidatas de repaso sin aprobar, una coincidencia literal ya en repaso y una variante retenida. 12 páginas sin material objetivo; 35 retiradas de la cola. No activar."
   ],
   "bankAudit": {
     "files": [
@@ -80,7 +81,7 @@
         "count": 350
       }
     ],
-    "candidateCount": 1857,
+    "candidateCount": 1860,
     "rejectedCount": 4,
     "rejected": [
       {
@@ -4527,6 +4528,45 @@
         "status": "unapproved-needs-final-curricular-review"
       },
       "note": "Métrica histórica conservadora: solo páginas con nueva selección. No contabiliza 114 páginas sin material objetivo ni 11 cotejadas sin selección. No activar."
+    },
+    "round32": {
+      "status": "draft-not-active",
+      "sourceQueue": "control/cola_activa_T31.tsv",
+      "manualRows": 73,
+      "pagesWithTextCompared": 23,
+      "localGreekEntries": 2963,
+      "remoteRegistryRecords": 4437,
+      "remoteGreekRecordsCompared": 1709,
+      "selected": 3,
+      "selectedByCourse": {
+        "greek1": 3
+      },
+      "selectedByScope": {
+        "review": 3,
+        "exam": 0
+      },
+      "notSelected": 70,
+      "selectedPages": [
+        [
+          17,
+          51
+        ],
+        [
+          17,
+          163
+        ]
+      ],
+      "newComparablePages": 2,
+      "comparablePages": 1297,
+      "ocrPagePromotions": 0,
+      "preliminaryIncludingOCRPages": 1373,
+      "ocrOnlyPendingVisualPages": 76,
+      "pdfComparablePages": 3591,
+      "remainingTo50Comparable": 499,
+      "scopeReclassifications": [],
+      "semanticCertification": false,
+      "activeQueueRemaining": 402,
+      "note": "Métrica histórica conservadora: solo páginas con nueva selección. 12 páginas sin material objetivo y 21 cotejadas sin selección no incrementan la métrica. No activar."
     }
   },
   "summary": {
@@ -4626,7 +4666,7 @@
     },
     "greek1": {
       "exam": 247,
-      "review": 552,
+      "review": 555,
       "units": {
         "1": {
           "exam": 3,
@@ -4646,7 +4686,7 @@
         },
         "5": {
           "exam": 51,
-          "review": 89
+          "review": 90
         },
         "6": {
           "exam": 14,
@@ -4682,12 +4722,12 @@
         },
         "14": {
           "exam": 9,
-          "review": 33
+          "review": 35
         }
       },
       "difficulty": {
-        "B": 244,
-        "M": 506,
+        "B": 246,
+        "M": 507,
         "A": 49
       }
     }
@@ -93433,6 +93473,167 @@
         ],
         "supportGlosses": [],
         "note": "Perfecto de indicativo activo: UD14. Repertorio maestro ratificado; candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r32-17-051-R006",
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ἡ εἰρήνη ἐστὶ ἀγαθὸν τοῖς ἀνθρώποις, ὁ δὲ πόλεμος κακόν.",
+      "tags": [
+        "Oración copulativa",
+        "Adjetivo neutro predicativo",
+        "Dativo de interés",
+        "Coordinación",
+        "Elipsis de la cópula"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "pdfPage": 51,
+        "printedPage": 52,
+        "exercise": "6.3",
+        "originalText": "Ἡ εἰρήνη ἐστὶ ἀγαθὸν τοῖς ἀνθρώποις, ὁ δὲ πόλεμος κακόν.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+        "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "εἰρήνη",
+            "unit": 3
+          },
+          {
+            "lemma": "εἰμί",
+            "unit": 1
+          },
+          {
+            "lemma": "ἀγαθός",
+            "unit": 5
+          },
+          {
+            "lemma": "ἄνθρωπος",
+            "unit": 1
+          },
+          {
+            "lemma": "πόλεμος",
+            "unit": 4
+          },
+          {
+            "lemma": "κακός",
+            "unit": 5
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "δέ",
+            "unit": 5
+          }
+        ],
+        "supportGlosses": [],
+        "note": "Adjetivos neutros predicativos, coordinación adversativa y elipsis de la cópula: UD5. Repertorio maestro ratificado; candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r32-17-163-R041",
+      "course": "greek1",
+      "unit": 14,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Τετελεύτηκεν ὁ ἀδελφός μου.",
+      "tags": [
+        "Perfecto activo",
+        "Reduplicación",
+        "Pronombre personal en genitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "pdfPage": 163,
+        "printedPage": 164,
+        "exercise": "5.1",
+        "originalText": "Τετελεύτηκεν ὁ ἀδελφός μου.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+        "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "τελευτάω",
+            "unit": 12
+          },
+          {
+            "lemma": "ἀδελφός",
+            "unit": 1
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "μου",
+            "unit": 7
+          }
+        ],
+        "supportGlosses": [],
+        "note": "Perfecto de indicativo activo: UD14. Genitivo del pronombre personal: UD7. Repertorio maestro ratificado; candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r32-17-163-R045",
+      "course": "greek1",
+      "unit": 14,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Τὴν Ἑλλάδα πεπαίδευκεν οὗτος ὁ ποιητής.",
+      "tags": [
+        "Perfecto activo",
+        "Reduplicación",
+        "Pronombre demostrativo",
+        "Complemento directo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "pdfPage": 163,
+        "printedPage": 164,
+        "exercise": "5.5",
+        "originalText": "Τὴν Ἑλλάδα πεπαίδευκεν οὗτος ὁ ποιητής.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+        "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "Ἑλλάς",
+            "unit": 8
+          },
+          {
+            "lemma": "παιδεύω",
+            "unit": 2
+          },
+          {
+            "lemma": "ποιητής",
+            "unit": 3
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "οὗτος",
+            "unit": 7
+          }
+        ],
+        "supportGlosses": [],
+        "note": "Perfecto de indicativo activo: UD14. Demostrativo UD7; Ἑλλάς UD8. Repertorio maestro ratificado; candidata no aprobada."
       }
     }
   ],
