@@ -11430,7 +11430,6 @@ function greekCorpus(){
    {headers:['Persona','Singular','Plural'],rows:[0,1,2].map(i=>[(i+1)+'.ª',forms[i],forms[i+3]])});
   items[items.length-1].verbVoice=record.voice;
   items[items.length-1].verbTense=record.tense;
-  items[items.length-1].verbLabel=record.tense+' de indicativo '+record.voice;
   items[items.length-1].sourceCode=record.sourceCode;
   const recorded=new Set();
   forms.forEach((form,i)=>{
@@ -11905,13 +11904,32 @@ function greekTable(item,answers=false){
   ]):item.table.rows;
  return '<table class="exam-paradigm '+(verb?'exam-verbs':'exam-nouns')+'" data-col-widths="'+(verb?'500,4000,4000':'1340,3580,3580')+'" data-corpus-id="'+item.id+'"><colgroup><col><col><col></colgroup><thead><tr><td class="exam-corner"></td><th colspan="2" scope="colgroup">'+examParadigmHeading(title,verb?'conjugation':'declension')+'</th></tr><tr><td class="exam-corner"></td><th scope="col">Singular</th><th scope="col">Plural</th></tr></thead><tbody>'+tableRows.map(row=>'<tr><th scope="row">'+esc(verb?row[0].replace('.',''):row[0][0].toUpperCase()+row[0].slice(1))+'</th><td>'+(answers?'<i>'+esc(row[1])+'</i>':'')+'</td><td>'+(answers?'<i>'+esc(row[2])+'</i>':'')+'</td></tr>').join('')+'</tbody></table>';
 }
+const greekFirstAdditionalVerbTense=Math.min(...Object.values(greekExplicitVerbEvidence)
+ .filter(record=>record.tense!=='presente').map(record=>record.unit));
+function greekVerbAnnotation(item,limit=greekLimit(),language=$('lang').value){
+ const va=language==='va';
+ const tenses={presente:'pres.',imperfecto:'imperf.',futuro:'fut.',
+  'aoristo sigmático':'aor. sigm.','aoristo segundo':'aor. tem.',
+  perfecto:'perf.',pluscuamperfecto:va?'plusq.':'plusc.'};
+ const voices={medio:va?'mitjana':'media',pasivo:va?'passiva':'pasiva',
+  'medio-pasivo':va?'mediopassiva':'mediopasiva'};
+ const tense=limit>=greekFirstAdditionalVerbTense?tenses[item.verbTense||'presente']:'';
+ // Los deponentes se reconocen por el lema. Solo se explicita una voz alternativa.
+ return [tense,voices[item.verbVoice]].filter(Boolean).join(', ');
+}
 function greekVerbTable(items){
  // Distribuir los verbos de dos en dos permite añadir varios sin columnas ilegibles.
  const tables=[];
  for(let offset=0;offset<items.length;offset+=2){
   const verbs=items.slice(offset,offset+2);
   const widths=[500,...verbs.flatMap(()=>[4000/verbs.length,4000/verbs.length])].map(Math.round);
-  tables.push('<table class="exam-paradigm exam-verbs" data-col-widths="'+widths.join(',')+'"><colgroup>'+widths.map(()=>'<col>').join('')+'</colgroup><thead><tr><td class="exam-corner"></td>'+verbs.map(x=>'<th colspan="2" scope="colgroup" data-corpus-id="'+x.id+'">'+examParadigmHeading(headLex(x.lemmas[0]),'conjugation')+(x.verbLabel?' <span class="exam-paradigm-indicator">('+esc(x.verbLabel)+')</span>':'')+'</th>').join('')+'</tr><tr><td class="exam-corner"></td>'+verbs.map(()=>'<th scope="col">Singular</th><th scope="col">Plural</th>').join('')+'</tr></thead><tbody>'+[0,1,2].map(i=>'<tr><th scope="row">'+(i+1)+'ª</th>'+verbs.map(()=>'<td></td><td></td>').join('')+'</tr>').join('')+'</tbody></table>');
+  const headings=verbs.map(item=>{
+   const label=greekVerbAnnotation(item);
+   return '<th colspan="2" scope="colgroup" data-corpus-id="'+item.id+'">'+
+    examParadigmHeading(headLex(item.lemmas[0]),'conjugation')+
+    (label?' <span class="exam-paradigm-indicator" data-greek-verb-indicator>('+esc(label)+')</span>':'')+'</th>';
+  }).join('');
+  tables.push('<table class="exam-paradigm exam-verbs" data-col-widths="'+widths.join(',')+'"><colgroup>'+widths.map(()=>'<col>').join('')+'</colgroup><thead><tr><td class="exam-corner"></td>'+headings+'</tr><tr><td class="exam-corner"></td>'+verbs.map(()=>'<th scope="col">Singular</th><th scope="col">Plural</th>').join('')+'</tr></thead><tbody>'+[0,1,2].map(i=>'<tr><th scope="row">'+(i+1)+'ª</th>'+verbs.map(()=>'<td></td><td></td>').join('')+'</tr>').join('')+'</tbody></table>');
  }
  return tables.join('<p class="exam-table-gap"></p>');
 }
@@ -12231,10 +12249,9 @@ function greekExamControls(){
     add.textContent=examUiText('Añadir al apartado','Afegir a l’apartat');
    }
    for(const item of alternatives){
-    const verbLabel=item.verbLabel||'presente de indicativo activo';
+    const verbLabel=kind==='conjugation'?greekVerbAnnotation(item):'';
     const description=kind==='conjugation'?
-     headLex(item.lemmas[0])+' · '+(window.ExaminaValencianGloss?.translateEditorialMorphology(verbLabel,$('lang').value)||verbLabel):
-     item.prompt;
+     headLex(item.lemmas[0])+(verbLabel?' · '+verbLabel:''):item.prompt;
     select.append(new Option(description,item.id));
    }
    if(kind==='conjugation')select.value='';
@@ -14339,8 +14356,14 @@ function examActivationLocalize(fresh,prior){
  copyLabels('th:not([colspan])');
  // Los indicadores corresponden al verbo conservado, no a otra propuesta.
  get(prior,'.exam-paradigm-indicator').forEach(node=>{
-  if(untouched(node)&&window.ExaminaValencianGloss?.translateEditorialMorphology)
+  if(!untouched(node))return;
+  if(node.hasAttribute('data-greek-verb-indicator')){
+   const id=node.closest('th[data-corpus-id]')?.dataset.corpusId;
+   const item=greekVerifiedCorpus.find(item=>item.id===id);
+   if(item)node.textContent='('+greekVerbAnnotation(item,greekLimit(),lang)+')';
+  }else if(window.ExaminaValencianGloss?.translateEditorialMorphology){
    node.textContent=window.ExaminaValencianGloss.translateEditorialMorphology(node.textContent,lang);
+  }
  });
  const translationMap=pairs=>{
   const values=new Map();
