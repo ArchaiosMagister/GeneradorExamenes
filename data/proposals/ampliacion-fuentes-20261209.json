@@ -25,7 +25,8 @@
     "Duodécima tanda: 194 enunciados latinos de tres PDF con capa de texto; 43 seleccionados sin aprobar, 117 coincidencias/proximidades con el registro o la selección, 1 exclusión docente exacta, 3 retenciones por proximidad docente y 30 editoriales. Las 34 páginas de extracción manual ya figuraban en la métrica comparable: no se vuelven a computar. Se reanuda OCR de 12 páginas y se obtienen 3 segmentos preliminares de 2 páginas nuevas; cotejo normalizado preliminar, pendientes de contraste visual. No se declaran PDF agotados ni se activa nada.",
     "Tanda 13: lectura visual de 137 segmentos en 14 páginas físicas de Gallardo y Oxford; 20 candidatas griegas, 17 básicas, sin aprobar. 3 exclusiones por registro, 15 coincidencias docentes, 7 retenciones docentes por proximidad y 92 retenciones editoriales. Siete páginas nuevas según métrica comparable conservadora; 1144/3591 comparables y 1238/3591 con OCR pendiente (94). Falta el ZIP 02 de fuentes; no se declara agotado ningún PDF. Sin activación.",
     "Tanda 14: recuperado el ZIP 02, seis fuentes disponibles. 88 transcripciones visuales de Castellnou y recortes OCR antiguos; 18 candidatas griegas no aprobadas. 5 coincidencias con registro, 4 exclusiones docentes, 4 retenciones por proximidad docente y 57 editoriales. 9 páginas nuevas comparables (6 de Castellnou y 3 promociones de OCR previo). OCR: 182 páginas reconocidas adicionales, 30 con 82 segmentos de criba preliminar. Las 94 páginas antiguas se muestrean visualmente sin dar por certificada la página completa. 1153/3591 comparables; 1274/3591 incluyendo OCR preliminar (121). Sin agotamiento ni activación.",
-    "Tanda 15: 350 páginas de OCR existente recribadas, 227 segmentos recuperados en 109 páginas y 213 recortes contrastados en 104 páginas. 93 transcripciones manuales; 60 candidatas griegas seleccionadas sin aprobar, 14 exclusiones por registro/proximidad, 1 retención docente, 3 decisiones previas conservadas y 15 retenciones editoriales. 23 páginas nuevas comparables, 9 promociones de OCR previo. 1176/3591 comparables; 1288/3591 con OCR pendiente (112). Sin agotamiento ni activación."
+    "Tanda 15: 350 páginas de OCR existente recribadas, 227 segmentos recuperados en 109 páginas y 213 recortes contrastados en 104 páginas. 93 transcripciones manuales; 60 candidatas griegas seleccionadas sin aprobar, 14 exclusiones por registro/proximidad, 1 retención docente, 3 decisiones previas conservadas y 15 retenciones editoriales. 23 páginas nuevas comparables, 9 promociones de OCR previo. 1176/3591 comparables; 1288/3591 con OCR pendiente (112). Sin agotamiento ni activación.",
+    "Tanda 16: 38 oraciones latinas de la capa textual recuperadas de páginas ya comparables y 16 griegas transcritas visualmente. Cotejo de segmentos contra el registro real de 3564 IDs y el índice docente de los 42 documentos vigentes. Se preserva todo el histórico; las 54 candidatas permanecen sin aprobar. No se cuenta el cribado automatizado de 1490 segmentos como nueva cobertura. No se declara certificación ni agotamiento."
   ],
   "bankAudit": {
     "files": [
@@ -3630,12 +3631,91 @@
         }
       },
       "remaining": "No se declara certificación ni agotamiento. Las muestras visuales no equivalen a revisión de página completa."
+    },
+    "continuationRound16": {
+      "status": "partial-not-certified",
+      "before": 984,
+      "after": 1038,
+      "added": 54,
+      "manualRows": 75,
+      "selected": 54,
+      "registryOrInternalNearExcluded": 3,
+      "teacherNearOrExactHeld": 2,
+      "priorDecisionsHeld": 15,
+      "editorialHeld": 1,
+      "latinTextLayerSegmentsScreened": 1490,
+      "latinPriorRegistryComparisons": 110,
+      "latinPriorRegistryHits": 56,
+      "glossesPreliminary": 167,
+      "comparablePages": 1181,
+      "comparablePercent": 32.89,
+      "preliminaryIncludingOCRPages": 1293,
+      "preliminaryPercent": 36.01,
+      "ocrOnlyPendingVisualPages": 112,
+      "scopeExcludedSeparately": 266,
+      "newComparablePages": 5,
+      "OCRPagesPromoted": 0,
+      "newOCRProcessedPages": 0,
+      "ocrQueueRemaining": 96,
+      "summaryAdded": {
+        "latin4": {
+          "exam": 5,
+          "review": 9,
+          "B": 8,
+          "M": 5,
+          "A": 1,
+          "units": {
+            "3": 2,
+            "4": 1,
+            "5": 6,
+            "6": 3,
+            "7": 2
+          }
+        },
+        "latin1": {
+          "exam": 9,
+          "review": 15,
+          "B": 9,
+          "M": 14,
+          "A": 1,
+          "units": {
+            "1": 2,
+            "2": 2,
+            "3": 3,
+            "4": 6,
+            "5": 2,
+            "6": 2,
+            "7": 3,
+            "8": 1,
+            "9": 2,
+            "10": 1
+          }
+        },
+        "greek1": {
+          "exam": 3,
+          "review": 13,
+          "B": 10,
+          "M": 6,
+          "A": 0,
+          "units": {
+            "1": 1,
+            "2": 1,
+            "4": 2,
+            "5": 5,
+            "7": 1,
+            "8": 2,
+            "11": 3,
+            "14": 1
+          }
+        }
+      },
+      "remaining": "No se declara certificación, cobertura de página completa ni agotamiento. Páginas latinas ya contabilizadas no se vuelven a sumar."
     }
   },
   "summary": {
     "latin4": {
-      "exam": 100,
-      "review": 128,
+      "exam": 105,
+      "review": 137,
       "units": {
         "1": {
           "exam": 4,
@@ -3646,24 +3726,24 @@
           "review": 9
         },
         "3": {
-          "exam": 10,
-          "review": 15
+          "exam": 11,
+          "review": 16
         },
         "4": {
-          "exam": 9,
+          "exam": 10,
           "review": 8
         },
         "5": {
-          "exam": 21,
-          "review": 29
+          "exam": 24,
+          "review": 32
         },
         "6": {
           "exam": 23,
-          "review": 29
+          "review": 32
         },
         "7": {
           "exam": 8,
-          "review": 10
+          "review": 12
         },
         "8": {
           "exam": 20,
@@ -3671,72 +3751,72 @@
         }
       },
       "difficulty": {
-        "B": 83,
-        "M": 121,
-        "A": 24
+        "B": 91,
+        "M": 126,
+        "A": 25
       }
     },
     "latin1": {
-      "exam": 157,
-      "review": 198,
+      "exam": 166,
+      "review": 213,
       "units": {
         "1": {
-          "exam": 7,
-          "review": 8
+          "exam": 8,
+          "review": 9
         },
         "2": {
           "exam": 9,
-          "review": 14
+          "review": 16
         },
         "3": {
-          "exam": 6,
-          "review": 10
+          "exam": 7,
+          "review": 12
         },
         "4": {
-          "exam": 6,
-          "review": 11
+          "exam": 8,
+          "review": 15
         },
         "5": {
-          "exam": 13,
-          "review": 18
+          "exam": 14,
+          "review": 19
         },
         "6": {
-          "exam": 25,
-          "review": 22
+          "exam": 26,
+          "review": 23
         },
         "7": {
-          "exam": 17,
-          "review": 22
+          "exam": 19,
+          "review": 23
         },
         "8": {
-          "exam": 24,
+          "exam": 25,
           "review": 25
         },
         "9": {
           "exam": 27,
-          "review": 39
+          "review": 41
         },
         "10": {
           "exam": 23,
-          "review": 29
+          "review": 30
         }
       },
       "difficulty": {
-        "B": 81,
-        "M": 227,
-        "A": 47
+        "B": 90,
+        "M": 241,
+        "A": 48
       }
     },
     "greek1": {
-      "exam": 176,
-      "review": 225,
+      "exam": 179,
+      "review": 238,
       "units": {
         "1": {
           "exam": 3,
-          "review": 5
+          "review": 6
         },
         "2": {
-          "exam": 9,
+          "exam": 10,
           "review": 5
         },
         "3": {
@@ -3744,12 +3824,12 @@
           "review": 12
         },
         "4": {
-          "exam": 9,
-          "review": 10
+          "exam": 10,
+          "review": 11
         },
         "5": {
-          "exam": 36,
-          "review": 52
+          "exam": 37,
+          "review": 56
         },
         "6": {
           "exam": 8,
@@ -3757,11 +3837,11 @@
         },
         "7": {
           "exam": 14,
-          "review": 8
+          "review": 9
         },
         "8": {
           "exam": 38,
-          "review": 55
+          "review": 57
         },
         "9": {
           "exam": 7,
@@ -3773,7 +3853,7 @@
         },
         "11": {
           "exam": 17,
-          "review": 29
+          "review": 32
         },
         "12": {
           "exam": 5,
@@ -3785,12 +3865,12 @@
         },
         "14": {
           "exam": 7,
-          "review": 25
+          "review": 26
         }
       },
       "difficulty": {
-        "B": 127,
-        "M": 241,
+        "B": 137,
+        "M": 247,
         "A": 33
       }
     }
@@ -44623,6 +44703,3270 @@
         "requiredLemmas": [
           "δοῦλος",
           "ὑπό"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r16-5-018-L5-018-01",
+      "course": "latin4",
+      "unit": 7,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Puella a domina laudatur.",
+      "tags": [
+        "Presente pasivo",
+        "Complemento agente"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 18,
+        "printedPage": 17,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "originalText": "Puella a domina laudatur.",
+        "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "text-layer",
+        "sourceSegmentId": "R16:L5-018-01"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular preliminar y consulta parcial del repertorio maestro vigente 2027-2028; las glosas no constituyen certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "domina",
+            "glossEs": "señora",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 2,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "laudo",
+            "glossEs": "alabar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 7,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "domina",
+          "laudo"
+        ],
+        "grammarUnit": 6,
+        "assignmentNote": "Unidad aplazada hasta el primer bloque obligatorio documentado de los lemas anotados."
+      }
+    },
+    {
+      "id": "source-20261209-r16-5-021-L5-021-03",
+      "course": "latin4",
+      "unit": 4,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Servos bonos dominus liberat.",
+      "tags": [
+        "Adjetivo de primera clase",
+        "Presente activo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 21,
+        "printedPage": 20,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "originalText": "Servos bonos dominus liberat.",
+        "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "text-layer",
+        "sourceSegmentId": "R16:L5-021-03"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular preliminar y consulta parcial del repertorio maestro vigente 2027-2028; las glosas no constituyen certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "servus",
+            "glossEs": "esclavo",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 4,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "libero",
+            "glossEs": "liberar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "servus"
+        ],
+        "grammarUnit": 3,
+        "assignmentNote": "Unidad aplazada hasta el primer bloque obligatorio documentado de los lemas anotados."
+      }
+    },
+    {
+      "id": "source-20261209-r16-5-021-L5-021-07",
+      "course": "latin4",
+      "unit": 6,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Agri a servis arantur.",
+      "tags": [
+        "Presente pasivo",
+        "Complemento agente"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 21,
+        "printedPage": 20,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "originalText": "Agri a servis arantur.",
+        "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "text-layer",
+        "sourceSegmentId": "R16:L5-021-07"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular preliminar y consulta parcial del repertorio maestro vigente 2027-2028; las glosas no constituyen certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "ager",
+            "glossEs": "campo",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "aro",
+            "glossEs": "arar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r16-5-021-L5-021-08",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Barbari victoriam nuntiant.",
+      "tags": [
+        "Segunda declinación",
+        "Primera declinación",
+        "Presente activo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 21,
+        "printedPage": 20,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "originalText": "Barbari victoriam nuntiant.",
+        "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "text-layer",
+        "sourceSegmentId": "R16:L5-021-08"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular preliminar y consulta parcial del repertorio maestro vigente 2027-2028; las glosas no constituyen certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "barbarus",
+            "glossEs": "bárbaro",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "victoria",
+            "glossEs": "victoria",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "nuntio",
+            "glossEs": "anunciar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r16-5-021-L5-021-11",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Insula a barbaris expugnatur.",
+      "tags": [
+        "Presente pasivo",
+        "Complemento agente"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 21,
+        "printedPage": 20,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "originalText": "Insula a barbaris expugnatur.",
+        "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "text-layer",
+        "sourceSegmentId": "R16:L5-021-11"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular preliminar y consulta parcial del repertorio maestro vigente 2027-2028; las glosas no constituyen certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "insula",
+            "glossEs": "isla",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "expugno",
+            "glossEs": "conquistar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r16-5-024-L5-024-04",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Pueri agricolæ libros legunt et a magistro laudantur.",
+      "tags": [
+        "Coordinación",
+        "Presente activo y pasivo",
+        "Genitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 24,
+        "printedPage": 23,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "originalText": "Pueri agricolae libros legunt et a magistro laudantur.",
+        "adaptation": "Normalización de ligaduras æ/œ, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "text-layer",
+        "sourceSegmentId": "R16:L5-024-04"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular preliminar y consulta parcial del repertorio maestro vigente 2027-2028; las glosas no constituyen certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "liber",
+            "glossEs": "libro",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "lego",
+            "glossEs": "leer",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "magister",
+            "glossEs": "maestro",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "laudo",
+            "glossEs": "alabar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r16-5-027-L5-027-02",
+      "course": "latin4",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "In prœliis primum pila iacebant, deinde gladiis scutisque pugnabant.",
+      "tags": [
+        "Imperfecto",
+        "Ablativo instrumental",
+        "Coordinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 27,
+        "printedPage": 26,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "originalText": "In proeliis primum pila iacebant, deinde gladiis scutisque pugnabant.",
+        "adaptation": "Normalización de ligaduras æ/œ, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "text-layer",
+        "sourceSegmentId": "R16:L5-027-02"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular preliminar y consulta parcial del repertorio maestro vigente 2027-2028; las glosas no constituyen certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "proelium",
+            "glossEs": "combate",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 7,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "pilum",
+            "glossEs": "jabalina",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "iacio",
+            "glossEs": "lanzar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "scutum",
+            "glossEs": "escudo",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "proelium"
+        ],
+        "grammarUnit": 4,
+        "assignmentNote": "Unidad aplazada hasta el primer bloque obligatorio documentado de los lemas anotados."
+      }
+    },
+    {
+      "id": "source-20261209-r16-5-027-L5-027-05",
+      "course": "latin1",
+      "unit": 3,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Malorum animæ damnabantur, puniebantur et multis modis cruciabantur.",
+      "tags": [
+        "Adjetivo sustantivado",
+        "Imperfecto pasivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 27,
+        "printedPage": 26,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "originalText": "Malorum animae damnabantur, puniebantur et multis modis cruciabantur.",
+        "adaptation": "Normalización de ligaduras æ/œ, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "text-layer",
+        "sourceSegmentId": "R16:L5-027-05"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular preliminar y consulta parcial del repertorio maestro vigente 2027-2028; las glosas no constituyen certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "anima",
+            "glossEs": "alma",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "damno",
+            "glossEs": "condenar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "punio",
+            "glossEs": "castigar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "crucio",
+            "glossEs": "atormentar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r16-5-030-L5-030-01",
+      "course": "latin4",
+      "unit": 3,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Medicus est doctus.",
+      "tags": [
+        "Adjetivo de primera clase",
+        "Atributo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 30,
+        "printedPage": 29,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "originalText": "Medicus est doctus.",
+        "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "text-layer",
+        "sourceSegmentId": "R16:L5-030-01"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular preliminar y consulta parcial del repertorio maestro vigente 2027-2028; las glosas no constituyen certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "medicus",
+            "glossEs": "médico",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "doctus",
+            "glossEs": "instruido",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r16-5-030-L5-030-02",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Servi sunt fidi.",
+      "tags": [
+        "Adjetivo de primera clase",
+        "Atributo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 30,
+        "printedPage": 29,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "originalText": "Servi sunt fidi.",
+        "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "text-layer",
+        "sourceSegmentId": "R16:L5-030-02"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular preliminar y consulta parcial del repertorio maestro vigente 2027-2028; las glosas no constituyen certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "fidus",
+            "glossEs": "fiel",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r16-5-030-L5-030-04",
+      "course": "latin1",
+      "unit": 10,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Afros bellis asperis populus Romanus subiget, nam dei boni bonis et strenuis semper favebunt.",
+      "tags": [
+        "Futuro",
+        "Dativo de régimen",
+        "Coordinación causal"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 30,
+        "printedPage": 29,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "originalText": "Afros bellis asperis populus Romanus subiget, nam dei boni bonis et strenuis semper favebunt.",
+        "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "text-layer",
+        "sourceSegmentId": "R16:L5-030-04"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular preliminar y consulta parcial del repertorio maestro vigente 2027-2028; las glosas no constituyen certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "subigo",
+            "glossEs": "someter",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "asper",
+            "glossEs": "áspero",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "strenuus",
+            "glossEs": "valeroso",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "faveo",
+            "glossEs": "favorecer",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 10,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "faveo"
+        ],
+        "grammarUnit": 7,
+        "assignmentNote": "Unidad aplazada hasta el primer bloque obligatorio documentado de los lemas anotados."
+      }
+    },
+    {
+      "id": "source-20261209-r16-5-030-L5-030-10",
+      "course": "latin1",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Miseri agricolæ bello terrentur et in oppida fugient.",
+      "tags": [
+        "Presente pasivo",
+        "Futuro activo",
+        "Preposición"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 30,
+        "printedPage": 29,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "originalText": "Miseri agricolae bello terrentur et in oppida fugient.",
+        "adaptation": "Normalización de ligaduras æ/œ, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "text-layer",
+        "sourceSegmentId": "R16:L5-030-10"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular preliminar y consulta parcial del repertorio maestro vigente 2027-2028; las glosas no constituyen certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "terreo",
+            "glossEs": "aterrar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "oppidum",
+            "glossEs": "ciudad fortificada",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 1,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "fugio",
+            "glossEs": "huir",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "oppidum"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r16-5-030-L5-030-11",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Multa ædificia publica privataque incendiis delentur; agri a barbaris vastabuntur.",
+      "tags": [
+        "Presente y futuro pasivos",
+        "Ablativo de causa",
+        "Complemento agente"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 30,
+        "printedPage": 29,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "originalText": "Multa aedificia publica privataque incendiis delentur; agri a barbaris vastabuntur.",
+        "adaptation": "Normalización de ligaduras æ/œ, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "text-layer",
+        "sourceSegmentId": "R16:L5-030-11"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular preliminar y consulta parcial del repertorio maestro vigente 2027-2028; las glosas no constituyen certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "aedificium",
+            "glossEs": "edificio",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "incendium",
+            "glossEs": "incendio",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "deleo",
+            "glossEs": "destruir",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "vasto",
+            "glossEs": "devastar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 9,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "vasto"
+        ],
+        "grammarUnit": 7,
+        "assignmentNote": "Unidad aplazada hasta el primer bloque obligatorio documentado de los lemas anotados."
+      }
+    },
+    {
+      "id": "source-20261209-r16-5-030-L5-030-14",
+      "course": "latin1",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "At patria semper vivet, nam a viris strenuis defendetur.",
+      "tags": [
+        "Futuro activo y pasivo",
+        "Coordinación causal"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 30,
+        "printedPage": 29,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "originalText": "At patria semper vivet, nam a viris strenuis defendetur.",
+        "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "text-layer",
+        "sourceSegmentId": "R16:L5-030-14"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular preliminar y consulta parcial del repertorio maestro vigente 2027-2028; las glosas no constituyen certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "patria",
+            "glossEs": "patria",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "vivo",
+            "glossEs": "vivir",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "strenuus",
+            "glossEs": "valeroso",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "defendo",
+            "glossEs": "defender",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r16-5-030-L5-030-16",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Nos patriam amabimus et memoriam clarorum virorum numquam amittemus.",
+      "tags": [
+        "Futuro",
+        "Pronombre personal",
+        "Coordinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 30,
+        "printedPage": 29,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "originalText": "Nos patriam amabimus et memoriam clarorum virorum numquam amittemus.",
+        "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "text-layer",
+        "sourceSegmentId": "R16:L5-030-16"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular preliminar y consulta parcial del repertorio maestro vigente 2027-2028; las glosas no constituyen certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "memoria",
+            "glossEs": "recuerdo",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "clarus",
+            "glossEs": "ilustre",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 9,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "amitto",
+            "glossEs": "perder",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "clarus"
+        ],
+        "grammarUnit": 7,
+        "assignmentNote": "Unidad aplazada hasta el primer bloque obligatorio documentado de los lemas anotados."
+      }
+    },
+    {
+      "id": "source-20261209-r16-5-046-L5-046-05",
+      "course": "latin4",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Sanguinem hominum humi videbant.",
+      "tags": [
+        "Tercera declinación",
+        "Locativo",
+        "Imperfecto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 46,
+        "printedPage": 45,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "originalText": "Sanguinem hominum humi videbant.",
+        "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "text-layer",
+        "sourceSegmentId": "R16:L5-046-05"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular preliminar y consulta parcial del repertorio maestro vigente 2027-2028; las glosas no constituyen certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "sanguis",
+            "glossEs": "sangre",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "homo",
+            "glossEs": "ser humano",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 5,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "humus",
+            "glossEs": "suelo",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "homo"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r16-5-046-L5-046-10",
+      "course": "latin4",
+      "unit": 5,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "In provinciam legiones mittit.",
+      "tags": [
+        "Tercera declinación",
+        "Preposición",
+        "Presente activo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 46,
+        "printedPage": 45,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "originalText": "In provinciam legiones mittit.",
+        "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "text-layer",
+        "sourceSegmentId": "R16:L5-046-10"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular preliminar y consulta parcial del repertorio maestro vigente 2027-2028; las glosas no constituyen certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "provincia",
+            "glossEs": "provincia",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "legio",
+            "glossEs": "legión",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 5,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "mitto",
+            "glossEs": "enviar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "legio"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r16-5-046-L5-046-12",
+      "course": "latin1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Feræ rationis et orationis expertes sunt.",
+      "tags": [
+        "Adjetivo de tercera declinación",
+        "Genitivo de régimen"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 46,
+        "printedPage": 45,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "originalText": "Ferae rationis et orationis expertes sunt.",
+        "adaptation": "Normalización de ligaduras æ/œ, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "text-layer",
+        "sourceSegmentId": "R16:L5-046-12"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular preliminar y consulta parcial del repertorio maestro vigente 2027-2028; las glosas no constituyen certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "fera",
+            "glossEs": "fiera",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ratio",
+            "glossEs": "razón",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "oratio",
+            "glossEs": "discurso",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "expers",
+            "glossEs": "privado de",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r16-5-049-L5-049-02",
+      "course": "latin4",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Iura divina humanaque defendebant.",
+      "tags": [
+        "Tercera declinación neutra",
+        "Imperfecto",
+        "Adjetivo de primera clase"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 49,
+        "printedPage": 48,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "originalText": "Iura divina humanaque defendebant.",
+        "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "text-layer",
+        "sourceSegmentId": "R16:L5-049-02"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular preliminar y consulta parcial del repertorio maestro vigente 2027-2028; las glosas no constituyen certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "ius",
+            "glossEs": "derecho",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "divinus",
+            "glossEs": "divino",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "humanus",
+            "glossEs": "humano",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "defendo",
+            "glossEs": "defender",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r16-5-049-L5-049-03",
+      "course": "latin4",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Milites in pectore vulnera pro patria accipiebant.",
+      "tags": [
+        "Tercera declinación neutra",
+        "Imperfecto",
+        "Preposiciones"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 49,
+        "printedPage": 48,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "originalText": "Milites in pectore vulnera pro patria accipiebant.",
+        "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "text-layer",
+        "sourceSegmentId": "R16:L5-049-03"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular preliminar y consulta parcial del repertorio maestro vigente 2027-2028; las glosas no constituyen certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "miles",
+            "glossEs": "soldado",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 5,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "pectus",
+            "glossEs": "pecho",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "vulnus",
+            "glossEs": "herida",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "accipio",
+            "glossEs": "recibir",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "miles"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r16-5-049-L5-049-04",
+      "course": "latin1",
+      "unit": 4,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Nocturnis temporibus sidera cælum suis luminibus illustrant.",
+      "tags": [
+        "Tercera declinación",
+        "Posesivo",
+        "Ablativo instrumental"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 49,
+        "printedPage": 48,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "originalText": "Nocturnis temporibus sidera caelum suis luminibus illustrant.",
+        "adaptation": "Normalización de ligaduras æ/œ, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "text-layer",
+        "sourceSegmentId": "R16:L5-049-04"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular preliminar y consulta parcial del repertorio maestro vigente 2027-2028; las glosas no constituyen certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "nocturnus",
+            "glossEs": "nocturno",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "sidus",
+            "glossEs": "astro",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "caelum",
+            "glossEs": "cielo",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "lumen",
+            "glossEs": "luz",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "illustro",
+            "glossEs": "iluminar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r16-5-049-L5-049-06",
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Voluptates nostro corpori nocent.",
+      "tags": [
+        "Tercera declinación",
+        "Dativo de régimen",
+        "Posesivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 49,
+        "printedPage": 48,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "originalText": "Voluptates nostro corpori nocent.",
+        "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "text-layer",
+        "sourceSegmentId": "R16:L5-049-06"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular preliminar y consulta parcial del repertorio maestro vigente 2027-2028; las glosas no constituyen certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "voluptas",
+            "glossEs": "placer",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "corpus",
+            "glossEs": "cuerpo",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 6,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "noceo",
+            "glossEs": "dañar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "corpus"
+        ],
+        "grammarUnit": 4,
+        "assignmentNote": "Unidad aplazada hasta el primer bloque obligatorio documentado de los lemas anotados."
+      }
+    },
+    {
+      "id": "source-20261209-r16-5-052-L5-052-09",
+      "course": "latin4",
+      "unit": 5,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "In ædibus est canis.",
+      "tags": [
+        "Tercera declinación",
+        "Preposición",
+        "Sum"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 52,
+        "printedPage": 51,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "originalText": "In aedibus est canis.",
+        "adaptation": "Normalización de ligaduras æ/œ, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "text-layer",
+        "sourceSegmentId": "R16:L5-052-09"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular preliminar y consulta parcial del repertorio maestro vigente 2027-2028; las glosas no constituyen certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "aedes",
+            "glossEs": "casa",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "canis",
+            "glossEs": "perro",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r16-5-052-L5-052-10",
+      "course": "latin1",
+      "unit": 4,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Plebis et optimatium certamina multa videmus.",
+      "tags": [
+        "Tercera declinación",
+        "Genitivo plural",
+        "Presente activo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 52,
+        "printedPage": 51,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "originalText": "Plebis et optimatium certamina multa videmus.",
+        "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "text-layer",
+        "sourceSegmentId": "R16:L5-052-10"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular preliminar y consulta parcial del repertorio maestro vigente 2027-2028; las glosas no constituyen certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "plebs",
+            "glossEs": "plebe",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "optimates",
+            "glossEs": "optimates",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "certamen",
+            "glossEs": "contienda",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r16-5-052-L5-052-14",
+      "course": "latin4",
+      "unit": 6,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Deus creavit maria et flumina, valles collesque, nubes et imbres, pisces marium atque aves cæli.",
+      "tags": [
+        "Perfecto activo",
+        "Tercera declinación",
+        "Enumeración"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 52,
+        "printedPage": 51,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "originalText": "Deus creavit maria et flumina, valles collesque, nubes et imbres, pisces marium atque aves caeli.",
+        "adaptation": "Normalización de ligaduras æ/œ, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "text-layer",
+        "sourceSegmentId": "R16:L5-052-14"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular preliminar y consulta parcial del repertorio maestro vigente 2027-2028; las glosas no constituyen certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "creo",
+            "glossEs": "crear",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "mare",
+            "glossEs": "mar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 5,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "vallis",
+            "glossEs": "valle",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "collis",
+            "glossEs": "colina",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 5,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "nubes",
+            "glossEs": "nube",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "imber",
+            "glossEs": "lluvia",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "piscis",
+            "glossEs": "pez",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "avis",
+            "glossEs": "ave",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "mare",
+          "collis"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r16-5-055-L5-055-02",
+      "course": "latin4",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Fontium numina poetæ sæpe canunt.",
+      "tags": [
+        "Tercera declinación",
+        "Genitivo plural"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 55,
+        "printedPage": 54,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "originalText": "Fontium numina poetae saepe canunt.",
+        "adaptation": "Normalización de ligaduras æ/œ, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "text-layer",
+        "sourceSegmentId": "R16:L5-055-02"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular preliminar y consulta parcial del repertorio maestro vigente 2027-2028; las glosas no constituyen certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "fons",
+            "glossEs": "fuente",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "numen",
+            "glossEs": "divinidad",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "poeta",
+            "glossEs": "poeta",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "cano",
+            "glossEs": "cantar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r16-5-055-L5-055-06",
+      "course": "latin1",
+      "unit": 4,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Pars Optimatium in urbe mansit.",
+      "tags": [
+        "Tercera declinación",
+        "Perfecto activo",
+        "Preposición"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 55,
+        "printedPage": 54,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "originalText": "Pars Optimatium in urbe mansit.",
+        "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "text-layer",
+        "sourceSegmentId": "R16:L5-055-06"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular preliminar y consulta parcial del repertorio maestro vigente 2027-2028; las glosas no constituyen certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "pars",
+            "glossEs": "parte",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 4,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "optimates",
+            "glossEs": "optimates",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "urbs",
+            "glossEs": "ciudad",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 4,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "maneo",
+            "glossEs": "permanecer",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "pars",
+          "urbs"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r16-5-055-L5-055-12",
+      "course": "latin1",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Bella gentibus funesta et fuerunt et erunt.",
+      "tags": [
+        "Perfecto y futuro de sum",
+        "Dativo",
+        "Adjetivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 55,
+        "printedPage": 54,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "originalText": "Bella gentibus funesta et fuerunt et erunt.",
+        "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "text-layer",
+        "sourceSegmentId": "R16:L5-055-12"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular preliminar y consulta parcial del repertorio maestro vigente 2027-2028; las glosas no constituyen certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "gens",
+            "glossEs": "pueblo",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "funestus",
+            "glossEs": "funesto",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r16-5-055-L5-055-17",
+      "course": "latin1",
+      "unit": 4,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Tempus nostræ mortis nescimus.",
+      "tags": [
+        "Tercera declinación",
+        "Genitivo",
+        "Posesivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 55,
+        "printedPage": 54,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "originalText": "Tempus nostrae mortis nescimus.",
+        "adaptation": "Normalización de ligaduras æ/œ, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "text-layer",
+        "sourceSegmentId": "R16:L5-055-17"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular preliminar y consulta parcial del repertorio maestro vigente 2027-2028; las glosas no constituyen certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "tempus",
+            "glossEs": "tiempo",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 4,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "mors",
+            "glossEs": "muerte",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "nescio",
+            "glossEs": "ignorar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "tempus"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r16-5-063-L5-063-09",
+      "course": "latin1",
+      "unit": 6,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Homo corpore brevi erat.",
+      "tags": [
+        "Adjetivo de tercera declinación",
+        "Ablativo de cualidad"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 63,
+        "printedPage": 62,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "originalText": "Homo corpore brevi erat.",
+        "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "text-layer",
+        "sourceSegmentId": "R16:L5-063-09"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular preliminar y consulta parcial del repertorio maestro vigente 2027-2028; las glosas no constituyen certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "corpus",
+            "glossEs": "cuerpo",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 6,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "brevis",
+            "glossEs": "corto",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 5,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "corpus",
+          "brevis"
+        ],
+        "grammarUnit": 5,
+        "assignmentNote": "Unidad aplazada hasta el primer bloque obligatorio documentado de los lemas anotados."
+      }
+    },
+    {
+      "id": "source-20261209-r16-5-063-L5-063-11",
+      "course": "latin1",
+      "unit": 4,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Cæsar fuit nigris oculis, capite calvo.",
+      "tags": [
+        "Tercera declinación",
+        "Ablativo de cualidad",
+        "Perfecto de sum"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 63,
+        "printedPage": 62,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "originalText": "Caesar fuit nigris oculis, capite calvo.",
+        "adaptation": "Normalización de ligaduras æ/œ, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "text-layer",
+        "sourceSegmentId": "R16:L5-063-11"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular preliminar y consulta parcial del repertorio maestro vigente 2027-2028; las glosas no constituyen certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "niger",
+            "glossEs": "negro",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "oculus",
+            "glossEs": "ojo",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "caput",
+            "glossEs": "cabeza",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "calvus",
+            "glossEs": "calvo",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r16-5-063-L5-063-16",
+      "course": "latin1",
+      "unit": 5,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Divitiæ a sapiente contemnuntur.",
+      "tags": [
+        "Adjetivo de tercera declinación sustantivado",
+        "Presente pasivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "método latín 1 2023-03-12 16_00_22.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 63,
+        "printedPage": 62,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "originalText": "Divitiae a sapiente contemnuntur.",
+        "adaptation": "Normalización de ligaduras æ/œ, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "text-layer",
+        "sourceSegmentId": "R16:L5-063-16"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular preliminar y consulta parcial del repertorio maestro vigente 2027-2028; las glosas no constituyen certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "divitiae",
+            "glossEs": "riquezas",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "sapiens",
+            "glossEs": "sabio",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 5,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "contemno",
+            "glossEs": "despreciar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "sapiens"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r16-4-033-L4-033-09",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Anci filii Tarquinium Priscum occidunt.",
+      "tags": [
+        "Segunda declinación",
+        "Genitivo",
+        "Presente activo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "Latín 1 21_22 COMPLETO.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 33,
+        "printedPage": 29,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "originalText": "Anci filii Tarquinium Priscum occidunt.",
+        "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "text-layer",
+        "sourceSegmentId": "R16:L4-033-09"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular preliminar y consulta parcial del repertorio maestro vigente 2027-2028; las glosas no constituyen certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "filius",
+            "glossEs": "hijo",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 1,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "occido",
+            "glossEs": "matar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "filius"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r16-4-102-L4-102-02",
+      "course": "latin4",
+      "unit": 6,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Servi servæque a domino vocantur.",
+      "tags": [
+        "Presente pasivo",
+        "Complemento agente",
+        "Coordinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "Latín 1 21_22 COMPLETO.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 102,
+        "printedPage": 98,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "originalText": "Servi servaeque a domino vocantur. c.",
+        "adaptation": "Delimitación de la frase autónoma: retirada del marcador siguiente c.; normalización de ligaduras.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "text-layer",
+        "sourceSegmentId": "R16:L4-102-02"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular preliminar y consulta parcial del repertorio maestro vigente 2027-2028; las glosas no constituyen certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "servus",
+            "glossEs": "esclavo",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 4,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "serva",
+            "glossEs": "esclava",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 4,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "voco",
+            "glossEs": "llamar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 1,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "servus",
+          "serva",
+          "voco"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r16-7-021-L7-021-04",
+      "course": "latin1",
+      "unit": 4,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Milites in urbem ibant.",
+      "tags": [
+        "Verbo eo",
+        "Imperfecto",
+        "Tercera declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "pdfslide.net_dossier-latin-i.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 21,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "originalText": "Milites in urbem ibant.",
+        "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "text-layer",
+        "sourceSegmentId": "R16:L7-021-04"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular preliminar y consulta parcial del repertorio maestro vigente 2027-2028; las glosas no constituyen certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "miles",
+            "glossEs": "soldado",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 4,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "urbs",
+            "glossEs": "ciudad",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 4,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "eo",
+            "glossEs": "ir",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "miles",
+          "urbs"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r16-7-022-L7-022-09",
+      "course": "latin4",
+      "unit": 3,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Romani cum Sabinis in bello pugnant.",
+      "tags": [
+        "Preposiciones",
+        "Presente activo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "pdfslide.net_dossier-latin-i.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 22,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "originalText": "Romani cum Sabinis in bello pugnant.",
+        "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "text-layer",
+        "sourceSegmentId": "R16:L7-022-09"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular preliminar y consulta parcial del repertorio maestro vigente 2027-2028; las glosas no constituyen certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "Sabini",
+            "glossEs": "sabinos",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "pugno",
+            "glossEs": "luchar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 2,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "pugno"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r16-7-022-L7-022-12",
+      "course": "latin1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "exam",
+      "text": "Romanum imperium a Romulo exordium habet.",
+      "tags": [
+        "Adjetivo",
+        "Preposición",
+        "Presente activo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "pdfslide.net_dossier-latin-i.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 22,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "originalText": "Romanum imperium a Romulo exordium habet.",
+        "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "text-layer",
+        "sourceSegmentId": "R16:L7-022-12"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular preliminar y consulta parcial del repertorio maestro vigente 2027-2028; las glosas no constituyen certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "imperium",
+            "glossEs": "imperio",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 8,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "exordium",
+            "glossEs": "origen",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "habeo",
+            "glossEs": "tener",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 1,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "imperium",
+          "habeo"
+        ],
+        "grammarUnit": 2,
+        "assignmentNote": "Unidad aplazada hasta el primer bloque obligatorio documentado de los lemas anotados."
+      }
+    },
+    {
+      "id": "source-20261209-r16-7-023-L7-023-08",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Flamma fumo proxima est.",
+      "tags": [
+        "Adjetivo",
+        "Dativo de régimen"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_01_de_06.zip",
+        "file": "pdfslide.net_dossier-latin-i.pdf",
+        "sourceFolder": "01_Fuentes_latin",
+        "pdfPage": 23,
+        "exercise": "Frase numerada; localizador físico y de segmento",
+        "originalText": "Flamma fumo proxima est.",
+        "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "text-layer",
+        "sourceSegmentId": "R16:L7-023-08"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular preliminar y consulta parcial del repertorio maestro vigente 2027-2028; las glosas no constituyen certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "flamma",
+            "glossEs": "llama",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "fumus",
+            "glossEs": "humo",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "proximus",
+            "glossEs": "próximo",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r16-17-028-G1701",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Οἱ στέφανοι οὐ χρυσίου ἔσονται, ἀλλὰ ῥόδων.",
+      "tags": [
+        "Futuro de εἰμί",
+        "Genitivo de materia",
+        "Coordinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 28,
+        "printedPage": 29,
+        "exercise": "Actividad 1",
+        "originalText": "Οἱ στέφανοι οὐ χρυσίου ἔσονται, ἀλλὰ ῥόδων.",
+        "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual",
+        "sourceSegmentId": "R16:G1701"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular preliminar y consulta parcial del repertorio maestro vigente 2027-2028; las glosas no constituyen certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "στέφανος",
+            "glossEs": "corona",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "χρυσίον",
+            "glossEs": "oro",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ῥόδον",
+            "glossEs": "rosa",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": []
+      }
+    },
+    {
+      "id": "source-20261209-r16-17-028-G1702",
+      "course": "greek1",
+      "unit": 2,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Ὁ γεωργός ἐστι φίλος τῶν δένδρων.",
+      "tags": [
+        "Segunda declinación neutra",
+        "Genitivo",
+        "Atributo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 28,
+        "printedPage": 29,
+        "exercise": "Actividad 1",
+        "originalText": "Ὁ γεωργός ἐστι φίλος τῶν δένδρων.",
+        "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual",
+        "sourceSegmentId": "R16:G1702"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular preliminar y consulta parcial del repertorio maestro vigente 2027-2028; las glosas no constituyen certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "γεωργός",
+            "glossEs": "agricultor",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "φίλος",
+            "glossEs": "amigo",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 1,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "δένδρον",
+            "glossEs": "árbol",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 2,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "φίλος",
+          "δένδρον"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r16-17-028-G1703",
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Τῇ παρθένῳ ἐστι καλὸς ἀδελφός.",
+      "tags": [
+        "Dativo posesivo",
+        "Adjetivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 28,
+        "printedPage": 29,
+        "exercise": "Actividad 1",
+        "originalText": "Τῇ παρθένῳ ἐστι καλὸς ἀδελφός.",
+        "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual",
+        "sourceSegmentId": "R16:G1703"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular preliminar y consulta parcial del repertorio maestro vigente 2027-2028; las glosas no constituyen certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "παρθένος",
+            "glossEs": "doncella",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ἀδελφός",
+            "glossEs": "hermano",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 1,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "ἀδελφός"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r16-17-028-G1704",
+      "course": "greek1",
+      "unit": 1,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Τῶν ἀνθρώπων ὁ λόγος ἐστί.",
+      "tags": [
+        "Genitivo posesivo",
+        "Segunda declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 28,
+        "printedPage": 29,
+        "exercise": "Actividad 1",
+        "originalText": "Τῶν ἀνθρώπων ὁ λόγος ἐστί.",
+        "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual",
+        "sourceSegmentId": "R16:G1704"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular preliminar y consulta parcial del repertorio maestro vigente 2027-2028; las glosas no constituyen certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "ἄνθρωπος",
+            "glossEs": "ser humano",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 1,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "λόγος",
+            "glossEs": "palabra",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 1,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "ἄνθρωπος",
+          "λόγος"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r16-17-029-G1705",
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Τῶν ψευδολόγων ἀνθρώπων ἔλεγχός ἐστι τὰ ἔργα.",
+      "tags": [
+        "Adjetivo",
+        "Atributo",
+        "Neutro plural con verbo singular"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 29,
+        "printedPage": 30,
+        "exercise": "Ejemplo",
+        "originalText": "Τῶν ψευδολόγων ἀνθρώπων ἔλεγχός ἐστι τὰ ἔργα.",
+        "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual",
+        "sourceSegmentId": "R16:G1705"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular preliminar y consulta parcial del repertorio maestro vigente 2027-2028; las glosas no constituyen certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "ψευδολόγος",
+            "glossEs": "mentiroso",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ἔλεγχος",
+            "glossEs": "prueba",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ἔργον",
+            "glossEs": "acto",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 2,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "ἔργον"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r16-14-054-G1404",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Ὁ ἥλιος λάμπει πᾶσαν ἡμέραν.",
+      "tags": [
+        "πᾶς",
+        "Acusativo de duración"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_03_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/4.- GRIEGO 1 BACH. SANTILLANA.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 54,
+        "printedPage": 54,
+        "exercise": "Ejemplo",
+        "originalText": "Ὁ ἥλιος λάμπει πᾶσαν ἡμέραν.",
+        "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual",
+        "sourceSegmentId": "R16:G1404"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular preliminar y consulta parcial del repertorio maestro vigente 2027-2028; las glosas no constituyen certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "ἥλιος",
+            "glossEs": "sol",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 7,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "λάμπω",
+            "glossEs": "brillar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ἡμέρα",
+            "glossEs": "día",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 3,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "ἥλιος",
+          "ἡμέρα"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r16-14-054-G1405",
+      "course": "greek1",
+      "unit": 7,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Ὁ ἥλιος ἐλαύνει μακρὰν ὁδόν.",
+      "tags": [
+        "Adjetivo",
+        "Acusativo de extensión"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_03_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/4.- GRIEGO 1 BACH. SANTILLANA.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 54,
+        "printedPage": 54,
+        "exercise": "Ejemplo",
+        "originalText": "Ὁ ἥλιος ἐλαύνει μακρὰν ὁδόν.",
+        "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual",
+        "sourceSegmentId": "R16:G1405"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular preliminar y consulta parcial del repertorio maestro vigente 2027-2028; las glosas no constituyen certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "ἥλιος",
+            "glossEs": "sol",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 7,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ἐλαύνω",
+            "glossEs": "recorrer",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "μακρός",
+            "glossEs": "largo",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ὁδός",
+            "glossEs": "camino",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 3,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "ἥλιος",
+          "ὁδός"
+        ],
+        "grammarUnit": 5,
+        "assignmentNote": "Unidad aplazada hasta el primer bloque obligatorio documentado de los lemas anotados."
+      }
+    },
+    {
+      "id": "source-20261209-r16-14-065-G1406",
+      "course": "greek1",
+      "unit": 4,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Μετέχω τῆς ἑορτῆς.",
+      "tags": [
+        "Genitivo de régimen",
+        "Presente activo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_03_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/4.- GRIEGO 1 BACH. SANTILLANA.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 65,
+        "printedPage": 65,
+        "exercise": "Ejemplo",
+        "originalText": "Μετέχω τῆς ἑορτῆς,",
+        "adaptation": "Normalización de puntuación final del ejemplo, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual",
+        "sourceSegmentId": "R16:G1406"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular preliminar y consulta parcial del repertorio maestro vigente 2027-2028; las glosas no constituyen certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "μετέχω",
+            "glossEs": "participar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 4,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ἑορτή",
+            "glossEs": "fiesta",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "μετέχω"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r16-14-065-G1407",
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Ἀκούω τῶν δικαίων καὶ τῶν ἀδίκων.",
+      "tags": [
+        "Adjetivo sustantivado",
+        "Genitivo de régimen",
+        "Coordinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_03_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/4.- GRIEGO 1 BACH. SANTILLANA.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 65,
+        "printedPage": 65,
+        "exercise": "Ejemplo",
+        "originalText": "Ἀκούω τῶν δικαίων καὶ τῶν ἀδίκων,",
+        "adaptation": "Normalización de puntuación final del ejemplo, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual",
+        "sourceSegmentId": "R16:G1407"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular preliminar y consulta parcial del repertorio maestro vigente 2027-2028; las glosas no constituyen certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "ἀκούω",
+            "glossEs": "escuchar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 4,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "δίκαιος",
+            "glossEs": "justo",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 5,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ἄδικος",
+            "glossEs": "injusto",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 5,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "ἀκούω",
+          "δίκαιος",
+          "ἄδικος"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r16-14-065-G1408",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Χρημάτων εὐπορεῖ.",
+      "tags": [
+        "Verbo contracto",
+        "Tercera declinación",
+        "Genitivo de régimen"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_03_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/4.- GRIEGO 1 BACH. SANTILLANA.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 65,
+        "printedPage": 65,
+        "exercise": "Ejemplo",
+        "originalText": "Χρημάτων εὐπορεῖ,",
+        "adaptation": "Normalización de puntuación final del ejemplo, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual",
+        "sourceSegmentId": "R16:G1408"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular preliminar y consulta parcial del repertorio maestro vigente 2027-2028; las glosas no constituyen certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "χρῆμα",
+            "glossEs": "dinero",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 8,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "εὐπορέω",
+            "glossEs": "disponer de recursos",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "χρῆμα"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r16-14-067-G1410",
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ὁ φόβος τοῦ θανάτου τοὺς ἀνθρώπους ταράττει.",
+      "tags": [
+        "Segunda declinación",
+        "Genitivo",
+        "Presente activo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_03_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/4.- GRIEGO 1 BACH. SANTILLANA.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 67,
+        "printedPage": 67,
+        "exercise": "Ejercicio 1",
+        "originalText": "Ὁ φόβος τοῦ θανάτου τοὺς ἀνθρώπους ταράττει.",
+        "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual",
+        "sourceSegmentId": "R16:G1410"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular preliminar y consulta parcial del repertorio maestro vigente 2027-2028; las glosas no constituyen certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "φόβος",
+            "glossEs": "miedo",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 1,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "θάνατος",
+            "glossEs": "muerte",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 5,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ταράττω",
+            "glossEs": "perturbar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "φόβος",
+          "θάνατος"
+        ],
+        "grammarUnit": 2,
+        "assignmentNote": "Unidad aplazada hasta el primer bloque obligatorio documentado de los lemas anotados."
+      }
+    },
+    {
+      "id": "source-20261209-r16-14-067-G1411",
+      "course": "greek1",
+      "unit": 4,
+      "difficulty": "B",
+      "scope": "exam",
+      "text": "Ἡ κολακεία διαφέρει τῆς φιλίας.",
+      "tags": [
+        "Primera declinación",
+        "Genitivo de régimen"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_03_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/4.- GRIEGO 1 BACH. SANTILLANA.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 67,
+        "printedPage": 67,
+        "exercise": "Ejercicio 1",
+        "originalText": "Ἡ κολακεία διαφέρει τῆς φιλίας.",
+        "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual",
+        "sourceSegmentId": "R16:G1411"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular preliminar y consulta parcial del repertorio maestro vigente 2027-2028; las glosas no constituyen certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "κολακεία",
+            "glossEs": "adulación",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "διαφέρω",
+            "glossEs": "diferir",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "φιλία",
+            "glossEs": "amistad",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 3,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "φιλία"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r16-14-067-G1412",
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Αἱ συμφοραὶ τῶν ἀνθρώπων ἄρχουσι καὶ οὐκ οἱ ἄνθρωποι τῶν συμφορῶν.",
+      "tags": [
+        "Genitivo de régimen",
+        "Coordinación",
+        "Elipsis"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_03_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/4.- GRIEGO 1 BACH. SANTILLANA.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 67,
+        "printedPage": 67,
+        "exercise": "Ejercicio 1",
+        "originalText": "Αἱ συμφοραὶ τῶν ἀνθρώπων ἄρχουσι καὶ οὐκ οἱ ἄνθρωποι τῶν συμφορῶν.",
+        "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual",
+        "sourceSegmentId": "R16:G1412"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular preliminar y consulta parcial del repertorio maestro vigente 2027-2028; las glosas no constituyen certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "συμφορά",
+            "glossEs": "desgracia",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ἄρχω",
+            "glossEs": "dominar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 4,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "ἄρχω"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r16-14-067-G1413",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Ἐθαύμαζον τῆς τόλμης τοῦ ἀνθρώπου.",
+      "tags": [
+        "Imperfecto",
+        "Genitivo de régimen"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_03_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/4.- GRIEGO 1 BACH. SANTILLANA.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 67,
+        "printedPage": 67,
+        "exercise": "Ejercicio 1",
+        "originalText": "Ἐθαύμαζον τῆς τόλμης τοῦ ἀνθρώπου.",
+        "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual",
+        "sourceSegmentId": "R16:G1413"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular preliminar y consulta parcial del repertorio maestro vigente 2027-2028; las glosas no constituyen certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "θαυμάζω",
+            "glossEs": "admirar",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 6,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "τόλμη",
+            "glossEs": "audacia",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "θαυμάζω"
+        ]
+      }
+    },
+    {
+      "id": "source-20261209-r16-14-067-G1414",
+      "course": "greek1",
+      "unit": 14,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Οἱ πολῖται νίκης τε καὶ σωτηρίας τυγχάνουσι.",
+      "tags": [
+        "Genitivo de régimen",
+        "Coordinación",
+        "Primera declinación masculina"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_03_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/4.- GRIEGO 1 BACH. SANTILLANA.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 67,
+        "printedPage": 67,
+        "exercise": "Ejercicio 1",
+        "originalText": "Οἱ πολῖται νίκης τε καὶ σωτηρίας τυγχάνουσι.",
+        "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual",
+        "sourceSegmentId": "R16:G1414"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular preliminar y consulta parcial del repertorio maestro vigente 2027-2028; las glosas no constituyen certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "πολίτης",
+            "glossEs": "ciudadano",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 3,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "νίκη",
+            "glossEs": "victoria",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 3,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "σωτηρία",
+            "glossEs": "salvación",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 14,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "τυγχάνω",
+            "glossEs": "obtener",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": null,
+            "teacherGeneralLemma": false,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "πολίτης",
+          "νίκη",
+          "σωτηρία"
+        ],
+        "grammarUnit": 5,
+        "assignmentNote": "Unidad aplazada hasta el primer bloque obligatorio documentado de los lemas anotados."
+      }
+    },
+    {
+      "id": "source-20261209-r16-14-067-G1415",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Οἱ στρατηγοὶ ἤκουον τοῦ ἀγγέλου τὰ τῆς εἰρήνης ἀγαθά.",
+      "tags": [
+        "Imperfecto",
+        "Genitivo de persona",
+        "Adjetivo sustantivado"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_03_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/4.- GRIEGO 1 BACH. SANTILLANA.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 67,
+        "printedPage": 67,
+        "exercise": "Ejercicio 1",
+        "originalText": "Οἱ στρατηγοὶ ἤκουον τοῦ ἀγγέλου τὰ τῆς εἰρήνης ἀγαθά.",
+        "adaptation": "Transcripción del enunciado autónomo, sin cambio léxico.",
+        "origin": "fuente_aportada",
+        "transcriptionMethod": "visual",
+        "sourceSegmentId": "R16:G1415"
+      },
+      "lexicalReview": {
+        "status": "editorial-preliminary",
+        "basis": "Selección curricular preliminar y consulta parcial del repertorio maestro vigente 2027-2028; las glosas no constituyen certificación léxica completa.",
+        "supportGlosses": [
+          {
+            "lemma": "στρατηγός",
+            "glossEs": "general",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 4,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ἀκούω",
+            "glossEs": "oír",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 4,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ἄγγελος",
+            "glossEs": "mensajero",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 2,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "εἰρήνη",
+            "glossEs": "paz",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 3,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          },
+          {
+            "lemma": "ἀγαθός",
+            "glossEs": "bueno",
+            "requiredBlock": null,
+            "firstRequiredUnit2027": 5,
+            "teacherGeneralLemma": true,
+            "status": "support-provisional"
+          }
+        ],
+        "requiredLemmas": [
+          "στρατηγός",
+          "ἀκούω",
+          "ἄγγελος",
+          "εἰρήνη",
+          "ἀγαθός"
         ]
       }
     }
