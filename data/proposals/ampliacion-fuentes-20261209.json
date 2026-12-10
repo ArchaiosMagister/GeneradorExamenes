@@ -35,7 +35,8 @@
     "Tanda 22: cierre de cotejo de la cola documental docente registrada: 390 grupos pendientes y 138 grupos editoriales/sin ámbito/externos o ejemplos fuera de bloque contrastados con 4149 registros. 238 nuevas candidatas docentes sin aprobar (34 examen, 204 repaso; 9 ejemplos/transformaciones fuera de bloque); 80 reasignaciones y 96 normalizaciones editoriales con original preservado. Las retenciones y textos continuos quedan en registro local de reserva, no son candidatas activas. 14 referencias cruzadas sin reatribución; 9 posibles conflictos de examen por exposición de repaso señalados para integración. Cierre del cotejo no equivale a certificación filológica/léxica ni extracción exhaustiva de imágenes o documentos omitidos. PDF y 13 DOCX externos anteriores sin cambios. No activar.",
     "Tanda 23: cotejo documental de los 519 grupos extraídos de 13 DOCX externos, incluidos 215 registros antiguos localizados y seis imágenes sin oraciones adicionales. 263 coincidencias exactas y 28 próximas con registros/cuadernos/índice docente; seis candidatas nuevas de Latín I (una examen con leyenda acreditada, cinco repaso), contraste previo de repertorio ratificado, ninguna aprobada. 23 conflictos externos de exposición de repaso y nueve de T22 resueltos mediante reasignación de ámbito en borrador, sin cambiar origen, texto, ID ni banco histórico. Reservas locales conservadas, revisión léxica/editorial pendiente; no activar.",
     "Tanda 25: 15 candidatas de repaso sin aprobar, 14 de Griego I y una de Latín I, extraídas de cuatro páginas de Hélade y de un ejemplo de manual. Cotejo de 80 registros con índices docentes y 4394 registros de procedencia. 37 páginas retiradas de cola, 30 sin material objetivo y siete con textos revisados. Cinco páginas con selección computan en la métrica histórica. No activar.",
-    "Tanda 26: 135 registros transcritos de 12 páginas físicas, cotejados con índices locales y registro remoto griego. Cinco nuevas candidatas de repaso sin aprobar, todas Griego I; cuatro candidatas previas reclasificadas de examen a repaso por exposición exacta acreditada, sin cambio de texto, identidad ni procedencia. No activar."
+    "Tanda 26: 135 registros transcritos de 12 páginas físicas, cotejados con índices locales y registro remoto griego. Cinco nuevas candidatas de repaso sin aprobar, todas Griego I; cuatro candidatas previas reclasificadas de examen a repaso por exposición exacta acreditada, sin cambio de texto, identidad ni procedencia. No activar.",
+    "Tanda 27: 40 enunciados griegos transcritos y cotejados en ocho páginas físicas; cuatro candidatas nuevas de repaso sin aprobar, con comprobación del repertorio ratificado. Se retiran páginas no pertinentes y copias de pliegos Pragma verificadas, sin contabilizarlas como cotejos comparables. No activar."
   ],
   "bankAudit": {
     "files": [
@@ -4211,6 +4212,51 @@
       "pdfComparablePages": 3591,
       "remainingTo50Comparable": 517,
       "note": "Métrica histórica conservadora: solo páginas con selección, sin sumar exclusiones. Cotejo de ejercicios íntegros, no certificación total del corpus. Retención por acepciones, régimen, poesía, similitud o progresión. No activar."
+    },
+    "round27": {
+      "status": "draft-not-active",
+      "sourceQueue": "control/cola_activa_T26.tsv",
+      "manualRows": 40,
+      "pagesWithTextCompared": 8,
+      "localGreekEntries": 9877,
+      "remoteRegistryRecords": 4414,
+      "remoteGreekRecordsCompared": 1686,
+      "selected": 4,
+      "selectedByCourse": {
+        "greek1": 4
+      },
+      "selectedByScope": {
+        "review": 4,
+        "exam": 0
+      },
+      "notSelected": 36,
+      "selectedPages": [
+        [
+          27,
+          40
+        ],
+        [
+          27,
+          44
+        ],
+        [
+          27,
+          47
+        ],
+        [
+          26,
+          37
+        ]
+      ],
+      "newComparablePages": 4,
+      "comparablePages": 1283,
+      "ocrPagePromotions": 2,
+      "preliminaryIncludingOCRPages": 1360,
+      "ocrOnlyPendingVisualPages": 77,
+      "pdfComparablePages": 3591,
+      "remainingTo50Comparable": 513,
+      "scopeReclassifications": [],
+      "note": "Métrica histórica conservadora: solo páginas con nueva selección. Se retienen las variantes próximas; la equivalencia parcial de R008 con una propuesta de examen no es identidad exacta y no implica reclasificación automática."
     }
   },
   "summary": {
@@ -4310,7 +4356,7 @@
     },
     "greek1": {
       "exam": 254,
-      "review": 522,
+      "review": 526,
       "units": {
         "1": {
           "exam": 3,
@@ -4326,7 +4372,7 @@
         },
         "4": {
           "exam": 13,
-          "review": 23
+          "review": 24
         },
         "5": {
           "exam": 51,
@@ -4342,11 +4388,11 @@
         },
         "8": {
           "exam": 46,
-          "review": 106
+          "review": 107
         },
         "9": {
           "exam": 17,
-          "review": 63
+          "review": 65
         },
         "10": {
           "exam": 9,
@@ -4370,8 +4416,8 @@
         }
       },
       "difficulty": {
-        "B": 231,
-        "M": 496,
+        "B": 234,
+        "M": 497,
         "A": 49
       }
     }
@@ -91935,6 +91981,207 @@
         ],
         "supportGlosses": [],
         "note": "γίγνομαι copulativo (llegar a ser), ἀρχή origen; no anticipa tercera declinación. Repertorio maestro ratificado; candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r27-27-040-R019",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Τίνα δεῖ νομίζειν εὐδαίμονα;",
+      "tags": [
+        "Interrogativa directa",
+        "Infinitivo no concertado",
+        "Predicativo",
+        "Tercera declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/ejercicios pragma.pdf",
+        "pdfPage": 40,
+        "printedPage": 40,
+        "exercise": "3.4",
+        "originalText": "Τίνα δεῖ νομίζειν εὐδαίμονα;",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+        "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "δεῖ",
+            "unit": 6
+          },
+          {
+            "lemma": "νομίζω",
+            "unit": 6
+          },
+          {
+            "lemma": "εὐδαίμων",
+            "unit": 9
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "τίς",
+            "unit": 8
+          }
+        ],
+        "supportGlosses": [],
+        "note": "Repertorio maestro ratificado; los interrogativos pertenecen a la UD8. No se anticipa la tercera declinación. Candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r27-27-044-R023",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Τί οἱ θεοὶ τοῖς ἀνθρώποις παρέχουσιν;",
+      "tags": [
+        "Interrogativa directa",
+        "Dativo",
+        "Presente activo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/ejercicios pragma.pdf",
+        "pdfPage": 44,
+        "printedPage": 44,
+        "exercise": "3.2",
+        "originalText": "Τί οἱ θεοὶ τοῖς ἀνθρώποις παρέχουσιν;",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+        "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "θεός",
+            "unit": 1
+          },
+          {
+            "lemma": "ἄνθρωπος",
+            "unit": 1
+          },
+          {
+            "lemma": "παρέχω",
+            "unit": 2
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "τίς",
+            "unit": 8
+          }
+        ],
+        "supportGlosses": [],
+        "note": "Repertorio maestro ratificado; los interrogativos pertenecen a la UD8. No se anticipa la tercera declinación. Candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r27-27-047-R031",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Τίνες τῶν ἀνθρώπων εὐδαίμονές εἰσιν;",
+      "tags": [
+        "Interrogativa directa",
+        "Genitivo partitivo",
+        "Tercera declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/ejercicios pragma.pdf",
+        "pdfPage": 47,
+        "printedPage": 47,
+        "exercise": "3.3",
+        "originalText": "Τίνες τῶν ἀνθρώπων εὐδαίμονές εἰσιν;",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+        "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "ἄνθρωπος",
+            "unit": 1
+          },
+          {
+            "lemma": "εὐδαίμων",
+            "unit": 9
+          },
+          {
+            "lemma": "εἰμί",
+            "unit": 1
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "τίς",
+            "unit": 8
+          }
+        ],
+        "supportGlosses": [],
+        "note": "Repertorio maestro ratificado; los interrogativos pertenecen a la UD8. No se anticipa la tercera declinación. Candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r27-26-037-R038",
+      "course": "greek1",
+      "unit": 4,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Εἰς τὸν ἀγρὸν ἄγω τοὺς ἵππους.",
+      "tags": [
+        "Preposición",
+        "Presente activo",
+        "Complemento de dirección"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/GR1ElenaGallardo.pdf",
+        "pdfPage": 37,
+        "printedPage": 38,
+        "exercise": "Traduce.6",
+        "originalText": "Εἰς τὸν ἀγρὸν ἄγω τοὺς ἵππους.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+        "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "ἀγρός",
+            "unit": 2
+          },
+          {
+            "lemma": "ἄγω",
+            "unit": 2
+          },
+          {
+            "lemma": "ἵππος",
+            "unit": 1
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "εἰς",
+            "unit": 4
+          }
+        ],
+        "supportGlosses": [],
+        "note": "Repertorio maestro ratificado; los interrogativos pertenecen a la UD8. No se anticipa la tercera declinación. Candidata no aprobada."
       }
     }
   ],

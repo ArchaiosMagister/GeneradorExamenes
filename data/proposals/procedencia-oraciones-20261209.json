@@ -7,12 +7,12 @@
     "fuente_aportada": "Extraída de un material aportado, con localizador y texto original registrados; no se presenta como elaboración propia, aunque se normalice o corrija.",
     "origen_no_acreditado": "No se atribuye autoría por ausencia de evidencia.",
     "transformation": "Distingue identidad literal, normalización, corrección ortográfica, corrección ratificada, adaptación textual y extracto autónomo.",
-    "coverage": "2580 oraciones históricas distintas y 1834 candidatas documentales. Se conserva la evidencia histórica y los localizadores de cada candidata, incluida la tanda 26.",
+    "coverage": "2580 oraciones históricas distintas y 1838 candidatas documentales. Se conserva la evidencia histórica y los localizadores de cada candidata, incluida la tanda 27.",
     "elaboracion_usuario": "Materiales docentes aportados y declarados propios por el usuario: procedencia docente, no certificación de autoría literaria exclusiva. No se reatribuye una cita externa identificada ni se cambia el origen previamente acreditado de otro registro."
   },
   "snapshot": {
     "proposalPath": "data/proposals/ampliacion-fuentes-20261209.json",
-    "proposalBlob": "829b5e88aafc64fdf62d620ba0af2a79749f8282",
+    "proposalBlob": "94c57d1aede63a4de24167678aec7408e336bce8",
     "banks": [
       {
         "path": "data/latin4-sentences.json",
@@ -1782,15 +1782,15 @@
     }
   },
   "summary": {
-    "total": 4414,
+    "total": 4418,
     "byOrigin": {
       "elaboracion_propia": 2580,
-      "fuente_aportada": 1255,
+      "fuente_aportada": 1259,
       "elaboracion_usuario": 579
     },
     "byState": {
       "bank": 2580,
-      "proposal": 1834
+      "proposal": 1838
     },
     "byCourse": {
       "latin4": {
@@ -1829,18 +1829,18 @@
         }
       },
       "greek1": {
-        "total": 1686,
+        "total": 1690,
         "origins": {
           "elaboracion_propia": 910,
-          "fuente_aportada": 627,
+          "fuente_aportada": 631,
           "elaboracion_usuario": 149
         },
         "scopes": {
           "exam": 604,
-          "review": 1082
+          "review": 1086
         },
         "sourceTransformations": {
-          "transcripcion_o_normalizacion": 528,
+          "transcripcion_o_normalizacion": 532,
           "literal": 124,
           "adaptacion_textual": 1,
           "correccion_ratificada": 3,
@@ -1849,7 +1849,7 @@
       }
     },
     "sourceTransformations": {
-      "transcripcion_o_normalizacion": 1298,
+      "transcripcion_o_normalizacion": 1302,
       "literal": 380,
       "correccion_ortografica": 150,
       "adaptacion_textual": 1,
@@ -73716,6 +73716,90 @@
       "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
       "referenceStatus": "procedencia_registrada_en_borrador",
       "scopeEvidence": "Ejercicio de traducción de manual o cuadernillo aportado; solo repaso."
+    },
+    "source-20261209-r27-27-040-R019": {
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Τίνα δεῖ νομίζειν εὐδαίμονα;",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f031",
+      "locator": {
+        "pdfPage": 40,
+        "printedPage": 40,
+        "exercise": "3.4"
+      },
+      "originalText": "Τίνα δεῖ νομίζειν εὐδαίμονα;",
+      "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r27-27-044-R023": {
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Τί οἱ θεοὶ τοῖς ἀνθρώποις παρέχουσιν;",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f031",
+      "locator": {
+        "pdfPage": 44,
+        "printedPage": 44,
+        "exercise": "3.2"
+      },
+      "originalText": "Τί οἱ θεοὶ τοῖς ἀνθρώποις παρέχουσιν;",
+      "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r27-27-047-R031": {
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Τίνες τῶν ἀνθρώπων εὐδαίμονές εἰσιν;",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f031",
+      "locator": {
+        "pdfPage": 47,
+        "printedPage": 47,
+        "exercise": "3.3"
+      },
+      "originalText": "Τίνες τῶν ἀνθρώπων εὐδαίμονές εἰσιν;",
+      "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r27-26-037-R038": {
+      "course": "greek1",
+      "unit": 4,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Εἰς τὸν ἀγρὸν ἄγω τοὺς ἵππους.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f035",
+      "locator": {
+        "pdfPage": 37,
+        "printedPage": 38,
+        "exercise": "Traduce.6"
+      },
+      "originalText": "Εἰς τὸν ἀγρὸν ἄγω τοὺς ἵππους.",
+      "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
     }
   },
   "teacherSourceCrossReferences": {
