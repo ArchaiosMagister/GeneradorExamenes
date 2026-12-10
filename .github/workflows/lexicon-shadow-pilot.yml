@@ -1,0 +1,19 @@
+name: Lexicon shadow pilot unit tests
+on:
+  push:
+    branches:
+      - pilot/lexicon-core-20261210
+permissions:
+  contents: read
+jobs:
+  adapter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test pilots/lexicon-core/compare.test.mjs
+      - run: node --check pilots/lexicon-core/stage.mjs && node --check pilots/lexicon-core/pilot.mjs && node --check pilots/lexicon-core/browser-smoke.mjs

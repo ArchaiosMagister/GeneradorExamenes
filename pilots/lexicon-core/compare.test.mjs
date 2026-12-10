@@ -19,3 +19,8 @@ test('no legacy writes, failed readers settle independently',async()=>{
  const f=createShadow({legacy:async()=>{throw Error('offline')},core});
  const r=await f('essem','la');assert.equal(r.status,'unavailable');assert.equal(r.core.candidates[0],original);assert.equal(r.errors[0],'offline');
 });
+
+test('core rejection is not an empty valid result',async()=>{
+ const f=createShadow({legacy:async()=>[{lemme:'sum'}],core:{analyze:async()=>{throw Error('unavailable')}}});
+ const r=await f('essem','la');assert.equal(r.status,'unavailable');assert.equal(r.errors[1],'unavailable');assert.equal(r.counts.legacyCandidates,1);
+});

@@ -9,17 +9,17 @@ export function spellingKey(value,language){
  return s.normalize('NFC');
 }
 export function compareResults(language,legacy,modern){
- const left=Array.isArray(legacy)?legacy:[],right=modern?.candidates??[];
+ const left=Array.isArray(legacy)?legacy:[],right=Array.isArray(modern?.candidates)?modern.candidates:[];
  const pairs=[];
  for(const a of left)for(const b of right){
   if(!a.lemme||!b.lemma||b.lemmaStatus==='decomposed'||a.preverbes?.length)continue;
   if(spellingKey(a.lemme,language)===spellingKey(b.lemma,language))
    pairs.push({legacyId:a.lid??null,coreId:b.id,legacyLemma:a.lemme,coreLemma:b.lemma,kind:'spelling-only'});
  }
- const status=modern?.status==='unavailable'||!Array.isArray(legacy)?'unavailable':
+ const status=!modern||!Array.isArray(modern.candidates)||modern.status==='unavailable'||!Array.isArray(legacy)?'unavailable':
   !left.length&&!right.length?'neither':
   !left.length?'core-only':!right.length?'legacy-only':pairs.length?'shared-spelling':'different';
- return {status,pairs,legacy:left,core:modern??null,selected:null,certified:false};
+ return {status,pairs,counts:{legacyCandidates:left.length,coreCandidates:right.length,legacyReadings:left.reduce((n,r)=>n+(r.formes?.length??0),0),coreReadings:right.reduce((n,r)=>n+(r.readings?.length??0),0)},legacy:left,core:modern??null,selected:null,certified:false};
 }
 export function createShadow({legacy,core}){
  if(typeof legacy!=='function'||typeof core?.analyze!=='function')throw TypeError('Both readers required');

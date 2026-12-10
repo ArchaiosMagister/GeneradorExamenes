@@ -26,10 +26,18 @@ try{
   await put('lexicon-core/'+f.path,b);
  }
  await put('lexicon-core/core-assets.json',manifestBytes);
- for(const p of local)await put(p,await readFile(join(host,p)));
- // Preserve host engine license files, not vocabularies or other app content.
  const hostManifest=await readFile(join(host,'vendor/morphology/manifest.json'));
+ const hostPins=JSON.parse(hostManifest);
+ for(const p of local){
+  const b=await readFile(join(host,p)),match=p.match(/^vendor\/morphology\/(latin|greek)\/(.+)$/u);
+  if(match){
+   const f=hostPins[match[1]]?.files?.[match[2]];
+   if(!f||b.length!==f.bytes||digest(b)!==f.sha256)throw Error('Host morphology digest mismatch '+p);
+  }
+  await put(p,b);
+ }
  await put('vendor/morphology/manifest.json',hostManifest);
+ for(const p of ['vendor/morphology/NOTICE.md','THIRD_PARTY_LICENSES/GPL-3.0.txt','THIRD_PARTY_LICENSES/CC-BY-SA-3.0.txt','THIRD_PARTY_LICENSES/CC-BY-SA-4.0.txt'])await put(p,await readFile(join(host,p)));
  // The shadow site is a local test fixture, never a distribution or Pages build.
  for(const p of ['index.html','pilot.mjs','compare.mjs'])await put(p,await readFile(join(here,p)));
  const shell=['index.html','pilot.mjs','compare.mjs',...local,...m.shell.map(x=>'lexicon-core/'+x)];
