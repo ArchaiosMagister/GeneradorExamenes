@@ -9,6 +9,7 @@
     "preview:test": "node scripts/test-preview.cjs",
     "pwa:test": "node scripts/test-pwa.cjs",
     "vocabulary:test": "node scripts/test-vocabulary-quality.cjs && node scripts/test-latin-vocabulary-corpus.cjs && node scripts/test-vocabulary.cjs && node scripts/test-required-latin-vocabulary.cjs",
-    "vocabulary:corpus": "node scripts/test-latin-vocabulary-corpus.cjs"
+    "vocabulary:corpus": "node scripts/test-latin-vocabulary-corpus.cjs",
+    "lemma:propose-local": "node scripts/propose-local-lemma-index.mjs"
   }
 }

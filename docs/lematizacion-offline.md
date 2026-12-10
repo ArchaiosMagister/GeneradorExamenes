@@ -84,6 +84,22 @@ npm run offline:test
 
 La validación local comprueba los cursos, las unidades, la estructura de las filas, los recuentos por fuente y la correspondencia exacta de las formas contrastadas y los enunciados con el expediente local. La CI conserva las pruebas filológicas de los demás expedientes, currículo, exportación, funcionamiento sin conexión y compatibilidad. `offline.html`, las glosas de repaso y el paquete de distribución se reconstruyen con los archivos del propio repositorio. La publicación recibe el paquete probado de la CI del mismo commit.
 
+## Proponer conciliaciones curriculares sin Vocabula
+
+El cotejo de los seis Word docentes con la copia histórica incorporada en ScholaClassica ha confirmado 2.402 apariciones léxicas. Se conservan 1.865 fichas históricas de los seis corpus; las cinco transcripciones ausentes eran repeticiones sin glosa de Latín I General. La revisión de GeneradorExamenes es distinta de la copia histórica de ScholaClassica y no debe presentarse como una reconstrucción idéntica.
+
+El índice sellado es autosuficiente. Para incorporar adscripciones documentales de lemas que ya existen, se dispone de una vía que utiliza exclusivamente el índice y el expediente de conciliación locales:
+
+```sh
+node scripts/propose-local-lemma-index.mjs \
+  --patch data/lemmas/local-curricular-reconciliation-20261210.json \
+  --output /ruta/a/un-directorio-nuevo
+```
+
+La primera propuesta acredita tres adscripciones de Latín I General a UD3. No modifica filas morfológicas, fuentes de formas, glosas, enunciados, bancos de examen ni unidades de reserva. No se activa automáticamente: se genera un candidato y su informe de diferencias. Cualquier cambio de la revisión aprobada exige nueva conciliación.
+
+La reconstrucción histórica completa desde los fragmentos de la revisión desaparecida sigue siendo un procedimiento de archivo, no un requisito para mantener o publicar el índice. Para nuevas formas deberá prepararse un expediente morfológico explícito y contrastado, hasta que exista Philologus.
+
 ## Proponer una actualización del índice
 
 Solo para una actualización expresamente solicitada, facilita un repositorio local con el commit completo y el formato de la fuente histórica. El comando usa los archivos de ese SHA, incluidas las partes del manifiesto UniMorph. Conserva los controles de inventario, las correcciones editoriales, el cotejo de cantidades y las reglas de cuarentena y procedencia.
