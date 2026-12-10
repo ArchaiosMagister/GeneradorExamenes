@@ -5737,10 +5737,149 @@ function documentedManualMorphEnunciations(value,kind){
   return latinMorphologyEnunciationHtml({entry,category},chosen);
  }).filter(Boolean))];
 }
+// Referencia exclusiva de las ediciones manuales: nunca entra en el sorteo.
+function manualLatinSubjunctiveForms(entry){
+ const raw=mNormalize(entry).toLowerCase();
+ const match=raw.match(/^([a-z]+),\s*([a-z]+(?: sum)?)(?:,\s*([a-z]+))?\s*\((1ª|2ª|3ª|4ª|mx\.|irr\.)\)$/);
+ const head=examKey(entry),forms=new Set();
+ const active=['m','s','t','mus','tis','nt'],passive=['r','ris','tur','mur','mini','ntur'];
+ const add=(stem,ends)=>{if(stem)for(const end of ends)forms.add(stem+end)};
+ const passiveSeries=stem=>{if(stem){add(stem,passive);forms.add(stem+'re')}};
+ const compound=participle=>{
+  if(!/^[a-z]+us$/.test(participle||''))return;
+  const stem=participle.slice(0,-2);
+  for(const [i,aux] of ['sim','sis','sit','simus','sitis','sint','essem','esses','esset','essemus','essetis','essent'].entries())
+   for(const ending of i%6<3?['us','a','um']:['i','ae','a'])forms.add(stem+ending+' '+aux);
+ };
+ const irregular={
+  sum:['si','esse','fu'],possum:['possi','posse','potu'],fero:['fera','ferre','tul'],
+  eo:['ea','ire','i'],volo:['veli','velle','volu'],nolo:['noli','nolle','nolu'],
+  malo:['mali','malle','malu'],fio:['fia','fiere',''],do:['de','dare','ded'],sto:['ste','stare','stet']
+ }[head];
+ if(irregular){
+  add(irregular[0],active);add(irregular[1],active);
+  if(irregular[2]){add(irregular[2]+'eri',active);add(irregular[2]+'isse',active)}
+  if(head==='eo'){add('iveri',active);add('ivisse',active)}
+  if(head==='fero'){passiveSeries('fera');passiveSeries('ferre');compound('latus')}
+  if(head==='fio')compound('factus');
+  return [...forms];
+ }
+ if(!match)return [];
+ const [,present,perfect,supine,conj]=match;
+ const model=conj==='mx.'?'mx':conj[0];
+ const dep=present.endsWith('or')&&perfect.endsWith(' sum');
+ const semi=!dep&&perfect.endsWith(' sum');
+ if(!mVerb(entry)&&!dep&&!semi)return [];
+ if(!['1','2','3','4','mx'].includes(model))return [];
+ const suffix=dep?{1:'or',2:'eor',3:'or',4:'ior',mx:'ior'}[model]:
+  {1:'o',2:'eo',3:'o',4:'io',mx:'io'}[model];
+ if(!present.endsWith(suffix)||present.length<=suffix.length)return [];
+ if(model==='3'&&present.endsWith(dep?'ior':'io'))return [];
+ const base=present.slice(0,-suffix.length);
+ const now=base+{1:'e',2:'ea',3:'a',4:'ia',mx:'ia'}[model];
+ const past=base+{1:'are',2:'ere',3:'ere',4:'ire',mx:'ere'}[model];
+ if(dep){passiveSeries(now);passiveSeries(past)}
+ else {
+  add(now,active);add(past,active);
+  if(!semi&&/^[a-z]+i$/.test(perfect)){
+   const stem=perfect.slice(0,-1);
+   add(stem+'eri',active);add(stem+'isse',active);
+  }
+  if(latinPersonalPresentPassiveLemmas.has(head)){passiveSeries(now);passiveSeries(past)}
+ }
+ if(dep||semi)compound(perfect.slice(0,-4));
+ else if(latinPersonalPerfectPassiveLemmas.has(head)&&/^[a-z]+um$/.test(supine||''))
+  compound(supine.slice(0,-2)+'us');
+ return [...forms];
+}
+const manualLatinSubjunctiveIndexes=new Map();
+function manualLatinSubjunctiveEnunciations(value){
+ const course=currentCourse(),chosen=selectedUnits();
+ const entries=[...new Set(latinSentenceGlossaryBank(course).map(row=>row.entry)
+  .filter(entry=>glossType(entry)==='verbs'))];
+ const signature=JSON.stringify([course,entries]);
+ let index=manualLatinSubjunctiveIndexes.get(signature);
+ if(!index){
+  index=new Map();
+  for(const entry of entries)for(const form of manualLatinSubjunctiveForms(entry)){
+   const key=manualMorphFormKey(form,false);
+   if(!index.has(key))index.set(key,new Set());
+   index.get(key).add(entry);
+  }
+  manualLatinSubjunctiveIndexes.clear();
+  manualLatinSubjunctiveIndexes.set(signature,index);
+ }
+ return [...new Set([...(index.get(manualMorphFormKey(value,false))||[])]
+  .map(entry=>latinMorphologyEnunciationHtml({entry,category:'verbs'},chosen)).filter(Boolean))];
+}
+const manualMorphReaderRequests=new WeakMap(),manualMorphReaderCache=new Map();
+function manualMorphChoicesHtml(choices){
+ return choices.length===1?choices[0]:choices.length?
+  ' ('+choices.map(x=>x.trim().replace(/^\(|\)$/g,'')).join(' / ')+')':'';
+}
+function manualLatinReaderEnunciations(readings,kind,chosen){
+ const key=entry=>examKey(entry).replace(/v/g,'u').replace(/j/g,'i');
+ const bank=latinSentenceGlossaryBank(currentCourse()),choices=new Set();
+ for(const reading of readings){
+  const school=reading.school;
+  if(!school)return [];
+  const verbal=school.category==='verb';
+  if(kind==='verb'&&!verbal)continue;
+  const category=verbal?'verbs':'nouns';
+  const teacher=bank.filter(row=>key(row.entry)===key(reading.lemme)&&
+   (glossType(row.entry)==='verbs')===verbal);
+  const entries=[...new Set(teacher.map(row=>row.entry))];
+  if(!entries.length){
+   if(!school.complete||!school.entry)return [];
+   entries.push(latinExamSurface(school.entry,school.entry));
+  }
+  for(const entry of entries){
+   const html=latinMorphologyEnunciationHtml({entry,category},chosen);
+   if(!html)return [];
+   choices.add(html);
+  }
+ }
+ return [...choices];
+}
+function cancelManualMorphReader(target){
+ const request=manualMorphReaderRequests.get(target);
+ if(request)clearTimeout(request.timer);
+ manualMorphReaderRequests.delete(target);
+}
+function scheduleManualMorphReader(target,span,kind,value){
+ const word=String(value||'').trim().normalize('NFC');
+ if(!/^[\p{Script=Latin}\p{M}]{1,64}$/u.test(word))return;
+ const scope=()=>JSON.stringify([currentCourse(),$('model').value,selectedUnits()]);
+ const signature=scope(),request={};
+ manualMorphReaderRequests.set(target,request);
+ const active=()=>manualMorphReaderRequests.get(target)===request&&target.isConnected&&
+  target.closest('#paper')&&target.nextElementSibling===span&&
+  target.textContent.trim().normalize('NFC')===word&&scope()===signature&&
+  manualMorphAnalysisKind(target)===kind;
+ // La red descarga los recursos fijos del lector; el análisis es local al navegador.
+ request.timer=setTimeout(async()=>{
+  if(!active()||(navigator.onLine===false&&!manualMorphReaderCache.has(word)&&!examReaderFrames.has('Collatinus')))return;
+  let task=manualMorphReaderCache.get(word);
+  if(!task){
+   task=queryExamReader('Collatinus',word);
+   if(manualMorphReaderCache.size>=256)manualMorphReaderCache.delete(manualMorphReaderCache.keys().next().value);
+   manualMorphReaderCache.set(word,task);
+  }
+  try{
+   const readings=await task;
+   if(!active()||span.innerHTML)return;
+   const html=manualMorphChoicesHtml(manualLatinReaderEnunciations(readings,kind,selectedUnits()));
+   if(html)span.innerHTML=html;
+  }catch{
+   if(manualMorphReaderCache.get(word)===task)manualMorphReaderCache.delete(word);
+  }
+ },450);
+}
 function examFormEnunciationMarkup(html){
  return '<span class="exam-form-enunciation" contenteditable="false">'+html+'</span>';
 }
 function syncManualMorphEnunciation(target){
+ cancelManualMorphReader(target);
  const kind=manualMorphAnalysisKind(target);
  if(!kind||!target.closest('#paper')||target.closest('#answerkey'))return;
  const greek=currentCourse()==='greek1',value=target.textContent;
@@ -5748,11 +5887,9 @@ function syncManualMorphEnunciation(target){
  const indexed=key?manualMorphEnunciations(kind).get(key):null;
  if(key&&!indexed&&!window.ExaminaOfflineLemmatizer?.currentData())pendingManualMorphLookups.add(target);
  else pendingManualMorphLookups.delete(target);
- const choices=indexed?[...indexed].filter(Boolean):key?documentedManualMorphEnunciations(value,kind):[];
- // No conservar el lema anterior si la forma es desconocida. Si hay varios
- // lemas documentados, mostrarlos todos en vez de elegir uno arbitrariamente.
- const html=choices.length===1?choices[0]:choices.length?
-  ' ('+choices.map(x=>x.trim().replace(/^\(|\)$/g,'')).join(' / ')+')':'';
+ let choices=indexed?[...indexed].filter(Boolean):key?documentedManualMorphEnunciations(value,kind):[];
+ if(!greek&&key&&!choices.length)choices=manualLatinSubjunctiveEnunciations(value);
+ const html=manualMorphChoicesHtml(choices);
  let span=target.nextElementSibling;
  if(!span?.matches('[data-manual-morph-enunciation],.exam-form-enunciation')){
   span=document.createElement('span');
@@ -5776,6 +5913,7 @@ function syncManualMorphEnunciation(target){
  // No sustituir los hijos del enunciado si la lectura no ha cambiado.
  // La selección/caret de la forma debe sobrevivir a todas las pulsaciones.
  if(span.innerHTML!==html)span.innerHTML=html;
+ if(!greek&&key&&!html)scheduleManualMorphReader(target,span,kind,value);
 }
 // El texto del editor pertenece a un curso, modelo y selección curricular concretos.
 function morphSyntagmScope(){
