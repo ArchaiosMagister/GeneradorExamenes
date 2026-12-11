@@ -47,7 +47,8 @@
     "Tanda 35: 109 enunciados de ocho páginas de Oxford y Pragma completo; cinco nuevas candidatas de repaso sin aprobar, dos coincidencias exactas con candidatas de examen reasignadas a repaso sin reatribuir autoría. Siete páginas cotejadas cerradas y siete sin material objetivo retiradas por ámbito. La página 8 de Pragma completo permanece pendiente de extracción de posibles fragmentos autónomos. No activar.",
     "Tanda 36: criterio docente revisado: léxico no obligatorio no excluyente, glosas de consulta sin alta automática; para examen, preferencia por proporción razonable de vocabulario estudiado, sin umbral rígido; progresión morfosintáctica y separación examen/repaso intactas. 27 recuperaciones de transcripciones históricas y 5 nuevas oraciones de fuente, todas repaso y sin aprobar. 12 páginas retiradas de cola (8 sin material objetivo y 4 cotejadas). No activar.",
     "T36, revisión de metadatos: unidades de cada etiqueta morfosintáctica individualizadas; πόλεμος UD4 conforme al maestro, ταχύς UD9 y locución ὡς τάχιστα como apoyo contextual. Sin cambios en textos, IDs, ámbito o procedencia.",
-    "Tanda 37: 57 recuperaciones históricas de T25, T28-T32 y 1 nueva oración de fuente, tras cotejo con índices locales y registro remoto; todas repaso y sin aprobar. 0 reservas por coincidencia exacta o próxima. Glosas provisionales, incluyendo indicación de primera UD de exigencia cuando es posterior. Siete páginas sin material objetivo y Anaya PDF 104 cotejada; 202 pendientes. No activar."
+    "Tanda 37: 57 recuperaciones históricas de T25, T28-T32 y 1 nueva oración de fuente, tras cotejo con índices locales y registro remoto; todas repaso y sin aprobar. 0 reservas por coincidencia exacta o próxima. Glosas provisionales, incluyendo indicación de primera UD de exigencia cuando es posterior. Siete páginas sin material objetivo y Anaya PDF 104 cotejada; 202 pendientes. No activar.",
+    "Tanda 38: 44 recuperaciones históricas, todas repaso sin aprobar; 1 reservas por coincidencia remota u otro control. 123 glosas provisionales. Cinco páginas culturales sin material objetivo retiradas; 197 pendientes. No activar."
   ],
   "bankAudit": {
     "files": [
@@ -4866,6 +4867,57 @@
       "pdfComparablePages": 3591,
       "semanticCertification": false,
       "note": "No contar recuperaciones retrospectivas como páginas cotejadas nuevas. No certificar toda la revisión histórica de esas tandas ni glosas exhaustivas. Anaya 105 continúa pendiente. No activar."
+    },
+    "round38": {
+      "status": "draft-not-active",
+      "sourceQueue": "control/cola_activa_T37.tsv",
+      "historicalLexicalReviewRounds": [
+        19,
+        23,
+        25,
+        26,
+        27,
+        29,
+        30,
+        34,
+        35
+      ],
+      "reviewedCandidates": 45,
+      "localIndexChecked": true,
+      "remoteRegistryRecords": 4550,
+      "selected": 44,
+      "recovered": 44,
+      "newSourceCandidates": 0,
+      "selectedByCourse": {
+        "latin4": 0,
+        "latin1": 2,
+        "greek1": 42
+      },
+      "selectedByScope": {
+        "review": 44,
+        "exam": 0
+      },
+      "remoteHeld": [
+        {
+          "id": "source-20261209-r38-27-047-T27-R032",
+          "matches": [
+            {
+              "id": "source-20261209-r11-27-036-093",
+              "reason": "one-token",
+              "text": "Τί ἐστιν ἡ ὀλιγαρχία;",
+              "scope": "exam"
+            }
+          ]
+        }
+      ],
+      "closedPages": 5,
+      "scopeTriagePages": 5,
+      "activeQueueRemaining": 197,
+      "comparablePages": 1314,
+      "preliminaryIncludingOCRPages": 1390,
+      "pdfComparablePages": 3591,
+      "semanticCertification": false,
+      "note": "Recuperación histórica selectiva, sin reabrir documentos cerrados. No contabilizar como nuevas páginas cotejadas. Ninguna aprobación automática."
     }
   },
   "summary": {
@@ -4914,7 +4966,7 @@
     },
     "latin1": {
       "exam": 200,
-      "review": 455,
+      "review": 457,
       "units": {
         "1": {
           "exam": 9,
@@ -4950,7 +5002,7 @@
         },
         "9": {
           "exam": 27,
-          "review": 59
+          "review": 61
         },
         "10": {
           "exam": 16,
@@ -4958,14 +5010,14 @@
         }
       },
       "difficulty": {
-        "B": 139,
+        "B": 141,
         "M": 461,
         "A": 55
       }
     },
     "greek1": {
       "exam": 244,
-      "review": 665,
+      "review": 707,
       "units": {
         "1": {
           "exam": 3,
@@ -4981,53 +5033,53 @@
         },
         "4": {
           "exam": 12,
-          "review": 27
+          "review": 28
         },
         "5": {
           "exam": 51,
-          "review": 98
+          "review": 100
         },
         "6": {
           "exam": 14,
-          "review": 32
+          "review": 35
         },
         "7": {
           "exam": 16,
-          "review": 27
+          "review": 29
         },
         "8": {
           "exam": 46,
-          "review": 130
+          "review": 134
         },
         "9": {
           "exam": 15,
-          "review": 97
+          "review": 104
         },
         "10": {
           "exam": 8,
-          "review": 41
+          "review": 48
         },
         "11": {
           "exam": 33,
-          "review": 70
+          "review": 78
         },
         "12": {
           "exam": 10,
-          "review": 37
+          "review": 39
         },
         "13": {
           "exam": 4,
-          "review": 27
+          "review": 32
         },
         "14": {
           "exam": 8,
-          "review": 42
+          "review": 43
         }
       },
       "difficulty": {
-        "B": 270,
-        "M": 586,
-        "A": 53
+        "B": 276,
+        "M": 621,
+        "A": 54
       }
     }
   },
@@ -101413,6 +101465,3146 @@
           }
         ],
         "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r38-21-097-T19-OX097a",
+      "course": "greek1",
+      "unit": 13,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Πρῶτοι τῶν Ἑλλήνων εἰς Τάρτησσον ἀφίκοντο οἱ Σάμιοι.",
+      "tags": [
+        "Aoristo temático",
+        "Tercera declinación",
+        "Genitivo partitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/8.1.- Griego oxford.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 97,
+        "originalText": "Πρῶτοι τῶν Ἑλλήνων εἰς Τάρτησσον ἀφίκοντο οἱ Σάμιοι.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción histórica conservada, revaloración léxica; sin modificación del enunciado.",
+        "scopeEvidence": "Ejercicio o enunciado de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "πρῶτος",
+            "unit": 5
+          },
+          {
+            "lemma": "Ἕλλην",
+            "unit": 8
+          },
+          {
+            "lemma": "ἀφικνέομαι",
+            "unit": 13
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Aoristo temático",
+            "unit": 13
+          },
+          {
+            "lemma": "Tercera declinación",
+            "unit": 13
+          },
+          {
+            "lemma": "Genitivo partitivo",
+            "unit": 13
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "Τάρτησσος",
+            "gloss": "Tarteso",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "Σάμιος",
+            "gloss": "samio",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Revaloración T38 de la transcripción histórica; unidad por progresión morfosintáctica. Las glosas y el repertorio de lemas son provisionales y no exhaustivos; ninguna alta automática de vocabulario obligatorio. No aprobar."
+      }
+    },
+    {
+      "id": "source-20261209-r38-22-045-T25-T25-003",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Παρὰ Σπαρτιάταις ἐθεραπεύοντο οἱ γέροντες καὶ μᾶλλον ἐτίοντο τῶν νέων.",
+      "tags": [
+        "Imperfecto medio-pasivo",
+        "Comparación",
+        "Tercera declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 45,
+        "printedPage": 90,
+        "exercise": "Versión 3",
+        "originalText": "Παρὰ Σπαρτιάταις ἐθεραπεύοντο οἱ γέροντες καὶ μᾶλλον ἐτίοντο τῶν νέων.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción histórica conservada, revaloración léxica; sin modificación del enunciado.",
+        "scopeEvidence": "Ejercicio o enunciado de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "θεραπεύω",
+            "unit": 6
+          },
+          {
+            "lemma": "γέρων",
+            "unit": 8
+          },
+          {
+            "lemma": "νέος",
+            "unit": 5
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Imperfecto medio-pasivo",
+            "unit": 11
+          },
+          {
+            "lemma": "Comparación",
+            "unit": 11
+          },
+          {
+            "lemma": "Tercera declinación",
+            "unit": 11
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "Σπαρτιάτης",
+            "gloss": "espartano",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "μᾶλλον",
+            "gloss": "más",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "τίω",
+            "gloss": "honrar",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "θεραπεύω",
+            "gloss": "cuidar, atender",
+            "status": "provisional-acepcion-contextual"
+          }
+        ],
+        "note": "Revaloración T38 de la transcripción histórica; unidad por progresión morfosintáctica. Las glosas y el repertorio de lemas son provisionales y no exhaustivos; ninguna alta automática de vocabulario obligatorio. No aprobar."
+      }
+    },
+    {
+      "id": "source-20261209-r38-22-045-T25-T25-009",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Ἥρα καὶ Ἑρμῆς ὑπὸ τῶν Σαμίων ἐτίοντο.",
+      "tags": [
+        "Imperfecto medio-pasivo",
+        "Complemento agente"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 45,
+        "printedPage": 90,
+        "exercise": "Versión 9",
+        "originalText": "Ἥρα καὶ Ἑρμῆς ὑπὸ τῶν Σαμίων ἐτίοντο.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción histórica conservada, revaloración léxica; sin modificación del enunciado.",
+        "scopeEvidence": "Ejercicio o enunciado de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [],
+        "grammar": [
+          {
+            "lemma": "Imperfecto medio-pasivo",
+            "unit": 11
+          },
+          {
+            "lemma": "Complemento agente",
+            "unit": 11
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "Ἥρα",
+            "gloss": "Hera",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "Ἑρμῆς",
+            "gloss": "Hermes",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "Σάμιος",
+            "gloss": "samio",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "τίω",
+            "gloss": "honrar",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Revaloración T38 de la transcripción histórica; unidad por progresión morfosintáctica. Las glosas y el repertorio de lemas son provisionales y no exhaustivos; ninguna alta automática de vocabulario obligatorio. No aprobar."
+      }
+    },
+    {
+      "id": "source-20261209-r38-22-045-T25-T25-011",
+      "course": "greek1",
+      "unit": 13,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Ὁ μῦθος λέγει τὸν Ἕκτορα φονευθέντα σκυλευθῆναι ὑπ᾽ Ἀχιλλέως.",
+      "tags": [
+        "Acusativo con infinitivo",
+        "Participio de aoristo pasivo",
+        "Infinitivo de aoristo pasivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 45,
+        "printedPage": 90,
+        "exercise": "Versión 11",
+        "originalText": "Ὁ μῦθος λέγει τὸν Ἕκτορα φονευθέντα σκυλευθῆναι ὑπ᾽ Ἀχιλλέως.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción histórica conservada, revaloración léxica; sin modificación del enunciado.",
+        "scopeEvidence": "Ejercicio o enunciado de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "μῦθος",
+            "unit": 2
+          },
+          {
+            "lemma": "λέγω",
+            "unit": 2
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Acusativo con infinitivo",
+            "unit": 13
+          },
+          {
+            "lemma": "Participio de aoristo pasivo",
+            "unit": 13
+          },
+          {
+            "lemma": "Infinitivo de aoristo pasivo",
+            "unit": 13
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "Ἕκτωρ",
+            "gloss": "Héctor",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "φονεύω",
+            "gloss": "matar",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "σκυλεύω",
+            "gloss": "despojar de las armas",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "Ἀχιλλεύς",
+            "gloss": "Aquiles",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Revaloración T38 de la transcripción histórica; unidad por progresión morfosintáctica. Las glosas y el repertorio de lemas son provisionales y no exhaustivos; ninguna alta automática de vocabulario obligatorio. No aprobar."
+      }
+    },
+    {
+      "id": "source-20261209-r38-22-045-T25-T25-012",
+      "course": "greek1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Χρὴ τοὺς πολεμίους κωλύεσθαι πλησιάζειν τῷ ποταμῷ.",
+      "tags": [
+        "Infinitivo de presente",
+        "Construcción impersonal",
+        "Voz medio-pasiva"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 45,
+        "printedPage": 90,
+        "exercise": "Versión 12",
+        "originalText": "Χρὴ τοὺς πολεμίους κωλύεσθαι πλησιάζειν τῷ ποταμῷ.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción histórica conservada, revaloración léxica; sin modificación del enunciado.",
+        "scopeEvidence": "Ejercicio o enunciado de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "χρή",
+            "unit": 6
+          },
+          {
+            "lemma": "πολέμιος",
+            "unit": 4
+          },
+          {
+            "lemma": "κωλύω",
+            "unit": 6
+          },
+          {
+            "lemma": "ποταμός",
+            "unit": 1
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Infinitivo de presente",
+            "unit": 6
+          },
+          {
+            "lemma": "Construcción impersonal",
+            "unit": 6
+          },
+          {
+            "lemma": "Voz medio-pasiva",
+            "unit": 6
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "πλησιάζω",
+            "gloss": "acercarse a",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Revaloración T38 de la transcripción histórica; unidad por progresión morfosintáctica. Las glosas y el repertorio de lemas son provisionales y no exhaustivos; ninguna alta automática de vocabulario obligatorio. No aprobar."
+      }
+    },
+    {
+      "id": "source-20261209-r38-22-046-T25-T25-021",
+      "course": "greek1",
+      "unit": 14,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ὑπὸ τῶν Ἑλλήνων ἐν τοῖς τόποις καθαροῖς καὶ ὑψηλοῖς ἐπιεικῶς ἵδρυτο τὰ Ἀσκληπίεια.",
+      "tags": [
+        "Pluscuamperfecto medio-pasivo",
+        "Complemento agente",
+        "Concordancia de neutro plural"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 46,
+        "printedPage": 92,
+        "exercise": "Versión 9",
+        "originalText": "Ὑπὸ τῶν Ἑλλήνων ἐν τοῖς τόποις καθαροῖς καὶ ὑψηλοῖς ἐπιεικῶς ἵδρυτο τὰ Ἀσκληπίεια.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción histórica conservada, revaloración léxica; sin modificación del enunciado.",
+        "scopeEvidence": "Ejercicio o enunciado de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "Ἕλλην",
+            "unit": 8
+          },
+          {
+            "lemma": "τόπος",
+            "unit": 7
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Pluscuamperfecto medio-pasivo",
+            "unit": 14
+          },
+          {
+            "lemma": "Complemento agente",
+            "unit": 14
+          },
+          {
+            "lemma": "Concordancia de neutro plural",
+            "unit": 14
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "καθαρός",
+            "gloss": "limpio",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "ὑψηλός",
+            "gloss": "elevado",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "ἐπιεικῶς",
+            "gloss": "convenientemente",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "ἱδρύω",
+            "gloss": "fundar",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "Ἀσκληπιεῖον",
+            "gloss": "santuario de Asclepio",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Revaloración T38 de la transcripción histórica; unidad por progresión morfosintáctica. Las glosas y el repertorio de lemas son provisionales y no exhaustivos; ninguna alta automática de vocabulario obligatorio. No aprobar."
+      }
+    },
+    {
+      "id": "source-20261209-r38-22-078-T25-T25-048",
+      "course": "greek1",
+      "unit": 13,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Φυγαδευθεὶς ἐκ Θηβῶν, Πολυνείκης ἧκεν εἰς Ἄργος.",
+      "tags": [
+        "Participio de aoristo pasivo",
+        "Preposiciones"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 78,
+        "printedPage": 156,
+        "exercise": "Versión I 5",
+        "originalText": "Φυγαδευθεὶς ἐκ Θηβῶν, Πολυνείκης ἧκεν εἰς Ἄργος.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción histórica conservada, revaloración léxica; sin modificación del enunciado.",
+        "scopeEvidence": "Ejercicio o enunciado de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "ἥκω",
+            "unit": 7
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Participio de aoristo pasivo",
+            "unit": 13
+          },
+          {
+            "lemma": "Preposiciones",
+            "unit": 13
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "φυγαδεύω",
+            "gloss": "desterrar",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "Θῆβαι",
+            "gloss": "Tebas",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "Πολυνείκης",
+            "gloss": "Polinices",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "Ἄργος",
+            "gloss": "Argos",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Revaloración T38 de la transcripción histórica; unidad por progresión morfosintáctica. Las glosas y el repertorio de lemas son provisionales y no exhaustivos; ninguna alta automática de vocabulario obligatorio. No aprobar."
+      }
+    },
+    {
+      "id": "source-20261209-r38-22-078-T25-T25-050",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Ἡ σελήνη κατέλαμπεν εἰς τὴν θάλατταν.",
+      "tags": [
+        "Imperfecto activo",
+        "Preposiciones"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 78,
+        "printedPage": 156,
+        "exercise": "Versión I 7",
+        "originalText": "Ἡ σελήνη κατέλαμπεν εἰς τὴν θάλατταν.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción histórica conservada, revaloración léxica; sin modificación del enunciado.",
+        "scopeEvidence": "Ejercicio o enunciado de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "θάλαττα",
+            "unit": 3
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Imperfecto activo",
+            "unit": 11
+          },
+          {
+            "lemma": "Preposiciones",
+            "unit": 11
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "σελήνη",
+            "gloss": "luna",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "καταλάμπω",
+            "gloss": "brillar sobre",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Revaloración T38 de la transcripción histórica; unidad por progresión morfosintáctica. Las glosas y el repertorio de lemas son provisionales y no exhaustivos; ninguna alta automática de vocabulario obligatorio. No aprobar."
+      }
+    },
+    {
+      "id": "source-20261209-r38-22-078-T25-T25-051",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ἀράσπης ἦν ἐκ παιδὸς Κύρῳ ἑταῖρος.",
+      "tags": [
+        "Imperfecto de εἰμί",
+        "Dativo de relación",
+        "Tercera declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 78,
+        "printedPage": 156,
+        "exercise": "Versión I 8",
+        "originalText": "Ἀράσπης ἦν ἐκ παιδὸς Κύρῳ ἑταῖρος.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción histórica conservada, revaloración léxica; sin modificación del enunciado.",
+        "scopeEvidence": "Ejercicio o enunciado de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "εἰμί",
+            "unit": 1
+          },
+          {
+            "lemma": "παῖς",
+            "unit": 8
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Imperfecto de εἰμί",
+            "unit": 11
+          },
+          {
+            "lemma": "Dativo de relación",
+            "unit": 11
+          },
+          {
+            "lemma": "Tercera declinación",
+            "unit": 11
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "Ἀράσπης",
+            "gloss": "Araspes",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "Κῦρος",
+            "gloss": "Ciro",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "ἑταῖρος",
+            "gloss": "compañero",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "παῖς",
+            "gloss": "niño (ἐκ παιδός, desde niño)",
+            "status": "provisional-acepcion-contextual"
+          }
+        ],
+        "note": "Revaloración T38 de la transcripción histórica; unidad por progresión morfosintáctica. Las glosas y el repertorio de lemas son provisionales y no exhaustivos; ninguna alta automática de vocabulario obligatorio. No aprobar."
+      }
+    },
+    {
+      "id": "source-20261209-r38-22-078-T25-T25-056",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Κατὰ στέρνον παίει Κῦρος τὸν ἀδελφὸν καὶ διὰ τοῦ θώρακος τιτρώσκει.",
+      "tags": [
+        "Presente activo",
+        "Tercera declinación",
+        "Preposiciones"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 78,
+        "printedPage": 157,
+        "exercise": "Versión II 3",
+        "originalText": "Κατὰ στέρνον παίει Κῦρος τὸν ἀδελφὸν καὶ διὰ τοῦ θώρακος τιτρώσκει.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción histórica conservada, revaloración léxica; sin modificación del enunciado.",
+        "scopeEvidence": "Ejercicio o enunciado de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "ἀδελφός",
+            "unit": 1
+          },
+          {
+            "lemma": "θώραξ",
+            "unit": 8
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Presente activo",
+            "unit": 8
+          },
+          {
+            "lemma": "Tercera declinación",
+            "unit": 8
+          },
+          {
+            "lemma": "Preposiciones",
+            "unit": 8
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "στέρνον",
+            "gloss": "pecho",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "παίω",
+            "gloss": "golpear",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "Κῦρος",
+            "gloss": "Ciro",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "τιτρώσκω",
+            "gloss": "herir",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Revaloración T38 de la transcripción histórica; unidad por progresión morfosintáctica. Las glosas y el repertorio de lemas son provisionales y no exhaustivos; ninguna alta automática de vocabulario obligatorio. No aprobar."
+      }
+    },
+    {
+      "id": "source-20261209-r38-22-078-T25-T25-058",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Διὰ νυκτὸς ᾄδει ἡ ἀηδών.",
+      "tags": [
+        "Tercera declinación",
+        "Presente activo",
+        "Preposiciones"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 78,
+        "printedPage": 157,
+        "exercise": "Versión II 5",
+        "originalText": "Διὰ νυκτὸς ᾄδει ἡ ἀηδών.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción histórica conservada, revaloración léxica; sin modificación del enunciado.",
+        "scopeEvidence": "Ejercicio o enunciado de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "νύξ",
+            "unit": 8
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Tercera declinación",
+            "unit": 8
+          },
+          {
+            "lemma": "Presente activo",
+            "unit": 8
+          },
+          {
+            "lemma": "Preposiciones",
+            "unit": 8
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "ᾄδω",
+            "gloss": "cantar",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "ἀηδών",
+            "gloss": "ruiseñor",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Revaloración T38 de la transcripción histórica; unidad por progresión morfosintáctica. Las glosas y el repertorio de lemas son provisionales y no exhaustivos; ninguna alta automática de vocabulario obligatorio. No aprobar."
+      }
+    },
+    {
+      "id": "source-20261209-r38-22-078-T25-T25-059",
+      "course": "greek1",
+      "unit": 4,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Διὰ τῶν νεφελῶν λάμπει ἡ σελήνη.",
+      "tags": [
+        "Preposiciones",
+        "Presente activo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 78,
+        "printedPage": 157,
+        "exercise": "Versión II 6",
+        "originalText": "Διὰ τῶν νεφελῶν λάμπει ἡ σελήνη.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción histórica conservada, revaloración léxica; sin modificación del enunciado.",
+        "scopeEvidence": "Ejercicio o enunciado de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [],
+        "grammar": [
+          {
+            "lemma": "Preposiciones",
+            "unit": 4
+          },
+          {
+            "lemma": "Presente activo",
+            "unit": 4
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "νεφέλη",
+            "gloss": "nube",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "λάμπω",
+            "gloss": "brillar",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "σελήνη",
+            "gloss": "luna",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Revaloración T38 de la transcripción histórica; unidad por progresión morfosintáctica. Las glosas y el repertorio de lemas son provisionales y no exhaustivos; ninguna alta automática de vocabulario obligatorio. No aprobar."
+      }
+    },
+    {
+      "id": "source-20261209-r38-22-078-T25-T25-061",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Καὶ ὑπὲρ τῆς πατρίδος καὶ ὑπὲρ ἐφεστίων θεῶν ἀγὼν ἔσται.",
+      "tags": [
+        "Futuro de εἰμί",
+        "Tercera declinación",
+        "Coordinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 78,
+        "printedPage": 157,
+        "exercise": "Versión II 8",
+        "originalText": "Καὶ ὑπὲρ τῆς πατρίδος καὶ ὑπὲρ ἐφεστίων θεῶν ἀγὼν ἔσται.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción histórica conservada, revaloración léxica; sin modificación del enunciado.",
+        "scopeEvidence": "Ejercicio o enunciado de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "πατρίς",
+            "unit": 8
+          },
+          {
+            "lemma": "θεός",
+            "unit": 1
+          },
+          {
+            "lemma": "εἰμί",
+            "unit": 1
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Futuro de εἰμί",
+            "unit": 11
+          },
+          {
+            "lemma": "Tercera declinación",
+            "unit": 11
+          },
+          {
+            "lemma": "Coordinación",
+            "unit": 11
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "ἐφέστιος",
+            "gloss": "del hogar",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "ἀγών",
+            "gloss": "combate",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Revaloración T38 de la transcripción histórica; unidad por progresión morfosintáctica. Las glosas y el repertorio de lemas son provisionales y no exhaustivos; ninguna alta automática de vocabulario obligatorio. No aprobar."
+      }
+    },
+    {
+      "id": "source-20261209-r38-22-078-T25-T25-063",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Μετὰ τὸν τοῦ Ἀλεξάνδρου θάνατον, πάντα ἐν τοῖς βασιλείοις μεστὰ ἦν θορύβου.",
+      "tags": [
+        "Imperfecto de εἰμί",
+        "Sujeto neutro plural",
+        "Adjetivo πᾶς"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 78,
+        "printedPage": 157,
+        "exercise": "Versión II 10",
+        "originalText": "Μετὰ τὸν τοῦ Ἀλεξάνδρου θάνατον, πάντα ἐν τοῖς βασιλείοις μεστὰ ἦν θορύβου.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción histórica conservada, revaloración léxica; sin modificación del enunciado.",
+        "scopeEvidence": "Ejercicio o enunciado de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "θάνατος",
+            "unit": 5
+          },
+          {
+            "lemma": "εἰμί",
+            "unit": 1
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Imperfecto de εἰμί",
+            "unit": 11
+          },
+          {
+            "lemma": "Sujeto neutro plural",
+            "unit": 11
+          },
+          {
+            "lemma": "Adjetivo πᾶς",
+            "unit": 11
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "Ἀλέξανδρος",
+            "gloss": "Alejandro",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "βασίλειον",
+            "gloss": "palacio real",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "μεστός",
+            "gloss": "lleno",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "θόρυβος",
+            "gloss": "tumulto",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Revaloración T38 de la transcripción histórica; unidad por progresión morfosintáctica. Las glosas y el repertorio de lemas son provisionales y no exhaustivos; ninguna alta automática de vocabulario obligatorio. No aprobar."
+      }
+    },
+    {
+      "id": "source-20261209-r38-25-003-T26-P058",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ἡ Ἀρκαδία χώρα τῆς Πελοποννήσου ἐστὶ καὶ τοὺς ἀρίστους ἵππους τῆς Ἑλλάδος ἔχει.",
+      "tags": [
+        "Superlativo",
+        "Genitivo partitivo",
+        "Coordinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/pragma completo.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 3,
+        "printedPage": 53,
+        "exercise": "5.10",
+        "originalText": "Ἡ Ἀρκαδία χώρα τῆς Πελοποννήσου ἐστὶ καὶ τοὺς ἀρίστους ἵππους τῆς Ἑλλάδος ἔχει.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción histórica conservada, revaloración léxica; sin modificación del enunciado.",
+        "scopeEvidence": "Ejercicio o enunciado de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "χώρα",
+            "unit": 3
+          },
+          {
+            "lemma": "εἰμί",
+            "unit": 1
+          },
+          {
+            "lemma": "ἵππος",
+            "unit": 1
+          },
+          {
+            "lemma": "Ἑλλάς",
+            "unit": 8
+          },
+          {
+            "lemma": "ἔχω",
+            "unit": 2
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Superlativo",
+            "unit": 9
+          },
+          {
+            "lemma": "Genitivo partitivo",
+            "unit": 9
+          },
+          {
+            "lemma": "Coordinación",
+            "unit": 9
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "Ἀρκαδία",
+            "gloss": "Arcadia",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "Πελοπόννησος",
+            "gloss": "Peloponeso",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "ἄριστος",
+            "gloss": "el mejor",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Revaloración T38 de la transcripción histórica; unidad por progresión morfosintáctica. Las glosas y el repertorio de lemas son provisionales y no exhaustivos; ninguna alta automática de vocabulario obligatorio. No aprobar."
+      }
+    },
+    {
+      "id": "source-20261209-r38-25-006-T26-P068",
+      "course": "greek1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Κακόν ἐστι τῷ δούλῳ ὁ δεσπότης πράττων κακῶς· ἀνάγκη γὰρ γίγνεται μετέχειν τῶν κακῶν.",
+      "tags": [
+        "Participio presente",
+        "Infinitivo",
+        "Dativo de interés"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/pragma completo.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 6,
+        "printedPage": 58,
+        "exercise": "10.7",
+        "originalText": "Κακόν ἐστι τῷ δούλῳ ὁ δεσπότης πράττων κακῶς· ἀνάγκη γὰρ γίγνεται μετέχειν τῶν κακῶν.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción histórica conservada, revaloración léxica; sin modificación del enunciado.",
+        "scopeEvidence": "Ejercicio o enunciado de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "κακός",
+            "unit": 5
+          },
+          {
+            "lemma": "εἰμί",
+            "unit": 1
+          },
+          {
+            "lemma": "δοῦλος",
+            "unit": 1
+          },
+          {
+            "lemma": "δεσπότης",
+            "unit": 3
+          },
+          {
+            "lemma": "πράττω",
+            "unit": 2
+          },
+          {
+            "lemma": "γίγνομαι",
+            "unit": 6
+          },
+          {
+            "lemma": "μετέχω",
+            "unit": 4
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Participio presente",
+            "unit": 10
+          },
+          {
+            "lemma": "Infinitivo",
+            "unit": 10
+          },
+          {
+            "lemma": "Dativo de interés",
+            "unit": 10
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "κακῶς",
+            "gloss": "mal",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "ἀνάγκη",
+            "gloss": "necesidad",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Revaloración T38 de la transcripción histórica; unidad por progresión morfosintáctica. Las glosas y el repertorio de lemas son provisionales y no exhaustivos; ninguna alta automática de vocabulario obligatorio. No aprobar."
+      }
+    },
+    {
+      "id": "source-20261209-r38-22-026-T26-H015",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ὁ ἥλιος θέρους μὲν λάμπει πλεῖον, χειμῶνος δὲ μεῖον ἢ ἔαρος.",
+      "tags": [
+        "Comparativo adverbial",
+        "Genitivo de tiempo",
+        "Coordinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/2.- HELADE Ejercicios 1.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 26,
+        "printedPage": 53,
+        "exercise": "Versión 12",
+        "originalText": "Ὁ ἥλιος θέρους μὲν λάμπει πλεῖον, χειμῶνος δὲ μεῖον ἢ ἔαρος.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción histórica conservada, revaloración léxica; sin modificación del enunciado.",
+        "scopeEvidence": "Ejercicio o enunciado de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "ἥλιος",
+            "unit": 7
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Comparativo adverbial",
+            "unit": 9
+          },
+          {
+            "lemma": "Genitivo de tiempo",
+            "unit": 9
+          },
+          {
+            "lemma": "Coordinación",
+            "unit": 9
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "θέρος",
+            "gloss": "verano",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "λάμπω",
+            "gloss": "brillar",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "πλείων",
+            "gloss": "más (πλεῖον, más)",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "χειμών",
+            "gloss": "invierno",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "μείων",
+            "gloss": "menor (μεῖον, menos)",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "ἔαρ",
+            "gloss": "primavera",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Revaloración T38 de la transcripción histórica; unidad por progresión morfosintáctica. Las glosas y el repertorio de lemas son provisionales y no exhaustivos; ninguna alta automática de vocabulario obligatorio. No aprobar."
+      }
+    },
+    {
+      "id": "source-20261209-r38-26-054-T26-G030",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Δοκεῖ μοι ἄξιον εἶναι τοῦ Σωκράτους μιμνῄσκεσθαι.",
+      "tags": [
+        "Infinitivo no concertado",
+        "Tercera declinación",
+        "Voz media"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/GR1ElenaGallardo.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 54,
+        "printedPage": 55,
+        "exercise": "6.6",
+        "originalText": "Δοκεῖ μοι ἄξιον εἶναι τοῦ Σωκράτους μιμνῄσκεσθαι.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción histórica conservada, revaloración léxica; sin modificación del enunciado.",
+        "scopeEvidence": "Ejercicio o enunciado de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "εἰμί",
+            "unit": 1
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Infinitivo no concertado",
+            "unit": 9
+          },
+          {
+            "lemma": "Tercera declinación",
+            "unit": 9
+          },
+          {
+            "lemma": "Voz media",
+            "unit": 9
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "δοκέω",
+            "gloss": "parecer",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "ἄξιος",
+            "gloss": "digno",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "Σωκράτης",
+            "gloss": "Sócrates",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "μιμνῄσκομαι",
+            "gloss": "acordarse de",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Revaloración T38 de la transcripción histórica; unidad por progresión morfosintáctica. Las glosas y el repertorio de lemas son provisionales y no exhaustivos; ninguna alta automática de vocabulario obligatorio. No aprobar."
+      }
+    },
+    {
+      "id": "source-20261209-r38-26-054-T26-G031",
+      "course": "greek1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ἡ δίκη ἐστὶν τὸ τοὺς φίλους εὖ ποιεῖν καὶ τοὺς ἐχθροὺς κακῶς.",
+      "tags": [
+        "Infinitivo sustantivado",
+        "Coordinación",
+        "Elipsis interna"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/GR1ElenaGallardo.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 54,
+        "printedPage": 55,
+        "exercise": "6.7",
+        "originalText": "Ἡ δίκη ἐστὶν τὸ τοὺς φίλους εὖ ποιεῖν καὶ τοὺς ἐχθροὺς κακῶς.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción histórica conservada, revaloración léxica; sin modificación del enunciado.",
+        "scopeEvidence": "Ejercicio o enunciado de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "δίκη",
+            "unit": 3
+          },
+          {
+            "lemma": "εἰμί",
+            "unit": 1
+          },
+          {
+            "lemma": "φίλος",
+            "unit": 1
+          },
+          {
+            "lemma": "ποιέω",
+            "unit": 4
+          },
+          {
+            "lemma": "ἐχθρός",
+            "unit": 5
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Infinitivo sustantivado",
+            "unit": 6
+          },
+          {
+            "lemma": "Coordinación",
+            "unit": 6
+          },
+          {
+            "lemma": "Elipsis interna",
+            "unit": 6
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "εὖ",
+            "gloss": "bien",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "κακῶς",
+            "gloss": "mal",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Revaloración T38 de la transcripción histórica; unidad por progresión morfosintáctica. Las glosas y el repertorio de lemas son provisionales y no exhaustivos; ninguna alta automática de vocabulario obligatorio. No aprobar."
+      }
+    },
+    {
+      "id": "source-20261209-r38-26-058-T26-G035",
+      "course": "greek1",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Οὔποτε βούλεται ὁ φιλάνθρωπος ἀδικεῖν· σὺ δ᾽ οὐκ ἐθέλεις ἄδικος εἶναι, σοφὸς γὰρ εἶ, καὶ τοὺς ἀνθρώπους φιλεῖς.",
+      "tags": [
+        "Infinitivo de presente",
+        "Pronombres personales",
+        "Coordinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/GR1ElenaGallardo.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 58,
+        "printedPage": 59,
+        "exercise": "7.1",
+        "originalText": "Οὔποτε βούλεται ὁ φιλάνθρωπος ἀδικεῖν· σὺ δ᾽ οὐκ ἐθέλεις ἄδικος εἶναι, σοφὸς γὰρ εἶ, καὶ τοὺς ἀνθρώπους φιλεῖς.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción histórica conservada, revaloración léxica; sin modificación del enunciado.",
+        "scopeEvidence": "Ejercicio o enunciado de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "οὔποτε",
+            "unit": 5
+          },
+          {
+            "lemma": "βούλομαι",
+            "unit": 6
+          },
+          {
+            "lemma": "ἀδικέω",
+            "unit": 4
+          },
+          {
+            "lemma": "ἐθέλω",
+            "unit": 6
+          },
+          {
+            "lemma": "ἄδικος",
+            "unit": 5
+          },
+          {
+            "lemma": "εἰμί",
+            "unit": 1
+          },
+          {
+            "lemma": "σοφός",
+            "unit": 1
+          },
+          {
+            "lemma": "ἄνθρωπος",
+            "unit": 1
+          },
+          {
+            "lemma": "φιλέω",
+            "unit": 4
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Infinitivo de presente",
+            "unit": 7
+          },
+          {
+            "lemma": "Pronombres personales",
+            "unit": 7
+          },
+          {
+            "lemma": "Coordinación",
+            "unit": 7
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "φιλάνθρωπος",
+            "gloss": "humanitario",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Revaloración T38 de la transcripción histórica; unidad por progresión morfosintáctica. Las glosas y el repertorio de lemas son provisionales y no exhaustivos; ninguna alta automática de vocabulario obligatorio. No aprobar."
+      }
+    },
+    {
+      "id": "source-20261209-r38-26-058-T26-G040",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ἡμεῖς μὲν καὶ χρήματα ἔχομεν, εὐτυχεῖς δὲ καλούμεθα.",
+      "tags": [
+        "Tercera declinación",
+        "Presente medio-pasivo",
+        "Coordinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/GR1ElenaGallardo.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 58,
+        "printedPage": 59,
+        "exercise": "7.5b",
+        "originalText": "Ἡμεῖς μὲν καὶ χρήματα ἔχομεν, εὐτυχεῖς δὲ καλούμεθα.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción histórica conservada, revaloración léxica; sin modificación del enunciado.",
+        "scopeEvidence": "Ejercicio o enunciado de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "χρῆμα",
+            "unit": 8
+          },
+          {
+            "lemma": "ἔχω",
+            "unit": 2
+          },
+          {
+            "lemma": "καλέω",
+            "unit": 4
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Tercera declinación",
+            "unit": 9
+          },
+          {
+            "lemma": "Presente medio-pasivo",
+            "unit": 9
+          },
+          {
+            "lemma": "Coordinación",
+            "unit": 9
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "εὐτυχής",
+            "gloss": "afortunado",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Revaloración T38 de la transcripción histórica; unidad por progresión morfosintáctica. Las glosas y el repertorio de lemas son provisionales y no exhaustivos; ninguna alta automática de vocabulario obligatorio. No aprobar."
+      }
+    },
+    {
+      "id": "source-20261209-r38-27-044-T27-R027",
+      "course": "greek1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Πῶς ἔχουσιν οἱ ἄνθρωποι οἶνον πίνοντες;",
+      "tags": [
+        "Participio presente",
+        "Interrogativa directa"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/ejercicios pragma.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 44,
+        "printedPage": 44,
+        "exercise": "3.6",
+        "originalText": "Πῶς ἔχουσιν οἱ ἄνθρωποι οἶνον πίνοντες;",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción histórica conservada, revaloración léxica; sin modificación del enunciado.",
+        "scopeEvidence": "Ejercicio o enunciado de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "πῶς",
+            "unit": 8
+          },
+          {
+            "lemma": "ἔχω",
+            "unit": 2
+          },
+          {
+            "lemma": "ἄνθρωπος",
+            "unit": 1
+          },
+          {
+            "lemma": "οἶνος",
+            "unit": 1
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Participio presente",
+            "unit": 10
+          },
+          {
+            "lemma": "Interrogativa directa",
+            "unit": 10
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "πίνω",
+            "gloss": "beber",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "ἔχω",
+            "gloss": "estar (con adverbio)",
+            "status": "provisional-acepcion-contextual"
+          }
+        ],
+        "note": "Revaloración T38 de la transcripción histórica; unidad por progresión morfosintáctica. Las glosas y el repertorio de lemas son provisionales y no exhaustivos; ninguna alta automática de vocabulario obligatorio. No aprobar."
+      }
+    },
+    {
+      "id": "source-20261209-r38-27-047-T27-R030",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Τί ἀγαθὸν τοῖς θνητοῖς παρέχει ἡ Ἀφροδίτη;",
+      "tags": [
+        "Interrogativa directa",
+        "Tercera declinación",
+        "Sustantivación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/ejercicios pragma.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 47,
+        "printedPage": 47,
+        "exercise": "3.2",
+        "originalText": "Τί ἀγαθὸν τοῖς θνητοῖς παρέχει ἡ Ἀφροδίτη;",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción histórica conservada, revaloración léxica; sin modificación del enunciado.",
+        "scopeEvidence": "Ejercicio o enunciado de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "ἀγαθός",
+            "unit": 5
+          },
+          {
+            "lemma": "θνητός",
+            "unit": 5
+          },
+          {
+            "lemma": "παρέχω",
+            "unit": 2
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Interrogativa directa",
+            "unit": 8
+          },
+          {
+            "lemma": "Tercera declinación",
+            "unit": 8
+          },
+          {
+            "lemma": "Sustantivación",
+            "unit": 8
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "Ἀφροδίτη",
+            "gloss": "Afrodita",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Revaloración T38 de la transcripción histórica; unidad por progresión morfosintáctica. Las glosas y el repertorio de lemas son provisionales y no exhaustivos; ninguna alta automática de vocabulario obligatorio. No aprobar."
+      }
+    },
+    {
+      "id": "source-20261209-r38-26-037-T27-R034",
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ὦ Ἀθηναῖοι, δεινοί εἰσιν οἱ τοῦ πολέμου κίνδυνοι.",
+      "tags": [
+        "Vocativo",
+        "Genitivo adnominal",
+        "Adjetivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/GR1ElenaGallardo.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 37,
+        "printedPage": 38,
+        "exercise": "Traduce.2",
+        "originalText": "Ὦ Ἀθηναῖοι, δεινοί εἰσιν οἱ τοῦ πολέμου κίνδυνοι.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción histórica conservada, revaloración léxica; sin modificación del enunciado.",
+        "scopeEvidence": "Ejercicio o enunciado de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "Ἀθηναῖος",
+            "unit": 1
+          },
+          {
+            "lemma": "εἰμί",
+            "unit": 1
+          },
+          {
+            "lemma": "πόλεμος",
+            "unit": 4
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Vocativo",
+            "unit": 5
+          },
+          {
+            "lemma": "Genitivo adnominal",
+            "unit": 5
+          },
+          {
+            "lemma": "Adjetivo",
+            "unit": 5
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "δεινός",
+            "gloss": "terrible",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "κίνδυνος",
+            "gloss": "peligro",
+            "status": "provisional-lexico-posterior",
+            "requiredFromUnit": 7
+          }
+        ],
+        "note": "Revaloración T38 de la transcripción histórica; unidad por progresión morfosintáctica. Las glosas y el repertorio de lemas son provisionales y no exhaustivos; ninguna alta automática de vocabulario obligatorio. No aprobar."
+      }
+    },
+    {
+      "id": "source-20261209-r38-26-037-T27-R037",
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Τοὺς φίλους στέργω καὶ τοὺς τῶν φίλων φίλους.",
+      "tags": [
+        "Coordinación nominal",
+        "Genitivo adnominal"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/GR1ElenaGallardo.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 37,
+        "printedPage": 38,
+        "exercise": "Traduce.5",
+        "originalText": "Τοὺς φίλους στέργω καὶ τοὺς τῶν φίλων φίλους.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción histórica conservada, revaloración léxica; sin modificación del enunciado.",
+        "scopeEvidence": "Ejercicio o enunciado de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "φίλος",
+            "unit": 1
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Coordinación nominal",
+            "unit": 5
+          },
+          {
+            "lemma": "Genitivo adnominal",
+            "unit": 5
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "στέργω",
+            "gloss": "querer, tener afecto a",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Revaloración T38 de la transcripción histórica; unidad por progresión morfosintáctica. Las glosas y el repertorio de lemas son provisionales y no exhaustivos; ninguna alta automática de vocabulario obligatorio. No aprobar."
+      }
+    },
+    {
+      "id": "source-20261209-r38-13-188-T29-R018",
+      "course": "greek1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Αἱ θεράπαιναι πειθόμεναι τῇ δεσποίνῃ Ἀνδρομάχῃ ἐποίχονται τὸν ἱστὸν καὶ τὴν ἠλακάτην.",
+      "tags": [
+        "Participio presente medio",
+        "Presente medio",
+        "Régimen con dativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_02_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/5.- GREC 1 Batx. Castellnou.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 188,
+        "printedPage": 190,
+        "exercise": "2ε",
+        "originalText": "Αἱ θεράπαιναι πειθόμεναι τῇ δεσποίνῃ Ἀνδρομάχῃ ἐποίχονται τὸν ἱστὸν καὶ τὴν ἠλακάτην.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción histórica conservada, revaloración léxica; sin modificación del enunciado.",
+        "scopeEvidence": "Ejercicio o enunciado de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "δέσποινα",
+            "unit": 3
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Participio presente medio",
+            "unit": 10
+          },
+          {
+            "lemma": "Presente medio",
+            "unit": 10
+          },
+          {
+            "lemma": "Régimen con dativo",
+            "unit": 10
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "θεράπαινα",
+            "gloss": "criada",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "πείθομαι",
+            "gloss": "obedecer",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "Ἀνδρομάχη",
+            "gloss": "Andrómaca",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "ἐποίχομαι",
+            "gloss": "ocuparse de",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "ἱστός",
+            "gloss": "telar",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "ἠλακάτη",
+            "gloss": "rueca",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Revaloración T38 de la transcripción histórica; unidad por progresión morfosintáctica. Las glosas y el repertorio de lemas son provisionales y no exhaustivos; ninguna alta automática de vocabulario obligatorio. No aprobar."
+      }
+    },
+    {
+      "id": "source-20261209-r38-26-063-T29-R044",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Οἱ ἄνθρωποι οἷς μὴ γίγνεται ἃ βούλονται οὐκ εὐτυχεῖς εἰσιν.",
+      "tags": [
+        "Oración de relativo",
+        "Relativo sin antecedente",
+        "Adjetivo de tercera"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/GR1ElenaGallardo.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 63,
+        "printedPage": 64,
+        "exercise": "8",
+        "originalText": "Οἱ ἄνθρωποι οἷς μὴ γίγνεται ἃ βούλονται οὐκ εὐτυχεῖς εἰσιν.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción histórica conservada, revaloración léxica; sin modificación del enunciado.",
+        "scopeEvidence": "Ejercicio o enunciado de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "ἄνθρωπος",
+            "unit": 1
+          },
+          {
+            "lemma": "γίγνομαι",
+            "unit": 6
+          },
+          {
+            "lemma": "βούλομαι",
+            "unit": 6
+          },
+          {
+            "lemma": "εἰμί",
+            "unit": 1
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Oración de relativo",
+            "unit": 9
+          },
+          {
+            "lemma": "Relativo sin antecedente",
+            "unit": 9
+          },
+          {
+            "lemma": "Adjetivo de tercera",
+            "unit": 9
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "εὐτυχής",
+            "gloss": "afortunado",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "γίγνομαι",
+            "gloss": "suceder",
+            "status": "provisional-acepcion-contextual"
+          }
+        ],
+        "note": "Revaloración T38 de la transcripción histórica; unidad por progresión morfosintáctica. Las glosas y el repertorio de lemas son provisionales y no exhaustivos; ninguna alta automática de vocabulario obligatorio. No aprobar."
+      }
+    },
+    {
+      "id": "source-20261209-r38-26-077-T29-R054",
+      "course": "greek1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ἐν ἀγρῷ εὖ θεραπευομένῳ ὑπὸ τοῦ γεωργοῦ πολλοὶ γίγνονται οἱ καρποί.",
+      "tags": [
+        "Participio presente medio-pasivo",
+        "Complemento agente",
+        "Adjetivo πολύς"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/GR1ElenaGallardo.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 77,
+        "printedPage": 76,
+        "exercise": "8b",
+        "originalText": "Ἐν ἀγρῷ εὖ θεραπευομένῳ ὑπὸ τοῦ γεωργοῦ πολλοὶ γίγνονται οἱ καρποί.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción histórica conservada, revaloración léxica; sin modificación del enunciado.",
+        "scopeEvidence": "Ejercicio o enunciado de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "ἀγρός",
+            "unit": 2
+          },
+          {
+            "lemma": "θεραπεύω",
+            "unit": 6
+          },
+          {
+            "lemma": "πολύς",
+            "unit": 5
+          },
+          {
+            "lemma": "γίγνομαι",
+            "unit": 6
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Participio presente medio-pasivo",
+            "unit": 10
+          },
+          {
+            "lemma": "Complemento agente",
+            "unit": 10
+          },
+          {
+            "lemma": "Adjetivo πολύς",
+            "unit": 10
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "εὖ",
+            "gloss": "bien",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "γεωργός",
+            "gloss": "agricultor",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "καρπός",
+            "gloss": "fruto",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "θεραπεύω",
+            "gloss": "cultivar, cuidar",
+            "status": "provisional-acepcion-contextual"
+          }
+        ],
+        "note": "Revaloración T38 de la transcripción histórica; unidad por progresión morfosintáctica. Las glosas y el repertorio de lemas son provisionales y no exhaustivos; ninguna alta automática de vocabulario obligatorio. No aprobar."
+      }
+    },
+    {
+      "id": "source-20261209-r38-26-077-T29-R057",
+      "course": "greek1",
+      "unit": 10,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Οἱ τὴν γῆν ἐργαζόμενοι δοῦλοί εἰσιν.",
+      "tags": [
+        "Participio presente sustantivado",
+        "Voz media"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/GR1ElenaGallardo.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 77,
+        "printedPage": 76,
+        "exercise": "10.2",
+        "originalText": "Οἱ τὴν γῆν ἐργαζόμενοι δοῦλοί εἰσιν.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción histórica conservada, revaloración léxica; sin modificación del enunciado.",
+        "scopeEvidence": "Ejercicio o enunciado de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "γῆ",
+            "unit": 3
+          },
+          {
+            "lemma": "δοῦλος",
+            "unit": 1
+          },
+          {
+            "lemma": "εἰμί",
+            "unit": 1
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Participio presente sustantivado",
+            "unit": 10
+          },
+          {
+            "lemma": "Voz media",
+            "unit": 10
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "ἐργάζομαι",
+            "gloss": "trabajar, cultivar",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Revaloración T38 de la transcripción histórica; unidad por progresión morfosintáctica. Las glosas y el repertorio de lemas son provisionales y no exhaustivos; ninguna alta automática de vocabulario obligatorio. No aprobar."
+      }
+    },
+    {
+      "id": "source-20261209-r38-14-125-T30-R033",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Τὸ πείθειν ἢ τὸ βιάζεσθαι ἀνυτικώτερόν ἐστιν.",
+      "tags": [
+        "Infinitivo sustantivado",
+        "Comparativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_03_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/4.- GRIEGO 1 BACH. SANTILLANA.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 125,
+        "printedPage": 125,
+        "exercise": "1.2",
+        "originalText": "Τὸ πείθειν ἢ τὸ βιάζεσθαι ἀνυτικώτερόν ἐστιν.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción histórica conservada, revaloración léxica; sin modificación del enunciado.",
+        "scopeEvidence": "Ejercicio o enunciado de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "πείθω",
+            "unit": 6
+          },
+          {
+            "lemma": "εἰμί",
+            "unit": 1
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Infinitivo sustantivado",
+            "unit": 9
+          },
+          {
+            "lemma": "Comparativo",
+            "unit": 9
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "βιάζομαι",
+            "gloss": "usar la fuerza",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "ἀνυτικός",
+            "gloss": "eficaz",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Revaloración T38 de la transcripción histórica; unidad por progresión morfosintáctica. Las glosas y el repertorio de lemas son provisionales y no exhaustivos; ninguna alta automática de vocabulario obligatorio. No aprobar."
+      }
+    },
+    {
+      "id": "source-20261209-r38-14-125-T30-R037",
+      "course": "greek1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Τὴν τῶν προγόνων ἀρετὴν ζηλοῦντες τοὺς πολεμίους ἀπὸ τῶν τῆς χώρας ὅρων ἀμύνουσιν.",
+      "tags": [
+        "Participio presente",
+        "Preposiciones",
+        "Genitivo adnominal"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_03_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/4.- GRIEGO 1 BACH. SANTILLANA.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 125,
+        "printedPage": 125,
+        "exercise": "1.6",
+        "originalText": "Τὴν τῶν προγόνων ἀρετὴν ζηλοῦντες τοὺς πολεμίους ἀπὸ τῶν τῆς χώρας ὅρων ἀμύνουσιν.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción histórica conservada, revaloración léxica; sin modificación del enunciado.",
+        "scopeEvidence": "Ejercicio o enunciado de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "ἀρετή",
+            "unit": 3
+          },
+          {
+            "lemma": "πολέμιος",
+            "unit": 4
+          },
+          {
+            "lemma": "χώρα",
+            "unit": 3
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Participio presente",
+            "unit": 10
+          },
+          {
+            "lemma": "Preposiciones",
+            "unit": 10
+          },
+          {
+            "lemma": "Genitivo adnominal",
+            "unit": 10
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "πρόγονος",
+            "gloss": "antepasado",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "ζηλόω",
+            "gloss": "emular",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "ὅρος",
+            "gloss": "límite, frontera",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "ἀμύνω",
+            "gloss": "rechazar",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Revaloración T38 de la transcripción histórica; unidad por progresión morfosintáctica. Las glosas y el repertorio de lemas son provisionales y no exhaustivos; ninguna alta automática de vocabulario obligatorio. No aprobar."
+      }
+    },
+    {
+      "id": "source-20261209-r38-14-125-T30-R041",
+      "course": "greek1",
+      "unit": 13,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ἀφαιρουμένης τῆς ὁμιλίας ἐκλύεται τὸ ἐρωτικὸν πάθος.",
+      "tags": [
+        "Genitivo absoluto de presente",
+        "Voz medio-pasiva"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_03_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/4.- GRIEGO 1 BACH. SANTILLANA.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 125,
+        "printedPage": 125,
+        "exercise": "1.10",
+        "originalText": "Ἀφαιρουμένης τῆς ὁμιλίας ἐκλύεται τὸ ἐρωτικὸν πάθος.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción histórica conservada, revaloración léxica; sin modificación del enunciado.",
+        "scopeEvidence": "Ejercicio o enunciado de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [],
+        "grammar": [
+          {
+            "lemma": "Genitivo absoluto de presente",
+            "unit": 13
+          },
+          {
+            "lemma": "Voz medio-pasiva",
+            "unit": 13
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "ἀφαιρέω",
+            "gloss": "quitar",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "ὁμιλία",
+            "gloss": "trato, contacto",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "ἐκλύω",
+            "gloss": "disolver, disipar",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "ἐρωτικός",
+            "gloss": "amoroso",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "πάθος",
+            "gloss": "pasión",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Revaloración T38 de la transcripción histórica; unidad por progresión morfosintáctica. Las glosas y el repertorio de lemas son provisionales y no exhaustivos; ninguna alta automática de vocabulario obligatorio. No aprobar."
+      }
+    },
+    {
+      "id": "source-20261209-r38-14-135-T30-R048",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Τῶν ἀνθρώπων ἀλόγιστοί εἰσιν ὅσοι τῶν μὲν ἀναγκαίων ὀλιγωροῦσι, τὰ δὲ πρὸς ἡδονὴν μᾶλλον αἱροῦνται.",
+      "tags": [
+        "Relativo sustantivado",
+        "Coordinación",
+        "Régimen de genitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_03_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/4.- GRIEGO 1 BACH. SANTILLANA.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 135,
+        "printedPage": 135,
+        "exercise": "1.7",
+        "originalText": "Τῶν ἀνθρώπων ἀλόγιστοί εἰσιν ὅσοι τῶν μὲν ἀναγκαίων ὀλιγωροῦσι, τὰ δὲ πρὸς ἡδονὴν μᾶλλον αἱροῦνται.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción histórica conservada, revaloración léxica; sin modificación del enunciado.",
+        "scopeEvidence": "Ejercicio o enunciado de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "ἄνθρωπος",
+            "unit": 1
+          },
+          {
+            "lemma": "εἰμί",
+            "unit": 1
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Relativo sustantivado",
+            "unit": 9
+          },
+          {
+            "lemma": "Coordinación",
+            "unit": 9
+          },
+          {
+            "lemma": "Régimen de genitivo",
+            "unit": 9
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "ἀλόγιστος",
+            "gloss": "irreflexivo",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "ἀναγκαῖος",
+            "gloss": "necesario",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "ὀλιγωρέω",
+            "gloss": "descuidar",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "ἡδονή",
+            "gloss": "placer",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "μᾶλλον",
+            "gloss": "más",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "αἱρέομαι",
+            "gloss": "elegir",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Revaloración T38 de la transcripción histórica; unidad por progresión morfosintáctica. Las glosas y el repertorio de lemas son provisionales y no exhaustivos; ninguna alta automática de vocabulario obligatorio. No aprobar."
+      }
+    },
+    {
+      "id": "source-20261209-r38-14-148-T30-R052",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ἡ αὐτὴ γνώμη περὶ τῶν αὐτῶν πραγμάτων οὐκ ἦν ἀεὶ τοῖς Ἀθηναίοις.",
+      "tags": [
+        "Imperfecto de εἰμί",
+        "Valor de αὐτός",
+        "Dativo posesivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_03_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/4.- GRIEGO 1 BACH. SANTILLANA.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 148,
+        "printedPage": 148,
+        "exercise": "1.1",
+        "originalText": "Ἡ αὐτὴ γνώμη περὶ τῶν αὐτῶν πραγμάτων οὐκ ἦν ἀεὶ τοῖς Ἀθηναίοις.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción histórica conservada, revaloración léxica; sin modificación del enunciado.",
+        "scopeEvidence": "Ejercicio o enunciado de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "πρᾶγμα",
+            "unit": 8
+          },
+          {
+            "lemma": "εἰμί",
+            "unit": 1
+          },
+          {
+            "lemma": "ἀεί",
+            "unit": 2
+          },
+          {
+            "lemma": "Ἀθηναῖος",
+            "unit": 1
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Imperfecto de εἰμί",
+            "unit": 11
+          },
+          {
+            "lemma": "Valor de αὐτός",
+            "unit": 11
+          },
+          {
+            "lemma": "Dativo posesivo",
+            "unit": 11
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "γνώμη",
+            "gloss": "opinión",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Revaloración T38 de la transcripción histórica; unidad por progresión morfosintáctica. Las glosas y el repertorio de lemas son provisionales y no exhaustivos; ninguna alta automática de vocabulario obligatorio. No aprobar."
+      }
+    },
+    {
+      "id": "source-20261209-r38-14-191-T30-R081",
+      "course": "greek1",
+      "unit": 12,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Τὸν Ὀρφέα λέγεται ᾄδοντα κινῆσαι τούς τε λίθους καὶ τὰ δένδρα.",
+      "tags": [
+        "Acusativo con infinitivo",
+        "Infinitivo de aoristo activo",
+        "Participio presente"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_03_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/4.- GRIEGO 1 BACH. SANTILLANA.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 191,
+        "printedPage": 191,
+        "exercise": "1.1",
+        "originalText": "Τὸν Ὀρφέα λέγεται ᾄδοντα κινῆσαι τούς τε λίθους καὶ τὰ δένδρα.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción histórica conservada, revaloración léxica; sin modificación del enunciado.",
+        "scopeEvidence": "Ejercicio o enunciado de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "λέγω",
+            "unit": 2
+          },
+          {
+            "lemma": "λίθος",
+            "unit": 2
+          },
+          {
+            "lemma": "δένδρον",
+            "unit": 2
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Acusativo con infinitivo",
+            "unit": 12
+          },
+          {
+            "lemma": "Infinitivo de aoristo activo",
+            "unit": 12
+          },
+          {
+            "lemma": "Participio presente",
+            "unit": 12
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "Ὀρφεύς",
+            "gloss": "Orfeo",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "ᾄδω",
+            "gloss": "cantar",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "κινέω",
+            "gloss": "mover",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Revaloración T38 de la transcripción histórica; unidad por progresión morfosintáctica. Las glosas y el repertorio de lemas son provisionales y no exhaustivos; ninguna alta automática de vocabulario obligatorio. No aprobar."
+      }
+    },
+    {
+      "id": "source-20261209-r38-14-204-T30-R093",
+      "course": "greek1",
+      "unit": 12,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Οἱ Ἀθηναῖοι πολλάκις εἵλοντο στρατηγοὺς τοὺς τῶν πολεμικῶν ἀπείρους ὄντας.",
+      "tags": [
+        "Aoristo medio",
+        "Participio presente sustantivado",
+        "Tercera declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_03_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/4.- GRIEGO 1 BACH. SANTILLANA.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 204,
+        "printedPage": 204,
+        "exercise": "1.3",
+        "originalText": "Οἱ Ἀθηναῖοι πολλάκις εἵλοντο στρατηγοὺς τοὺς τῶν πολεμικῶν ἀπείρους ὄντας.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción histórica conservada, revaloración léxica; sin modificación del enunciado.",
+        "scopeEvidence": "Ejercicio o enunciado de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "Ἀθηναῖος",
+            "unit": 1
+          },
+          {
+            "lemma": "πολλάκις",
+            "unit": 5
+          },
+          {
+            "lemma": "στρατηγός",
+            "unit": 4
+          },
+          {
+            "lemma": "εἰμί",
+            "unit": 1
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Aoristo medio",
+            "unit": 12
+          },
+          {
+            "lemma": "Participio presente sustantivado",
+            "unit": 12
+          },
+          {
+            "lemma": "Tercera declinación",
+            "unit": 12
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "αἱρέομαι",
+            "gloss": "elegir",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "πολεμικός",
+            "gloss": "militar",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "ἄπειρος",
+            "gloss": "inexperto en",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Revaloración T38 de la transcripción histórica; unidad por progresión morfosintáctica. Las glosas y el repertorio de lemas son provisionales y no exhaustivos; ninguna alta automática de vocabulario obligatorio. No aprobar."
+      }
+    },
+    {
+      "id": "source-20261209-r38-14-204-T30-R094",
+      "course": "greek1",
+      "unit": 13,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ἐπαινῶ τὸν εἰπόντα τὰς ἐλπίδας εἶναι τῶν γρηγορούντων ἐνύπνια.",
+      "tags": [
+        "Participios de presente y aoristo",
+        "Acusativo con infinitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_03_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/4.- GRIEGO 1 BACH. SANTILLANA.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 204,
+        "printedPage": 204,
+        "exercise": "1.4",
+        "originalText": "Ἐπαινῶ τὸν εἰπόντα τὰς ἐλπίδας εἶναι τῶν γρηγορούντων ἐνύπνια.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción histórica conservada, revaloración léxica; sin modificación del enunciado.",
+        "scopeEvidence": "Ejercicio o enunciado de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "ἐπαινέω",
+            "unit": 9
+          },
+          {
+            "lemma": "λέγω",
+            "unit": 2
+          },
+          {
+            "lemma": "ἐλπίς",
+            "unit": 8
+          },
+          {
+            "lemma": "εἰμί",
+            "unit": 1
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Participios de presente y aoristo",
+            "unit": 13
+          },
+          {
+            "lemma": "Acusativo con infinitivo",
+            "unit": 13
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "γρηγορέω",
+            "gloss": "estar despierto",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "ἐνύπνιον",
+            "gloss": "sueño",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Revaloración T38 de la transcripción histórica; unidad por progresión morfosintáctica. Las glosas y el repertorio de lemas son provisionales y no exhaustivos; ninguna alta automática de vocabulario obligatorio. No aprobar."
+      }
+    },
+    {
+      "id": "source-20261209-r38-24-190-T34-R009",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ἔγωγε ὑμᾶς, ὦ ἄνδρες Ἀθηναῖοι, ἐτίμων.",
+      "tags": [
+        "Imperfecto contracto",
+        "Vocativo",
+        "Pronombres personales"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/3.- GRIEGO 1 BACH. ANAYA.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 190,
+        "printedPage": 190,
+        "exercise": "1.9",
+        "originalText": "Ἔγωγε ὑμᾶς, ὦ ἄνδρες Ἀθηναῖοι, ἐτίμων.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción histórica conservada, revaloración léxica; sin modificación del enunciado.",
+        "scopeEvidence": "Ejercicio o enunciado de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "ἀνήρ",
+            "unit": 8
+          },
+          {
+            "lemma": "Ἀθηναῖος",
+            "unit": 1
+          },
+          {
+            "lemma": "τιμάω",
+            "unit": 4
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Imperfecto contracto",
+            "unit": 11
+          },
+          {
+            "lemma": "Vocativo",
+            "unit": 11
+          },
+          {
+            "lemma": "Pronombres personales",
+            "unit": 11
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "γε",
+            "gloss": "partícula enfática (ἔγωγε, yo por mi parte)",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Revaloración T38 de la transcripción histórica; unidad por progresión morfosintáctica. Las glosas y el repertorio de lemas son provisionales y no exhaustivos; ninguna alta automática de vocabulario obligatorio. No aprobar."
+      }
+    },
+    {
+      "id": "source-20261209-r38-24-212-T34-R028",
+      "course": "greek1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Τὸν μὲν ἥλιον λίθον λέγει εἶναι, τὴν δὲ σελήνην γῆν.",
+      "tags": [
+        "Acusativo con infinitivo",
+        "Coordinación correlativa",
+        "Elipsis interna"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/3.- GRIEGO 1 BACH. ANAYA.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 212,
+        "printedPage": 212,
+        "exercise": "1.12",
+        "originalText": "Τὸν μὲν ἥλιον λίθον λέγει εἶναι, τὴν δὲ σελήνην γῆν.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción histórica conservada, revaloración léxica; sin modificación del enunciado.",
+        "scopeEvidence": "Ejercicio o enunciado de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "λίθος",
+            "unit": 2
+          },
+          {
+            "lemma": "λέγω",
+            "unit": 2
+          },
+          {
+            "lemma": "εἰμί",
+            "unit": 1
+          },
+          {
+            "lemma": "γῆ",
+            "unit": 3
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Acusativo con infinitivo",
+            "unit": 6
+          },
+          {
+            "lemma": "Coordinación correlativa",
+            "unit": 6
+          },
+          {
+            "lemma": "Elipsis interna",
+            "unit": 6
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "ἥλιος",
+            "gloss": "sol",
+            "status": "provisional-lexico-posterior",
+            "requiredFromUnit": 7
+          },
+          {
+            "lemma": "σελήνη",
+            "gloss": "luna",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Revaloración T38 de la transcripción histórica; unidad por progresión morfosintáctica. Las glosas y el repertorio de lemas son provisionales y no exhaustivos; ninguna alta automática de vocabulario obligatorio. No aprobar."
+      }
+    },
+    {
+      "id": "source-20261209-r38-21-056-T35-R004",
+      "course": "greek1",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Οὐκ ἐθέλω ἐμαυτὴν ἐπαίρειν· μάλα γὰρ κάμνω.",
+      "tags": [
+        "Reflexivo",
+        "Infinitivo",
+        "Coordinación explicativa"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/8.1.- Griego oxford.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 56,
+        "printedPage": 109,
+        "exercise": "3d",
+        "originalText": "Οὐκ ἐθέλω ἐμαυτὴν ἐπαίρειν· μάλα γὰρ κάμνω.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción histórica conservada, revaloración léxica; sin modificación del enunciado.",
+        "scopeEvidence": "Ejercicio o enunciado de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "ἐθέλω",
+            "unit": 6
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Reflexivo",
+            "unit": 7
+          },
+          {
+            "lemma": "Infinitivo",
+            "unit": 7
+          },
+          {
+            "lemma": "Coordinación explicativa",
+            "unit": 7
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "ἐπαίρω",
+            "gloss": "levantar",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "μάλα",
+            "gloss": "mucho",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "κάμνω",
+            "gloss": "estar cansado",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Revaloración T38 de la transcripción histórica; unidad por progresión morfosintáctica. Las glosas y el repertorio de lemas son provisionales y no exhaustivos; ninguna alta automática de vocabulario obligatorio. No aprobar."
+      }
+    },
+    {
+      "id": "source-20261209-r38-21-059-T35-R024",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Τίνος ἄροτρον πρὸς τὸν ἀγρὸν φέρεις; φίλου τινὸς ἄροτρον φέρω.",
+      "tags": [
+        "Interrogativa directa",
+        "Pronombre indefinido",
+        "Genitivo adnominal"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/8.1.- Griego oxford.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 59,
+        "printedPage": 115,
+        "exercise": "3d",
+        "originalText": "Τίνος ἄροτρον πρὸς τὸν ἀγρὸν φέρεις; φίλου τινὸς ἄροτρον φέρω.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción histórica conservada, revaloración léxica; sin modificación del enunciado.",
+        "scopeEvidence": "Ejercicio o enunciado de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "ἀγρός",
+            "unit": 2
+          },
+          {
+            "lemma": "φέρω",
+            "unit": 2
+          },
+          {
+            "lemma": "φίλος",
+            "unit": 1
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Interrogativa directa",
+            "unit": 8
+          },
+          {
+            "lemma": "Pronombre indefinido",
+            "unit": 8
+          },
+          {
+            "lemma": "Genitivo adnominal",
+            "unit": 8
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "ἄροτρον",
+            "gloss": "arado",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Revaloración T38 de la transcripción histórica; unidad por progresión morfosintáctica. Las glosas y el repertorio de lemas son provisionales y no exhaustivos; ninguna alta automática de vocabulario obligatorio. No aprobar."
+      }
+    },
+    {
+      "id": "source-20261209-r38-21-066-T35-R033",
+      "course": "greek1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Αἱ θυγατέρες τῇ μητρὶ πειθόμεναι τὸν πατέρα ἐγείρουσι καὶ πείθουσιν αὐτὸν Ἀθήναζε πορεύεσθαι.",
+      "tags": [
+        "Participio presente medio",
+        "Infinitivo medio",
+        "Tercera declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/8.1.- Griego oxford.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 66,
+        "printedPage": 129,
+        "exercise": "1h",
+        "originalText": "Αἱ θυγατέρες τῇ μητρὶ πειθόμεναι τὸν πατέρα ἐγείρουσι καὶ πείθουσιν αὐτὸν Ἀθήναζε πορεύεσθαι.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción histórica conservada, revaloración léxica; sin modificación del enunciado.",
+        "scopeEvidence": "Ejercicio o enunciado de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "μήτηρ",
+            "unit": 8
+          },
+          {
+            "lemma": "πατήρ",
+            "unit": 8
+          },
+          {
+            "lemma": "πείθω",
+            "unit": 6
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Participio presente medio",
+            "unit": 10
+          },
+          {
+            "lemma": "Infinitivo medio",
+            "unit": 10
+          },
+          {
+            "lemma": "Tercera declinación",
+            "unit": 10
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "θυγάτηρ",
+            "gloss": "hija",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "πείθομαι",
+            "gloss": "obedecer",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "ἐγείρω",
+            "gloss": "despertar",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "Ἀθήναζε",
+            "gloss": "hacia Atenas",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "πορεύομαι",
+            "gloss": "marchar",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Revaloración T38 de la transcripción histórica; unidad por progresión morfosintáctica. Las glosas y el repertorio de lemas son provisionales y no exhaustivos; ninguna alta automática de vocabulario obligatorio. No aprobar."
+      }
+    },
+    {
+      "id": "source-20261209-r38-T23-x0312",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Domus ædificata erat.",
+      "tags": [
+        "Pluscuamperfecto pasivo",
+        "Cuarta declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/perfectos pasivos, comparativos y superlat.docx",
+        "sourceFolder": "01_Fuentes_latin",
+        "paragraph": 23,
+        "paragraphOrdinal": "nonempty-body-and-tables",
+        "originalText": "Domus aedificata erat.",
+        "adaptation": "Recuperación tras verificar progresión y glosa; normalización editorial de ligaduras sin cambio léxico.",
+        "scopeEvidence": "T23: rojo, repaso acreditado; no examen."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "domus",
+            "unit": 2
+          },
+          {
+            "lemma": "sum",
+            "unit": 1
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Pluscuamperfecto pasivo",
+            "unit": 9
+          },
+          {
+            "lemma": "Cuarta declinación",
+            "unit": 9
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "ædifico",
+            "gloss": "construir",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Revaloración T38 de la transcripción histórica; unidad por progresión morfosintáctica. Las glosas y el repertorio de lemas son provisionales y no exhaustivos; ninguna alta automática de vocabulario obligatorio. No aprobar."
+      }
+    },
+    {
+      "id": "source-20261209-r38-T23-x0313",
+      "course": "latin1",
+      "unit": 9,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Templa deleta erant.",
+      "tags": [
+        "Pluscuamperfecto pasivo",
+        "Sujeto neutro plural"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "libros frases latin.zip",
+        "file": "frases sueltas/perfectos pasivos, comparativos y superlat.docx",
+        "sourceFolder": "01_Fuentes_latin",
+        "paragraph": 24,
+        "paragraphOrdinal": "nonempty-body-and-tables",
+        "originalText": "Templa deleta erant.",
+        "adaptation": "Recuperación tras verificar progresión y glosa; normalización editorial de ligaduras sin cambio léxico.",
+        "scopeEvidence": "T23: rojo, repaso acreditado; no examen."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "templum",
+            "unit": 1
+          },
+          {
+            "lemma": "sum",
+            "unit": 1
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Pluscuamperfecto pasivo",
+            "unit": 9
+          },
+          {
+            "lemma": "Sujeto neutro plural",
+            "unit": 9
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "deleo",
+            "gloss": "destruir",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Revaloración T38 de la transcripción histórica; unidad por progresión morfosintáctica. Las glosas y el repertorio de lemas son provisionales y no exhaustivos; ninguna alta automática de vocabulario obligatorio. No aprobar."
       }
     }
   ],
