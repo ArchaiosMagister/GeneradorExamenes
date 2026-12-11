@@ -15,6 +15,7 @@ const browserTimings=[
  ['test-correcciones-latin.cjs',2],
  ['test-eulexis-browser.cjs',2],
  ['test-exam-external-gloss.cjs',20],
+ ['test-exam-collatinus-gloss.cjs',22],
  ['test-exam-glossary.cjs',11],
  ['test-exam-indent-consistency.cjs',8],
  ['test-exam-ui-redesign.cjs',5],

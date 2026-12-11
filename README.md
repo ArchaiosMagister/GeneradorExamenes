@@ -46,6 +46,8 @@ El **nombre del modelo** (completo, morfología o traducción) no sustituye el t
 Abre **Lecturas** desde la barra del generador. En **Pendientes**, puedes elegir cada lectura o consultar las propuestas de Collatinus en latín o de Eulexis en griego. Collatinus usa el contexto de cada aparición y Eulexis contrasta forma y diacríticos. Ambos permiten confirmar individualmente o en lote. Un triángulo junto a **Lecturas** indica que queda alguna por resolver. Al exportar Word o PDF puedes revisar las lecturas o descargar el documento igualmente.
 
 **Completar con Collatinus / Eulexis** aplica las lecturas que puede identificar, incluidas palabras ajenas al banco. En **Elegidas**, puedes seleccionar directamente otra interpretación del banco o dejarla pendiente. Para las glosas aceptadas de un lector, **Editar** abre su enunciado y traducción, y **Cambiar** devuelve la lectura a pendientes. Las oraciones conservan su texto.
+Las glosas castellanas de Collatinus completan lecturas latinas cuando el vocabulario docente carece de significado. Desde una entrada del glosario, el botón de edición, el clic derecho, la pulsación prolongada o `Mayús+F10` abren la corrección y la consulta de Gaffiot o Bailly. **Restablecer** retira la corrección guardada. La copia de seguridad unificada incluye estas correcciones. [Fuentes, uso autónomo y actualización de Lexicon](docs/lexicon-glosario.md).
+
 
 En **Preguntas → Oraciones → Glosario del examen**, el selector **Cantidades vocálicas** aplica al latín los modos de Examinator y Cuadernos. Puedes mostrar las cantidades de sílaba abierta, todas las documentadas, solo las largas o ninguna. **Según el banco** conserva la grafía anterior. La elección se guarda con el borrador y se aplica en Word y PDF, también sin conexión.
 

@@ -7,7 +7,7 @@
   'examina_draft_v14':'draft','examina_previous_v14':'draft','examina_autosaved_draft_v1':'draft',
   'examina_teacher_sentence_bank_v1':'data','examina_document_library_v1':'data',
   'examina_exam_sentences_v1':'map','examina_sentence_selection_v1':'map','examina_exam_gloss_choices_v1':'map',
-  'examina_exam_passive_choices_v1':'map','examina_exam_visual_format_v1':'data',
+  'examina_exam_passive_choices_v1':'map','examina_lexical_corrections_v1':'map','examina_exam_visual_format_v1':'data',
   'examina-morph-review-v1':'map','examina-greek-discrepancy-v1':'map',
   'examina-academic-evidence-v1':'evidence',
   'examina_latin1_phonetic_rules_v1':'rules',

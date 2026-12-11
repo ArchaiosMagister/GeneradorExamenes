@@ -503,3 +503,10 @@
 @media screen and (max-width:600px) {
  html body .suite-header .vocab-tabbar>button {flex:1}
 }
+
+@media screen{
+ #paper .gloss-item[data-exam-gloss-edit]{-webkit-touch-callout:none;cursor:pointer}
+ #paper .gloss-item[data-exam-gloss-edit]::after{content:" ⋯";opacity:.48;font-style:normal}
+}
+.exam-gloss-sources,.exam-native-gloss{margin:.5rem 0}
+.exam-gloss-sources :is(select,input){display:block;max-width:100%;margin:.3rem 0}

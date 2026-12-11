@@ -189,7 +189,7 @@ async function verify(page,url){
 
  await page.reload();
  await page.waitForFunction(()=>approvedReviewSentenceBank.length===1280);
- const restored=await page.evaluate(()=>{
+ const restored=await page.evaluate(async()=>{
   const change=(id,value)=>{
    const node=$(id);node.value=value;node.dispatchEvent(new Event('change',{bubbles:true}));
   };
@@ -218,7 +218,13 @@ async function verify(page,url){
    .find(node=>node.textContent.includes('témer'));
   edition.click();
   $('externalGlossMeaning').value='tindre por, glossa del professor';
-  $('examExternalGlossDialog').querySelector('form').requestSubmit();
+  const editor=$('examExternalGlossDialog');
+  const savedEdition=new Promise((resolve,reject)=>{
+   const timer=setTimeout(()=>reject(Error(editor.querySelector('[role=status]').textContent)),10000);
+   editor.addEventListener('close',()=>{clearTimeout(timer);resolve()},{once:true});
+  });
+  editor.querySelector('form').requestSubmit();
+  await savedEdition;
   const savedGloss=ExaminaUnifiedCurrentExam();
   const editedGloss=$('examSentenceGlossary').textContent;
   change('greekSentenceTask','translate');

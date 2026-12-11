@@ -1,6 +1,7 @@
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {dirname,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {gzipSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
 import {erroresBancoFonetico,erroresProgramacionFonetica} from '../data/fonetica/criterios-docentes.mjs';
 import {readApprovedIndex} from './lemma-index-maintenance.mjs';
@@ -29,7 +30,7 @@ export async function renderOffline(root=projectRoot){
  const noPanel=noHead.slice(0,noHead.indexOf(begin))+noHead.slice(noHead.indexOf(end)+end.length);
  let html=noPanel.replace('<script src="pwa.js" defer></script>','');
  for(const file of ['sentence-bank.js','latin-gloss-quantities.js','data/lemmas/latin-gloss-quantity-data.js',
-  'morphology-readers.js','sentence-bank-ui.js','suite.js']){
+  'morphology-readers.js','exam-lexicon.js','sentence-bank-ui.js','suite.js']){
   const loading=['sentence-bank-ui.js','suite.js'].includes(file)?' defer':'';
   const tag='<script src="'+file+'"'+loading+'></script>';
   if(!html.includes(tag))throw new Error('Falta el módulo: '+file);
@@ -201,11 +202,42 @@ export async function renderOffline(root=projectRoot){
    throw Error('Recurso morfológico modificado: '+path);
   return '<template id="examina-morphology:'+path+'">'+bytes.toString('base64')+'</template>';
  }));
+ const lexiconPath='lexicon-core/collatinus-school-glosses.json';
+ const lexicon=await readFile(resolve(root,lexiconPath));
+ const lexiconManifest=JSON.parse(await readFile(resolve(root,'lexicon-core/core-assets.json'),'utf8'));
+ if(lexiconManifest.files.find(f=>f.path==='collatinus-school-glosses.json')?.sha256!==createHash('sha256').update(lexicon).digest('hex'))
+  throw Error('Catálogo Lexicon modificado');
+ const gzip=gzipSync(lexicon,{level:9});
+ // RFC 1952: el byte OS solo describe el sistema que comprimió el archivo.
+ // Usar «desconocido» para obtener el mismo HTML en macOS y Linux.
+ gzip[9]=255;
+ const compressed=gzip.toString('base64');
+ const modules={};
+ const imports=/\b(?:from|import) (['"])(\.[^'"\n]+)\1/gu;
+ const readModule=async path=>{
+  if(Object.hasOwn(modules,path))return;
+  const code=await readFile(resolve(root,path),'utf8');
+  if(path!=='offline-lexicon.mjs'){
+   const file=lexiconManifest.files.find(f=>path==='lexicon-core/'+f.path);
+   if(file?.sha256!==createHash('sha256').update(code).digest('hex'))
+    throw Error('Módulo Lexicon modificado: '+path);
+  }
+  modules[path]=code;
+  for(const [,quote,relative] of code.matchAll(imports)){
+   const dependency=resolve(root,dirname(path),relative).slice(root.length+1);
+   await readModule(dependency);
+  }
+ };
+ await readModule('offline-lexicon.mjs');
+ const offlineLexiconModules='<template id="examina-lexicon-modules">'+
+  Buffer.from(JSON.stringify(modules),'utf8').toString('base64')+'</template>';
+ const collatinusNotice=await readFile(resolve(root,'lexicon-core/vendor/collatinus/FUENTES.md'),'utf8');
+ const embeddedLexicon='<template id="examina-lexicon-glosses">'+compressed+'</template>';
  const notices=await readFile(resolve(root,'vendor/morphology/NOTICE.md'),'utf8');
  const gpl=await readFile(resolve(root,'THIRD_PARTY_LICENSES/GPL-3.0.txt'),'utf8');
  const documentEnd=bundled.lastIndexOf('</html>');
  if(documentEnd<0)throw Error('Falta el cierre del documento autónomo');
- bundled=bundled.slice(0,documentEnd)+'\n<!--\n'+notices+gpl+'\n-->\n'+embeddedReaders.join('\n')+'\n'+bundled.slice(documentEnd);
+ bundled=bundled.slice(0,documentEnd)+'\n<!--\n'+notices+collatinusNotice+gpl+'\n-->\n'+embeddedReaders.join('\n')+'\n'+embeddedLexicon+'\n'+offlineLexiconModules+'\n'+bundled.slice(documentEnd);
  return {content:bundled,datasetCount:Object.keys(assets).length,latinRows:latin.rows.length,lemmaRows:lemmatizer.rows.lat.length+lemmatizer.rows.grc.length};
 }
 export async function buildOffline(output=resolve(projectRoot,'offline.html')){
