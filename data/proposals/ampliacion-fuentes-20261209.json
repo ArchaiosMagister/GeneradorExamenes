@@ -42,7 +42,8 @@
     "Tanda 30: 114 enunciados griegos transcritos de 13 páginas físicas de Santillana; dos candidatas de repaso sin aprobar, con comprobación del repertorio ratificado. Se retiran otras 142 páginas sin material objetivo. Se conservan las decisiones de reserva; no se reintroducen descartes ni se activa el banco.",
     "Tanda 31: revisión visual de las 179 páginas activas de SM; 114 páginas sin oraciones objetivo retiradas y 42 enunciados transcritos de 12 páginas físicas, cotejados con índices locales y registro remoto. Una candidata nueva de repaso sin aprobar, cuatro reclasificaciones a repaso por exposición acreditada (tres literales, una con ν móvil). Se señala discrepancia curricular previa de θύω (UD11 vs UD2), sin corregir silenciosamente la unidad. No activar.",
     "Tanda 32: cotejo visual y documental de 73 enunciados de 23 páginas de SM, tres nuevas candidatas de repaso sin aprobar, una coincidencia literal ya en repaso y una variante retenida. 12 páginas sin material objetivo; 35 retiradas de la cola. No activar.",
-    "Tanda 33: 112 enunciados de 28 páginas de SM, Santillana, Hélade y Gallardo; cinco candidatas nuevas de repaso sin aprobar, tres de las ocho preselecciones descartadas por coincidencia con propuesta, registros previos o cuaderno. Una variante adicional detectada en el cotejo remoto. Cierre físico de 50 páginas (28 cotejadas, 22 sin material objetivo por criba de ámbito, no contabilizadas en métrica histórica); SM cerrado. Se mantienen pendientes dos páginas de Santillana con posibles fragmentos autónomos. No activar."
+    "Tanda 33: 112 enunciados de 28 páginas de SM, Santillana, Hélade y Gallardo; cinco candidatas nuevas de repaso sin aprobar, tres de las ocho preselecciones descartadas por coincidencia con propuesta, registros previos o cuaderno. Una variante adicional detectada en el cotejo remoto. Cierre físico de 50 páginas (28 cotejadas, 22 sin material objetivo por criba de ámbito, no contabilizadas en métrica histórica); SM cerrado. Se mantienen pendientes dos páginas de Santillana con posibles fragmentos autónomos. No activar.",
+    "Tanda 34: 46 enunciados de cuatro páginas de Anaya, diez nuevas candidatas de repaso sin aprobar; una coincidencia exacta con una candidata de examen se reasigna a repaso sin reatribuir autoría. 112 páginas de teoría, léxico, paradigmas, imágenes y ejemplos resueltos se retiran por ámbito, no como cotejo exhaustivo. Se preservan páginas literarias y de ejercicios no cotejadas. No activar."
   ],
   "bankAudit": {
     "files": [
@@ -4633,6 +4634,71 @@
       ],
       "newOCR": false,
       "note": "Métrica histórica conservadora: solo páginas con nueva selección. 22 páginas excluidas por ámbito (textos continuos, poesía, teoría o ejemplos resueltos) y 23 cotejadas sin selección no incrementan la métrica. No se certifica extracción exhaustiva de frases aisladas de textos literarios continuos. No activar."
+    },
+    "round34": {
+      "status": "draft-not-active",
+      "sourceQueue": "control/cola_activa_T33.tsv",
+      "manualRows": 46,
+      "pagesWithTextCompared": 4,
+      "localGreekEntries": 3536,
+      "remoteRegistryRecords": 4445,
+      "remoteGreekRecordsCompared": 1717,
+      "selected": 10,
+      "selectedByCourse": {
+        "greek1": 10
+      },
+      "selectedByScope": {
+        "review": 10,
+        "exam": 0
+      },
+      "notSelected": 36,
+      "selectedPages": [
+        [
+          24,
+          190
+        ],
+        [
+          24,
+          211
+        ],
+        [
+          24,
+          212
+        ],
+        [
+          24,
+          262
+        ]
+      ],
+      "newComparablePages": 4,
+      "comparablePages": 1306,
+      "ocrPagePromotions": 0,
+      "preliminaryIncludingOCRPages": 1382,
+      "ocrOnlyPendingVisualPages": 76,
+      "pdfComparablePages": 3591,
+      "remainingTo50Comparable": 490,
+      "scopeReclassifications": [
+        {
+          "row": "R007",
+          "id": "source-20261209-127",
+          "sourceIndex": 24,
+          "fileId": "f025",
+          "pdfPage": 190,
+          "printedPage": 190,
+          "exercise": "1.7",
+          "previousScope": "exam",
+          "newScope": "review",
+          "resolution": "exact-in-practice-material",
+          "note": "Identidad con ejercicio de traducción y análisis de Anaya; repaso prioritario. Mantener ID, texto, fuente y origen previos."
+        }
+      ],
+      "semanticCertification": false,
+      "activeQueueRemaining": 236,
+      "closedPages": 116,
+      "scopeTriagePages": 112,
+      "closedSources": [],
+      "newOCR": false,
+      "note": "No se contabilizan exclusiones ni se certifica exhaustividad de fragmentos literarios continuos; OCR histórico conservado."
     }
   },
   "summary": {
@@ -4731,8 +4797,8 @@
       }
     },
     "greek1": {
-      "exam": 247,
-      "review": 560,
+      "exam": 246,
+      "review": 571,
       "units": {
         "1": {
           "exam": 3,
@@ -4752,7 +4818,7 @@
         },
         "5": {
           "exam": 51,
-          "review": 90
+          "review": 91
         },
         "6": {
           "exam": 14,
@@ -4760,7 +4826,7 @@
         },
         "7": {
           "exam": 16,
-          "review": 25
+          "review": 26
         },
         "8": {
           "exam": 46,
@@ -4768,19 +4834,19 @@
         },
         "9": {
           "exam": 15,
-          "review": 77
+          "review": 79
         },
         "10": {
           "exam": 8,
           "review": 33
         },
         "11": {
-          "exam": 34,
-          "review": 53
+          "exam": 33,
+          "review": 58
         },
         "12": {
           "exam": 10,
-          "review": 24
+          "review": 26
         },
         "13": {
           "exam": 4,
@@ -4792,9 +4858,9 @@
         }
       },
       "difficulty": {
-        "B": 246,
-        "M": 511,
-        "A": 50
+        "B": 247,
+        "M": 519,
+        "A": 51
       }
     }
   },
@@ -6934,7 +7000,7 @@
       "course": "greek1",
       "unit": 11,
       "difficulty": "M",
-      "scope": "exam",
+      "scope": "review",
       "text": "Ἐν ὀλίγαις ἡμέραις τὰ σώματα αὐτῶν διεφθείρετο.",
       "tags": [
         "Imperfecto medio-pasivo",
@@ -94009,6 +94075,611 @@
         ],
         "supportGlosses": [],
         "note": "Relativos complementarios UD9. φίλος como predicado nominal (amigo de los dioses); elipsis de la cópula. Repertorio maestro ratificado; candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r34-24-190-R003",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Οὗτος λέγει ἐμὲ σοφώτατον εἶναι.",
+      "tags": [
+        "Infinitivo no concertado",
+        "Superlativo",
+        "Pronombre demostrativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/3.- GRIEGO 1 BACH. ANAYA.pdf",
+        "pdfPage": 190,
+        "printedPage": 190,
+        "exercise": "1.3",
+        "originalText": "Οὗτος λέγει ἐμὲ σοφώτατον εἶναι.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización Unicode y del signo de elisión.",
+        "scopeEvidence": "Ejercicio de traducción y análisis del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "λέγω",
+            "unit": 2
+          },
+          {
+            "lemma": "σοφός",
+            "unit": 1
+          },
+          {
+            "lemma": "εἰμί",
+            "unit": 1
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "οὗτος",
+            "unit": 7
+          },
+          {
+            "lemma": "ἐγώ",
+            "unit": 7
+          },
+          {
+            "lemma": "infinitivo de presente",
+            "unit": 6
+          },
+          {
+            "lemma": "superlativo",
+            "unit": 9
+          }
+        ],
+        "supportGlosses": [],
+        "note": "Repertorio maestro y programación 2027–2028; οὐδείς en singular documentado en el apéndice y glosario UD8 cuando procede. Candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r34-24-190-R010",
+      "course": "greek1",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Οὗτος οὔτε πείθεται ὑφ’ ἡμῶν οὔτε πείθει ἡμᾶς.",
+      "tags": [
+        "Presente activo y pasivo",
+        "Complemento agente",
+        "Coordinación negativa",
+        "Pronombres personales"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/3.- GRIEGO 1 BACH. ANAYA.pdf",
+        "pdfPage": 190,
+        "printedPage": 190,
+        "exercise": "1.10",
+        "originalText": "Οὗτος οὔτε πείθεται ὑφ’ ἡμῶν οὔτε πείθει ἡμᾶς.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización Unicode y del signo de elisión.",
+        "scopeEvidence": "Ejercicio de traducción y análisis del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "οὔτε…οὔτε",
+            "unit": 5
+          },
+          {
+            "lemma": "πείθω",
+            "unit": 6
+          },
+          {
+            "lemma": "ὑπό",
+            "unit": 4
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "οὗτος",
+            "unit": 7
+          },
+          {
+            "lemma": "ἐγώ",
+            "unit": 7
+          },
+          {
+            "lemma": "pasiva de presente",
+            "unit": 6
+          }
+        ],
+        "supportGlosses": [],
+        "note": "Repertorio maestro y programación 2027–2028; οὐδείς en singular documentado en el apéndice y glosario UD8 cuando procede. Candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r34-24-190-R016",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Εὐδαίμων γάρ μοι ὁ ἀνὴρ ἐφαίνετο.",
+      "tags": [
+        "Imperfecto medio-pasivo",
+        "Tercera declinación",
+        "Adjetivo de tercera declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/3.- GRIEGO 1 BACH. ANAYA.pdf",
+        "pdfPage": 190,
+        "printedPage": 190,
+        "exercise": "1.16",
+        "originalText": "Εὐδαίμων γάρ μοι ὁ ἀνὴρ ἐφαίνετο.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización Unicode y del signo de elisión.",
+        "scopeEvidence": "Ejercicio de traducción y análisis del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "εὐδαίμων",
+            "unit": 9
+          },
+          {
+            "lemma": "γάρ",
+            "unit": 5
+          },
+          {
+            "lemma": "ἀνήρ",
+            "unit": 8
+          },
+          {
+            "lemma": "φαίνω",
+            "unit": 7
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "ἐγώ",
+            "unit": 7
+          },
+          {
+            "lemma": "imperfecto medio-pasivo",
+            "unit": 11
+          }
+        ],
+        "supportGlosses": [],
+        "note": "Repertorio maestro y programación 2027–2028; οὐδείς en singular documentado en el apéndice y glosario UD8 cuando procede. Candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r34-24-211-R019",
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Τῶν ζῴων τὰ μὲν θνητά, τὰ δὲ ἀθάνατα.",
+      "tags": [
+        "Adjetivos sustantivados",
+        "Genitivo partitivo",
+        "Coordinación μέν…δέ",
+        "Elipsis de la cópula"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/3.- GRIEGO 1 BACH. ANAYA.pdf",
+        "pdfPage": 211,
+        "printedPage": 211,
+        "exercise": "1.3",
+        "originalText": "Τῶν ζῴων τὰ μὲν θνητά, τὰ δὲ ἀθάνατα.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización Unicode y del signo de elisión.",
+        "scopeEvidence": "Ejercicio de traducción y análisis del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "ζῷον",
+            "unit": 2
+          },
+          {
+            "lemma": "μέν…δέ",
+            "unit": 5
+          },
+          {
+            "lemma": "θνητός",
+            "unit": 5
+          },
+          {
+            "lemma": "ἀθάνατος",
+            "unit": 5
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "adjetivos sustantivados",
+            "unit": 5
+          }
+        ],
+        "supportGlosses": [],
+        "note": "Repertorio maestro y programación 2027–2028; οὐδείς en singular documentado en el apéndice y glosario UD8 cuando procede. Candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r34-24-211-R024",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Οὗτοι μὲν οὖν ἢ τι ἢ οὐδὲν ἀληθὲς λέγουσιν.",
+      "tags": [
+        "Pronombre demostrativo",
+        "Pronombres indefinidos",
+        "Adjetivo de tercera declinación",
+        "Coordinación disyuntiva"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/3.- GRIEGO 1 BACH. ANAYA.pdf",
+        "pdfPage": 211,
+        "printedPage": 211,
+        "exercise": "1.8",
+        "originalText": "Οὗτοι μὲν οὖν ἢ τι ἢ οὐδὲν ἀληθὲς λέγουσιν.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización Unicode y del signo de elisión.",
+        "scopeEvidence": "Ejercicio de traducción y análisis del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "μέν…δέ",
+            "unit": 5
+          },
+          {
+            "lemma": "οὖν",
+            "unit": 5
+          },
+          {
+            "lemma": "ἤ",
+            "unit": 5
+          },
+          {
+            "lemma": "ἀληθής",
+            "unit": 9
+          },
+          {
+            "lemma": "λέγω",
+            "unit": 2
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "οὗτος",
+            "unit": 7
+          },
+          {
+            "lemma": "τις",
+            "unit": 8
+          },
+          {
+            "lemma": "οὐδείς",
+            "unit": 8
+          }
+        ],
+        "supportGlosses": [],
+        "note": "Repertorio maestro y programación 2027–2028; οὐδείς en singular documentado en el apéndice y glosario UD8 cuando procede. Candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r34-24-212-R026",
+      "course": "greek1",
+      "unit": 12,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ἡ γυνὴ αὐτὸν ἔπεισε τὸν βασιλέα ἀποκτείνειν.",
+      "tags": [
+        "Aoristo sigmático",
+        "Infinitivo no concertado",
+        "Tercera declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/3.- GRIEGO 1 BACH. ANAYA.pdf",
+        "pdfPage": 212,
+        "printedPage": 212,
+        "exercise": "1.10",
+        "originalText": "Ἡ γυνὴ αὐτὸν ἔπεισε τὸν βασιλέα ἀποκτείνειν.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización Unicode y del signo de elisión.",
+        "scopeEvidence": "Ejercicio de traducción y análisis del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "γυνή",
+            "unit": 8
+          },
+          {
+            "lemma": "πείθω",
+            "unit": 6
+          },
+          {
+            "lemma": "βασιλεύς",
+            "unit": 9
+          },
+          {
+            "lemma": "ἀποκτείνω",
+            "unit": 7
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "αὐτός",
+            "unit": 7
+          },
+          {
+            "lemma": "aoristo sigmático",
+            "unit": 12
+          },
+          {
+            "lemma": "infinitivo de presente",
+            "unit": 6
+          }
+        ],
+        "supportGlosses": [],
+        "note": "Repertorio maestro y programación 2027–2028; οὐδείς en singular documentado en el apéndice y glosario UD8 cuando procede. Candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r34-24-212-R030",
+      "course": "greek1",
+      "unit": 12,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Ὅδε ὁ ἀνὴρ ὑμᾶς ἔπεισε κύριον αὐτὸν ποιῆσαι τῆς πόλεως.",
+      "tags": [
+        "Aoristo sigmático",
+        "Infinitivo de aoristo",
+        "Predicativo",
+        "Pronombre demostrativo",
+        "Tercera declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/3.- GRIEGO 1 BACH. ANAYA.pdf",
+        "pdfPage": 212,
+        "printedPage": 212,
+        "exercise": "1.14",
+        "originalText": "Ὅδε ὁ ἀνὴρ ὑμᾶς ἔπεισε κύριον αὐτὸν ποιῆσαι τῆς πόλεως.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización Unicode y del signo de elisión.",
+        "scopeEvidence": "Ejercicio de traducción y análisis del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "ἀνήρ",
+            "unit": 8
+          },
+          {
+            "lemma": "πείθω",
+            "unit": 6
+          },
+          {
+            "lemma": "κύριος",
+            "unit": 1
+          },
+          {
+            "lemma": "ποιέω",
+            "unit": 4
+          },
+          {
+            "lemma": "πόλις",
+            "unit": 9
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "ὅδε",
+            "unit": 7
+          },
+          {
+            "lemma": "σύ",
+            "unit": 7
+          },
+          {
+            "lemma": "αὐτός",
+            "unit": 7
+          },
+          {
+            "lemma": "infinitivo de aoristo",
+            "unit": 12
+          }
+        ],
+        "supportGlosses": [],
+        "note": "Repertorio maestro y programación 2027–2028; οὐδείς en singular documentado en el apéndice y glosario UD8 cuando procede. Candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r34-24-262-R036",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ἐγὼ δὲ οὐδὲν ἄδικον ποιήσω.",
+      "tags": [
+        "Futuro activo",
+        "Pronombre indefinido",
+        "Adjetivo sustantivado"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/3.- GRIEGO 1 BACH. ANAYA.pdf",
+        "pdfPage": 262,
+        "printedPage": 262,
+        "exercise": "1.3",
+        "originalText": "Ἐγὼ δὲ οὐδὲν ἄδικον ποιήσω.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización Unicode y del signo de elisión.",
+        "scopeEvidence": "Ejercicio de traducción y análisis del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "μέν…δέ",
+            "unit": 5
+          },
+          {
+            "lemma": "ἄδικος",
+            "unit": 5
+          },
+          {
+            "lemma": "ποιέω",
+            "unit": 4
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "ἐγώ",
+            "unit": 7
+          },
+          {
+            "lemma": "οὐδείς",
+            "unit": 8
+          },
+          {
+            "lemma": "futuro activo",
+            "unit": 11
+          }
+        ],
+        "supportGlosses": [],
+        "note": "Repertorio maestro y programación 2027–2028; οὐδείς en singular documentado en el apéndice y glosario UD8 cuando procede. Candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r34-24-262-R039",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Τίνες φίλοι ἔσονται ἡμῖν;",
+      "tags": [
+        "Futuro de εἰμί",
+        "Interrogativa directa",
+        "Dativo posesivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/3.- GRIEGO 1 BACH. ANAYA.pdf",
+        "pdfPage": 262,
+        "printedPage": 262,
+        "exercise": "1.6",
+        "originalText": "Τίνες φίλοι ἔσονται ἡμῖν;",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización Unicode y del signo de elisión.",
+        "scopeEvidence": "Ejercicio de traducción y análisis del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "φίλος",
+            "unit": 1
+          },
+          {
+            "lemma": "εἰμί",
+            "unit": 1
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "τίς",
+            "unit": 8
+          },
+          {
+            "lemma": "ἐγώ",
+            "unit": 7
+          },
+          {
+            "lemma": "futuro de εἰμί",
+            "unit": 11
+          }
+        ],
+        "supportGlosses": [],
+        "note": "Repertorio maestro y programación 2027–2028; οὐδείς en singular documentado en el apéndice y glosario UD8 cuando procede. Candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r34-24-262-R041",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Εὐδαίμων ἔσομαι γιγνώσκων τὸν βασιλέα.",
+      "tags": [
+        "Futuro de εἰμί",
+        "Participio de presente",
+        "Adjetivo de tercera declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/3.- GRIEGO 1 BACH. ANAYA.pdf",
+        "pdfPage": 262,
+        "printedPage": 262,
+        "exercise": "1.8",
+        "originalText": "Εὐδαίμων ἔσομαι γιγνώσκων τὸν βασιλέα.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización Unicode y del signo de elisión.",
+        "scopeEvidence": "Ejercicio de traducción y análisis del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "εὐδαίμων",
+            "unit": 9
+          },
+          {
+            "lemma": "εἰμί",
+            "unit": 1
+          },
+          {
+            "lemma": "γιγνώσκω",
+            "unit": 2
+          },
+          {
+            "lemma": "βασιλεύς",
+            "unit": 9
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "participio de presente",
+            "unit": 10
+          },
+          {
+            "lemma": "futuro de εἰμί",
+            "unit": 11
+          }
+        ],
+        "supportGlosses": [],
+        "note": "Repertorio maestro y programación 2027–2028; οὐδείς en singular documentado en el apéndice y glosario UD8 cuando procede. Candidata no aprobada."
       }
     }
   ],

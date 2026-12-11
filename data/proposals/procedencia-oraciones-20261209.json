@@ -7,12 +7,12 @@
     "fuente_aportada": "Extraída de un material aportado, con localizador y texto original registrados; no se presenta como elaboración propia, aunque se normalice o corrija.",
     "origen_no_acreditado": "No se atribuye autoría por ausencia de evidencia.",
     "transformation": "Distingue identidad literal, normalización, corrección ortográfica, corrección ratificada, adaptación textual y extracto autónomo.",
-    "coverage": "2580 oraciones históricas distintas y 1865 candidatas documentales. Se conserva la evidencia histórica y los localizadores de cada candidata, incluida la tanda 33.",
+    "coverage": "2580 oraciones históricas distintas y 1875 candidatas documentales. Se conserva la evidencia histórica y los localizadores de cada candidata, incluida la tanda 34.",
     "elaboracion_usuario": "Materiales docentes aportados y declarados propios por el usuario: procedencia docente, no certificación de autoría literaria exclusiva. No se reatribuye una cita externa identificada ni se cambia el origen previamente acreditado de otro registro."
   },
   "snapshot": {
     "proposalPath": "data/proposals/ampliacion-fuentes-20261209.json",
-    "proposalBlob": "525358990f5ff55d635c4037b059f0c859aab2f6",
+    "proposalBlob": "03a8a0e1c9c5e437fa77e4f6992254ac41a254ff",
     "banks": [
       {
         "path": "data/latin4-sentences.json",
@@ -1782,15 +1782,15 @@
     }
   },
   "summary": {
-    "total": 4445,
+    "total": 4455,
     "byOrigin": {
       "elaboracion_propia": 2580,
-      "fuente_aportada": 1286,
+      "fuente_aportada": 1296,
       "elaboracion_usuario": 579
     },
     "byState": {
       "bank": 2580,
-      "proposal": 1865
+      "proposal": 1875
     },
     "byCourse": {
       "latin4": {
@@ -1829,18 +1829,18 @@
         }
       },
       "greek1": {
-        "total": 1717,
+        "total": 1727,
         "origins": {
           "elaboracion_propia": 910,
-          "fuente_aportada": 658,
+          "fuente_aportada": 668,
           "elaboracion_usuario": 149
         },
         "scopes": {
-          "exam": 597,
-          "review": 1120
+          "exam": 596,
+          "review": 1131
         },
         "sourceTransformations": {
-          "transcripcion_o_normalizacion": 559,
+          "transcripcion_o_normalizacion": 569,
           "literal": 124,
           "adaptacion_textual": 1,
           "correccion_ratificada": 3,
@@ -1849,7 +1849,7 @@
       }
     },
     "sourceTransformations": {
-      "transcripcion_o_normalizacion": 1329,
+      "transcripcion_o_normalizacion": 1339,
       "literal": 380,
       "correccion_ortografica": 150,
       "adaptacion_textual": 1,
@@ -32168,7 +32168,7 @@
       "course": "greek1",
       "unit": 11,
       "difficulty": "M",
-      "scope": "exam",
+      "scope": "review",
       "state": "proposal",
       "path": "data/proposals/ampliacion-fuentes-20261209.json",
       "text": "Ἐν ὀλίγαις ἡμέραις τὰ σώματα αὐτῶν διεφθείρετο.",
@@ -74366,6 +74366,216 @@
       "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización de signos y Unicode.",
       "referenceStatus": "procedencia_registrada_en_borrador",
       "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r34-24-190-R003": {
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Οὗτος λέγει ἐμὲ σοφώτατον εἶναι.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f025",
+      "locator": {
+        "pdfPage": 190,
+        "printedPage": 190,
+        "exercise": "1.3"
+      },
+      "originalText": "Οὗτος λέγει ἐμὲ σοφώτατον εἶναι.",
+      "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización Unicode y del signo de elisión.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de traducción y análisis del material aportado; solo repaso."
+    },
+    "source-20261209-r34-24-190-R010": {
+      "course": "greek1",
+      "unit": 7,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Οὗτος οὔτε πείθεται ὑφ’ ἡμῶν οὔτε πείθει ἡμᾶς.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f025",
+      "locator": {
+        "pdfPage": 190,
+        "printedPage": 190,
+        "exercise": "1.10"
+      },
+      "originalText": "Οὗτος οὔτε πείθεται ὑφ’ ἡμῶν οὔτε πείθει ἡμᾶς.",
+      "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización Unicode y del signo de elisión.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de traducción y análisis del material aportado; solo repaso."
+    },
+    "source-20261209-r34-24-190-R016": {
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Εὐδαίμων γάρ μοι ὁ ἀνὴρ ἐφαίνετο.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f025",
+      "locator": {
+        "pdfPage": 190,
+        "printedPage": 190,
+        "exercise": "1.16"
+      },
+      "originalText": "Εὐδαίμων γάρ μοι ὁ ἀνὴρ ἐφαίνετο.",
+      "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización Unicode y del signo de elisión.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de traducción y análisis del material aportado; solo repaso."
+    },
+    "source-20261209-r34-24-211-R019": {
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Τῶν ζῴων τὰ μὲν θνητά, τὰ δὲ ἀθάνατα.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f025",
+      "locator": {
+        "pdfPage": 211,
+        "printedPage": 211,
+        "exercise": "1.3"
+      },
+      "originalText": "Τῶν ζῴων τὰ μὲν θνητά, τὰ δὲ ἀθάνατα.",
+      "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización Unicode y del signo de elisión.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de traducción y análisis del material aportado; solo repaso."
+    },
+    "source-20261209-r34-24-211-R024": {
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Οὗτοι μὲν οὖν ἢ τι ἢ οὐδὲν ἀληθὲς λέγουσιν.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f025",
+      "locator": {
+        "pdfPage": 211,
+        "printedPage": 211,
+        "exercise": "1.8"
+      },
+      "originalText": "Οὗτοι μὲν οὖν ἢ τι ἢ οὐδὲν ἀληθὲς λέγουσιν.",
+      "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización Unicode y del signo de elisión.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de traducción y análisis del material aportado; solo repaso."
+    },
+    "source-20261209-r34-24-212-R026": {
+      "course": "greek1",
+      "unit": 12,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ἡ γυνὴ αὐτὸν ἔπεισε τὸν βασιλέα ἀποκτείνειν.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f025",
+      "locator": {
+        "pdfPage": 212,
+        "printedPage": 212,
+        "exercise": "1.10"
+      },
+      "originalText": "Ἡ γυνὴ αὐτὸν ἔπεισε τὸν βασιλέα ἀποκτείνειν.",
+      "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización Unicode y del signo de elisión.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de traducción y análisis del material aportado; solo repaso."
+    },
+    "source-20261209-r34-24-212-R030": {
+      "course": "greek1",
+      "unit": 12,
+      "difficulty": "A",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ὅδε ὁ ἀνὴρ ὑμᾶς ἔπεισε κύριον αὐτὸν ποιῆσαι τῆς πόλεως.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f025",
+      "locator": {
+        "pdfPage": 212,
+        "printedPage": 212,
+        "exercise": "1.14"
+      },
+      "originalText": "Ὅδε ὁ ἀνὴρ ὑμᾶς ἔπεισε κύριον αὐτὸν ποιῆσαι τῆς πόλεως.",
+      "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización Unicode y del signo de elisión.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de traducción y análisis del material aportado; solo repaso."
+    },
+    "source-20261209-r34-24-262-R036": {
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ἐγὼ δὲ οὐδὲν ἄδικον ποιήσω.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f025",
+      "locator": {
+        "pdfPage": 262,
+        "printedPage": 262,
+        "exercise": "1.3"
+      },
+      "originalText": "Ἐγὼ δὲ οὐδὲν ἄδικον ποιήσω.",
+      "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización Unicode y del signo de elisión.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de traducción y análisis del material aportado; solo repaso."
+    },
+    "source-20261209-r34-24-262-R039": {
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Τίνες φίλοι ἔσονται ἡμῖν;",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f025",
+      "locator": {
+        "pdfPage": 262,
+        "printedPage": 262,
+        "exercise": "1.6"
+      },
+      "originalText": "Τίνες φίλοι ἔσονται ἡμῖν;",
+      "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización Unicode y del signo de elisión.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de traducción y análisis del material aportado; solo repaso."
+    },
+    "source-20261209-r34-24-262-R041": {
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Εὐδαίμων ἔσομαι γιγνώσκων τὸν βασιλέα.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f025",
+      "locator": {
+        "pdfPage": 262,
+        "printedPage": 262,
+        "exercise": "1.8"
+      },
+      "originalText": "Εὐδαίμων ἔσομαι γιγνώσκων τὸν βασιλέα.",
+      "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización Unicode y del signo de elisión.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de traducción y análisis del material aportado; solo repaso."
     }
   },
   "teacherSourceCrossReferences": {
@@ -75266,6 +75476,21 @@
         "newScope": "review",
         "resolution": "movable-nu-variant-in-practice-material",
         "note": "Mismas palabras y formas, solo ν móvil: πείθουσι / πείθουσιν. Identidad didáctica; no cambiar texto, ID ni procedencia. Número de página impresa no visible."
+      }
+    ],
+    "tanda34": [
+      {
+        "row": "R007",
+        "id": "source-20261209-127",
+        "sourceIndex": 24,
+        "fileId": "f025",
+        "pdfPage": 190,
+        "printedPage": 190,
+        "exercise": "1.7",
+        "previousScope": "exam",
+        "newScope": "review",
+        "resolution": "exact-in-practice-material",
+        "note": "Identidad con ejercicio de traducción y análisis de Anaya; repaso prioritario. Mantener ID, texto, fuente y origen previos."
       }
     ]
   },
