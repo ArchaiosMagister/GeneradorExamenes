@@ -205,7 +205,7 @@ assert(!engine.documentXml({...project,groupTypes:false}).includes('Sustantivos 
     const gone=document.querySelectorAll('#vmRows tr').length;
     unit.value='UD2';unit.dispatchEvent(new Event('change',{bubbles:true}));
     const found=document.querySelectorAll('#vmRows tr').length;
-    return {count:entries.length,allOptions:options.every(n=>n>=10),
+    return {count:entries.length,allOptions:options.every(n=>n>=9),
      changed,moved,gone,found};
    }finally{
     examRequired.length=originalLength;

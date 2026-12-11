@@ -813,10 +813,9 @@ console.log('Vocabulario: prioridad docente, deduplicación por UD, ambigüedad,
   assert.equal(await page.locator('#vocabularyGenerator').isVisible(),true);
   await page.locator('#suiteSettings').evaluate(node=>node.open=true);await page.click('#vmShowList');
   assert.equal(await page.locator('#examLayout').isVisible(),false,'Se ve el examen en el gestor exigible móvil');
-  assert.equal(await page.locator('#vmSuggestUnit').count(),1,'Falta importación docente revisable');
-  // Las listas latinas exigibles ya se han importado una sola vez desde el
-  // documento docente. Simular la retirada de una ficha por el profesor:
-  // el botón de importación debe poder recuperarla bajo confirmación.
+  assert.equal(await page.locator('#vmSuggestUnit').count(),0,'El léxico general no puede importarse masivamente como exigible');
+  // La fuente exigible se siembra una vez. Navegar por sus unidades no debe
+  // reincorporar una ficha retirada ni mezclar el antiguo vocabulario general.
   const removedRequired=await page.evaluate(()=>{
    const index=examRequired.findIndex(x=>x.course==='latin1'&&x.unit==='UD3');
    if(index<0)return '';
@@ -831,10 +830,11 @@ console.log('Vocabulario: prioridad docente, deduplicación por UD, ambigüedad,
   await ud3.press('Enter');
   assert.equal(await ud3.getAttribute('aria-pressed'),'true');
   assert.equal(await page.locator('#vmUnit').inputValue(),'UD3');
-  page.once('dialog',dialog=>dialog.accept());
-  await page.click('#vmSuggestUnit');
   const requiredAfter=await page.evaluate(()=>JSON.parse(localStorage.getItem('examina_required_v9')||'[]').length);
-  assert(requiredAfter>requiredBefore,'No se ha importado el vocabulario docente bajo confirmación del profesor');
+  assert.equal(requiredAfter,requiredBefore,'Navegar por el exigible no debe añadir fichas');
+  assert.equal(await page.evaluate(entry=>examRequired.some(x=>x.course==='latin1'&&x.unit==='UD3'&&x.entry===entry),removedRequired),false,'No reincorporar una ficha retirada');
+  const requiredUnits=await page.locator('#vmUnit option').evaluateAll(nodes=>nodes.map(node=>node.value));
+  assert.deepEqual(requiredUnits,['UD1','UD2','UD3','UD4','UD5','UD6','UD7'],'El selector del gestor deriva del exigible, no del banco general');
   await page.click('#vmShowExam');
   assert.equal(await page.locator('#vocabularyGenerator').isVisible(),false);
   assert.equal(await page.locator('#examLayout').isVisible(),true,'No se ha restaurado el examen al volver desde vocabulario');

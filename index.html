@@ -6192,7 +6192,14 @@ $('glossQuantity').addEventListener('change',event=>{
 (function(){
 const $v=id=>document.getElementById(id);
 const courseNames={latin4:'Latín 4.º ESO',latin1:'Latín I',greek1:'Griego I'};
-function vmUnits(course){let units=[...new Set(vocab.filter(x=>courseOf(x)===course).map(x=>x.unit).filter(Boolean))];let fromReq=examRequired.filter(x=>x.course===course).map(x=>x.unit);units=[...new Set([...units,...fromReq])];units.sort((a,b)=>(examUnitNumber(a)||999)-(examUnitNumber(b)||999)||a.localeCompare(b));if(course==='greek1')for(let n=0;n<=14;n++){let u='UD'+n;if(!units.includes(u))units.push(u)}if(!units.length)units=Array.from({length:12},(_,i)=>'UD'+(i+1));return units.sort((a,b)=>(examUnitNumber(a)||999)-(examUnitNumber(b)||999))}
+function vmUnits(course){
+ // Sólo unidades de la fuente exigible ratificada y asignaciones explícitas
+ // del profesor. El léxico de consulta no acredita ninguna unidad curricular.
+ const source=Object.keys(requiredSource?.courses?.[course]||{});
+ const assigned=examRequired.filter(x=>x.course===course).map(x=>x.unit);
+ return [...new Set([...source,...assigned].filter(Boolean))]
+  .sort((a,b)=>requiredUnitStart(course,a)-requiredUnitStart(course,b));
+}
 function refreshUnits(){
  const select=$v('vmUnit'),previous=select.value,buttons=$v('vmUnitButtons');
  const units=vmUnits($v('vmCourse').value);
@@ -6274,18 +6281,7 @@ function download(name,contents,type){let blob=new Blob([contents],{type});let a
 $v('vmShowList').onclick=()=>{$v('examLayout').hidden=true;$v('examLayout').style.display='none';$v('vocabManager').classList.add('active');$v('vmShowList').classList.add('active');$v('vmShowExam').classList.remove('active');$v('vmCourse').value=currentCourse();refreshUnits()};
 $v('vmShowExam').onclick=()=>{$v('examLayout').hidden=false;$v('examLayout').style.display='';$v('vocabManager').classList.remove('active');$v('vmShowExam').classList.add('active');$v('vmShowList').classList.remove('active')};
 $v('vmCourse').onchange=refreshUnits;$v('vmUnit').onchange=()=>{paintUnitButtons();render()};$v('vmSearch').oninput=render;
-const suggest=document.createElement('button');suggest.id='vmSuggestUnit';suggest.type='button';suggest.className='secondary';
-suggest.textContent='Importar léxico de esta unidad como exigible (revisar)';
-$v('vmAdd').parentElement.append(suggest);
-suggest.onclick=()=>{
- const course=$v('vmCourse').value,selected=$v('vmUnit').value;
- const candidates=vocab.filter(row=>courseOf(row)===course&&row.unit===selected);
- if(!candidates.length){feedback('Esta unidad no tiene un banco docente adscrito expresamente: hace falta un listado del profesor.');return}
- if(!confirm('Se añadirán '+candidates.length+' fichas del banco general de '+selected+' al listado exigible. El banco general no acredita por sí mismo que todas sean exigibles. ¿Continuar para revisarlas?'))return;
- let n=0;for(const row of candidates)if(add(selected,row.entry,row.meaning))n++;
- saveRequired();render();renderReview();
- feedback(n+' entradas importadas para revisar como exigibles. Comprueba la lista y elimina las que no correspondan.');
-};
+// No convertir el léxico general de una unidad en exigible por lotes.
 $v('vmAdd').onclick=()=>{let entry=$v('vmNewEntry').value.trim();if(!entry)return feedback('Introduce el enunciado.');if(add($v('vmUnit').value,entry,$v('vmNewMeaning').value.trim())){saveRequired();$v('vmNewEntry').value='';$v('vmNewMeaning').value='';render();feedback('Palabra añadida.')}else feedback('Entrada duplicada o no válida.')};
 $v('vmImport').onclick=()=>{let n=0,invalid=0;for(const line of $v('vmBulk').value.split(/\r?\n/)){if(!line.trim())continue;let [unit,entry,...rest]=line.split(';');if(!unit||!entry){invalid++;continue}if(add(unit.trim(),entry.trim(),rest.join(';').trim()))n++;else invalid++}saveRequired();refreshUnits();feedback(`${n} entradas añadidas; ${invalid} duplicadas o inválidas.`)};
 $v('vmExport').onclick=()=>download('vocabulario_exigible_todos_cursos.json',JSON.stringify({format:'examina-required-v1',entries:examRequired},null,2),'application/json');
