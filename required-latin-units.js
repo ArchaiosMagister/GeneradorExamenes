@@ -1,14 +1,13 @@
-/* Listas docentes de vocabulario exigible, independientes del banco morfológico.
- * No reconstruir a partir de vocab: las modificaciones del banco general no deben
- * alterar silenciosamente los criterios de exigibilidad aprobados.
- */
+/* Listas docentes de examen, independientes del banco general. */
 window.ExaminaRequiredLatinUnits={
   "schema": 1,
+  "revision": "2026-12-11",
   "source": {
-    "latin1": "Documento docente «Vocabulario por unidades – Latín I»; bloques UD9–10 y UD11–12 indivisibles",
-    "latin4": "Documento docente «Vocabulario por uds lat4.docx»; listas UD1–UD10"
+    "latin1": "Vocabulario de examen por unidades lat1.docx",
+    "latin4": "vocabulario para examen por uds lat4.docx",
+    "greek1": "Copia de Vocabulario para examen gr1.docx"
   },
-  "note": "Listas exigibles para los exámenes; independientes del banco general, almacenadas con su unidad original. La inclusión no verifica formas flexivas.",
+  "note": "Listas exigibles ratificadas el 11/12/2026. No derivar del vocabulario general. Se conservan las repeticiones y los bloques conjuntos. Griego conserva las correcciones filológicas ya ratificadas en el repositorio.",
   "courses": {
     "latin1": {
       "UD1": [
@@ -16,1690 +15,3008 @@ window.ExaminaRequiredLatinUnits={
         "amo, amavi, amatum (1ª)",
         "bellum, –i",
         "bonus, –a, –um",
-        "cælum, –i",
         "capio, cepi, captum (mx.)",
-        "cathedra, –æ",
-        "Claudia, –æ",
-        "curro, cucurri, cursum (3ª)",
-        "dea, –æ",
-        "debeo, debui, debitum (2ª)",
-        "deus, –i",
-        "Diana, –æ",
         "do, dedi, datum (1ª)",
-        "dominus, –i",
         "duco, duxi, ductum (3ª)",
         "facio, feci, factum (mx.)",
         "filia, –æ",
         "filius, –i",
-        "frequenter (adv.)",
         "habeo, habui, habitum (2ª)",
-        "Iulia, –æ",
-        "lego, legi, lectum (3ª)",
-        "liber, –bri",
         "magnus, –a, –um",
-        "Marcus, –i",
-        "Minerva, –æ",
-        "moneo, monui, monitum (2ª)",
-        "moveo, movi, motum (2ª)",
         "multus, –a, –um",
         "nauta, –æ (m.)",
-        "nondum (adv.)",
         "oppidum, –i",
-        "poeta, –æ",
-        "populus, –i",
         "puella, –æ",
         "puer, –i",
-        "pulso, pulsavi, pulsatum (1ª)",
-        "rosa, –æ",
-        "regina, –æ",
         "Romanus, –a, –um",
-        "sapientia, –æ",
         "sentio, sensi, sensum (4ª)",
         "serva, –æ",
         "servus, –i",
-        "studeo, studui, – (2ª)",
         "sum, fui, – (irr.)",
-        "templum, –i",
-        "terra, –æ",
-        "tuus, –a, –um"
+        "templum, –i"
       ],
       "UD2": [
-        "ædificium, –i",
-        "ager, –gri",
-        "agito, agitavi, agitatum (1ª)",
         "agricola, –æ (m.)",
-        "amicus, –i",
-        "Antonius, –i",
-        "appropinquo, appropinquavi, appropinquatum (1ª)",
-        "aratrum, –i",
-        "aro, aravi, aratum (1ª)",
-        "Asia, –æ",
-        "asinus, –i",
-        "barbarus, –i",
-        "beatus, –a, –um",
-        "bellum, –i",
         "castra, –orum (sólo pl.)",
-        "Claudia, –æ",
-        "cloaca, –æ",
-        "copia, –æ",
-        "Corinthus, –i",
-        "Corsica, –æ",
         "doceo, docui, doctum (2ª)",
         "doctus, –a, –um",
         "domus, –i",
-        "dormio, dormivi, dormitum (4ª)",
-        "duco, duxi, ductum (3ª)",
-        "egregie (adv.)",
-        "eo, ii, itum (irr.)",
-        "exercitus, –us",
-        "facio, feci, factum (mx.)",
-        "familia, –æ",
-        "femina, –æ",
         "fessus, –a, –um",
-        "filius, –i",
         "Gallia, –æ",
-        "Græcus, –a, –um",
-        "Hispania, –æ",
-        "impiger, –gra, –grum",
-        "impigre (adv.)",
-        "invenio, inveni, inventum (4ª)",
+        "invenio, inveni, inventum",
         "Italia, –æ",
         "laboro, laboravi, laboratum (1ª)",
-        "legatus, –i",
-        "libero, liberavi, liberatum (1ª)",
-        "longus, –a, –um",
         "ludo, lusi, lusum (3ª)",
-        "mæstus, a, um",
-        "magister, –tri",
-        "magnus, –a, –um",
-        "Marcus, i",
-        "multus, –a, –um",
-        "murus, –i",
-        "nocte (adv.)",
-        "non (adv.)",
-        "numerus, –i",
-        "oppidum, –i",
-        "Paulus, –i",
-        "primus, –a, –um",
-        "puer, –i",
-        "rex, regis (m.)",
         "Roma, –æ",
-        "Romanus, –a, –um",
         "sed (conj.)",
-        "servus, –i",
-        "stabulum, –i",
-        "sum, fui – (irr.)",
-        "suus, –a, –um",
-        "Tarentus, –i",
-        "Tarquinius Priscus, –i",
-        "taurus, –i",
-        "templum, –i",
-        "tener, tenera, tenerum",
-        "terra, –æ",
-        "Titus, –i",
         "venio, veni, ventum (4ª)",
         "via, –æ",
         "video, vidi, visum (2ª)",
         "villa, –æ",
-        "vir, –i",
-        "vita, –æ"
+        "vir, –i"
       ],
       "UD3": [
-        "adversarius, –i",
-        "ager, –gri",
-        "ago, egi, actum (3ª)",
-        "albus, –a, –um",
-        "amicitia, –æ",
-        "amicus, –i",
-        "argentum, –i",
-        "aurum, –i",
-        "cano, cecini, cantum (3ª)",
-        "carpo, carpsi, carptum (3ª)",
-        "clarus, –a, –um",
-        "contineo, continui, contentum (2ª)",
         "copia, –æ",
         "debeo, debui, debitum (2ª)",
         "dico, dixi, dictum (3ª)",
         "discipulus, –i",
         "dominus, –i",
         "epistula, –æ",
-        "eripio, eripui, ereptum (mx.)",
-        "expugno, expugnavi, expugnatum (1ª)",
-        "fortuna, –æ",
-        "Græcus, –a, –um",
-        "habeo, habui, habitum (2ª)",
-        "hostis, –is (m.)",
-        "impero, imperavi, imperatum (1ª)",
-        "importo, importavi, importatum (1ª)",
-        "lætitia, –æ",
-        "liber, –bri",
-        "magister, –tri",
-        "magistra, –æ",
         "magnus, –a, –um",
-        "migro, migravi, migratum (1ª)",
         "mitto, misi, missum (3ª)",
-        "monstro, monstravi, monstratum (1ª)",
-        "multus, –a, –um",
-        "nauta, –æ (m.)",
-        "numquam (adv.)",
-        "occultus, –a, –um",
-        "oppidum, –i",
-        "paucus, –a, –um",
-        "poeta, –æ (m.)",
-        "puer, –i",
         "pulcher, –chra, –chrum",
-        "rarus, –a, –um",
-        "Romanus, –a, –um",
-        "sæpe (adv.)",
-        "saluto, salutavi, salutatum (1ª)",
         "scribo, scripsi, scriptum (3ª)",
-        "semper (adv.)",
-        "silva, –æ",
-        "stella, –æ",
-        "strenuus, –a, –um",
-        "sum, fui – (irr.)",
-        "suus, –a, –um",
-        "tardus, –a, –um",
-        "tener, tenera, tenerum",
-        "Troia, –æ",
-        "tunica, –æ",
-        "venio, veni, ventum (4ª)",
         "verbum, –i",
-        "versiculus, –i",
-        "verus, –a, –um",
-        "vestio, vestivi, vestitum (4ª)",
-        "via, –æ",
-        "vicus, –i",
-        "video, vidi, visum (2ª)",
-        "vinco, vici, victum (3ª)",
-        "vir, –i",
-        "voco, vocavi, vocatum (1ª)",
-        "vulnero, vulneravi, vulneratum (1ª)"
+        "vinco, vici, victum (3ª)"
       ],
       "UD4": [
-        "agricola, –æ",
-        "amo, amavi, amatum (1ª)",
-        "Augustus, –i",
-        "bellum, –i",
-        "bonus, –a, –um",
-        "bos, bovis (m.)",
-        "brevis, –e",
-        "capra, –æ",
-        "castra, –orum (sólo pl.)",
-        "celeriter (adv.)",
-        "charta, –æ",
-        "Cicero, –onis (m.)",
-        "civis, –is (m. o f.)",
-        "committo, commisi, commissum (3ª)",
+        "ac (conj.)",
+        "atque (conj.)",
         "consul, consulis (m.)",
-        "crimen, criminis (n.)",
-        "cum (prep. + abl.)",
-        "debeo, debui, debitum (2ª)",
-        "deligo, delegi, delectum (3ª)",
-        "deus, –i",
-        "dico, dixi, dictum (3ª)",
-        "do, dedi, datum (1ª)",
         "dux, ducis (m.)",
-        "exercitus, –us",
-        "filia, –æ",
-        "filius, –i",
-        "fortiter (adv.)",
+        "flumen, fluminis (n.)",
         "frater, fratris (m.)",
-        "gens, gentis (f.)",
-        "habeo, habui, habitum (2ª)",
-        "Hannibal, Hannibalis (m.)",
-        "Hasdrubal, Hasdrubalis (m.)",
         "homo, hominis (m.)",
         "hostis, –is (m.)",
         "ibi (adv.)",
-        "idoneus, –a, –um",
-        "labor, laboris (m.)",
-        "legatus, –i",
-        "locus, –i",
-        "lux, lucis (f.)",
-        "magnus, –a, –um",
         "miles, militis (m.)",
-        "mitto, misi, missum (3ª)",
-        "mons, montis (m.)",
         "mulier, mulieris (f.)",
-        "multus, –a, –um",
-        "nam (conj.)",
-        "non (adv.)",
-        "noster, nostra, nostrum",
-        "nuntio, nuntiavi, nuntiatum (1ª)",
-        "oppidum, –i",
         "oppugnatio, oppugnationis (f.)",
-        "oppugno, oppugnavi, oppugnatum (1ª)",
+        "ovis, −is (f.)",
         "pars, partis (f.)",
-        "pastor, pastoris (m.)",
-        "pater, patris (m.)",
-        "pereo, perii, peritum (irr.)",
-        "pervenio, perveni, perventum (4ª)",
-        "præsidium, –i",
-        "primus, –a, –um",
-        "probus, –a, –um",
         "prœlium, –i",
         "propinquus, –a, –um",
-        "proximus, –a, –um",
-        "rapio, rapui, raptum (mx.)",
-        "reduco, reduxi, reductum (3ª)",
-        "relinquo, reliqui, relictum (3ª)",
-        "remaneo, remansi, remansum (2ª)",
         "rus, ruris (n.)",
-        "Sabinus, –a, –um",
-        "scribo, scripsi, scriptum (3ª)",
         "semper (adv.)",
-        "senator, senatoris (m.)",
-        "similis, –e",
-        "sum, fui – (irr.)",
-        "templum, –i",
+        "soror, sororis (f.)",
         "tempus, temporis (n.)",
-        "tolero, toleravi, toleratum (1ª)",
-        "urbs, urbis (f.)",
-        "uxor, uxoris (f.)",
-        "versiculus, –i",
-        "verus, –a, –um",
-        "vicinus, –a, –um",
-        "victoria, –æ",
-        "video, vidi, visum (2ª)",
-        "vir, viri",
-        "virgo, virginis (f.)",
-        "vito, vitavi, vitatum (1ª)"
+        "urbs, urbis (f.)"
       ],
       "UD5": [
-        "accipio, accepi, acceptum (mx.)",
         "acer, acris, acre",
-        "Achilles, −is (m.)",
-        "adduco, adduxi, adductum (3ª)",
-        "ago, egi, actum (3ª)",
-        "alacer, alacris, alacre",
-        "animal, −alis (n.)",
-        "animus, −i",
-        "appello (1ª)",
         "appello, appellavi, appellatum (1ª)",
-        "arma, −orum",
-        "Atalanta, −æ",
         "audax, audacis",
-        "aufugio − (mx.)",
-        "Augustus, −i",
-        "autem (conj.)",
-        "avidus, −a, −um",
-        "beatissimus, −a, −um",
-        "bellum, −i",
-        "bona, −orum",
-        "bonus, −a, −um",
         "brevis, −e",
-        "Cæsar, −aris (m.)",
-        "Campus Martius, −i",
-        "canis, −is (m.)",
-        "capio, cepi, captum (mx.)",
-        "carmen, −inis (n.)",
-        "Carthaginiensis, −e",
-        "Carthago, −inis (f.)",
-        "Catilina, −æ (m.)",
-        "celeber, celebris, celebre",
-        "celer, −ris, −e",
-        "certo − (1ª)",
-        "cervus, −i",
-        "chaos, −i",
-        "Cicero, −onis (m.)",
-        "civis, −is (m. o f.)",
-        "civitas, −tatis (f.)",
-        "clarus, −a, −um",
-        "cognomen, −inis (n.)",
         "cognosco, cognovi, cognitum (3ª)",
-        "collega, −æ (m.)",
-        "colloco (1ª)",
-        "colo, colui, cultum (3ª)",
-        "conclamo (1ª)",
-        "confero, contuli, collatum (irr.)",
-        "coniuratio, −onis (f.)",
         "consilium, −i",
-        "corpus, corporis (n.)",
-        "Crœsus, −i",
-        "dedo, dedidi, deditum (3ª)",
-        "deligo, delegi, delectum (3ª)",
-        "deus, −i",
-        "dictator, −oris (m.)",
-        "diripio, diripui, direptum (mx.)",
-        "discipulus, −i",
         "dives, divitis",
-        "do, dedi, datum (1ª)",
-        "doctus, −a, −um",
-        "dolor, −oris (m.)",
-        "domus, −i/−us (f.)",
-        "dux, ducis (m.)",
-        "exerceo, exercui, exercitum (2ª)",
-        "exhaustus, −a, −um",
-        "exsilium, −i",
-        "faveo, favi, fautum (2ª)",
-        "felix, −icis",
-        "filius, −i",
-        "flumen, fluminis (n.)",
-        "formosus, −a, −um",
         "fortis, −e",
-        "fortuna, −æ",
-        "forum, −i",
-        "frequenter (adv.)",
-        "furor, −oris (m.)",
-        "gero, gessi, gestum (3ª)",
-        "gladiator, −oris (m.)",
-        "gladius, −i",
-        "gloria, −æ",
-        "graculus, −i",
         "gravis, −e",
-        "grex, gregis (m.)",
-        "habeo, habui, habitum (2ª)",
-        "Hannibal, −alis (m.)",
-        "Homerus, −i",
-        "homo, hominis (m.)",
-        "Horatius, −i",
-        "hostis, −is (m.)",
-        "immortalis, −e",
-        "imperator, −oris (m.)",
-        "imperium, −i",
-        "impono, imposui, impositum (3ª)",
-        "improbus, −a, −um",
-        "indico (1ª)",
         "ingens, −ntis",
-        "inimicus, −a, −um",
-        "interficio, interfeci, interfectum (mx.)",
-        "ira, −æ",
-        "itaque (conj.)",
         "iter, itineris (n.)",
-        "iudico, iudicavi, iudicatum (1ª)",
         "iuvenis, −e",
-        "iuvo, iuvi, iutum (1ª)",
-        "laborans, −ntis",
-        "laudo (1ª)",
-        "lego, legi, lectum (3ª)",
-        "libentissime (adv.)",
-        "locus, −i",
-        "magister, −tri",
-        "magnus, −a, −um",
-        "malus, −a, −um",
-        "maneo, mansi, mansum (2ª)",
-        "maximus, −a, −um",
-        "meus, −a, −um",
-        "miles, militis (m.)",
-        "militaris, −e",
-        "misceo, miscui, mixtum (2ª)",
-        "mitto, misi, missum (3ª)",
-        "mors, mortis (f.)",
-        "mos, moris (m.)",
-        "mulier, −eris (f.)",
-        "multus, −a, −um",
-        "narro (1ª)",
-        "Naso, −onis (m.)",
-        "nomen, nominis (n.)",
-        "nomino, nominavi, nominatum (1ª)",
-        "non (adv.)",
-        "noster, −tra, −trum",
-        "obœdio, obœdii, obœditum (4ª)",
         "occido, occidi, occisum (3ª)",
         "omnis, −e",
-        "oppidum, −i",
-        "opus, operis (n.)",
-        "origo, −inis (f.)",
-        "Ovidius, −i",
-        "Ovidius, −i",
-        "par, paris",
-        "pater, −tris (m.)",
-        "patria, −æ",
         "pauper, −eris",
-        "pavo, −onis (m.)",
-        "pax, pacis (f.)",
-        "pecunia, −æ",
-        "perterritus, −a, −um",
-        "philosophus, −i",
-        "poeta, −æ (m.)",
-        "præceptum, −i",
-        "princeps, principis",
-        "prœlium, −i",
-        "provincia, −æ",
         "prudens, −ntis",
-        "pugno (1ª)",
-        "pulcherrimus, −a, −um",
-        "punio, punivi, punitum (4ª)",
         "puto, putavi, putatum (1ª)",
-        "quia (conj.)",
-        "regio, −onis (f.)",
-        "rego, rexi, rectum (3ª)",
-        "relinquo, reliqui, relictum (3ª)",
-        "res publica, −æ",
-        "res, −ei (f.)",
-        "rex, regis (m.)",
-        "Romanus, −a, −um",
-        "sæpe (adv.)",
         "sapiens, −ntis",
-        "scelus, sceleris (n.)",
-        "Scipio, −onis (m.)",
-        "sed (conj.)",
-        "senator, −oris (m.)",
-        "senex, senis (m.)",
-        "sentio, sensi, sensum (4ª)",
-        "servo (1ª)",
-        "servus, −i",
-        "sum, fui – (irr.)",
-        "suus, −a, −um",
-        "telum, −i",
-        "tempus, temporis (n.)",
-        "terra, −æ",
-        "timeo, timui – (2ª)",
-        "trado, tradidi, traditum (3ª)",
-        "transeo, transii, transitum (irr.)",
-        "turba, −æ",
-        "tutus, −a, −um",
-        "urbs, urbis (f.)",
-        "utilis, −e",
-        "uxor, −oris (f.)",
-        "velox, −ocis",
-        "versiculus, −i",
-        "vetus, veteris",
-        "victoria, −æ",
-        "vir, −i",
-        "vita, −æ",
-        "vito (1ª)",
-        "voco (1ª)",
-        "voluptas, −tatis (f.)",
-        "vulneratus, −a, −um"
+        "vetus, veteris"
       ],
       "UD6": [
-        "accurro, accucurri, accursum (3ª)",
-        "adiuvo, adiuvi, adiutum (1ª)",
-        "Æneas, –æ",
-        "æquus, –a, –um",
-        "Africanus, –i",
-        "Ambiorix, Ambiorigis (m)",
-        "ancilla, –æ",
-        "appropinquo, appropinquavi, appropinquatum (1ª)",
-        "Athenæ, –arum",
-        "atque (conj.)",
-        "Atuatuci, –orum",
-        "audio, audivi, auditum (4ª)",
-        "bonus, –a, –um",
-        "canis, –is",
-        "careo, carui – (2ª)",
-        "carmen, carminis (n.)",
-        "celeriter (adv.)",
+        "Cæsar, Cæsaris (m.)",
         "civis, –is (m. y f.)",
-        "civitas, civitatis (f.)",
-        "clarus, –a, –um",
-        "colo, colui, cultum (3ª)",
-        "conservo, conservavi, conservatum (1ª)",
-        "consul, consulis (m.)",
-        "contendo, contendi, contentum (3ª)",
-        "contentio, contentionis (f.)",
-        "corono, coronavi, coronatum (1ª)",
         "corpus, corporis (n.)",
-        "delectatio, delectationis (f.)",
-        "deleo, delevi, deletum (2ª)",
-        "desidero, desideravi, desideratum (1ª)",
-        "disco, didici – (3ª)",
-        "do, dedi, datum (1ª)",
-        "doleo, dolui, dolitum (2ª)",
         "domus, –i (tiene locativo)",
-        "dux, ducis (m.)",
-        "equitatus, –us (m.)",
-        "finitimus, –a, –um",
-        "frater, fratris (m.)",
-        "fugio, fugi – (mx.)",
-        "gens, gentis (f.)",
+        "eques, equitis (m.)",
         "gero, gessi, gestum (3ª)",
-        "habeo, habui, habitum (2ª)",
-        "historia, –æ",
-        "homo, hominis (m.)",
-        "honestus, –a, –um",
-        "inclitus, –a, –um",
-        "invito, invitavi, invitatum (1ª)",
-        "legio, –onis (f.)",
-        "lego, legi, lectum (3ª)",
-        "liber, –bri",
-        "locus, –i (en pl. es neutro)",
-        "ludus, –i",
-        "lux, lucis (f.)",
-        "Marathonius, –a, –um",
         "mare, maris (n.)",
-        "miles, –itis (m.)",
-        "militia, –æ (tiene locativo)",
-        "moror, moratus sum (1ª)",
-        "multus, –a, –um",
-        "nec (conj.)",
-        "numerus, –i",
-        "ordo, ordinis (m.)",
-        "osculum, –i",
-        "peragro, peragravi, peragratum (1ª)",
-        "populus, –i",
-        "postea (adv.)",
-        "potens, potentis",
-        "primus, –a, –um",
-        "prœlium, –i",
-        "pugna, –æ",
-        "rapio, rapui, raptum (mx.)",
-        "recito, recitavi, recitatum (1ª)",
-        "regnum, –i",
-        "Scipio, Scipionis (m.)",
-        "semper (adv.)",
-        "senectus, senectutis (f.)",
-        "serenus, –a, –um",
         "silva, –æ",
-        "spectaculum, –i",
-        "sublatus, –a, –um",
-        "sum, fui – (irr.)",
-        "traho, traxi, tractum (3ª)",
-        "tuus, –a, –um",
-        "urbs, urbis (f.)",
-        "uxor, –oris (f.)",
-        "venator, venatoris (m.)",
-        "vicinus, –a, –um",
-        "victoria, –æ",
-        "video, vidi, visum (2ª)",
-        "vir, –i",
-        "vir, viri",
-        "virgo, virginis (f.)",
-        "virtus, virtutis (f.)",
-        "vita, –æ"
+        "virtus, virtutis (f.)"
       ],
       "UD7": [
-        "ac (conj.)",
-        "adhibeo, adhibui, adhibitum (2ª)",
-        "adiuvo, adiuvi, adiutum (1ª)",
-        "adversus, –a, –um",
-        "Æneas, –æ",
-        "æquus, –a, –um",
-        "æstas, æstatis (f.)",
-        "ager, –gri",
-        "agricola, –æ (m.)",
-        "annus, –i",
-        "arma, –orum",
-        "ascendo, ascendi, ascensum (3ª)",
-        "audio, audivi, auditum (4ª)",
-        "autumnus, –i",
-        "avis, –is (f.)",
-        "cælum, –i",
-        "cantus, –us",
-        "carmen, carminis (n.)",
-        "cerno, crevi, cretum (3ª)",
-        "civis, –is (m. y f.)",
-        "civitas, –tatis (f.)",
-        "clamo, clamavi, clamatum (1ª)",
-        "clarus, –a, –um",
-        "complector, complexus sum (3ª)",
-        "conor, conatus sum (1ª)",
-        "conservo, conservavi, conservatum (1ª)",
-        "consilium, –i",
-        "consul, consulis (m.)",
-        "contentio, –onis (f.)",
         "cornu, –us",
-        "corono, coronavi, coronatum (1ª)",
-        "corpus, –oris (n.)",
-        "delectatio, –onis (f.)",
-        "deus, i",
-        "dexter, –tra, –trum",
-        "dico, dixi, dictum (3ª)",
         "dies, –ei (m. o f.)",
-        "difficilis, –e",
-        "domus, –us (o –i)",
-        "duco, duxi, ductum (3ª)",
-        "dux, ducis (m.)",
         "exercitus, –us",
-        "facio, feci, factum (mx.)",
-        "frater, –tris (m.)",
-        "fructus, –us",
-        "hiems, hiemis (f.)",
-        "honestus, –a, –um",
-        "hostis, –is (m.)",
-        "iam (adv.)",
         "impetus, –us",
-        "intueor, intuitus sum (2ª)",
         "iubeo, iussi, iussum (2ª)",
-        "iuvenis, –e",
-        "laboro, laboravi, laboratum (1ª)",
         "lætor, lætatus sum (1ª)",
-        "littera, –æ",
-        "locus, –i (en pl. es n.)",
-        "magistratus, –us",
-        "mare, maris (n.)",
-        "Medus, –i",
-        "mitto, misi, missum (3ª)",
-        "mons, montis (m.)",
         "navis, –is (f.)",
-        "neque (conj.)",
-        "nihil (adv.)",
-        "nix, nivis (f.)",
-        "nomen, nominis (n.)",
-        "nox, noctis (f)",
-        "numerus, –i",
-        "nunc (adv.)",
-        "occasus, –us",
-        "olim (adv.)",
         "omnis, –e",
-        "operio, operui, opertum (4ª)",
-        "ora, –æ",
-        "ortus, –us",
-        "pareo, parui, paritum (2ª)",
-        "paulo (adv.)",
-        "percipio, percepi, perceptum (mx.)",
         "portus, –us",
-        "post (adv.)",
-        "potens, potentis",
-        "præter (prep. + ac.)",
         "proficiscor, profectus sum (3ª)",
-        "puppis, –is (f.)",
-        "recipio, recepi, receptum (mx.)",
         "res, rei",
-        "resono, resonavi, resonatum (1ª)",
-        "rex, regis (m.)",
-        "rursus (adv.)",
-        "salvus, –a, –um",
-        "scio, scivi, scitum (4ª)",
         "senatus, –us",
-        "senectus, –utis (f.)",
-        "serenus, –a, –um",
         "series, –ei",
-        "severus, –a, –um",
-        "silva, –æ",
-        "soleo, solitus sum (2ª)",
-        "sol, solis (m.)",
         "spes, –ei",
-        "sustineo, sustinui, sustentum (2ª)",
-        "tenuis, –e",
-        "traho, traxi, tractum (3ª)",
-        "urbs, urbis (f.)",
-        "usque (adv.)",
-        "vallis, –is (f.)",
-        "venator, –oris (m.)",
-        "ver, veris (n.)",
-        "vereor, veritus sum (2ª)",
-        "vetus, veteris",
-        "video, vidi, visum (2ª)"
-      ],
-      "UD8": [
-        "amicus, –i",
-        "aqua, –æ",
-        "Aristides, –is (m.)",
-        "arma, –orum (sólo pl.)",
-        "ascendo, ascendi, ascensum (3ª)",
-        "Athenæ, –arum (sólo pl.)",
-        "bellum, –i",
-        "bonus, –a, –um",
-        "Cæsar, –aris",
-        "Capitolium, –i",
-        "castra, –orum",
-        "Celtiberia, –æ",
-        "cerno, crevi, cretum (3ª)",
-        "civis, –is (m. o f.)",
-        "clamo, clamavi, clamatum (1ª)",
-        "contendo, contendi, contentum (3ª)",
-        "deduco, deduxi, deductum (3ª)",
-        "defendo, defendi, defensum (3ª)",
-        "deus, –i",
-        "dico, dixi, dictum (3ª)",
-        "difficilis, –e",
-        "duco, duxi, ductum (3ª)",
-        "eques, equitis (m.)",
-        "exercitus, –us",
-        "expulso, expulsavi, expulsatum (1ª)",
-        "faveo, favi, fautum (2ª)",
-        "fidelis, –e",
-        "fidus, –a, –um",
-        "flumen, fluminis (n.)",
-        "gero, gessi, gestum (3ª)",
-        "Græcus, –a, –um",
-        "Hispanus, –a, –um",
-        "impero, imperavi, imperatum (1ª)",
-        "inimicus, –a, –um",
-        "initium, –i",
-        "integritas, integritatis (f.)",
-        "iubeo, iussi, iussum (2ª)",
-        "ius, iuris (n.)",
-        "iustus, –a, –um",
-        "laudo, laudavi, laudatum (1ª)",
-        "littera, –æ",
-        "magnus, –a, –um",
-        "mare, –is (n.)",
-        "Metellus, –i",
-        "miles, militis (m.)",
-        "miser, misera, miserum",
-        "municipium, –i",
-        "navigo, navigavi, navigatum (1ª)",
-        "navis, –is (f.)",
-        "nihil (indecl.)",
-        "omnis, –e",
-        "optimus, –a, –um",
-        "pars, partis (f.)",
-        "parvulus, –a, –um",
-        "patria, –æ",
-        "permaneo, permansi, permansum (2ª)",
-        "peto, petii, petitum (3ª)",
-        "Pompeius, –i",
-        "populus, –i",
-        "portus, –us",
-        "possum, potui – (irr.)",
-        "prœlium, –i",
-        "proximus, –a, –um",
-        "pugno, pugnavi, pugnatum (1ª)",
-        "puto, putavi, putatum (1ª)",
-        "recipio, recepi, receptum (mx.)",
-        "redeo, redii, reditum (irr.)",
-        "res, –ei",
-        "salvus, –a, –um",
-        "scio, scivi, scitum (4ª)",
-        "semper (adv.)",
-        "socius, –a, –um",
-        "soleo, solitus sum (2ª)",
-        "Tamesis, –is",
-        "templum, –i",
-        "tempus, –oris (n.)",
-        "tenuis, –e",
-        "Thales, –is (m.)",
-        "transeo, transii, transitum (irr.)",
-        "Troianus, –a, –um",
-        "unus, –a, –um",
-        "urbs, urbis (f.)",
-        "venio, veni, ventum (4ª)",
-        "vetus, veteris",
-        "video, vidi, visum (2ª)"
-      ],
-      "UD9–10": [
-        "absum, abfui – (irr.)",
-        "accipio, accepi, acceptum (mx.)",
-        "acriter (adv.)",
-        "ædifico, ædificavi, ædificatum (1ª)",
-        "aequus, -a, -um",
-        "ager, –gri",
-        "ambulo, ambulavi, ambulatum (1ª)",
-        "animus, -i",
-        "annus, –i",
-        "appareo, apparui, apparitum (2ª)",
-        "aqua, –æ",
-        "Ardea, –æ",
-        "argentum, –i",
-        "audeo, ausus sum (2ª)",
-        "audio, audivi, auditum (4ª)",
-        "aurum, –i",
-        "barbarus, –i",
-        "bellum, –i",
-        "bibliotheca, –æ",
-        "bonus, –a, –um",
-        "Cæsar, –aris (m.)",
-        "Callus, –i",
-        "canis, –is (m.)",
-        "capio, cepi, captum (mx.)",
-        "captivus, -a, -um",
-        "Capua, –æ",
-        "careo, carui – (2ª)",
-        "castra, –orum",
-        "Catilina, –æ (m.)",
-        "Cato, –onis (m.)",
-        "Cicero, –onis (m.)",
-        "civitas, civitatis (f.)",
-        "clamor, –oris (m.)",
-        "clarus, –a, –um",
-        "comperio, comperi, compertum (4ª)",
-        "condo, condidi, conditum (3ª)",
-        "coniuratio, coniurationis (f.)",
-        "conor, conatus sum (1ª)",
-        "consul, –ulis (m.)",
-        "copia, -ae",
-        "cor, cordis (n.)",
-        "cremo, cremavi, crematum (1ª)",
-        "creo, creavi, creatum (1ª)",
-        "curro, cucurri, cursum (3ª)",
-        "custos, custodis (m.)",
-        "debeo, debui, debitum (2ª)",
-        "deleo, delevi, deletum (2ª)",
-        "delibero, deliberavi, deliberatum (1ª)",
-        "deus, –i",
-        "dico, dixi, dictum (3ª)",
-        "dies, -ei",
-        "dissero, disserui, dissertum (3ª)",
-        "disto, distavi, distatum (1ª)",
-        "diu (adv.)",
-        "dives, divitis",
-        "do, dedi, datum (1ª)",
-        "domus, –i o –us (f.)",
-        "durus, –a, –um",
-        "dux, ducis (m.)",
-        "eloquens, eloquentis",
-        "epistula, –æ",
-        "equitatus, -us",
-        "erro, erravi, erratum (1ª)",
-        "exercitus, –us",
-        "expugno, expugnavi, expugnatum (1ª)",
-        "fabula, –æ",
-        "facilis, –e",
-        "facio, feci, factum (mx.)",
-        "faveo, favi, fautum (2ª)",
-        "ferme (adv.)",
-        "ferrum, –i",
-        "filius, –i",
-        "finis, -is (f.)",
-        "fœdero, fœderavi, fœderatum (1ª)",
-        "fortis, –e",
-        "fugio, fugi – (mx.)",
-        "Galli, -orum",
-        "gaudeo, gavisus sum (2ª)",
-        "Græcus, –a, –um",
-        "gratulor, gratulatus sum (1ª)",
-        "Helvetius, –i",
-        "hiems, hiemis (f.)",
-        "homo, hominis (m.)",
-        "Hortensius, –i",
-        "hostis, –is (m.)",
-        "ibi (adv.)",
-        "ignis, –is (m.)",
-        "imperator, –oris (m.)",
-        "impetus, –us",
-        "invenio, inveni, inventum (4ª)",
-        "ita (adv.)",
-        "iudicium, –i",
-        "labor, -oris (m.)",
-        "latus, –a, –um",
-        "leo, leonis (m.)",
-        "liber, –bri",
-        "locus, –i (en pl. es n.)",
-        "longe (adv.)",
-        "longus, –a, –um",
-        "loquor, locutus sum (3ª)",
-        "Lucius, –i",
-        "Lucretia, –æ",
-        "lux, lucis (f.)",
-        "malus, –a, –um",
-        "mandatum, –i",
-        "maneo, mansi, mansum (2ª)",
-        "mare, –is (n.)",
-        "Marius, –i",
-        "milia, –orum",
-        "miror, miratus sum (1ª)",
-        "mitto, misi, missum (3ª)",
-        "mortuus, –a, –um",
-        "mulier, mulieris (f.)",
-        "multus, –a, –um",
-        "narro, narravi, narratum (1ª)",
-        "nascor, natus sum (3ª)",
-        "nobilis, –e",
-        "noster, –tra, –trum",
-        "obliviscor, oblitus sum (3ª)",
-        "obses, obsidis (m.)",
-        "occido, occidi, occisum (3ª)",
-        "omnis, –e",
-        "oppidum, -i",
-        "oppugno, oppugnavi, oppugnatum (1ª)",
-        "orator, oratoris (m.)",
-        "Orgetorix, –igis",
-        "orior, ortus sum (4ª)",
-        "pareo, parui, paritum (2ª)",
-        "passus, –us",
-        "patior, passus sum (mx.)",
-        "pervenio, perveni , perventum (4ª)",
-        "pervenio, perveni, perventum (4ª)",
-        "poeta, –æ (m.)",
-        "polliceor, pollicitus sum (2ª)",
-        "Pompeius, –i",
-        "populus, –i",
-        "posterus, -a, -um",
-        "postquam (conj.)",
-        "postulatum, –i",
-        "praesum, praefui – (irr.)",
-        "primus, -a, -um",
-        "proficiscor, profectus sum (3ª)",
-        "puella, –æ",
-        "puer, –i",
-        "pugno, pugnavi, pugnatum (1ª)",
-        "quæro, quæsivi, quæsitum (3ª)",
-        "quam (conj.)",
-        "quattuor (num. indecl.)",
-        "rapio, rapui, raptum (mx.)",
-        "regno, regnavi, regnatum (1ª)",
-        "renuntio, renuntiavi, renuntiatum (1ª)",
-        "res, rei",
-        "respondo, responsi, responsum (3ª)",
-        "revertor, reversus sum (3ª)",
-        "rex, regis (m.)",
-        "rideo, risi, risum (2ª)",
-        "Roma, –æ",
-        "Roscius, –i",
-        "Saguntum, –i",
-        "saxum, –i",
-        "scribo, scripsi, scriptum (3ª)",
-        "sedeo, sedi, sessum (2ª)",
-        "semper (adv.)",
-        "senectus, senectutis (f.)",
-        "sepelio, sepelii, sepultum (4ª)",
-        "sequor, secutus sum (3ª)",
-        "Servius Tullius",
-        "sexcenti, –æ, –a (num.)",
-        "silva, -ae",
-        "societas, societatis (f.)",
-        "soleo, solitus sum (2ª)",
-        "solvo, solvi, solutum (3ª)",
-        "Sophocles, –i",
-        "sum, fui – (irr.)",
-        "tam (adv.)",
-        "Tarquinius, –i",
-        "templum, –i",
-        "tertius, -a, -um",
-        "Titus Livius",
-        "tres, tria (num.)",
-        "Tullius, –i",
-        "urbs, urbis (f.)",
-        "utor, usus sum (3ª)",
-        "vasto, vastavi, vastatum (1ª)",
-        "vectigalis, –e",
-        "venio, veni, ventum (4ª)",
-        "video, vidi, visum (2ª)",
-        "vilis, –e",
-        "vinco, vici, victum (3ª)",
-        "vir, –i",
-        "virtus, virtutis (f.)",
-        "vivus, –a, –um",
-        "Vlixes, –ei",
-        "voco, vocavi, vocatum (1ª)"
-      ],
-      "UD11-12": [
-        "abeo, abii, abitum (irr.)",
-        "accedo, accessi, accessum (3ª)",
-        "accido, accidi, – (3ª)",
-        "advenio, adveni, adventum (4ª)",
-        "adversus (prep.)",
-        "ægre (adv.)",
-        "alter, altera, alterum (pron.)",
-        "bello, bellavi, bellatum (1ª)",
-        "bellum, –i",
-        "cado, cecidi, casum (3ª)",
-        "Cæsar, –aris (m.)",
-        "capio, cepi, captum (mx.)",
-        "careo, carui – (2ª)",
-        "castra, –orum (sólo pl.)",
-        "centurio, centurionis (m.)",
-        "ceterus, –a, –um",
-        "civilis, –e",
-        "cœpi (def.)",
-        "cognosco, cognovi, cognitum (3ª)",
-        "colo, colui, cultum (3ª)",
-        "coniungo, coniunxi, coniunctum (3ª)",
-        "constituo, constitui, constitutum (3ª)",
-        "consul, –ulis (m.)",
-        "contentio, contentionis (f.)",
-        "copia, –æ",
-        "Coriolanus, –i",
-        "Creta, –æ",
-        "cupio, cupii, cupitum (mx.)",
-        "Dædalus, –i",
-        "dico, dixi, dictum (3ª)",
-        "do, dedi, datum (1ª)",
-        "domus, –us (o –i)",
-        "efficio, effeci, effectum (mx.)",
-        "elabor, elapsus sum (3ª)",
-        "eques, equitis (m.)",
-        "equitatus, –us",
-        "etiam (adv.)",
-        "exspecto, exspectavi, exspectatum (1ª)",
-        "facio, feci, factum (mx.)",
-        "factio, –onis (f.)",
-        "filius, –i",
-        "firmo, firmavi, firmatum (1ª)",
-        "floreo, florui, floritum (2ª)",
-        "frumentum, –i",
-        "Gallia, –æ",
-        "Gallus, –a, –um",
-        "gratulor, gratulatus sum (1ª)",
-        "habeo, habui, habitum (2ª)",
-        "Hædui, –orum",
-        "Helvetii, –orum",
-        "hostis, –is (m.)",
-        "iam (adv.)",
-        "ibi (adv.)",
-        "impetro, impetravi, impetratum (1ª)",
-        "imploro, imploravi, imploratum (1ª)",
-        "ineo, inii, initum (irr.)",
-        "inimicus, –a, –um",
-        "insula, –æ",
-        "intra (prep.)",
-        "irrumpo, irrumpsi, irrumptum (3ª)",
-        "item (adv.)",
-        "iter, itineris (n.)",
-        "iustitia, –æ",
-        "iuxta (adv.)",
-        "legio, legionis (f.)",
-        "littera, –æ",
-        "malus, –a, –um",
-        "mater, matris (f.)",
-        "memini (defect.)",
-        "memoro, memoravi, memoratum (1ª)",
-        "meus, –a, um",
-        "miles, militis (m.)",
-        "mitto, misi, missum (3ª)",
-        "moneo, monui, monitum (2ª)",
-        "morbus, –i",
-        "mors, mortis (f.)",
-        "moveo, movi, motum (2ª)",
-        "mulier, –eris (f.)",
-        "multus, –a, –um",
-        "munio, munii, munitum (4ª)",
-        "munitio, munitionis (f.)",
-        "necesse (indecl.)",
-        "nolo, nolui – (irr.)",
-        "nondum (adv.)",
-        "obliviscor, oblitus sum (3ª)",
-        "occulte (adv.)",
-        "omnis, –e",
-        "oppidum, –i",
-        "oraculum, –i",
-        "paro, paravi, paratum (1ª)",
-        "pater, –tris",
-        "paulatim (adv.)",
-        "pax, pacis (f.)",
-        "pecunia, –æ",
-        "peto, petii, petitum (3ª)",
-        "pietas, pietatis (f.)",
-        "pono, posui, positum (3ª)",
-        "possum, potui – (irr.)",
-        "postulo, postulavi, postulatum (1ª)",
-        "primum (adv.)",
-        "primus, –a, –um",
-        "princeps, principis (m.)",
-        "proficiscor, profectus sum (3ª)",
-        "provincia, –æ",
-        "puer, –i",
-        "quis, quid (pron. interr. / indef.)",
-        "recipio, recepi, receptum (mx.)",
-        "recito, recitavi, recitatum (1ª)",
-        "reddo, reddidi, redditum (3ª)",
-        "redeo, redii, reditum (irr.)",
-        "rex, regis (m.)",
-        "salvus, –a, –um",
-        "senatus, –us",
-        "septimus, –a, –um",
-        "Sequanus, –i",
-        "serpens, serpentis (m.)",
-        "sol, solis (m.)",
-        "spero, speravi, speratum (1ª)",
-        "statuo, statui, statutum (3ª)",
-        "summus, –a, –um",
-        "supplicium, –i",
-        "supra (adv.)",
-        "suus, –a, –um",
-        "taceo, tacui, tacitum (2ª)",
-        "tamen (adv.)",
-        "Tarquinius, –i",
-        "terreo, terrui, territum (2ª)",
-        "timeo, timui – (2ª)",
-        "tribunus plebis",
-        "tribunus, –i",
-        "tuus, –a, –um",
-        "urbs, urbis (f.)",
-        "urgeo, ursi – (2ª)",
-        "usque (adv.)",
-        "Vbii, –orum",
-        "video, vidi, visum (2ª)",
-        "vivo, vixi, victum (3ª)",
-        "vix (adv.)"
+        "vereor, veritus sum (2ª)"
       ]
     },
     "latin4": {
       "UD1": [
-        "Æmĭlĭa, –æ",
-        "ăgrĭcŏla, –æ",
-        "ăltus, –a, –um",
+        "ā̆grĭcŏla, -æ",
         "ămo",
-        "ăqua, –æ",
-        "aula, –æ",
-        "Claudĭa, –æ",
-        "cōpĭa, –æ",
+        "ăqua, -æ",
+        "āula, -æ",
         "dō",
-        "fīlĭa, –æ",
-        "gĕmma, –æ",
+        "fīlĭa, -æ",
         "hăbĕo",
-        "Iūlĭa, –æ",
-        "lŏngus, –a, –um",
-        "māgnus, –a, –um",
-        "mōnstro",
-        "nauta, –æ",
-        "părvus, –a, –um",
-        "pĕcūnĭa, –æ",
-        "pŭĕlla, –æ",
-        "pŭlchĕr, –chra, –chrum",
-        "Rōma, –æ",
-        "spēro",
-        "stēlla, –æ",
+        "pŭēlla, -æ",
+        "Rōma, -æ",
         "sŭm",
-        "tăbŭla, –æ",
-        "vĭa, –æ",
-        "vĭctōrĭa, –æ",
+        "tăbŭla, -æ",
+        "vĭa, -æ",
+        "vīctōrĭa, -æ",
         "vŏco"
       ],
       "UD2": [
-        "ādvērsārĭus, –ī",
-        "ædĭfĭco (1ª)",
-        "Ālba Longa, –æ",
-        "ălbus, –a, –um",
-        "ămīcus, –ī",
-        "ărma, –orum",
-        "auxĭlĭŭm, –ī",
-        "căpĭo (mx.)",
-        "căstra, –orum",
-        "cūra, –æ",
-        "dĕus, –ī",
-        "dīlĭgēntĭa, –æ",
-        "dō (1ª)",
-        "dŏmĭna, –æ",
-        "dŏmĭnus, –ī",
-        "ĕpīstŭla, –æ",
-        "făcĭlĕ (adv.)",
-        "fēmĭna, –æ",
-        "fīlĭus, –ī",
-        "hăbĕo (2ª)",
-        "ĭncŏla, –æ",
-        "lĕgo (3ª)",
-        "lĭbĕr, –bri",
-        "lĭttĕra, –æ",
-        "lŏngus, –a, –um",
-        "măgĭs (adv.)",
-        "māgnus, –a, –um",
-        "mānĕ (adv.)",
-        "mŭltus, –a, –um",
-        "mūrus, –ī",
+        "ādvērsārĭus, -ī",
+        "āedĭfĭco (1ª)",
+        "ālbus, -a, -um",
+        "ārma, -orum",
+        "cāstra, -orum",
+        "dŏmĭna, -æ",
+        "dŏmĭnus, -ī",
+        "lĭbĕr, -bri",
+        "līttĕra, -æ",
+        "lōngus, -a, -um",
+        "māgnus, -a, -um",
+        "mūltus, -a, -um",
+        "mūrus, -ī",
         "nōn (adv.)",
-        "nŭmĕrus, –ī",
-        "ŏppĭdŭm, –ī",
-        "păro (1ª)",
-        "pătĭēntĭa, –æ",
-        "pŏpŭlus, –ī",
-        "pŏrta, –æ",
-        "pŏrto (1ª)",
-        "pŭĕlla, –æ",
-        "pŭĕr, –ī",
+        "nōstĕr, -tra, -trum",
+        "ōppĭdŭm, -ī",
+        "pŭĕr, -ī",
         "pūgno (1ª)",
-        "Rōmānus, –a, –um",
-        "sŭus, –a, –um",
-        "vĭr, –ī"
+        "Rōmānus, -a, -um"
       ],
       "UD3": [
-        "ādvērsārĭus, –ī",
-        "Āfrĭca, –æ",
-        "ăltus, –a, –um",
+        "āltus, -a, -um",
         "āmbŭlo (1ª)",
-        "ămīcus, –ī",
-        "ămo (1ª)",
-        "ănĭmus, –ī",
-        "ărgĕntŭm, –ī",
-        "audācĭa, –æ",
-        "aurŭm, –ī",
-        "bĕllŭm, –ī",
-        "bŏnus, –a, –um",
-        "căstra, –orum",
-        "cĕlĕrĭtĕr",
-        "cōpĭa, –æ",
-        "disco (3ª)",
-        "dō (1ª)",
+        "ārgēntŭm, -ī",
+        "āurŭm, -ī",
+        "bēllŭm, -ī",
+        "bŏnus, -a, -um",
         "dūco (3ª)",
-        "ēxpūgno (1ª)",
-        "fĕssus, –a, –um",
-        "fīlĭus, –ī",
-        "foedus, –a, –um",
-        "hăbĕo (2ª)",
-        "Hānnĭbăl, –alis",
-        "Hĭspānĭa, –æ",
+        "fēssus, -a, -um",
         "ĭbĭ (adv.)",
-        "impĭger, –gra, –grum",
-        "ĭnĭmīcus, –a, –um",
-        "ĭnvĕnĭo (4ª)",
-        "Ītălĭa, –æ",
-        "Iūlĭus, –ī",
-        "lĭbĕr, –bri",
-        "lĭttĕra, –æ",
+        "īnvĕnĭo (4ª)",
         "lūdo (3ª)",
-        "măgīstĕr, –tri",
-        "māgnus, –a, –um",
-        "mūrus, –ī",
-        "nōn (adv.)",
-        "nŏstĕr, –tra, –trum",
-        "ōbtĭnĕo (2ª)",
-        "pŏpŭlus, –ī",
-        "pŭĕlla, –æ",
-        "pŭĕr, –ī",
-        "pūgna, –æ",
-        "pūgno (1ª)",
-        "pŭlchĕr, –chra, –chrum",
-        "quĭēsco (3ª)",
-        "rĕdĕo (irr.)",
-        "Rōma, –æ",
-        "Rōmānus, –a, –um",
-        "rŏsa, –æ",
-        "Săgūntum, –ī",
+        "măgīstĕr, -tri",
+        "pŏpŭlus, -ī",
+        "pūgna, -æ",
         "sĕd (conj.)",
-        "sĕmpĕr (adv.)",
-        "strēnuus, –a, –um",
-        "sŭm (irr.)",
-        "thesaurus, –ī",
-        "trānsĕo (irr.)",
-        "ŭmbra, –æ",
-        "vĭctōrĭa, –æ"
+        "sēmpĕr (adv.)",
+        "ūmbra, -æ"
       ],
       "UD4": [
         "ac (conj.)",
-        "ādvērsārĭus, –ī",
-        "ăgĕr, –gri",
-        "ăltus, –a, –um",
-        "ămīcĭtĭa, –æ",
-        "ămīcus, –ī",
-        "ăqua, –æ",
-        "Ăthēnæ, –arum",
         "ātquĕ (conj.)",
-        "audĭo (4ª)",
-        "bĕllŭm, –ī",
-        "bŏnus, –a, –um",
         "cŏlo (3ª)",
-        "cōncōrdĭa, –æ",
         "dēbĕo (2ª)",
-        "dēlĭgo (3ª)",
-        "dīscĭpŭla, –æ",
-        "dŏmĭna, –æ",
         "dŭm (conj.)",
-        "ĕo (irr.)",
-        "fēmĭna, –æ",
-        "lūdo (3ª)",
-        "lūdus, –ī",
-        "măgīstĕr, –tri",
-        "mălĕdĭcus, –a, –um",
-        "mălus, –a, –um",
-        "mănĕo (2ª)",
-        "mĭsĕr, –a, –um",
-        "mĭsĕrĭa, –æ",
+        "fēmĭna, -æ",
+        "mĭsĕr, -a, -um",
         "mŏvĕo (2ª)",
-        "mŭltus, –a, –um",
-        "mūrus, –ī",
         "nĕquĕ (conj.)",
-        "nōn (adv.)",
-        "odium, –ī",
-        "oppidum, –ī",
-        "pervenio (4ª)",
-        "piger, –gra, –grum",
-        "pŭĕr, –ī",
-        "pūgnō (1ª)",
         "quĭă (conj.)",
-        "răpĭo (mx.)",
-        "rāptum, –ī",
-        "rīvus, –ī",
-        "Rōmānus, –a, –um",
-        "Săbīnus, –a, –um",
-        "sĕmpĕr (adv.)",
-        "sĕrva, –æ",
-        "sĕrvus, –ī",
-        "Spārtānus, –a, –um",
-        "spēro (1ª)",
-        "sŭm (irr.)",
-        "sūpprĭmo (3ª)",
-        "Tărēntum, –ī",
-        "thĕātrŭm, –ī",
-        "thēsaurus, –ī",
-        "trānspōrto (1ª)",
+        "sērva, -æ",
+        "sērvus, -ī",
         "vāsto (1ª)",
-        "vērus, –a, –um",
-        "vĭa, –æ",
-        "vĭctōrĭa, –æ",
-        "vīcus, –ī",
         "vĭdĕo (2ª)",
-        "vĭnco (3ª)",
-        "vĭr, –ī",
-        "vīta, –æ",
-        "vivo (3ª)",
-        "vŏlo (irr.)"
+        "vīnco (3ª)",
+        "vĭr, -ī",
+        "vivo (3ª)"
       ],
       "UD5": [
-        "bĕllŭm, –ī",
-        "Cæsăr, –aris (m.)",
-        "cīvĭs, –is (m. o f.)",
-        "cŏllĭs, –is (m.)",
-        "Cŏlossēus, –ī",
+        "Cāesăr, -aris (m.)",
+        "cīvĭs, -is (m. o f.)",
+        "cōllĭs, -is (m.)",
         "cōnsŭl, cōnsŭlis (m.)",
         "cūrro (3ª)",
-        "dō (1ª)",
-        "dūco (3ª)",
         "dūx, ducis (m.)",
-        "ĕo (irr.)",
         "ĕquĕs, equitis (m.)",
-        "glădĭātŏr, –oris (m.)",
-        "hăbĭto (1ª)",
         "homo, hominis (m.)",
-        "hŏstĭs, –is (m.)",
-        "ĭmpĕrātŏr, –oris (m.)",
-        "ĭmpĕro (1ª)",
-        "Ītălĭa, –æ",
+        "hōstĭs, -is (m.)",
         "iter, itineris (n.)",
-        "Iūppĭtĕr, Iouis (m.)",
-        "iŭvo (1ª)",
-        "labor, –oris (m.)",
-        "lēgātus, –ī",
+        "lēgātus, -ī",
         "legio, legiōnis (f.)",
-        "littera, –æ",
-        "māgnus, –a, –um",
-        "mare, –is (n.)",
-        "Mediterraneus, –a, –um",
+        "mare, -is (n.)",
         "mīlĕs, mīlitis (m.)",
         "mons, montis (m.)",
-        "moveo (2ª)",
-        "multus, –a, –um",
-        "nauta, –æ",
-        "nŏstĕr, –tra, –trum",
-        "ŏppĭdŭm, –ī",
-        "ŏppūgnātĭō, –onis (f.)",
-        "pătĕr, –tris (m.)",
-        "rĕgĭō, –onis (f.)",
-        "resisto (3ª)",
-        "Rōmānus, –a, –um",
-        "rus, ruris (n.)",
-        "sacer, sacra, sacrum",
-        "Sātūrnus, –ī",
-        "scūtŭm, –ī",
-        "strēnŭus, –a, –um",
-        "tŏlĕro (1ª)",
-        "trānspōrto (1ª)",
-        "ūrbs, urbis (f.)",
-        "vāsto (1ª)",
-        "via, –æ"
+        "pătĕr, -tris (m.)",
+        "ūrbs, urbis (f.)"
       ],
       "UD6": [
-        "Ăchīllēs, –is (m.)",
-        "ādvērsus (prep. + ac.)",
-        "ædēs, –is (f.)",
-        "ānŭlus, –ī",
-        "ārs, artis (f.)",
-        "bĕnĕ (adv.)",
-        "cĕlĕr, –eris, –ere",
-        "clārus, –a, –um",
-        "cōnsŭl, –is",
-        "dēnsus, –a, –um",
-        "dūx, ducis (m.)",
         "ĕmō, ēmī, ēmptum (3ª)",
         "făcĭō, fēcī, factum (mx.)",
-        "fŏrtĭs, –e",
-        "Græcĭa, –æ",
-        "Græcus, –a, –um",
-        "hŏmō, hominis (m.)",
-        "ĭmpĕrātŏr, –oris (m.)",
-        "ĭtĕr, itineris (n.)",
-        "lăbŏr, –oris (m.)",
-        "lībĕrō, –āvī, –ātum (1ª)",
-        "māgnus, –a, –um",
-        "Mārcus, –ī",
-        "mărĕ, –is",
-        "Mediterraneus, –a, –um",
-        "mĕtus, –us",
-        "mīlĕs, –itis (m.)",
-        "nauta, –æ",
-        "nāvĭgō, –āvī, –ātum (1ª)",
-        "nemo, neminis",
-        "nōmĭnō, –āvī, –ātum (1ª)",
-        "nōn (adv.)",
-        "nŏstĕr, –tra, –trum",
-        "ŏppūgnātĭō, –onis",
-        "phĭlŏsŏphĭa, –æ",
-        "pŏpŭlus, –ī",
-        "rĕgō, rēxī, rēctum (3ª)",
-        "rĕsistō, restĭtī – (3ª)",
-        "rĕtĭnĕō, retĭnŭī, retentum (2ª)",
-        "rēx, regis (m.)",
-        "Rōmānus, –a, –um",
-        "scūtŭm, –ī",
-        "sĕcūndus, –a, –um",
-        "sĕd (conj.)",
-        "sĭlva, –æ",
-        "sum, fŭī – (irr.)",
-        "trānsportō, –āvī, –ātum (1ª)",
-        "ūxŏr, –oris (f.)",
+        "īmpĕrātŏr, -oris (m.)",
+        "nāvĭgō, -āvī, -ātum (1ª)",
+        "ūxŏr, -oris (f.)",
         "vĕnĭō, vēnī, ventum (4ª)",
-        "Vĕnŭs, –neris (f.)",
-        "vĕtŭs, veteris",
-        "vĭdĕō, vīdī, vīsum (2ª)",
-        "vĭr, –ī",
-        "vīrtūs, –utis (f.)"
+        "vĕtŭs, veteris"
       ],
       "UD7": [
-        "ācĕr, –cris, –cre",
-        "Ăchīllēs, –is (m.)",
-        "ăgĭto, ăgĭtavi, ăgĭtatum (1ª)",
-        "ăltus, –a, –um",
-        "āpprĕhēndo, āpprĕhēndī, āpprĕhēnsum (3ª)",
-        "ārbŏr, –oris (f.)",
-        "Athēna, –æ",
-        "auxĭlĭŭm, –ī",
-        "bĕllŭm, –ī",
-        "brĕvĭs, –e",
-        "Cæsăr, –aris (m.)",
+        "ācĕr, -cris, -cre",
+        "ārbŏr, -oris (f.)",
         "căpĭō, cēpī, captum (mx.)",
-        "Cătĭlīna, –æ (m.)",
-        "cĕlĕbĕr, –bris, –bre",
-        "cĕlĕr, –ĕris, –ĕre",
-        "Cĭcĕrō, –onis (m.)",
-        "cīvĭtās, –atis (f.)",
-        "collŏcō, collocāvī, collocātum (1ª)",
-        "committō, commīsī, commissum (3ª)",
-        "cōpĭa, –æ",
-        "cūstōs, –odis (m.)",
-        "dĕa, –æ",
+        "cĕlĕbĕr, -bris, -bre",
+        "cĕlĕr, -ĕris, -ĕre",
         "dēlĕō, dēlēvī, dēlētum (2ª)",
-        "dīvĕs, –itis",
-        "dūrus, a, um",
-        "fŏrtĭs, –e",
-        "hăbĕō, hăbŭī, hăbĭtum (2ª)",
-        "Hædŭi, –orum",
-        "hībērna, –orum",
-        "hŏmō, –minis",
-        "hŏstĭs, –is",
-        "ĭmpĕrātŏr, –oris",
-        "īncēndĭŭm, –ī",
-        "iŭvĕnĭs, –is",
         "laudō, laudāvī, laudātum (1ª)",
-        "lĕgĭō, –onis (f.)",
-        "lĕgō, lēgī, lēctum (3ª)",
         "lēx, legis (f.)",
-        "măgīstrātus, –us",
-        "māgnus, –a, –um",
-        "mīlĕs, –itis (m.)",
-        "mŭlĭĕr, –eris (f.)",
-        "nĕcō, nĕcāvī, nĕcātum (1ª)",
-        "nōn (adv.)",
-        "nŏstĕr, –tra, –trum",
-        "ŏmnĭs, –e",
-        "ŏppĭdŭm, –ī",
+        "ōmnĭs, -e",
         "pārs, partis (f.)",
-        "pătrĭa, æ",
-        "pŏēta, –æ (m.)",
-        "prāvus, –a, –um",
-        "proelĭŭm, –ī",
-        "pugnō, pugnāvī, pugnātum (1ª)",
-        "quĭă (conj.)",
+        "prōelĭŭm, -ī",
         "rĕlinquō, rĕlīquī, rĕlictum (3ª)",
-        "rēx, regis (m.)",
-        "rŏgō, rŏgāvī, rŏgātum (1ª)",
-        "săcĕrdōs, –dotis (m.)",
-        "sĕnātus, –us",
-        "sĭlva, –æ",
-        "Spārtānus, –a, –um",
-        "sum, fŭī – (irr)",
-        "sūpplĭcĭtĕr (adv.)",
-        "tēmpŭs, – ŏris (n.)",
-        "vĕnĭo, vēni, ventum (4ª)",
-        "vēntus, –ī",
-        "vĕtŭs, –eris",
-        "vĭr, –ī",
-        "vīs (irr.)",
-        "Xērxēs, –is"
+        "rēx, regis (m.)"
       ],
-      "UD8": [
-        "ac (conj.)",
-        "advĕnĭō, advēnī, adventum (4ª)",
-        "adventŭs, –ūs",
-        "ādvērsus (prep. + ac.)",
-        "ăgō, ēgī, āctum (3ª)",
-        "ămīcus, –ī",
-        "ămō, ămāvī, ămātum (1ª)",
-        "ārdŭus, a, um",
-        "audācĭa, –æ",
-        "audāx, ācis",
-        "audĭō, audīvī, audītum (4ª)",
-        "aurŭm, –ī",
-        "ăvĭs, –is (f.)",
-        "bărbărus, –ī",
-        "brĕvĭs, –e",
-        "Cæsăr, –aris (m.)",
-        "cāntus, –ūs",
-        "căpĭō, cēpī, captum (mx.)",
-        "Carthāgĭnĭēnsis, –e",
-        "Cătĭlīna, –æ",
-        "cĕlĕrĭtĕr",
-        "cōnsŭl, cōnsŭlis (m.)",
-        "currō, cŭcurrī, cursum (3ª)",
-        "dĕus, –ī",
-        "dēxtĕr, –tra, –trum",
-        "dĭes, –ei (m. y f.)",
-        "dīvĕs, –itis",
-        "dūx, ducis (m.)",
-        "ĕpīstŭla, –æ",
-        "ĕquĭtātŭs, –ūs",
-        "exercĭtŭs, –ūs",
-        "făcĭō, fēcī, factum (mx.)",
-        "făvĕō, fāvī, fautum (2ª)",
-        "fēmĭna, –æ",
-        "flūmĕn, –ĭnis (n.)",
-        "grātus, –a, –um",
-        "hăbĕō, hăbŭī, hăbĭtum (2ª)",
-        "hōra, –æ",
-        "hortus, –ī",
-        "hŏstĭs, –is (m.)",
-        "impĕtŭs, –ūs",
-        "iŭbĕō, iussī, iussum",
-        "iussŭs, –ūs",
-        "lătŭs, lătĕris (n.)",
-        "legio, legiōnis (f.)",
-        "lŏcus, –ī (n. en pl.)",
-        "măgīstrātus, –us",
-        "mātĕr, –tris (f.)",
-        "mercātŏr, –ōris (m.)",
-        "Mercŭrĭus, –ī",
-        "mŭlĭĕr, –eris (f.)",
-        "mŭltus, –a, –um",
-        "nĕcessārĭus, –a, –um",
-        "nōmĕn, –mĭnis (n.)",
-        "nōn (adv.)",
-        "nŏstĕr, –tra, –trum",
-        "nūntĭus, –ī",
-        "ŏmnĭs, –e",
-        "ŏppĭdŭm, –ī",
-        "oppugnō, oppugnāvī, oppugnātum (1ª)",
-        "pĕdĭtātŭs, –ūs",
-        "prūdēns, –ntis",
-        "pūblĭcus, –a, –um",
-        "pŭĕlla, –æ",
-        "pŭĕr, –ī",
-        "pūgna, –æ",
-        "pugnō, pugnāvī, pugnātum (1ª)",
+      "UD8–9": [
+        "adventŭs, -ūs",
+        "āudāx, ācis",
+        "dĭes, -ei (m. y f.)",
+        "dīvĕs, -itis",
+        "ĕpīstŭla, -æ",
+        "ĕquĭtātŭs, -ūs",
+        "exercĭtŭs, -ūs",
+        "impĕtŭs, -ūs",
+        "iŭbĕō, iussī, iussum",
+        "iussŭs, -ūs",
+        "lătŭs, lătĕris (n.)",
+        "mercātŏr, -ōris (m.)",
+        "nōmĕn, -mĭnis (n.)",
+        "prūdēns, -ntis",
         "rēs, rĕī",
-        "rĕsistō, restĭtī – (3ª)",
-        "rīpa, –æ",
-        "sĕd (conj.)",
         "spēs, ei",
-        "sum, fŭī – (irr.)",
-        "tămen (adv.)",
-        "tēmpŭs, – ŏris (n.)",
-        "terrĕō, terrŭī, terrĭtum (2ª)",
-        "trīstis, –e",
-        "vĭdĕō, vīdī, vīsum (2ª)",
-        "vĭr, –ī"
-      ],
-      "UD9": [
-        "ăgō, ēgī, āctum (3ª)",
-        "appellō, appellāvī, appellātum (1ª)",
-        "căpĭō, cēpī, captum (mx.)",
-        "Cătĭlīna, –æ (m.)",
-        "fŏrtĭs, –e",
-        "hăbĕō, hăbŭī, hăbĭtum (2ª)",
-        "hŏmō, hominis (m.)",
-        "Ītălĭa, –æ",
-        "iŭvĕnĭs, –is",
-        "lĭbĕr, –bri",
-        "māgnus, –a, –um",
-        "mīlĕs, mīlitis (m.)",
-        "mŭltus, –a, –um",
-        "nōn (adv.)",
-        "ŏmnĭs, –e",
-        "prāvus, –a, –um",
-        "proelĭŭm, –ī",
-        "pūblĭcus, –a, –um",
-        "pŭĕr, –ī",
-        "rĕlinquō, rĕlīquī, rĕlictum (3ª)",
-        "rēs, rĕī",
-        "rēx, regis (m.)",
-        "spēs, ei",
-        "sum, fŭī – (irr.)",
-        "vāstō, vāstāvī, vāstātum (1ª)",
-        "vĕnĭō, vēnī, ventum (4ª)",
-        "vīvō, vīxī, vīctum (3ª)",
-        "cīvĭtās, –ātis (f.)",
-        "condō, condĭdī, condĭtum (3ª)",
-        "Găllus, –a, –um",
-        "Gĕrmānus, –a, –um",
-        "ĭmmēnsus, –a, –um",
-        "ĭmpĕrĭŭm, –ī (n.)",
-        "lăbōrō, lăbōrāvī, lăbōrātum (1ª)",
-        "mĕus, –a, –um",
-        "Nŭma, –æ (m.)",
-        "pīrāta, –æ (m.)",
-        "præmĭŭm, –ī",
-        "prīmus, –a, –um",
-        "prōmittō, prōmīsī, prōmissum (3ª)",
-        "rĕvertor, rĕversus sum (3ª)",
-        "Rōmŭlus, –ī",
-        "ŭbīquĕ (adv.)",
-        "vēstīgĭŭm, –ī"
+        "tēmpŭs, - ŏris (n.)"
       ],
       "UD10": [
         "admīror, admīrātus sum (1ª)",
-        "ăvĭs, –is (f.)",
-        "cănĭs, –is (m.)",
-        "căstra, –orum",
         "cōnor, cōnātus sum (1ª)",
-        "cōnsŭl, cōnsŭlis (m.)",
-        "dĭes, –ei (m. y f.)",
-        "dūcō, dūxī, ductum (3ª)",
-        "dūx, ducis (m.)",
-        "ĕō, īvī o ĭī, ĭtum (irr.)",
-        "ĕquĭtātŭs, –ūs",
-        "exercĭtŭs, –ūs",
-        "făcĭō, fēcī, factum (mx.)",
-        "fēlīx, –īcis",
-        "grex, grĕgis (m.)",
-        "hŏstĭs, –is (m.)",
-        "Ītălĭa, æ",
-        "Iūlĭa, –æ",
         "lavor, lavatus sum (1ª)",
-        "lĕgĭō, –onis",
-        "lūdus, –ī",
-        "mīlĕs, mīlitis (m.)",
-        "Myro, –ōnis (m.)",
-        "nōn (adv.)",
-        "nūllŭs, –a, –um",
-        "ŏmnĭs, –e",
-        "ŏvĭs, –is (f.)",
-        "părvus, –a, –um",
         "persĕquor, persĕcūtus sum (3ª)",
-        "pollĭcĕor, pollĭcĭtus sum (2ª)",
-        "possum, pŏtŭī – (irr.)",
-        "prŏfĭcīscor, prŏfectus sum (3ª)",
-        "pŭĕr, –ī",
-        "rīvus, –ī",
-        "schŏla, –æ",
-        "sĕd (conj.)",
-        "sīgnŭm, –ī",
-        "stĭlus, –ī",
-        "trēs, trĭa",
-        "ūtor, ūsus sum (3ª)",
-        "vĭdĕō, vīdī, vīsum (2ª)",
-        "vŏlō, vŏlŭī – (irr.)"
+        "pollĭcĕor, pollĭcĭtus sum (3ª)",
+        "ūtor, ūsus sum (3ª)"
+      ]
+    },
+    "greek1": {
+      "Básicas": [
+        "ἀλλά (conj.)",
+        "γάρ (part.)",
+        "ἐπεί (conj.)",
+        "ἤ (conj.)",
+        "καί",
+        "μέν… δέ (part.)",
+        "οὐ μόνον ἀλλὰ καὶ",
+        "οὐδέ (conj.)",
+        "οὖν (part.)",
+        "οὔτε… οὔτε (conj.)",
+        "πρῶτον (adv.)"
+      ],
+      "Preposiciones": [
+        "ἄνευ + genitivo",
+        "ἀπό + genitivo",
+        "διά + acusativo",
+        "εἰς + acusativo",
+        "ἐκ/ἐξ + genitivo",
+        "ἐν + dativo",
+        "μετά + genitivo | acusativo",
+        "περί + genitivo",
+        "πρός + acusativo",
+        "σύν + dativo",
+        "ὑπό + genitivo"
+      ],
+      "UDs 1–4": [
+        "ἀγορά, –ας",
+        "ἀδικία, –ας",
+        "Ἀθηνᾶ, –ᾶς",
+        "Ἀθῆναι, –ῶν",
+        "ἀκούω",
+        "ἀλήθεια, –ας",
+        "ἄνθρωπος, –ου",
+        "ἀρετή, –ης",
+        "ἄρχω",
+        "βασιλεύω",
+        "βιβλίον, –ου",
+        "βίος, –ου",
+        "δῆμος, –ου",
+        "δίκη, –ης",
+        "δοῦλος, –ου",
+        "ἐλευθερία, –ας",
+        "ἐπιθυμέω",
+        "ζῷον, –ου",
+        "θάλαττα, –ης",
+        "θεά, –ας",
+        "θεός, –ου",
+        "ἵππος, –ου",
+        "μαθητής, –ου",
+        "μετέχω",
+        "οἰκία, –ας",
+        "πολίτης, –ου",
+        "σοφία, –ας",
+        "σοφός, –ου",
+        "φίλος, –ου"
+      ],
+      "UD5": [
+        "ἀγαθός, –η, –ον",
+        "ἄγω",
+        "ἀεί (adv.)",
+        "αἰσχρός, –ον",
+        "ἀλλά (conj.)",
+        "ἀρχή, –ῆς",
+        "βάρβαρος, –ου",
+        "γή, –ης",
+        "γιγνώσκω",
+        "γράφω",
+        "δεσπότης, –ου",
+        "διδάσκαλος, –ου",
+        "δίκαιος, –α, –ον",
+        "διώκω",
+        "Ἑλληνικός, –η, ον",
+        "ἔνδοξος, –ον",
+        "ἐχθρός, –ον",
+        "ἥκω",
+        "ἡμέρα, –ας",
+        "ἡμετέρος, –α, –ον",
+        "κακός, –η, –ον",
+        "καλός, –η, –ον",
+        "κίνδυνος, –ου",
+        "λέγω",
+        "μέγας, μεγάλη, μέγα",
+        "μέν… δέ (conj.)",
+        "μικρός, –ά, –όν",
+        "ὁδός, –ου (ἡ)",
+        "οἰκέω",
+        "ὀλίγος, –η, –ον",
+        "παιδεύω",
+        "πολύς, πολλή, πολύ",
+        "πονηρός, –α, –ον",
+        "στρατηγός, –ου",
+        "στρατιώτης, –ου",
+        "σύμμαχος, –ον",
+        "φέρω",
+        "φεύγω",
+        "φιλέω"
+      ],
+      "UDs 6–7": [
+        "ἄδικος, –ον",
+        "βούλομαι",
+        "γίγνομαι",
+        "δεῖ (impers.)",
+        "δῶρον, –ου",
+        "εἰρήνη, –ης",
+        "ἐπιστολή, –ης",
+        "ἔχω",
+        "ἥλιος, –ου",
+        "θάνατος, –ου",
+        "ἰατρός, –ου",
+        "κεφαλή, –ῆς",
+        "λόγος, –ου",
+        "μάχη, –ης",
+        "μάχομαι",
+        "ναύτης, –ου",
+        "νεανίας, –ου",
+        "νίκη, –ης",
+        "νόμος, –ου",
+        "ξένος, –ου",
+        "ξύλον, –ου",
+        "πενία, –ας",
+        "πέτρα, –ας",
+        "πλοῦτος, –ου",
+        "πόλεμος, –ου",
+        "πολλάκις (adv.)",
+        "τύραννος, –ου",
+        "χρή (impers.)"
+      ],
+      "UD8": [
+        "ἀθάνατος, –ον",
+        "αἴξ, αἰγός (ἡ)",
+        "ἀνήρ, ἀνδρός (ὁ)",
+        "ἄρχων, −οντος (ὁ)",
+        "ἀσπίς, ἀσπίδος (ἡ)",
+        "γέρων, −οντος (ὁ)",
+        "γυνή, γυναικός (ἡ)",
+        "δέρμα, –ματος (τὸ)",
+        "Ἑλλάς, Ἑλλάδος (ἡ)",
+        "Ἕλλην, Ἕλληνος (ὁ o ἡ)",
+        "ἡγεμών, −όνος (ὁ)",
+        "θήρ, θηρός (ὁ o ἡ)",
+        "θώραξ, –ακος (ὁ)",
+        "λέων, λεόντος (ὁ)",
+        "μήτηρ, −τρός (ἡ)",
+        "νύξ, νυκτός (ἡ)",
+        "ὄνομα, −ματος (τὸ)",
+        "παῖς, παιδός (ὁ o ἡ)",
+        "πατήρ, −τρός (ὁ)",
+        "πατρίς, πατρίδος (ἡ)",
+        "ποῖ (adv.)",
+        "ποῦ (adv.)",
+        "πρᾶγμα, −ματος (τὸ)",
+        "πῶς (adv.)",
+        "ῥήτωρ, −ορος (ὁ)",
+        "ῥίς, ῥινός (ἡ)",
+        "σῶμα, –ματος (τὸ)",
+        "ὕδωρ, ὕδατος (τὸ)",
+        "φύλαξ, –ακος (ὁ o ἡ)",
+        "χρῆμα, –ατος (τὸ)"
+      ],
+      "UD9": [
+        "ἀποθνῄσκω",
+        "διδάσκω",
+        "ἐθέλω",
+        "ἔρχομαι",
+        "θαυμάζω",
+        "θεραπεύω",
+        "λαμβάνω",
+        "λείπω",
+        "λύω",
+        "μανθάνω",
+        "οὐράνος, –ου",
+        "στράτευμα, –ατος (τό)",
+        "σῴζω",
+        "τόπος, –ου"
+      ],
+      "UD10": [
+        "ἔτι (adv.)",
+        "ἡγέομαι",
+        "ναῦς, νεώς (ἡ)",
+        "νέος, –α, –ον",
+        "ὁπλίτης, –ου",
+        "ὅπλον, –ου",
+        "ποιητής, –ου",
+        "πρῶτος, –η, –ον",
+        "φόβος, –ου",
+        "φύσις, –εως (ἡ)"
       ]
     }
-  }
+  },
+  "rows": [
+    {
+      "course": "latin1",
+      "unit": "UD1",
+      "entry": "ambulo, ambulavi, ambulatum (1ª)",
+      "meaning": "caminar"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD1",
+      "entry": "amo, amavi, amatum (1ª)",
+      "meaning": "amar"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD1",
+      "entry": "bellum, –i",
+      "meaning": "guerra"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD1",
+      "entry": "bonus, –a, –um",
+      "meaning": "bueno/a"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD1",
+      "entry": "capio, cepi, captum (mx.)",
+      "meaning": "coger, tomar"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD1",
+      "entry": "do, dedi, datum (1ª)",
+      "meaning": "dar"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD1",
+      "entry": "duco, duxi, ductum (3ª)",
+      "meaning": "conducir"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD1",
+      "entry": "facio, feci, factum (mx.)",
+      "meaning": "hacer"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD1",
+      "entry": "filia, –æ",
+      "meaning": "hija"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD1",
+      "entry": "filius, –i",
+      "meaning": "hijo"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD1",
+      "entry": "habeo, habui, habitum (2ª)",
+      "meaning": "tener"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD1",
+      "entry": "magnus, –a, –um",
+      "meaning": "grande"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD1",
+      "entry": "multus, –a, –um",
+      "meaning": "mucho/a"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD1",
+      "entry": "nauta, –æ (m.)",
+      "meaning": "marinero"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD1",
+      "entry": "oppidum, –i",
+      "meaning": "ciudad"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD1",
+      "entry": "puella, –æ",
+      "meaning": "niña"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD1",
+      "entry": "puer, –i",
+      "meaning": "niño"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD1",
+      "entry": "Romanus, –a, –um",
+      "meaning": "romano/a"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD1",
+      "entry": "sentio, sensi, sensum (4ª)",
+      "meaning": "sentir, oír"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD1",
+      "entry": "serva, –æ",
+      "meaning": "esclava"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD1",
+      "entry": "servus, –i",
+      "meaning": "esclavo"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD1",
+      "entry": "sum, fui, – (irr.)",
+      "meaning": "ser, estar, haber"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD1",
+      "entry": "templum, –i",
+      "meaning": "templo"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD2",
+      "entry": "agricola, –æ (m.)",
+      "meaning": "campesino"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD2",
+      "entry": "castra, –orum (sólo pl.)",
+      "meaning": "campamento"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD2",
+      "entry": "doceo, docui, doctum (2ª)",
+      "meaning": "enseñar"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD2",
+      "entry": "doctus, –a, –um",
+      "meaning": "sabio/a"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD2",
+      "entry": "domus, –i",
+      "meaning": "casa"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD2",
+      "entry": "fessus, –a, –um",
+      "meaning": "cansado/a"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD2",
+      "entry": "Gallia, –æ",
+      "meaning": "la Galia"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD2",
+      "entry": "invenio, inveni, inventum",
+      "meaning": "encontrar"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD2",
+      "entry": "Italia, –æ",
+      "meaning": "Italia"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD2",
+      "entry": "laboro, laboravi, laboratum (1ª)",
+      "meaning": "trabajar"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD2",
+      "entry": "ludo, lusi, lusum (3ª)",
+      "meaning": "jugar"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD2",
+      "entry": "Roma, –æ",
+      "meaning": "Roma"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD2",
+      "entry": "sed (conj.)",
+      "meaning": "pero, sino"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD2",
+      "entry": "venio, veni, ventum (4ª)",
+      "meaning": "llegar"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD2",
+      "entry": "via, –æ",
+      "meaning": "camino"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD2",
+      "entry": "video, vidi, visum (2ª)",
+      "meaning": "ver"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD2",
+      "entry": "villa, –æ",
+      "meaning": "granja"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD2",
+      "entry": "vir, –i",
+      "meaning": "hombre"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD3",
+      "entry": "copia, –æ",
+      "meaning": "abundancia (sing.), tropas (pl.)"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD3",
+      "entry": "debeo, debui, debitum (2ª)",
+      "meaning": "deber"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD3",
+      "entry": "dico, dixi, dictum (3ª)",
+      "meaning": "decir"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD3",
+      "entry": "discipulus, –i",
+      "meaning": "alumno"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD3",
+      "entry": "dominus, –i",
+      "meaning": "señor"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD3",
+      "entry": "epistula, –æ",
+      "meaning": "carta, epístola"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD3",
+      "entry": "magnus, –a, –um",
+      "meaning": "grande"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD3",
+      "entry": "mitto, misi, missum (3ª)",
+      "meaning": "enviar"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD3",
+      "entry": "pulcher, –chra, –chrum",
+      "meaning": "bonito/a, guapo/a"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD3",
+      "entry": "scribo, scripsi, scriptum (3ª)",
+      "meaning": "escribir"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD3",
+      "entry": "verbum, –i",
+      "meaning": "palabra"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD3",
+      "entry": "vinco, vici, victum (3ª)",
+      "meaning": "vencer"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD4",
+      "entry": "ac (conj.)",
+      "meaning": "y"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD4",
+      "entry": "atque (conj.)",
+      "meaning": "y"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD4",
+      "entry": "consul, consulis (m.)",
+      "meaning": "cónsul"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD4",
+      "entry": "dux, ducis (m.)",
+      "meaning": "general"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD4",
+      "entry": "flumen, fluminis (n.)",
+      "meaning": "río"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD4",
+      "entry": "frater, fratris (m.)",
+      "meaning": "hermano"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD4",
+      "entry": "homo, hominis (m.)",
+      "meaning": "hombre"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD4",
+      "entry": "hostis, –is (m.)",
+      "meaning": "enemigo"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD4",
+      "entry": "ibi (adv.)",
+      "meaning": "allí"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD4",
+      "entry": "miles, militis (m.)",
+      "meaning": "soldado"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD4",
+      "entry": "mulier, mulieris (f.)",
+      "meaning": "mujer"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD4",
+      "entry": "oppugnatio, oppugnationis (f.)",
+      "meaning": "asedio"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD4",
+      "entry": "ovis, −is (f.)",
+      "meaning": "oveja"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD4",
+      "entry": "pars, partis (f.)",
+      "meaning": "parte"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD4",
+      "entry": "prœlium, –i",
+      "meaning": "batalla"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD4",
+      "entry": "propinquus, –a, –um",
+      "meaning": "cercano/a"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD4",
+      "entry": "rus, ruris (n.)",
+      "meaning": "campo"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD4",
+      "entry": "semper (adv.)",
+      "meaning": "siempre"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD4",
+      "entry": "soror, sororis (f.)",
+      "meaning": "hermana"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD4",
+      "entry": "tempus, temporis (n.)",
+      "meaning": "tiempo"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD4",
+      "entry": "urbs, urbis (f.)",
+      "meaning": "ciudad"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD5",
+      "entry": "acer, acris, acre",
+      "meaning": "puntiagudo, agrio/a, duro/a, impetuoso/a"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD5",
+      "entry": "appello, appellavi, appellatum (1ª)",
+      "meaning": "llamar"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD5",
+      "entry": "audax, audacis",
+      "meaning": "osado/a, audaz"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD5",
+      "entry": "brevis, −e",
+      "meaning": "corto/a"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD5",
+      "entry": "cognosco, cognovi, cognitum (3ª)",
+      "meaning": "conocer"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD5",
+      "entry": "consilium, −i",
+      "meaning": "consejo, decisión, plan"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD5",
+      "entry": "dives, divitis",
+      "meaning": "rico/a"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD5",
+      "entry": "fortis, −e",
+      "meaning": "fuerte"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD5",
+      "entry": "gravis, −e",
+      "meaning": "pesado/a"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD5",
+      "entry": "ingens, −ntis",
+      "meaning": "abundante, numeroso/a"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD5",
+      "entry": "iter, itineris (n.)",
+      "meaning": "camino, marcha"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD5",
+      "entry": "iuvenis, −e",
+      "meaning": "joven"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD5",
+      "entry": "occido, occidi, occisum (3ª)",
+      "meaning": "matar"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD5",
+      "entry": "omnis, −e",
+      "meaning": "todo/a"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD5",
+      "entry": "pauper, −eris",
+      "meaning": "pobre"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD5",
+      "entry": "prudens, −ntis",
+      "meaning": "sensato/a"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD5",
+      "entry": "puto, putavi, putatum (1ª)",
+      "meaning": "considerar"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD5",
+      "entry": "sapiens, −ntis",
+      "meaning": "sabio/a"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD5",
+      "entry": "vetus, veteris",
+      "meaning": "viejo/a"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD6",
+      "entry": "Cæsar, Cæsaris (m.)",
+      "meaning": "César"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD6",
+      "entry": "civis, –is (m. y f.)",
+      "meaning": "ciudadano/a"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD6",
+      "entry": "corpus, corporis (n.)",
+      "meaning": "cuerpo"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD6",
+      "entry": "domus, –i (tiene locativo)",
+      "meaning": "casa"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD6",
+      "entry": "eques, equitis (m.)",
+      "meaning": "jinete"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD6",
+      "entry": "gero, gessi, gestum (3ª)",
+      "meaning": "llevar a cabo"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD6",
+      "entry": "mare, maris (n.)",
+      "meaning": "mar"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD6",
+      "entry": "silva, –æ",
+      "meaning": "bosque"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD6",
+      "entry": "virtus, virtutis (f.)",
+      "meaning": "valentía, virtud"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD7",
+      "entry": "cornu, –us",
+      "meaning": "flanco"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD7",
+      "entry": "dies, –ei (m. o f.)",
+      "meaning": "día (m.), fecha (f.)"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD7",
+      "entry": "exercitus, –us",
+      "meaning": "ejército"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD7",
+      "entry": "impetus, –us",
+      "meaning": "ataque"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD7",
+      "entry": "iubeo, iussi, iussum (2ª)",
+      "meaning": "ordenar"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD7",
+      "entry": "lætor, lætatus sum (1ª)",
+      "meaning": "alegrarse"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD7",
+      "entry": "navis, –is (f.)",
+      "meaning": "nave"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD7",
+      "entry": "omnis, –e",
+      "meaning": "todo/a"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD7",
+      "entry": "portus, –us",
+      "meaning": "puerto"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD7",
+      "entry": "proficiscor, profectus sum (3ª)",
+      "meaning": "avanzar, marchar"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD7",
+      "entry": "res, rei",
+      "meaning": "cosa, asunto, circunstancia"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD7",
+      "entry": "senatus, –us",
+      "meaning": "Senado"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD7",
+      "entry": "series, –ei",
+      "meaning": "serie, sucesión"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD7",
+      "entry": "spes, –ei",
+      "meaning": "esperanza"
+    },
+    {
+      "course": "latin1",
+      "unit": "UD7",
+      "entry": "vereor, veritus sum (2ª)",
+      "meaning": "respetar, temer"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD1",
+      "entry": "ā̆grĭcŏla, -æ",
+      "meaning": "agricultor"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD1",
+      "entry": "ămo",
+      "meaning": "amar"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD1",
+      "entry": "ăqua, -æ",
+      "meaning": "agua"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD1",
+      "entry": "āula, -æ",
+      "meaning": "aula"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD1",
+      "entry": "dō",
+      "meaning": "dar, donar"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD1",
+      "entry": "fīlĭa, -æ",
+      "meaning": "hija"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD1",
+      "entry": "hăbĕo",
+      "meaning": "tener"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD1",
+      "entry": "pŭēlla, -æ",
+      "meaning": "niña"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD1",
+      "entry": "Rōma, -æ",
+      "meaning": "Roma"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD1",
+      "entry": "sŭm",
+      "meaning": "ser, estar, haber"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD1",
+      "entry": "tăbŭla, -æ",
+      "meaning": "mesa"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD1",
+      "entry": "vĭa, -æ",
+      "meaning": "calle, camino"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD1",
+      "entry": "vīctōrĭa, -æ",
+      "meaning": "victoria"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD1",
+      "entry": "vŏco",
+      "meaning": "llamar"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD2",
+      "entry": "ādvērsārĭus, -ī",
+      "meaning": "adversario, rival"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD2",
+      "entry": "āedĭfĭco (1ª)",
+      "meaning": "construir"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD2",
+      "entry": "ālbus, -a, -um",
+      "meaning": "blanco/a"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD2",
+      "entry": "ārma, -orum",
+      "meaning": "armas"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD2",
+      "entry": "cāstra, -orum",
+      "meaning": "campamento"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD2",
+      "entry": "dŏmĭna, -æ",
+      "meaning": "matriarca, dueña, señora"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD2",
+      "entry": "dŏmĭnus, -ī",
+      "meaning": "señor, dueño"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD2",
+      "entry": "lĭbĕr, -bri",
+      "meaning": "libro"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD2",
+      "entry": "līttĕra, -æ",
+      "meaning": "letra, carta (pl.)"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD2",
+      "entry": "lōngus, -a, -um",
+      "meaning": "largo/a"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD2",
+      "entry": "māgnus, -a, -um",
+      "meaning": "grande"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD2",
+      "entry": "mūltus, -a, -um",
+      "meaning": "mucho/a"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD2",
+      "entry": "mūrus, -ī",
+      "meaning": "muro"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD2",
+      "entry": "nōn (adv.)",
+      "meaning": "no"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD2",
+      "entry": "nōstĕr, -tra, -trum",
+      "meaning": "nuestro/a"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD2",
+      "entry": "ōppĭdŭm, -ī",
+      "meaning": "ciudad"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD2",
+      "entry": "pŭĕr, -ī",
+      "meaning": "niño"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD2",
+      "entry": "pūgno (1ª)",
+      "meaning": "combatir"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD2",
+      "entry": "Rōmānus, -a, -um",
+      "meaning": "romano/a"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD3",
+      "entry": "āltus, -a, -um",
+      "meaning": "alto/a"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD3",
+      "entry": "āmbŭlo (1ª)",
+      "meaning": "caminar"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD3",
+      "entry": "ārgēntŭm, -ī",
+      "meaning": "plata"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD3",
+      "entry": "āurŭm, -ī",
+      "meaning": "oro"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD3",
+      "entry": "bēllŭm, -ī",
+      "meaning": "guerra"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD3",
+      "entry": "bŏnus, -a, -um",
+      "meaning": "bueno/a"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD3",
+      "entry": "dūco (3ª)",
+      "meaning": "conducir"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD3",
+      "entry": "fēssus, -a, -um",
+      "meaning": "cansado/a"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD3",
+      "entry": "ĭbĭ (adv.)",
+      "meaning": "allí"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD3",
+      "entry": "īnvĕnĭo (4ª)",
+      "meaning": "encontrar, descubrir"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD3",
+      "entry": "lūdo (3ª)",
+      "meaning": "jugar"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD3",
+      "entry": "măgīstĕr, -tri",
+      "meaning": "maestro"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD3",
+      "entry": "pŏpŭlus, -ī",
+      "meaning": "pueblo"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD3",
+      "entry": "pūgna, -æ",
+      "meaning": "batalla"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD3",
+      "entry": "sĕd (conj.)",
+      "meaning": "pero, sino"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD3",
+      "entry": "sēmpĕr (adv.)",
+      "meaning": "siempre"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD3",
+      "entry": "ūmbra, -æ",
+      "meaning": "sombra"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD4",
+      "entry": "ac (conj.)",
+      "meaning": "y"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD4",
+      "entry": "ātquĕ (conj.)",
+      "meaning": "y"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD4",
+      "entry": "cŏlo (3ª)",
+      "meaning": "honrar, cultivar"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD4",
+      "entry": "dēbĕo (2ª)",
+      "meaning": "deber"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD4",
+      "entry": "dŭm (conj.)",
+      "meaning": "mientras"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD4",
+      "entry": "fēmĭna, -æ",
+      "meaning": "mujer"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD4",
+      "entry": "mĭsĕr, -a, -um",
+      "meaning": "desdichado, mísero"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD4",
+      "entry": "mŏvĕo (2ª)",
+      "meaning": "mover"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD4",
+      "entry": "nĕquĕ (conj.)",
+      "meaning": "ni, y no"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD4",
+      "entry": "quĭă (conj.)",
+      "meaning": "porque"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD4",
+      "entry": "sērva, -æ",
+      "meaning": "esclava"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD4",
+      "entry": "sērvus, -ī",
+      "meaning": "esclavo"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD4",
+      "entry": "vāsto (1ª)",
+      "meaning": "devastar"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD4",
+      "entry": "vĭdĕo (2ª)",
+      "meaning": "ver"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD4",
+      "entry": "vīnco (3ª)",
+      "meaning": "vencer"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD4",
+      "entry": "vĭr, -ī",
+      "meaning": "hombre, marido"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD4",
+      "entry": "vivo (3ª)",
+      "meaning": "vivir"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD5",
+      "entry": "Cāesăr, -aris (m.)",
+      "meaning": "César"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD5",
+      "entry": "cīvĭs, -is (m. o f.)",
+      "meaning": "ciudadano/a"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD5",
+      "entry": "cōllĭs, -is (m.)",
+      "meaning": "colina"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD5",
+      "entry": "cōnsŭl, cōnsŭlis (m.)",
+      "meaning": "cónsul"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD5",
+      "entry": "cūrro (3ª)",
+      "meaning": "correr"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD5",
+      "entry": "dūx, ducis (m.)",
+      "meaning": "general"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD5",
+      "entry": "ĕquĕs, equitis (m.)",
+      "meaning": "caballero, jinete"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD5",
+      "entry": "homo, hominis (m.)",
+      "meaning": "hombre"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD5",
+      "entry": "hōstĭs, -is (m.)",
+      "meaning": "enemigo"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD5",
+      "entry": "iter, itineris (n.)",
+      "meaning": "camino, viaje"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD5",
+      "entry": "lēgātus, -ī",
+      "meaning": "legado, embajador"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD5",
+      "entry": "legio, legiōnis (f.)",
+      "meaning": "legión"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD5",
+      "entry": "mare, -is (n.)",
+      "meaning": "mar"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD5",
+      "entry": "mīlĕs, mīlitis (m.)",
+      "meaning": "soldado"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD5",
+      "entry": "mons, montis (m.)",
+      "meaning": "monte"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD5",
+      "entry": "pătĕr, -tris (m.)",
+      "meaning": "padre"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD5",
+      "entry": "ūrbs, urbis (f.)",
+      "meaning": "ciudad"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD6",
+      "entry": "ĕmō, ēmī, ēmptum (3ª)",
+      "meaning": "comprar"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD6",
+      "entry": "făcĭō, fēcī, factum (mx.)",
+      "meaning": "hacer"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD6",
+      "entry": "īmpĕrātŏr, -oris (m.)",
+      "meaning": "líder, emperador"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD6",
+      "entry": "nāvĭgō, -āvī, -ātum (1ª)",
+      "meaning": "navegar"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD6",
+      "entry": "ūxŏr, -oris (f.)",
+      "meaning": "esposa, mujer"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD6",
+      "entry": "vĕnĭō, vēnī, ventum (4ª)",
+      "meaning": "venir"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD6",
+      "entry": "vĕtŭs, veteris",
+      "meaning": "viejo"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD7",
+      "entry": "ācĕr, -cris, -cre",
+      "meaning": "duro/a"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD7",
+      "entry": "ārbŏr, -oris (f.)",
+      "meaning": "árbol"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD7",
+      "entry": "căpĭō, cēpī, captum (mx.)",
+      "meaning": "coger, tomar, capturar"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD7",
+      "entry": "cĕlĕbĕr, -bris, -bre",
+      "meaning": "famoso, ilustre"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD7",
+      "entry": "cĕlĕr, -ĕris, -ĕre",
+      "meaning": "rápido, veloz"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD7",
+      "entry": "dēlĕō, dēlēvī, dēlētum (2ª)",
+      "meaning": "destruir"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD7",
+      "entry": "laudō, laudāvī, laudātum (1ª)",
+      "meaning": "alabar, loar"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD7",
+      "entry": "lēx, legis (f.)",
+      "meaning": "ley"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD7",
+      "entry": "ōmnĭs, -e",
+      "meaning": "todo"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD7",
+      "entry": "pārs, partis (f.)",
+      "meaning": "parte"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD7",
+      "entry": "prōelĭŭm, -ī",
+      "meaning": "combate"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD7",
+      "entry": "rĕlinquō, rĕlīquī, rĕlictum (3ª)",
+      "meaning": "dejar, abandonar"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD7",
+      "entry": "rēx, regis (m.)",
+      "meaning": "rey"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD8–9",
+      "entry": "adventŭs, -ūs",
+      "meaning": "llegada"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD8–9",
+      "entry": "āudāx, ācis",
+      "meaning": "audaz, osado"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD8–9",
+      "entry": "dĭes, -ei (m. y f.)",
+      "meaning": "día"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD8–9",
+      "entry": "dīvĕs, -itis",
+      "meaning": "rico/a"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD8–9",
+      "entry": "ĕpīstŭla, -æ",
+      "meaning": "carta"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD8–9",
+      "entry": "ĕquĭtātŭs, -ūs",
+      "meaning": "caballería"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD8–9",
+      "entry": "exercĭtŭs, -ūs",
+      "meaning": "ejército"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD8–9",
+      "entry": "impĕtŭs, -ūs",
+      "meaning": "embestida"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD8–9",
+      "entry": "iŭbĕō, iussī, iussum",
+      "meaning": "ordenar"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD8–9",
+      "entry": "iussŭs, -ūs",
+      "meaning": "orden, mandato"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD8–9",
+      "entry": "lătŭs, lătĕris (n.)",
+      "meaning": "costado, flanco"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD8–9",
+      "entry": "mercātŏr, -ōris (m.)",
+      "meaning": "mercader, comerciante"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD8–9",
+      "entry": "nōmĕn, -mĭnis (n.)",
+      "meaning": "nombre"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD8–9",
+      "entry": "prūdēns, -ntis",
+      "meaning": "previsor/a"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD8–9",
+      "entry": "rēs, rĕī",
+      "meaning": "cosa, suceso, circunstancia, asunto"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD8–9",
+      "entry": "spēs, ei",
+      "meaning": "esperanza"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD8–9",
+      "entry": "tēmpŭs, - ŏris (n.)",
+      "meaning": "tiempo"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD10",
+      "entry": "admīror, admīrātus sum (1ª)",
+      "meaning": "admirar"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD10",
+      "entry": "cōnor, cōnātus sum (1ª)",
+      "meaning": "esforzarse"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD10",
+      "entry": "lavor, lavatus sum (1ª)",
+      "meaning": "lavarse"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD10",
+      "entry": "persĕquor, persĕcūtus sum (3ª)",
+      "meaning": "perseguir"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD10",
+      "entry": "pollĭcĕor, pollĭcĭtus sum (3ª)",
+      "meaning": "prometer"
+    },
+    {
+      "course": "latin4",
+      "unit": "UD10",
+      "entry": "ūtor, ūsus sum (3ª)",
+      "meaning": "utilizar"
+    },
+    {
+      "course": "greek1",
+      "unit": "Básicas",
+      "entry": "ἀλλά (conj.)",
+      "meaning": "pero, sino"
+    },
+    {
+      "course": "greek1",
+      "unit": "Básicas",
+      "entry": "γάρ (part.)",
+      "meaning": "pues"
+    },
+    {
+      "course": "greek1",
+      "unit": "Básicas",
+      "entry": "ἐπεί (conj.)",
+      "meaning": "cuando"
+    },
+    {
+      "course": "greek1",
+      "unit": "Básicas",
+      "entry": "ἤ (conj.)",
+      "meaning": "o"
+    },
+    {
+      "course": "greek1",
+      "unit": "Básicas",
+      "entry": "καί",
+      "meaning": "y"
+    },
+    {
+      "course": "greek1",
+      "unit": "Básicas",
+      "entry": "μέν… δέ (part.)",
+      "meaning": "por un lado… por otro"
+    },
+    {
+      "course": "greek1",
+      "unit": "Básicas",
+      "entry": "οὐ μόνον ἀλλὰ καὶ",
+      "meaning": "no sólo, sino también"
+    },
+    {
+      "course": "greek1",
+      "unit": "Básicas",
+      "entry": "οὐδέ (conj.)",
+      "meaning": "y no"
+    },
+    {
+      "course": "greek1",
+      "unit": "Básicas",
+      "entry": "οὖν (part.)",
+      "meaning": "así pues"
+    },
+    {
+      "course": "greek1",
+      "unit": "Básicas",
+      "entry": "οὔτε… οὔτε (conj.)",
+      "meaning": "ni… ni"
+    },
+    {
+      "course": "greek1",
+      "unit": "Básicas",
+      "entry": "πρῶτον (adv.)",
+      "meaning": "en primer lugar"
+    },
+    {
+      "course": "greek1",
+      "unit": "Preposiciones",
+      "entry": "ἄνευ + genitivo",
+      "meaning": "sin"
+    },
+    {
+      "course": "greek1",
+      "unit": "Preposiciones",
+      "entry": "ἀπό + genitivo",
+      "meaning": "de, desde"
+    },
+    {
+      "course": "greek1",
+      "unit": "Preposiciones",
+      "entry": "διά + acusativo",
+      "meaning": "a través de, por, a causa de"
+    },
+    {
+      "course": "greek1",
+      "unit": "Preposiciones",
+      "entry": "εἰς + acusativo",
+      "meaning": "a, hacia"
+    },
+    {
+      "course": "greek1",
+      "unit": "Preposiciones",
+      "entry": "ἐκ/ἐξ + genitivo",
+      "meaning": "de, desde"
+    },
+    {
+      "course": "greek1",
+      "unit": "Preposiciones",
+      "entry": "ἐν + dativo",
+      "meaning": "en"
+    },
+    {
+      "course": "greek1",
+      "unit": "Preposiciones",
+      "entry": "μετά + genitivo | acusativo",
+      "meaning": "entre, con (gen.) | después de (ac.)"
+    },
+    {
+      "course": "greek1",
+      "unit": "Preposiciones",
+      "entry": "περί + genitivo",
+      "meaning": "alrededor de, sobre"
+    },
+    {
+      "course": "greek1",
+      "unit": "Preposiciones",
+      "entry": "πρός + acusativo",
+      "meaning": "a, hacia, junto a"
+    },
+    {
+      "course": "greek1",
+      "unit": "Preposiciones",
+      "entry": "σύν + dativo",
+      "meaning": "con"
+    },
+    {
+      "course": "greek1",
+      "unit": "Preposiciones",
+      "entry": "ὑπό + genitivo",
+      "meaning": "debajo de, por"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 1–4",
+      "entry": "ἀγορά, –ας",
+      "meaning": "plaza"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 1–4",
+      "entry": "ἀδικία, –ας",
+      "meaning": "injusticia"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 1–4",
+      "entry": "Ἀθηνᾶ, –ᾶς",
+      "meaning": "Atenea"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 1–4",
+      "entry": "Ἀθῆναι, –ῶν",
+      "meaning": "Atenas (sólo pl.)"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 1–4",
+      "entry": "ἀκούω",
+      "meaning": "escuchar (+ gen. CRV)"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 1–4",
+      "entry": "ἀλήθεια, –ας",
+      "meaning": "verdad"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 1–4",
+      "entry": "ἄνθρωπος, –ου",
+      "meaning": "hombre"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 1–4",
+      "entry": "ἀρετή, –ης",
+      "meaning": "virtud"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 1–4",
+      "entry": "ἄρχω",
+      "meaning": "gobernar (+ gen. CRV)"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 1–4",
+      "entry": "βασιλεύω",
+      "meaning": "reinar (+ gen. CRV)"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 1–4",
+      "entry": "βιβλίον, –ου",
+      "meaning": "libro"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 1–4",
+      "entry": "βίος, –ου",
+      "meaning": "vida"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 1–4",
+      "entry": "δῆμος, –ου",
+      "meaning": "pueblo"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 1–4",
+      "entry": "δίκη, –ης",
+      "meaning": "justicia"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 1–4",
+      "entry": "δοῦλος, –ου",
+      "meaning": "esclavo"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 1–4",
+      "entry": "ἐλευθερία, –ας",
+      "meaning": "libertad"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 1–4",
+      "entry": "ἐπιθυμέω",
+      "meaning": "desear (+ gen. CRV)"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 1–4",
+      "entry": "ζῷον, –ου",
+      "meaning": "animal"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 1–4",
+      "entry": "θάλαττα, –ης",
+      "meaning": "mar"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 1–4",
+      "entry": "θεά, –ας",
+      "meaning": "diosa"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 1–4",
+      "entry": "θεός, –ου",
+      "meaning": "dios"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 1–4",
+      "entry": "ἵππος, –ου",
+      "meaning": "caballo"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 1–4",
+      "entry": "μαθητής, –ου",
+      "meaning": "alumno"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 1–4",
+      "entry": "μετέχω",
+      "meaning": "participar en (+ gen. CRV)"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 1–4",
+      "entry": "οἰκία, –ας",
+      "meaning": "casa"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 1–4",
+      "entry": "πολίτης, –ου",
+      "meaning": "ciudadano"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 1–4",
+      "entry": "σοφία, –ας",
+      "meaning": "sabiduría"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 1–4",
+      "entry": "σοφός, –ου",
+      "meaning": "sabio"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 1–4",
+      "entry": "φίλος, –ου",
+      "meaning": "amigo"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD5",
+      "entry": "ἀγαθός, –η, –ον",
+      "meaning": "bueno/a"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD5",
+      "entry": "ἄγω",
+      "meaning": "conducir"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD5",
+      "entry": "ἀεί (adv.)",
+      "meaning": "siempre"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD5",
+      "entry": "αἰσχρός, –ον",
+      "meaning": "vergonzoso/a"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD5",
+      "entry": "ἀλλά (conj.)",
+      "meaning": "pero, sino"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD5",
+      "entry": "ἀρχή, –ῆς",
+      "meaning": "gobierno, origen"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD5",
+      "entry": "βάρβαρος, –ου",
+      "meaning": "bárbaro"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD5",
+      "entry": "γή, –ης",
+      "meaning": "tierra"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD5",
+      "entry": "γιγνώσκω",
+      "meaning": "conocer"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD5",
+      "entry": "γράφω",
+      "meaning": "escribir"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD5",
+      "entry": "δεσπότης, –ου",
+      "meaning": "amo, señor"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD5",
+      "entry": "διδάσκαλος, –ου",
+      "meaning": "profesor"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD5",
+      "entry": "δίκαιος, –α, –ον",
+      "meaning": "justo/a"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD5",
+      "entry": "διώκω",
+      "meaning": "perseguir"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD5",
+      "entry": "Ἑλληνικός, –η, ον",
+      "meaning": "helénico/a"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD5",
+      "entry": "ἔνδοξος, –ον",
+      "meaning": "famoso"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD5",
+      "entry": "ἐχθρός, –ον",
+      "meaning": "enemigo/a"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD5",
+      "entry": "ἥκω",
+      "meaning": "llegar"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD5",
+      "entry": "ἡμέρα, –ας",
+      "meaning": "día"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD5",
+      "entry": "ἡμετέρος, –α, –ον",
+      "meaning": "nuestro/a"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD5",
+      "entry": "κακός, –η, –ον",
+      "meaning": "malo/a"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD5",
+      "entry": "καλός, –η, –ον",
+      "meaning": "bonito/a"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD5",
+      "entry": "κίνδυνος, –ου",
+      "meaning": "peligro"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD5",
+      "entry": "λέγω",
+      "meaning": "decir, hablar"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD5",
+      "entry": "μέγας, μεγάλη, μέγα",
+      "meaning": "grande"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD5",
+      "entry": "μέν… δέ (conj.)",
+      "meaning": "por un lado… por otro"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD5",
+      "entry": "μικρός, –ά, –όν",
+      "meaning": "pequeño/a"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD5",
+      "entry": "ὁδός, –ου (ἡ)",
+      "meaning": "camino"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD5",
+      "entry": "οἰκέω",
+      "meaning": "habitar"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD5",
+      "entry": "ὀλίγος, –η, –ον",
+      "meaning": "poco/a"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD5",
+      "entry": "παιδεύω",
+      "meaning": "educar"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD5",
+      "entry": "πολύς, πολλή, πολύ",
+      "meaning": "mucho/a"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD5",
+      "entry": "πονηρός, –α, –ον",
+      "meaning": "desdichado/a"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD5",
+      "entry": "στρατηγός, –ου",
+      "meaning": "estratego"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD5",
+      "entry": "στρατιώτης, –ου",
+      "meaning": "soldado"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD5",
+      "entry": "σύμμαχος, –ον",
+      "meaning": "aliado/a"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD5",
+      "entry": "φέρω",
+      "meaning": "llevar"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD5",
+      "entry": "φεύγω",
+      "meaning": "rechazar, huir"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD5",
+      "entry": "φιλέω",
+      "meaning": "amar"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 6–7",
+      "entry": "ἄδικος, –ον",
+      "meaning": "injusto/a"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 6–7",
+      "entry": "βούλομαι",
+      "meaning": "querer"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 6–7",
+      "entry": "γίγνομαι",
+      "meaning": "llegar a ser (copulativo)"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 6–7",
+      "entry": "δεῖ (impers.)",
+      "meaning": "es necesario"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 6–7",
+      "entry": "δῶρον, –ου",
+      "meaning": "regalo"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 6–7",
+      "entry": "εἰρήνη, –ης",
+      "meaning": "paz"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 6–7",
+      "entry": "ἐπιστολή, –ης",
+      "meaning": "carta"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 6–7",
+      "entry": "ἔχω",
+      "meaning": "tener"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 6–7",
+      "entry": "ἥλιος, –ου",
+      "meaning": "sol"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 6–7",
+      "entry": "θάνατος, –ου",
+      "meaning": "muerte"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 6–7",
+      "entry": "ἰατρός, –ου",
+      "meaning": "médico"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 6–7",
+      "entry": "κεφαλή, –ῆς",
+      "meaning": "cabeza"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 6–7",
+      "entry": "λόγος, –ου",
+      "meaning": "palabra"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 6–7",
+      "entry": "μάχη, –ης",
+      "meaning": "batalla"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 6–7",
+      "entry": "μάχομαι",
+      "meaning": "luchar"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 6–7",
+      "entry": "ναύτης, –ου",
+      "meaning": "marinero"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 6–7",
+      "entry": "νεανίας, –ου",
+      "meaning": "joven"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 6–7",
+      "entry": "νίκη, –ης",
+      "meaning": "victoria"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 6–7",
+      "entry": "νόμος, –ου",
+      "meaning": "ley"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 6–7",
+      "entry": "ξένος, –ου",
+      "meaning": "extranjero"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 6–7",
+      "entry": "ξύλον, –ου",
+      "meaning": "madera"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 6–7",
+      "entry": "πενία, –ας",
+      "meaning": "pobreza"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 6–7",
+      "entry": "πέτρα, –ας",
+      "meaning": "piedra"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 6–7",
+      "entry": "πλοῦτος, –ου",
+      "meaning": "riqueza"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 6–7",
+      "entry": "πόλεμος, –ου",
+      "meaning": "guerra"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 6–7",
+      "entry": "πολλάκις (adv.)",
+      "meaning": "muchas veces"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 6–7",
+      "entry": "τύραννος, –ου",
+      "meaning": "tirano"
+    },
+    {
+      "course": "greek1",
+      "unit": "UDs 6–7",
+      "entry": "χρή (impers.)",
+      "meaning": "es necesario"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD8",
+      "entry": "ἀθάνατος, –ον",
+      "meaning": "inmortal"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD8",
+      "entry": "αἴξ, αἰγός (ἡ)",
+      "meaning": "cabra"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD8",
+      "entry": "ἀνήρ, ἀνδρός (ὁ)",
+      "meaning": "hombre"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD8",
+      "entry": "ἄρχων, −οντος (ὁ)",
+      "meaning": "arconte"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD8",
+      "entry": "ἀσπίς, ἀσπίδος (ἡ)",
+      "meaning": "escudo"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD8",
+      "entry": "γέρων, −οντος (ὁ)",
+      "meaning": "anciano"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD8",
+      "entry": "γυνή, γυναικός (ἡ)",
+      "meaning": "mujer"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD8",
+      "entry": "δέρμα, –ματος (τὸ)",
+      "meaning": "piel"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD8",
+      "entry": "Ἑλλάς, Ἑλλάδος (ἡ)",
+      "meaning": "Grecia"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD8",
+      "entry": "Ἕλλην, Ἕλληνος (ὁ o ἡ)",
+      "meaning": "griego/a"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD8",
+      "entry": "ἡγεμών, −όνος (ὁ)",
+      "meaning": "líder, soberano"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD8",
+      "entry": "θήρ, θηρός (ὁ o ἡ)",
+      "meaning": "fiera"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD8",
+      "entry": "θώραξ, –ακος (ὁ)",
+      "meaning": "coraza"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD8",
+      "entry": "λέων, λεόντος (ὁ)",
+      "meaning": "león"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD8",
+      "entry": "μήτηρ, −τρός (ἡ)",
+      "meaning": "madre"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD8",
+      "entry": "νύξ, νυκτός (ἡ)",
+      "meaning": "noche"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD8",
+      "entry": "ὄνομα, −ματος (τὸ)",
+      "meaning": "nombre"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD8",
+      "entry": "παῖς, παιδός (ὁ o ἡ)",
+      "meaning": "niño/a"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD8",
+      "entry": "πατήρ, −τρός (ὁ)",
+      "meaning": "padre"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD8",
+      "entry": "πατρίς, πατρίδος (ἡ)",
+      "meaning": "patria"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD8",
+      "entry": "ποῖ (adv.)",
+      "meaning": "a dónde"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD8",
+      "entry": "ποῦ (adv.)",
+      "meaning": "dónde"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD8",
+      "entry": "πρᾶγμα, −ματος (τὸ)",
+      "meaning": "asunto"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD8",
+      "entry": "πῶς (adv.)",
+      "meaning": "cómo"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD8",
+      "entry": "ῥήτωρ, −ορος (ὁ)",
+      "meaning": "orador"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD8",
+      "entry": "ῥίς, ῥινός (ἡ)",
+      "meaning": "nariz"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD8",
+      "entry": "σῶμα, –ματος (τὸ)",
+      "meaning": "cuerpo"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD8",
+      "entry": "ὕδωρ, ὕδατος (τὸ)",
+      "meaning": "agua"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD8",
+      "entry": "φύλαξ, –ακος (ὁ o ἡ)",
+      "meaning": "guardián/a"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD8",
+      "entry": "χρῆμα, –ατος (τὸ)",
+      "meaning": "cosa (sing.), riqueza (pl.)"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD9",
+      "entry": "ἀποθνῄσκω",
+      "meaning": "morir"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD9",
+      "entry": "διδάσκω",
+      "meaning": "enseñar"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD9",
+      "entry": "ἐθέλω",
+      "meaning": "querer"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD9",
+      "entry": "ἔρχομαι",
+      "meaning": "ir"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD9",
+      "entry": "θαυμάζω",
+      "meaning": "admirar"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD9",
+      "entry": "θεραπεύω",
+      "meaning": "curar, venerar"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD9",
+      "entry": "λαμβάνω",
+      "meaning": "coger, tomar"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD9",
+      "entry": "λείπω",
+      "meaning": "dejar"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD9",
+      "entry": "λύω",
+      "meaning": "liberar"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD9",
+      "entry": "μανθάνω",
+      "meaning": "estudiar"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD9",
+      "entry": "οὐράνος, –ου",
+      "meaning": "cielo"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD9",
+      "entry": "στράτευμα, –ατος (τό)",
+      "meaning": "ejército"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD9",
+      "entry": "σῴζω",
+      "meaning": "salvar"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD9",
+      "entry": "τόπος, –ου",
+      "meaning": "lugar"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD10",
+      "entry": "ἔτι (adv.)",
+      "meaning": "ya, aún"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD10",
+      "entry": "ἡγέομαι",
+      "meaning": "liderar, pensar"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD10",
+      "entry": "ναῦς, νεώς (ἡ)",
+      "meaning": "nave"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD10",
+      "entry": "νέος, –α, –ον",
+      "meaning": "nuevo/a, joven"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD10",
+      "entry": "ὁπλίτης, –ου",
+      "meaning": "hoplita"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD10",
+      "entry": "ὅπλον, –ου",
+      "meaning": "arma"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD10",
+      "entry": "ποιητής, –ου",
+      "meaning": "poeta"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD10",
+      "entry": "πρῶτος, –η, –ον",
+      "meaning": "primero/a"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD10",
+      "entry": "φόβος, –ου",
+      "meaning": "miedo"
+    },
+    {
+      "course": "greek1",
+      "unit": "UD10",
+      "entry": "φύσις, –εως (ἡ)",
+      "meaning": "naturaleza"
+    }
+  ]
 };
+
+/* El documento de examen sustituye una sola vez la siembra histórica.
+ * Guardar una copia íntegra anterior antes de reemplazar: el cambio de
+ * autoridad curricular no debe destruir las ediciones anteriores.
+ * Después de la revisión se respetan incluso las listas vaciadas a mano.
+ */
+(function(source){
+ const key='examina_required_v9';
+ const revisionKey='examina_required_docente_20261211';
+ const backupKey='examina_required_antes_20261211';
+ source.revisionKey=revisionKey;
+ source.backupKey=backupKey;
+ source.seedRows=function(keyOf){
+  return source.rows.map(row=>({...row,entry:row.entry.replace(/-/gu,'–'),
+   key:keyOf(row.entry),origin:'listado docente exigible',requiredRevision:source.revision}));
+ };
+ source.initialize=function(current,storage,keyOf){
+  const next=source.seedRows(keyOf);
+  if(!storage)return {rows:next,changed:true,persisted:false};
+  let previous=null,read=false,replace=false,previousMarker=null;
+  try{
+   previousMarker=storage.getItem(revisionKey);
+   if(previousMarker===source.revision)return {rows:current,changed:false,persisted:true};
+   previous=storage.getItem(key);read=true;
+   if(previous!==null&&storage.getItem(backupKey)===null)storage.setItem(backupKey,previous);
+   const other=current.filter(row=>!['latin1','latin4','greek1'].includes(row?.course));
+   const rows=other.concat(next);
+   storage.setItem(key,JSON.stringify(rows));replace=true;
+   storage.setItem(revisionKey,source.revision);
+   return {rows,changed:true,persisted:true};
+  }catch(error){
+   if(replace)try{
+    if(previous===null)storage.removeItem(key);else storage.setItem(key,previous);
+    if(previousMarker===null)storage.removeItem(revisionKey);else storage.setItem(revisionKey,previousMarker);
+   }catch{}
+   // Si había datos persistentes, no los sobreescribimos tras un fallo de copia.
+   return {rows:read&&previous===null?next:current,changed:false,persisted:false,
+    error:'No se pudo actualizar de forma segura el vocabulario exigible. Conserva una copia de tus datos y revisa el almacenamiento.'};
+  }
+ };
+})(window.ExaminaRequiredLatinUnits);

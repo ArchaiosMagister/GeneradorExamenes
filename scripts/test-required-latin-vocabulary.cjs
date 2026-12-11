@@ -23,31 +23,52 @@ for(const found of html.matchAll(/vocab\.push\(\.\.\.(\[.*\])\);/g))
  bank.push(...JSON.parse(found[1]));
 const perCourse={latin1:bank.filter(x=>(x.course||'latin1')==='latin1'),
  latin4:bank.filter(x=>x.course==='latin4')};
-const expectedCounts={latin1:1106,latin4:541};
+const expectedCounts={latin1:117,latin4:127,greek1:172};
+const expectedUnits={
+ latin1:{UD1:23,UD2:18,UD3:12,UD4:21,UD5:19,UD6:9,UD7:15},
+ latin4:{UD1:14,UD2:19,UD3:17,UD4:17,UD5:17,UD6:7,UD7:13,'UD8–9':17,UD10:6},
+ greek1:{'Básicas':11,Preposiciones:11,'UDs 1–4':29,UD5:39,'UDs 6–7':28,UD8:30,UD9:14,UD10:10}
+};
 const normal=value=>String(value||'').normalize('NFD').replace(/\p{M}/gu,'')
  .replace(/æ/g,'ae').replace(/œ/g,'oe').toLowerCase();
-const normalizedLemma=value=>normal(value).replace(/v/g,'u'); // alternancia gráfica u/v en el lematizador
-for(const course of ['latin1','latin4']){
- const document=source.courses[course];
- assert(document&&typeof document==='object');
- const original=perCourse[course];
- assert.equal(original.length,expectedCounts[course],course+': total de origen');
- const originalByUnit=new Map();
- for(const row of original){
-  if(!originalByUnit.has(row.unit))originalByUnit.set(row.unit,[]);
-  originalByUnit.get(row.unit).push(row.entry);
- }
- assert.equal(Object.keys(document).length,10,course+': diez bloques docentes');
- assert.equal(Object.values(document).reduce((n,a)=>n+a.length,0),expectedCounts[course]);
- for(const [unit,entries] of Object.entries(document)){
-  assert.deepEqual(entries,originalByUnit.get(unit),course+' '+unit+
-   ': conservar todas las fichas literales y sus unidades');
+const normalizedLemma=value=>normal(value).replace(/v/g,'u');
+const keyOf=entry=>normal(entry.split(',')[0].replace(/\s*\([^)]*\).*/u,'').trim());
+for(const [course,units] of Object.entries(expectedUnits)){
+ assert.deepEqual(Object.fromEntries(Object.entries(source.courses[course]).map(([u,a])=>[u,a.length])),units);
+ assert.equal(source.rows.filter(row=>row.course===course).length,expectedCounts[course]);
+ for(const [unit,entries] of Object.entries(source.courses[course])){
+  const rows=source.rows.filter(row=>row.course===course&&row.unit===unit);
+  assert.deepEqual(rows.map(row=>row.entry),entries);
+  assert(rows.every(row=>row.meaning.trim()));
  }
 }
-assert(source.courses.latin1['UD9–10']?.length===194,'UD9–10 no se debe desdoblar');
-assert(source.courses.latin1['UD11-12']?.length===138,'UD11–12 no se debe desdoblar');
-assert(!source.courses.latin1.UD9&&!source.courses.latin1.UD10);
-assert(html.includes('examina_required_latin_docentes_v1'),'Falta migración única');
+const listed=(course,lemma,limit)=>source.rows.some(row=>row.course===course&&keyOf(row.entry).replace(/ς/gu,'σ')===lemma.replace(/ς/gu,'σ')&&
+ (row.unit==='Básicas'?0:row.unit==='Preposiciones'?4:Math.max(...row.unit.match(/\d+/g).map(Number)))<=limit);
+for(const lemma of ['bos','probus','rex','civis','corpus','silva','peto','porta'])assert(!listed('latin1',lemma,4),lemma);
+for(const lemma of ['dux','consul','miles','hostis','urbs','castra','vinco'])assert(listed('latin1',lemma,4),lemma);
+for(const lemma of ['civis','corpus','silva'])assert(listed('latin1',lemma,6),lemma);
+assert(!listed('latin4','adventus',8)&&listed('latin4','adventus',9));
+assert(!listed('greek1','δουλος',3)&&listed('greek1','δουλος',4));
+assert(!source.courses.latin1.UD8&&!source.courses.latin1.UD9&&!source.courses.latin1.UD10);
+assert.equal(perCourse.latin1.length,1106,'El banco general debe conservarse íntegro');
+assert.equal(perCourse.latin4.length,541,'El banco general debe conservarse íntegro');
+const api=ctx.window.ExaminaRequiredLatinUnits;
+const old=[{course:'latin1',unit:'UD4',entry:'bos, bovis (m.)',key:'bos'}];
+const map=new Map([['examina_required_v9',JSON.stringify(old)]]);
+const storage={getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)};
+const migrated=api.initialize(old,storage,keyOf);
+assert.equal(migrated.rows.length,416);
+assert.equal(migrated.persisted,true);
+assert.deepEqual(JSON.parse(map.get(api.backupKey)),old);
+assert(!migrated.rows.some(row=>row.course==='latin1'&&row.key==='bos'));
+assert.equal(api.initialize([],storage,keyOf).rows.length,0,'No repoblar lista vaciada');
+const custom=[{course:'latin1',unit:'UD4',entry:'bos, bovis (m.)',key:'bos'}];
+assert.equal(api.initialize(custom,storage,keyOf).rows,custom,'Conservar ediciones posteriores');
+const blocked=api.initialize(old,{getItem:k=>k==='examina_required_v9'?JSON.stringify(old):null,
+ setItem(){throw Error('quota')}},keyOf);
+assert.equal(blocked.rows,old,'No reemplazar si no se puede conservar la copia');
+assert.equal(blocked.persisted,false);
+assert(html.includes('requiredSource.initialize'),'Falta migración única');
 assert(html.includes('latinRequiredStart'),'Falta umbral de bloque exigible');
 assert(read('sw.js').includes('required-latin-units.js'),'La PWA debe funcionar sin red');
 assert(read('scripts/build-offline.mjs').includes("const requiredLatinExternal"),
