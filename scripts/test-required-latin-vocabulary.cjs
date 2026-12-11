@@ -135,3 +135,22 @@ assert(data.rows.lat.some(row=>row[3]===2),'Debe preservarse la categoría de pr
 console.log('Exigible latín:',expectedCounts,
  ' | formas de perfecto derivables:',supported+'/'+verbHeads,
  ' | pendientes:',absent.length);
+
+const exported=api.wordFiles(source.rows,'latin1');
+assert.equal(exported.count,117);
+assert.equal(exported.missing,0);
+const document=exported.files.find(([path])=>path==='word/document.xml')[1];
+assert(document.includes('Palatino')===false,'Tipografía en styles.xml');
+assert(document.includes('w:num="2"')&&document.includes('w:num="1"'));
+assert(document.includes('w:w="11906"')&&document.includes('w:left="1701"'));
+assert(document.includes('ambulo, ambulavi, ambulatum')&&!document.includes('mercātŏr'));
+assert(!document.includes('(m.)</w:t></w:r><w:r><w:rPr></w:rPr><w:t xml:space="preserve">: ‘marinero’'));
+assert(exported.files.some(([path])=>path==='word/footer1.xml'));
+assert.equal(api.wordFiles(source.rows,'latin4',{includeReserve:true}).count,127);
+assert.equal(api.wordFiles(source.rows,'latin4').count,104);
+assert.equal(api.wordFiles(source.rows,'greek1').count,172);
+const greekDoc=api.wordFiles(source.rows,'greek1').files.find(([path])=>path==='word/document.xml')[1];
+assert(!greekDoc.includes('<w:i/>'));
+assert(api.programmedUnits('latin1').includes('UD8'));
+assert(api.programmedUnits('greek1').includes('UDs 1–4'));
+assert(!api.programmedUnits('greek1').includes('Banco general'));

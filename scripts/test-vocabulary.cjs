@@ -834,7 +834,9 @@ console.log('Vocabulario: prioridad docente, deduplicación por UD, ambigüedad,
   assert.equal(requiredAfter,requiredBefore,'Navegar por el exigible no debe añadir fichas');
   assert.equal(await page.evaluate(entry=>examRequired.some(x=>x.course==='latin1'&&x.unit==='UD3'&&x.entry===entry),removedRequired),false,'No reincorporar una ficha retirada');
   const requiredUnits=await page.locator('#vmUnit option').evaluateAll(nodes=>nodes.map(node=>node.value));
-  assert.deepEqual(requiredUnits,['UD1','UD2','UD3','UD4','UD5','UD6','UD7'],'El selector del gestor deriva del exigible, no del banco general');
+  assert.deepEqual(requiredUnits,Array.from({length:10},(_,i)=>'UD'+(i+1)),'El selector deriva de la programación explícita, no del banco general');
+  assert.equal(await page.locator('#vmLookup').count(),1);
+  assert.equal(await page.locator('#vmWord').count(),1);
   await page.click('#vmShowExam');
   assert.equal(await page.locator('#vocabularyGenerator').isVisible(),false);
   assert.equal(await page.locator('#examLayout').isVisible(),true,'No se ha restaurado el examen al volver desde vocabulario');

@@ -3020,3 +3020,113 @@ window.ExaminaRequiredLatinUnits={
   }
  };
 })(window.ExaminaRequiredLatinUnits);
+
+/* Exportación del exigible: documento independiente del examen y del léxico general.
+ * Estructura basada en los tres DOCX docentes del 11/12/2026.
+ */
+(function(source){
+ const titles={latin1:'Vocabulario de examen por unidades – Latín I',latin4:'Vocabulario de examen – Latín 4.º ESO',greek1:'Vocabulario para examen – Griego I'};
+ const unitNumber=unit=>unit==='Básicas'?0:unit==='Preposiciones'?4:Math.max(-1,...(String(unit).match(/\d+/g)||[]).map(Number));
+ const isReserve=(course,unit)=>course!=='greek1'&&unitNumber(unit)>=9;
+ source.programmedUnits=function(course,assigned=[]){
+  const blocks=Object.keys(source.courses[course]||{});
+  // Las unidades vacías también están disponibles para editar en el gestor.
+  // Los bloques conjuntos se conservan; una asignación individual nueva es explícita.
+  const limit={latin1:10,latin4:10,greek1:14}[course]||0;
+  const planned=Array.from({length:limit},(_,i)=>'UD'+(i+1));
+  return [...new Set([...blocks,...planned,...assigned].filter(Boolean))]
+   .sort((a,b)=>a==='Básicas'?-1:b==='Básicas'?1:a==='Preposiciones'?-1:b==='Preposiciones'?1:unitNumber(a)-unitNumber(b)||a.localeCompare(b));
+ };
+ source.isReserve=isReserve;
+ const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+ function wordEntry(entry,course){
+  let value=String(entry||'').trim();
+  if(course==='greek1')return value;
+  value=value.replace(/,\s*[-–−—]\s*ae\b/gi,', –æ')
+   .replace(/,\s*[-–−—]\s*oe\b/gi,', –œ');
+  // No tocar cantidades vocálicas, ligaduras léxicas ni notas no genéricas.
+  // Sólo omitir la marca de género cuando el genitivo abreviado identifica
+  // inequívocamente una declinación distinta de la tercera.
+  const gen=value.split(',')[1]?.replace(/\([^)]*\)/g,'').trim().normalize('NFD').replace(/\p{M}/gu,'');
+  if(gen&&/^[-–−—]\s*(?:ae|æ|i|orum|arum|us|uum|ei|erum)$/iu.test(gen)||/^res,\s*rei\b/i.test(value))
+   value=value.replace(/\s*\(\s*[mfn]\.(?:\s+(?:y|o)\s+[mfn]\.)*\s*\)$/iu,'');
+  return value;
+ }
+ source.wordEntry=wordEntry;
+ const run=(text,opts={})=>text?'<w:r><w:rPr>'+ (opts.bold?'<w:b/>':'')+(opts.italic?'<w:i/>':'')+
+  (opts.smallCaps?'<w:smallCaps/>':'')+(opts.size?'<w:sz w:val="'+opts.size+'"/>':'')+
+  '</w:rPr><w:t xml:space="preserve">'+escape(text)+'</w:t></w:r>':'';
+ function gloss(value,entry){
+  const text=String(value||'').trim();
+  if(!text)return '';
+  if(/^[‘“"]/.test(text))return text;
+  const phrase=entry.split(',')[0].replace(/\([^)]*\)/g,'').split(/\s+\+/)[0].trim().split(/\s+/).length>1;
+  return (phrase?'“':'‘')+text+(phrase?'”':'’');
+ }
+ const ns='http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+ const rn='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+ const xml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+ const font='<w:rFonts w:ascii="Palatino Linotype" w:hAnsi="Palatino Linotype" w:eastAsia="Palatino Linotype" w:cs="Palatino Linotype"/>';
+ function section(columns,footer){
+  return '<w:sectPr>'+(footer?'<w:footerReference w:type="default" r:id="rId2"/>':'')+
+   '<w:type w:val="continuous"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1417" w:right="1701" w:bottom="1417" w:left="1701" w:header="709" w:footer="709" w:gutter="0"/>'+
+   '<w:cols w:num="'+columns+'" w:space="708"/></w:sectPr>';
+ }
+ const para=(content,props='')=>'<w:p><w:pPr>'+props+'</w:pPr>'+content+'</w:p>';
+ const sortKey=row=>String(row.entry).normalize('NFD').replace(/\p{M}/gu,'').replace(/æ/gi,'ae').replace(/œ/gi,'oe');
+ source.wordFiles=function(rows,course,{includeReserve=false}={}){
+  if(!Object.hasOwn(titles,course))throw Error('Asignatura no válida.');
+  const selected=rows.filter(row=>row.course===course&&row.unit&&row.entry&&(includeReserve||!isReserve(course,row.unit)));
+  const groups=new Map();
+  for(const row of selected){if(!groups.has(row.unit))groups.set(row.unit,[]);groups.get(row.unit).push(row);}
+  const footer=course==='latin1',greek=course==='greek1';
+  const unitOrder=source.programmedUnits(course,[...groups.keys()]).filter(u=>groups.has(u));
+  let body='';
+  if(course!=='latin4')body+=para(run(titles[course],{smallCaps:true,size:28}),
+   '<w:keepNext/><w:spacing w:before="120" w:after="120"/><w:jc w:val="center"/>');
+  if(!unitOrder.length)body+=para(run('No hay vocabulario exigible en esta selección.'));
+  for(const [i,unit] of unitOrder.entries()){
+   const name=unit==='Básicas'?'Palabras básicas':course==='latin4'?'Vocabulario '+unit.replace(/^UD8–9$/,'UD8 y 9'):unit;
+   const heading=run(name,{bold:true,size:course==='latin4'?24:21});
+   // La sección que termina en el título tiene una columna; las entradas
+   // pertenecen a la sección continua posterior de dos columnas.
+   body+=para(heading,'<w:keepNext/><w:spacing w:before="120" w:after="120"/>'+
+    (course==='latin4'?'':'<w:jc w:val="center"/>')+section(1,footer));
+   const entries=groups.get(unit).slice().sort((a,b)=>sortKey(a).localeCompare(sortKey(b),greek?'el':'la',{sensitivity:'base'}));
+   for(const [j,row] of entries.entries()){
+    const entry=wordEntry(row.entry,course);
+    const value=gloss(row.meaning,entry);
+    let text='';
+    if(greek)text=run(entry);
+    else{
+     // Cursiva latina; notas de género/conjugación y observaciones en redonda.
+     let offset=0;
+     for(const m of entry.matchAll(/\([^)]*\)/gu)){
+      text+=run(entry.slice(offset,m.index),{italic:true})+run(m[0]);
+      offset=m.index+m[0].length;
+     }
+     text+=run(entry.slice(offset),{italic:true});
+    }
+    text+=run(': '+(value||'—'));
+    body+=para(text,'<w:keepLines/><w:spacing w:before="0" w:after="0" w:line="'+(greek?'276':'240')+'" w:lineRule="auto"/>'+
+     (j===entries.length-1&&i<unitOrder.length-1?section(2,footer):''));
+   }
+  }
+  const doc=xml+'<w:document xmlns:w="'+ns+'" xmlns:r="'+rn+'"><w:body>'+body+section(unitOrder.length?2:1,footer)+'</w:body></w:document>';
+  const styles=xml+'<w:styles xmlns:w="'+ns+'"><w:docDefaults><w:rPrDefault><w:rPr>'+font+
+   '<w:sz w:val="21"/><w:szCs w:val="21"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="0" w:line="240" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>'+
+   '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:rPr>'+font+'</w:rPr></w:style></w:styles>';
+  const type='<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>'+
+   (footer?'<Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/>':'');
+  const files=[
+   ['[Content_Types].xml',xml+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>'+type+'</Types>'],
+   ['_rels/.rels',xml+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="'+rn+'/officeDocument" Target="word/document.xml"/></Relationships>'],
+   ['word/_rels/document.xml.rels',xml+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="'+rn+'/styles" Target="styles.xml"/>'+(footer?'<Relationship Id="rId2" Type="'+rn+'/footer" Target="footer1.xml"/>':'')+'</Relationships>'],
+   ['word/document.xml',doc],['word/styles.xml',styles]
+  ];
+  if(footer)files.push(['word/footer1.xml',xml+'<w:ftr xmlns:w="'+ns+'">'+para(
+   '<w:fldSimple w:instr="PAGE">'+run('1',{size:18})+'</w:fldSimple>'+run(' | ',{size:18})+
+   '<w:fldSimple w:instr="NUMPAGES">'+run('1',{size:18})+'</w:fldSimple>','<w:jc w:val="center"/>')+'</w:ftr>']);
+  return {files,count:selected.length,missing:selected.filter(row=>!String(row.meaning||'').trim()).length};
+ };
+})(window.ExaminaRequiredLatinUnits);

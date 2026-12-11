@@ -759,7 +759,14 @@ updateExamDataNotice();
 <h2>Vocabulario exigible para examen</h2><p class="vm-help">Este listado es independiente del vocabulario general. Puedes añadir, corregir, cambiar de unidad o eliminar entradas. Las palabras exigibles en esta unidad o anteriores se muestran sin traducción en el vocabulario final del examen.</p>
 <div class="vm-grid"><div><label for="vmCourse">Asignatura</label><select id="vmCourse"><option value="latin4">Latín 4.º ESO</option><option value="latin1">Latín I</option><option value="greek1">Griego I (ático)</option></select></div><select id="vmUnit" aria-label="Unidad" hidden></select><div><label for="vmSearch">Buscar por lema o enunciado</label><input id="vmSearch" placeholder="Buscar..."></div></div>
 <div id="vmUnitButtons" role="group" aria-label="Unidad del vocabulario exigible"></div>
-<p id="vmCount" class="vm-help" role="status"></p><div class="vm-grid"><div><label for="vmNewEntry">Enunciado completo</label><input id="vmNewEntry" placeholder="puella, -ae (f.)"></div><div><label for="vmNewMeaning">Traducción (opcional)</label><input id="vmNewMeaning" placeholder="muchacha"></div><div><label>&nbsp;</label><button type="button" id="vmAdd">Añadir palabra a la unidad</button></div></div>
+<p id="vmCount" class="vm-help" role="status"></p>
+<form id="vmLexiconForm" class="vm-lexicon-form">
+<div class="vm-grid"><div><label for="vmLookup">Buscar en Lexicon</label><input id="vmLookup" maxlength="120" autocomplete="off" placeholder="Lema o forma flexionada"></div><div><button type="submit" id="vmLookupButton">Buscar</button></div></div>
+<p id="vmLookupStatus" class="vm-help" role="status" aria-live="polite"></p>
+<label id="vmLookupChoiceLabel" for="vmLookupChoice" hidden>Lecturas y entradas encontradas</label><select id="vmLookupChoice" hidden></select>
+<div class="vm-grid"><div><label for="vmNewEntry">Enunciado</label><input id="vmNewEntry" maxlength="240" placeholder="puella, –æ"></div><div><label for="vmNewMeaning">Traducción</label><input id="vmNewMeaning" maxlength="500" placeholder="niña"></div></div>
+<div class="buttons"><button type="button" id="vmAdd">Añadir a la unidad</button></div></form>
+<div class="buttons"><button type="button" id="vmWord">Exportar Word de la asignatura</button><label class="check" id="vmReserveLabel"><input type="checkbox" id="vmWordReserve"> Incluir unidades de reserva</label></div>
 <div class="vm-scroll"><table class="vm-table"><thead><tr><th>Unidad</th><th>Enunciado editable</th><th>Traducción editable</th><th>Acción</th></tr></thead><tbody id="vmRows"></tbody></table></div>
 <section class="vm-review" aria-label="Revisión del vocabulario acumulado"><h3>Revisión del vocabulario acumulado</h3><p class="vm-help">Consulta qué palabras debe conocer el alumnado hasta una unidad concreta. Este informe es independiente del vocabulario general y no asigna palabras automáticamente.</p><label class="check"><input type="checkbox" id="vmCumulative" checked> Incluir todas las unidades anteriores</label><div><button type="button" id="vmReview">Actualizar revisión</button><button type="button" id="vmDownloadReview">Descargar listado imprimible (.html)</button></div><p class="vm-help" id="vmReviewSummary" aria-live="polite"></p><div class="vm-scroll"><table class="vm-table"><thead><tr><th>Primera unidad</th><th>Enunciado</th><th>Traducción registrada</th></tr></thead><tbody id="vmReviewRows"></tbody></table></div><p class="vm-warning" id="vmReviewWarnings"></p></section><h3>Importación y copia de seguridad</h3><p class="vm-help">Importa líneas con formato <code>UD1;enunciado;traducción</code>. También puedes importar el formato anterior <code>UD1;enunciado</code>. Las entradas ya existentes no se duplican.</p><textarea id="vmBulk" rows="4" placeholder="UD1;puella, -ae (f.);muchacha"></textarea><div><button id="vmImport" type="button">Importar líneas</button><button id="vmExport" type="button">Exportar listado JSON de todos los cursos</button><button id="vmExportCsv" type="button">Exportar CSV de la asignatura</button><label for="vmRestore" style="display:inline-block;cursor:pointer;border:1px solid #9ab0ca;padding:8px;border-radius:6px">Restaurar JSON <input id="vmRestore" type="file" accept=".json,application/json" style="display:none"></label></div><p id="vmFeedback" class="vm-warning" role="status"></p>
 </section><main class="layout" id="examLayout"><div id="examMobileTabs" class="no-print" role="tablist" aria-label="Edición del examen">
@@ -6193,12 +6200,8 @@ $('glossQuantity').addEventListener('change',event=>{
 const $v=id=>document.getElementById(id);
 const courseNames={latin4:'Latín 4.º ESO',latin1:'Latín I',greek1:'Griego I'};
 function vmUnits(course){
- // Sólo unidades de la fuente exigible ratificada y asignaciones explícitas
- // del profesor. El léxico de consulta no acredita ninguna unidad curricular.
- const source=Object.keys(requiredSource?.courses?.[course]||{});
- const assigned=examRequired.filter(x=>x.course===course).map(x=>x.unit);
- return [...new Set([...source,...assigned].filter(Boolean))]
-  .sort((a,b)=>requiredUnitStart(course,a)-requiredUnitStart(course,b));
+ // Programación explícita, bloques docentes y altas manuales; nunca vocab.unit.
+ return requiredSource.programmedUnits(course,examRequired.filter(x=>x.course===course).map(x=>x.unit));
 }
 function refreshUnits(){
  const select=$v('vmUnit'),previous=select.value,buttons=$v('vmUnitButtons');
@@ -6208,7 +6211,7 @@ function refreshUnits(){
  buttons.replaceChildren();
  for(const unit of units){
   const button=document.createElement('button');
-  button.type='button';button.value=unit;button.textContent=unit;
+  button.type='button';button.value=unit;button.textContent=unit+(requiredSource.isReserve($v('vmCourse').value,unit)?' · reserva':'');
   button.addEventListener('click',()=>{
    $v('vmSearch').value='';
    select.value=unit;
@@ -6257,7 +6260,7 @@ function render(){
       y.unit===examRequired[index].unit&&y.key===key)){
     alert('Ya existe esa palabra en la unidad');entry.value=x.entry;return;
    }
-   examRequired[index].entry=val;examRequired[index].key=key;
+   examRequired[index].entry=val;examRequired[index].key=key;delete examRequired[index].lexicalIdentity;
    saveRequired();render();
   };
   const meaning=document.createElement('input');meaning.value=x.meaning||'';
@@ -6276,13 +6279,143 @@ function render(){
  body.replaceChildren(fragment);
 }
 function feedback(t){$v('vmFeedback').textContent=t}
-function add(unit,entry,meaning){let c=$v('vmCourse').value,key=examKey(entry);if(!unit||!key)return false;if(examRequired.some(x=>x.course===c&&x.unit===unit&&x.key===key))return false;examRequired.push({course:c,unit,entry,key,meaning:meaning||''});return true}
+function add(unit,entry,meaning,metadata=null){let c=$v('vmCourse').value,key=examKey(entry);if(!unit||!key)return false;if(examRequired.some(x=>x.course===c&&x.unit===unit&&x.key===key))return false;
+ const row={course:c,unit,entry,key,meaning:meaning||''};
+ if(metadata?.lexicalIdentity&&window.ExaminaLexicon.validIdentity(metadata.lexicalIdentity,c))row.lexicalIdentity=metadata.lexicalIdentity;
+ examRequired.push(row);return true}
 function download(name,contents,type){let blob=new Blob([contents],{type});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
-$v('vmShowList').onclick=()=>{$v('examLayout').hidden=true;$v('examLayout').style.display='none';$v('vocabManager').classList.add('active');$v('vmShowList').classList.add('active');$v('vmShowExam').classList.remove('active');$v('vmCourse').value=currentCourse();refreshUnits()};
+$v('vmShowList').onclick=()=>{$v('examLayout').hidden=true;$v('examLayout').style.display='none';$v('vocabManager').classList.add('active');$v('vmShowList').classList.add('active');$v('vmShowExam').classList.remove('active');$v('vmCourse').value=currentCourse();resetLookup();mountRequiredSources();$v('vmReserveLabel').hidden=$v('vmCourse').value==='greek1';refreshUnits()};
 $v('vmShowExam').onclick=()=>{$v('examLayout').hidden=false;$v('examLayout').style.display='';$v('vocabManager').classList.remove('active');$v('vmShowExam').classList.add('active');$v('vmShowList').classList.remove('active')};
-$v('vmCourse').onchange=refreshUnits;$v('vmUnit').onchange=()=>{paintUnitButtons();render()};$v('vmSearch').oninput=render;
+
+let lookupRevision=0,lookupRows=[],lookupChosen=null,lookupSources=null,lookupSourceCourse=null;
+function resetLookup(clearFields=true){
+ lookupRevision++;lookupRows=[];lookupChosen=null;
+ $v('vmLookupChoice').hidden=true;$v('vmLookupChoiceLabel').hidden=true;
+ $v('vmLookupChoice').replaceChildren();$v('vmLookupStatus').textContent='';
+ if(clearFields){$v('vmLookup').value='';$v('vmNewEntry').value='';$v('vmNewMeaning').value='';}
+ lookupSources?.change();
+}
+function mountRequiredSources(){
+ const course=$v('vmCourse').value,form=$v('vmLexiconForm');
+ if(lookupSourceCourse===course&&lookupSources)return;
+ form.querySelectorAll('.exam-gloss-sources,.exam-native-gloss').forEach(node=>node.remove());
+ lookupSourceCourse=course;
+ $v('vmNewMeaning').lang='es';
+ lookupSources=window.ExaminaLexicon.mountSources(form,{
+  language:course==='greek1'?'grc':'la',
+  word:()=>lookupChosen?.lemma||headLex($v('vmNewEntry').value)||$v('vmLookup').value.trim(),
+  spanish:()=>lookupChosen?.reading?.gloss?.short,
+  full:()=>lookupChosen?.reading?.gloss?.full,
+  note:()=>lookupChosen?.reading?.gloss?.note,
+  t:es=>es,field:$v('vmNewMeaning')
+ });
+}
+function applyLookup(){
+ const choice=$v('vmLookupChoice');
+ lookupChosen=choice.value===''?null:lookupRows[Number(choice.value)];
+ if(!lookupChosen)return;
+ $v('vmNewEntry').value=requiredSource.wordEntry(lookupChosen.entry,$v('vmCourse').value);
+ $v('vmNewMeaning').value=lookupChosen.meaning||'';
+ lookupSources?.change();
+ $v('vmLookupStatus').textContent=lookupChosen.meaning?'Revisa el enunciado y añade la palabra.':
+  'Selecciona una acepción del diccionario o escribe la traducción.';
+}
+async function searchRequiredLexicon(){
+ const query=$v('vmLookup').value.trim(),course=$v('vmCourse').value,unit=$v('vmUnit').value;
+ if(!query)return;
+ resetLookup(false);mountRequiredSources();
+ const revision=lookupRevision,greek=course==='greek1',reader=examReader(course),language=greek?'grc':'la';
+ const live=()=>revision===lookupRevision&&query===$v('vmLookup').value.trim()&&course===$v('vmCourse').value&&unit===$v('vmUnit').value;
+ $v('vmNewEntry').value='';$v('vmNewMeaning').value='';
+ $v('vmLookupStatus').textContent='Consultando Lexicon…';
+ const key=value=>String(value||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/ς/gu,'σ').replace(/æ/gu,'ae').replace(/œ/gu,'oe');
+ const head=value=>key(headLex(value));
+ const local=examMorphologyBank(course).filter(row=>head(row.entry)===key(query));
+ const rows=[],seen=new Set(),problems=[];
+ const append=row=>{
+  if(!row.entry)return;
+  const id=JSON.stringify([row.lexicalIdentity||row.dictionaryId||'',row.entry,row.meaning||'']);
+  if(seen.has(id))return;seen.add(id);rows.push(row);
+ };
+ const makeRow=(reading,teacher)=>{
+  const fallback=greek?greekReaderCitation(reading):reading.citation||reading.school?.entry||reading.lemme;
+  const entry=teacher?.entry||fallback;
+  const base={entry,meaning:teacher?.meaning||(reading.lang==='es'?reading.trad:'' )||'',
+   meaning_va:teacher?.meaning_va||'',lexicalIdentity:window.ExaminaLexicon.identity(reader,reading)};
+  const effective=window.ExaminaLexicon.apply(base);
+  append({...effective,lemma:greek?greekReaderLemma(reading):reading.lemme,reading,
+   source:teacher?'Docente · '+reader:reader,complete:externalCitationComplete(effective.entry,reading.school,false)});
+ };
+ const morphTask=(async()=>{
+  if(!isExamReaderWord(query,reader))return;
+  try{
+   const readings=await queryExamReader(reader,query);
+   for(const reading of readings){
+    const candidates=teacherRowsForReading(reading,course,examMorphologyBank(course));
+    if(candidates.length)for(const teacher of candidates)makeRow(reading,teacher);
+    else makeRow(reading,null);
+   }
+  }catch(error){problems.push(reader+': '+error.message);}
+ })();
+ const dictTask=(async()=>{
+  try{
+   const lexicon=await window.ExaminaLexicon.loadPortable(),state=await lexicon.core.dictionaryStatus(language);
+   if(!state.installed){problems.push((greek?'Bailly':'Gaffiot')+' no instalado');return;}
+   const found=await lexicon.core.lookup(query,{language});
+   for(const hit of (found.hits||[]).slice(0,25)){
+    const lemma=String(hit.head||'').trim();if(!lemma)continue;
+    append({entry:lemma,lemma,meaning:'',source:greek?'Bailly':'Gaffiot',dictionaryId:String(hit.ordinal),complete:false});
+   }
+  }catch(error){problems.push((greek?'Bailly':'Gaffiot')+': '+error.message);}
+ })();
+ await Promise.all([morphTask,dictTask]);
+ if(!live())return;
+ // Respaldo docente local aunque falte algún recurso. No se asigna
+ // automáticamente ningún lema ni se restringe la búsqueda a la unidad.
+ for(const row of local){
+  if(rows.some(candidate=>head(candidate.entry)===head(row.entry)&&candidate.entry===row.entry&&candidate.meaning===row.meaning))continue;
+  const base=lexicalGlossBase(row,course),effective=window.ExaminaLexicon.apply(base);
+  append({...effective,lemma:headLex(effective.entry),source:'Docente',complete:true});
+ }
+ lookupRows=rows;
+ const choice=$v('vmLookupChoice');
+ if(!rows.length){
+  $v('vmNewEntry').value=query;
+  $v('vmLookupStatus').textContent='Sin resultados. Puedes instalar o consultar el diccionario local y completar el enunciado manualmente.'+(problems.length?' '+problems.join(' · '):'');
+  lookupSources?.change();return;
+ }
+ choice.hidden=false;$v('vmLookupChoiceLabel').hidden=false;
+ choice.replaceChildren(new Option('Selecciona una entrada…',''),...rows.map((row,i)=>new Option(
+  [row.entry,row.meaning,row.source,row.complete===false?'revisar enunciado':''].filter(Boolean).join(' · '),String(i))));
+ $v('vmLookupStatus').textContent=rows.length+' resultados. Elige la lectura.'+(problems.length?' '+problems.join(' · '):'');
+ if(rows.length===1){choice.value='0';applyLookup();}
+}
+$v('vmLexiconForm').onsubmit=event=>{event.preventDefault();void searchRequiredLexicon()};
+$v('vmLookupChoice').onchange=applyLookup;
+$v('vmLookup').oninput=()=>resetLookup(false);
+$v('vmNewEntry').addEventListener('change',()=>lookupSources?.change());
+$v('vmWord').onclick=()=>{
+ const course=$v('vmCourse').value;
+ const result=requiredSource.wordFiles(examRequired,course,{includeReserve:$v('vmWordReserve').checked});
+ if(!result.count){feedback('No hay vocabulario exigible para exportar.');return;}
+ if(result.missing&&!confirm(result.missing+' entradas no tienen traducción. ¿Exportar igualmente?'))return;
+ const blob=zip(result.files),a=document.createElement('a');a.href=URL.createObjectURL(blob);
+ a.download='Vocabulario_exigible_'+course+'.docx';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+ feedback(result.count+' entradas exportadas.');
+};
+
+$v('vmCourse').onchange=()=>{resetLookup();mountRequiredSources();$v('vmReserveLabel').hidden=$v('vmCourse').value==='greek1';refreshUnits()};
+$v('vmUnit').onchange=()=>{resetLookup();paintUnitButtons();render()};
+$v('vmSearch').oninput=render;
 // No convertir el léxico general de una unidad en exigible por lotes.
-$v('vmAdd').onclick=()=>{let entry=$v('vmNewEntry').value.trim();if(!entry)return feedback('Introduce el enunciado.');if(add($v('vmUnit').value,entry,$v('vmNewMeaning').value.trim())){saveRequired();$v('vmNewEntry').value='';$v('vmNewMeaning').value='';render();feedback('Palabra añadida.')}else feedback('Entrada duplicada o no válida.')};
+$v('vmAdd').onclick=()=>{
+ let entry=$v('vmNewEntry').value.trim(),meaning=$v('vmNewMeaning').value.trim(),course=$v('vmCourse').value;
+ if(!entry)return feedback('Introduce el enunciado.');
+ if(lookupChosen?.reading&&!externalCitationComplete(entry,lookupChosen.reading.school,false))return feedback('Completa el enunciado antes de añadir la palabra.');
+ if(!meaning&&!confirm('Esta ficha no tiene traducción. ¿Añadirla para completarla después?'))return;
+ const metadata=lookupChosen&&entry===requiredSource.wordEntry(lookupChosen.entry,course)?lookupChosen:null;
+ if(add($v('vmUnit').value,entry,meaning,metadata)){saveRequired();resetLookup();render();feedback('Palabra añadida.')}else feedback('Entrada duplicada o no válida.');
+};
 $v('vmImport').onclick=()=>{let n=0,invalid=0;for(const line of $v('vmBulk').value.split(/\r?\n/)){if(!line.trim())continue;let [unit,entry,...rest]=line.split(';');if(!unit||!entry){invalid++;continue}if(add(unit.trim(),entry.trim(),rest.join(';').trim()))n++;else invalid++}saveRequired();refreshUnits();feedback(`${n} entradas añadidas; ${invalid} duplicadas o inválidas.`)};
 $v('vmExport').onclick=()=>download('vocabulario_exigible_todos_cursos.json',JSON.stringify({format:'examina-required-v1',entries:examRequired},null,2),'application/json');
 $v('vmExportCsv').onclick=()=>{let escCsv=x=>'"'+String(x??'').replace(/"/g,'""')+'"';let rows=[['curso','unidad','enunciado','traduccion'],...examRequired.filter(x=>x.course===$v('vmCourse').value).map(x=>[x.course,x.unit,x.entry,x.meaning||''])];download('vocabulario_exigible_'+$v('vmCourse').value+'.csv','\ufeff'+rows.map(r=>r.map(escCsv).join(';')).join('\r\n'),'text/csv;charset=utf-8')};
