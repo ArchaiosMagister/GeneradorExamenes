@@ -12,7 +12,7 @@
   },
   "snapshot": {
     "proposalPath": "data/proposals/ampliacion-fuentes-20261209.json",
-    "proposalBlob": "761544ab13c1aca72078adfeee158a96727294ff",
+    "proposalBlob": "8919f4665239c941ee5489676bdffed6866a2118",
     "banks": [
       {
         "path": "data/latin4-sentences.json",
@@ -1782,15 +1782,15 @@
     }
   },
   "summary": {
-    "total": 4492,
+    "total": 4550,
     "byOrigin": {
       "elaboracion_propia": 2580,
-      "fuente_aportada": 1333,
+      "fuente_aportada": 1391,
       "elaboracion_usuario": 579
     },
     "byState": {
       "bank": 2580,
-      "proposal": 1912
+      "proposal": 1970
     },
     "byCourse": {
       "latin4": {
@@ -1811,50 +1811,51 @@
         }
       },
       "latin1": {
-        "total": 1802,
+        "total": 1805,
         "origins": {
           "elaboracion_propia": 1150,
-          "fuente_aportada": 386,
+          "fuente_aportada": 389,
           "elaboracion_usuario": 266
         },
         "scopes": {
           "exam": 950,
-          "review": 852
+          "review": 855
         },
         "sourceTransformations": {
           "correccion_ortografica": 25,
           "transcripcion_o_normalizacion": 461,
-          "literal": 164,
+          "literal": 167,
           "extracto_de_oracion_autonoma": 2
         }
       },
       "greek1": {
-        "total": 1764,
+        "total": 1819,
         "origins": {
           "elaboracion_propia": 910,
-          "fuente_aportada": 705,
+          "fuente_aportada": 760,
           "elaboracion_usuario": 149
         },
         "scopes": {
           "exam": 594,
-          "review": 1170
+          "review": 1225
         },
         "sourceTransformations": {
-          "transcripcion_o_normalizacion": 606,
+          "transcripcion_o_normalizacion": 659,
           "literal": 124,
           "adaptacion_textual": 1,
           "correccion_ratificada": 3,
-          "correccion_ortografica": 120
+          "correccion_ortografica": 120,
+          "extracto_de_oracion_autonoma": 2
         }
       }
     },
     "sourceTransformations": {
-      "transcripcion_o_normalizacion": 1376,
-      "literal": 380,
+      "transcripcion_o_normalizacion": 1429,
+      "literal": 383,
       "correccion_ortografica": 150,
       "adaptacion_textual": 1,
       "correccion_ratificada": 3,
-      "extracto_de_oracion_autonoma": 2
+      "extracto_de_oracion_autonoma": 4
     },
     "missingLocator": 0
   },
@@ -75353,6 +75354,1224 @@
       "adaptation": "Transcripción visual de la edición impresa; normalización de mayúscula inicial y Unicode, sin adaptación léxica.",
       "referenceStatus": "procedencia_registrada_en_borrador",
       "scopeEvidence": "Material de práctica, lectura o autoevaluación de manual; solo repaso."
+    },
+    "source-20261209-r37-10-009-T25-T25-077": {
+      "course": "latin1",
+      "unit": 4,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Dederam Petri librum Marco.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f009",
+      "locator": {
+        "pdfPage": 9,
+        "printedPage": 9,
+        "exercise": "Ejemplo flexión verbal"
+      },
+      "originalText": "Dederam Petri librum Marco.",
+      "adaptation": "Ejemplo latino literal de manual griego, conservado en la tanda 25; revaloración léxica. No modifica la fuente.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-10-009-T25-T25-078": {
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Marcus est altus.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f009",
+      "locator": {
+        "pdfPage": 9,
+        "printedPage": 9,
+        "exercise": "Ejemplo nominativo"
+      },
+      "originalText": "Marcus est altus.",
+      "adaptation": "Ejemplo latino literal de manual griego, conservado en la tanda 25; revaloración léxica. No modifica la fuente.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-10-009-T25-T25-080": {
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Do librum Marco.",
+      "origin": "fuente_aportada",
+      "transformation": "literal",
+      "fileId": "f009",
+      "locator": {
+        "pdfPage": 9,
+        "printedPage": 9,
+        "exercise": "Ejemplo dativo"
+      },
+      "originalText": "Do librum Marco.",
+      "adaptation": "Ejemplo latino literal de manual griego, conservado en la tanda 25; revaloración léxica. No modifica la fuente.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-27-031-T28-R003": {
+      "course": "greek1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ὁ τύραννος οὐ βούλεται τοὺς πολίτας ἐλευθέρους γίγνεσθαι καὶ αὐτονόμους.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f031",
+      "locator": {
+        "pdfPage": 31,
+        "printedPage": 31,
+        "exercise": "1.3.3"
+      },
+      "originalText": "Ὁ τύραννος οὐ βούλεται τοὺς πολίτας ἐλευθέρους γίγνεσθαι καὶ αὐτονόμους.",
+      "adaptation": "Transcripción conservada en la tanda 28, fila R003; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-26-061-T28-R054": {
+      "course": "greek1",
+      "unit": 6,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ὑπὸ τῶν ἀραχνῶν ἐσθίονται αἱ μυῖαι.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f035",
+      "locator": {
+        "pdfPage": 61,
+        "printedPage": 62,
+        "exercise": "5.2"
+      },
+      "originalText": "Ὑπὸ τῶν ἀραχνῶν ἐσθίονται αἱ μυῖαι.",
+      "adaptation": "Transcripción conservada en la tanda 28, fila R054; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-13-097-T29-R001": {
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ἐν τῇ ἀγορᾷ τὰ ἐπιτήδεια ἀγοράσεις καὶ τὸν δοῦλον ταῦτα φέρειν κελεύσεις.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f032",
+      "locator": {
+        "pdfPage": 97,
+        "printedPage": 99,
+        "exercise": "14α"
+      },
+      "originalText": "Ἐν τῇ ἀγορᾷ τὰ ἐπιτήδεια ἀγοράσεις καὶ τὸν δοῦλον ταῦτα φέρειν κελεύσεις.",
+      "adaptation": "Transcripción conservada en la tanda 29, fila R001; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-13-121-T29-R005": {
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ὁ πατὴρ τοῦ Κύρου Καμβύσης ἦν, τῶν Περσῶν βασιλεύς, ἡ δὲ μήτηρ Μανδάνη ἦν, θυγάτηρ τοῦ Μήδων βασιλέως.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f032",
+      "locator": {
+        "pdfPage": 121,
+        "printedPage": 123,
+        "exercise": "5γ"
+      },
+      "originalText": "Ὁ πατὴρ τοῦ Κύρου Καμβύσης ἦν, τῶν Περσῶν βασιλεύς, ἡ δὲ μήτηρ Μανδάνη ἦν, θυγάτηρ τοῦ Μήδων βασιλέως.",
+      "adaptation": "Transcripción conservada en la tanda 29, fila R005; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-13-161-T29-R010": {
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ὅμηρος ἐστὶν ἐνδοξότατος καὶ ἀρχαιότατος τῶν ἑλληνικῶν ποιητῶν.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f032",
+      "locator": {
+        "pdfPage": 161,
+        "printedPage": 163,
+        "exercise": "6α.3"
+      },
+      "originalText": "Ὅμηρος ἐστὶν ἐνδοξότατος καὶ ἀρχαιότατος τῶν ἑλληνικῶν ποιητῶν.",
+      "adaptation": "Transcripción conservada en la tanda 29, fila R010; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-13-188-T29-R015": {
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ὁ πατὴρ καὶ ἡ μήτηρ περὶ βαρέων προβλημάτων διελέγοντο.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f032",
+      "locator": {
+        "pdfPage": 188,
+        "printedPage": 190,
+        "exercise": "2β"
+      },
+      "originalText": "Ὁ πατὴρ καὶ ἡ μήτηρ περὶ βαρέων προβλημάτων διελέγοντο.",
+      "adaptation": "Transcripción conservada en la tanda 29, fila R015; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-14-091-T30-R004": {
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Πονηρός ἐστι ὁ ἀχάριστος ἄνθρωπος.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f026",
+      "locator": {
+        "pdfPage": 91,
+        "printedPage": 91,
+        "exercise": "1.4"
+      },
+      "originalText": "Πονηρός ἐστι ὁ ἀχάριστος ἄνθρωπος.",
+      "adaptation": "Transcripción conservada en la tanda 30, fila R004; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-14-125-T30-R034": {
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ὁ φθόνος χαλεπώτατός ἐστι πασῶν τῶν νόσων.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f026",
+      "locator": {
+        "pdfPage": 125,
+        "printedPage": 125,
+        "exercise": "1.3"
+      },
+      "originalText": "Ὁ φθόνος χαλεπώτατός ἐστι πασῶν τῶν νόσων.",
+      "adaptation": "Transcripción conservada en la tanda 30, fila R034; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-14-125-T30-R035": {
+      "course": "greek1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ἐνίοτε οἱ νοσοῦντες ταῖς τῶν ἰατρῶν συμβουλίαις οὐ πείθονται.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f026",
+      "locator": {
+        "pdfPage": 125,
+        "printedPage": 125,
+        "exercise": "1.4"
+      },
+      "originalText": "Ἐνίοτε οἱ νοσοῦντες ταῖς τῶν ἰατρῶν συμβουλίαις οὐ πείθονται.",
+      "adaptation": "Transcripción conservada en la tanda 30, fila R035; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-14-135-T30-R042": {
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Τὰς πόας ἃς τὰ θηρία οὐ νέμεται, πολλάκις οἱ ἄνθρωποι ἐσθίουσι.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f026",
+      "locator": {
+        "pdfPage": 135,
+        "printedPage": 135,
+        "exercise": "1.1"
+      },
+      "originalText": "Τὰς πόας ἃς τὰ θηρία οὐ νέμεται, πολλάκις οἱ ἄνθρωποι ἐσθίουσι.",
+      "adaptation": "Transcripción conservada en la tanda 30, fila R042; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-14-191-T30-R086": {
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Πολλοὶ νομίζουσιν τὸ ἴδιον κέρδος βέλτιον εἶναι τῆς κοινῆς σωτηρίας.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f026",
+      "locator": {
+        "pdfPage": 191,
+        "printedPage": 191,
+        "exercise": "1.6"
+      },
+      "originalText": "Πολλοὶ νομίζουσιν τὸ ἴδιον κέρδος βέλτιον εἶναι τῆς κοινῆς σωτηρίας.",
+      "adaptation": "Transcripción conservada en la tanda 30, fila R086; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-14-165-T30-R110": {
+      "course": "greek1",
+      "unit": 13,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Κόραξ κρέας ἁρπάσας ἐπί τινος δένδρου ἐκάθισεν.",
+      "origin": "fuente_aportada",
+      "transformation": "extracto_de_oracion_autonoma",
+      "fileId": "f026",
+      "locator": {
+        "pdfPage": 165,
+        "printedPage": 165,
+        "exercise": "Texto.1"
+      },
+      "originalText": "Κόραξ κρέας ἁρπάσας ἐπί τινος δένδρου ἐκάθισεν.",
+      "adaptation": "Transcripción conservada en la tanda 30, fila R110; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-17-062-T31-R004": {
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Τοὺς φίλους στέργουσι καὶ τοὺς τῶν φίλων φίλους οἱ καλοὶ ἄνθρωποι.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f033",
+      "locator": {
+        "pdfPage": 62,
+        "printedPage": 63,
+        "exercise": "8.3"
+      },
+      "originalText": "Τοὺς φίλους στέργουσι καὶ τοὺς τῶν φίλων φίλους οἱ καλοὶ ἄνθρωποι.",
+      "adaptation": "Transcripción conservada en la tanda 31, fila R004; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-17-076-T31-R006": {
+      "course": "greek1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Οἱ ὁδοιπόροι λούονται τὰ πρόσωπα ἐν τῇ καλῇ πηγῇ.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f033",
+      "locator": {
+        "pdfPage": 76,
+        "printedPage": 77,
+        "exercise": "1.2"
+      },
+      "originalText": "Οἱ ὁδοιπόροι λούονται τὰ πρόσωπα ἐν τῇ καλῇ πηγῇ.",
+      "adaptation": "Transcripción conservada en la tanda 31, fila R006; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-17-076-T31-R007": {
+      "course": "greek1",
+      "unit": 6,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Παρασκευάζομαι τὴν ὁδόν.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f033",
+      "locator": {
+        "pdfPage": 76,
+        "printedPage": 77,
+        "exercise": "1.3"
+      },
+      "originalText": "Παρασκευάζομαι τὴν ὁδόν.",
+      "adaptation": "Transcripción conservada en la tanda 31, fila R007; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-17-078-T31-R011": {
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ἐν τῷ λειμῶνι ἀκούω τὴν βοὴν τῶν γιγάντων.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f033",
+      "locator": {
+        "pdfPage": 78,
+        "printedPage": 79,
+        "exercise": "8.2"
+      },
+      "originalText": "Ἐν τῷ λειμῶνι ἀκούω τὴν βοὴν τῶν γιγάντων.",
+      "adaptation": "Transcripción conservada en la tanda 31, fila R011; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-17-078-T31-R012": {
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Αἱ αἶγες νέμονται τὴν πόαν τοῦ λειμῶνος.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f033",
+      "locator": {
+        "pdfPage": 78,
+        "printedPage": 79,
+        "exercise": "8.3"
+      },
+      "originalText": "Αἱ αἶγες νέμονται τὴν πόαν τοῦ λειμῶνος.",
+      "adaptation": "Transcripción conservada en la tanda 31, fila R012; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-17-110-T31-R023": {
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Οἱ ποιηταί εἰσιν ἑρμηνεῖς τῶν θεῶν.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f033",
+      "locator": {
+        "pdfPage": 110,
+        "printedPage": 111,
+        "exercise": "8.1"
+      },
+      "originalText": "Οἱ ποιηταί εἰσιν ἑρμηνεῖς τῶν θεῶν.",
+      "adaptation": "Transcripción conservada en la tanda 31, fila R023; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-17-110-T31-R024": {
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ὁ βασιλεὺς τιμᾷ τὸν ἱερέα.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f033",
+      "locator": {
+        "pdfPage": 110,
+        "printedPage": 111,
+        "exercise": "8.2"
+      },
+      "originalText": "Ὁ βασιλεὺς τιμᾷ τὸν ἱερέα.",
+      "adaptation": "Transcripción conservada en la tanda 31, fila R024; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-17-140-T31-R029": {
+      "course": "greek1",
+      "unit": 12,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ὁ Ἀλέξανδρος ἐδάκρυσε μετὰ τὴν μάχην.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f033",
+      "locator": {
+        "pdfPage": 140,
+        "printedPage": 141,
+        "exercise": "2.1"
+      },
+      "originalText": "Ὁ Ἀλέξανδρος ἐδάκρυσε μετὰ τὴν μάχην.",
+      "adaptation": "Transcripción conservada en la tanda 31, fila R029; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-17-140-T31-R030": {
+      "course": "greek1",
+      "unit": 12,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ὁ Κλέαρχος ἔλυσε τὰς σπονδὰς σὺν τοῖς βαρβάροις.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f033",
+      "locator": {
+        "pdfPage": 140,
+        "printedPage": 141,
+        "exercise": "2.2"
+      },
+      "originalText": "Ὁ Κλέαρχος ἔλυσε τὰς σπονδὰς σὺν τοῖς βαρβάροις.",
+      "adaptation": "Transcripción conservada en la tanda 31, fila R030; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-17-140-T31-R031": {
+      "course": "greek1",
+      "unit": 12,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ὁ Σόλων ἔπαυσε τὰς διαφορὰς τῶν Ἀθηναίων.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f033",
+      "locator": {
+        "pdfPage": 140,
+        "printedPage": 141,
+        "exercise": "2.3"
+      },
+      "originalText": "Ὁ Σόλων ἔπαυσε τὰς διαφορὰς τῶν Ἀθηναίων.",
+      "adaptation": "Transcripción conservada en la tanda 31, fila R031; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-17-156-T31-R032": {
+      "course": "greek1",
+      "unit": 14,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Οἱ πολέμιοι λελύκασι τὰς σπονδάς.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f033",
+      "locator": {
+        "pdfPage": 156,
+        "printedPage": 157,
+        "exercise": "2.1"
+      },
+      "originalText": "Οἱ πολέμιοι λελύκασι τὰς σπονδάς.",
+      "adaptation": "Transcripción conservada en la tanda 31, fila R032; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-17-171-T31-R038": {
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Τὰ πράγματα ὧν ἐπιμελοῦμαι ἐστι πλεῖστα.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f033",
+      "locator": {
+        "pdfPage": 171,
+        "printedPage": 172,
+        "exercise": "1.4"
+      },
+      "originalText": "Τὰ πράγματα ὧν ἐπιμελοῦμαι ἐστι πλεῖστα.",
+      "adaptation": "Transcripción conservada en la tanda 31, fila R038; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-17-172-T31-R042": {
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Τὴν ναῦν, ἣ εἰς Πειραιᾶ καταπλεῖ, θαυμάζω.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f033",
+      "locator": {
+        "pdfPage": 172,
+        "printedPage": 173,
+        "exercise": "1.4"
+      },
+      "originalText": "Τὴν ναῦν, ἣ εἰς Πειραιᾶ καταπλεῖ, θαυμάζω.",
+      "adaptation": "Transcripción conservada en la tanda 31, fila R042; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-17-036-T32-R002": {
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ἄνθρωπος μικρὸς κόσμος ἐστι.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f033",
+      "locator": {
+        "pdfPage": 36,
+        "printedPage": 37,
+        "exercise": "5.2"
+      },
+      "originalText": "Ἄνθρωπος μικρὸς κόσμος ἐστι.",
+      "adaptation": "Transcripción conservada en la tanda 32, fila R002; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-17-067-T32-R007": {
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ὁ ποιητὴς καὶ ὁ φιλόσοφος παράδοξα γράφουσιν.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f033",
+      "locator": {
+        "pdfPage": 67,
+        "printedPage": 68,
+        "exercise": "6.1"
+      },
+      "originalText": "Ὁ ποιητὴς καὶ ὁ φιλόσοφος παράδοξα γράφουσιν.",
+      "adaptation": "Transcripción conservada en la tanda 32, fila R007; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-17-067-T32-R008": {
+      "course": "greek1",
+      "unit": 3,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Οἱ ἰατροὶ τὰ σημεῖα τῶν νόσων γιγνώσκουσι.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f033",
+      "locator": {
+        "pdfPage": 67,
+        "printedPage": 68,
+        "exercise": "6.2"
+      },
+      "originalText": "Οἱ ἰατροὶ τὰ σημεῖα τῶν νόσων γιγνώσκουσι.",
+      "adaptation": "Transcripción conservada en la tanda 32, fila R008; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-17-067-T32-R009": {
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Οἱ ὑποκριταὶ ἐν ταῖς σκηναῖς ἔχαιρον καὶ ἔπινον.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f033",
+      "locator": {
+        "pdfPage": 67,
+        "printedPage": 68,
+        "exercise": "6.3"
+      },
+      "originalText": "Οἱ ὑποκριταὶ ἐν ταῖς σκηναῖς ἔχαιρον καὶ ἔπινον.",
+      "adaptation": "Transcripción conservada en la tanda 32, fila R009; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-17-083-T32-R015": {
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Οἱ Ἕλληνες συνεστρατεύοντο ἐπὶ τοὺς βαρβάρους.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f033",
+      "locator": {
+        "pdfPage": 83,
+        "printedPage": 84,
+        "exercise": "4.3"
+      },
+      "originalText": "Οἱ Ἕλληνες συνεστρατεύοντο ἐπὶ τοὺς βαρβάρους.",
+      "adaptation": "Transcripción conservada en la tanda 32, fila R015; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-17-083-T32-R016": {
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Τοῖς στρατιώταις ὠφείλετο μισθὸς μέγας.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f033",
+      "locator": {
+        "pdfPage": 83,
+        "printedPage": 84,
+        "exercise": "4.4"
+      },
+      "originalText": "Τοῖς στρατιώταις ὠφείλετο μισθὸς μέγας.",
+      "adaptation": "Transcripción conservada en la tanda 32, fila R016; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-17-099-T32-R020": {
+      "course": "greek1",
+      "unit": 4,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Τοῖς πολίταις ἀπαντῶμεν καὶ ἐρωτῶμεν.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f033",
+      "locator": {
+        "pdfPage": 99,
+        "printedPage": 100,
+        "exercise": "5.2"
+      },
+      "originalText": "Τοῖς πολίταις ἀπαντῶμεν καὶ ἐρωτῶμεν.",
+      "adaptation": "Transcripción conservada en la tanda 32, fila R020; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-17-099-T32-R021": {
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ἅπαντα νικᾷ καὶ μεταστρέφει ἡ τύχη.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f033",
+      "locator": {
+        "pdfPage": 99,
+        "printedPage": 100,
+        "exercise": "5.3"
+      },
+      "originalText": "Ἅπαντα νικᾷ καὶ μεταστρέφει ἡ τύχη.",
+      "adaptation": "Transcripción conservada en la tanda 32, fila R021; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-17-099-T32-R022": {
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ἐν τοῖς κακοῖς ἔνιοι μισοῦσι τοὺς εὐεργέτας.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f033",
+      "locator": {
+        "pdfPage": 99,
+        "printedPage": 100,
+        "exercise": "5.4"
+      },
+      "originalText": "Ἐν τοῖς κακοῖς ἔνιοι μισοῦσι τοὺς εὐεργέτας.",
+      "adaptation": "Transcripción conservada en la tanda 32, fila R022; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-17-100-T32-R023": {
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Γῆ γεννᾷ Γίγαντας ἐξ Οὐρανοῦ.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f033",
+      "locator": {
+        "pdfPage": 100,
+        "printedPage": 101,
+        "exercise": "5.1"
+      },
+      "originalText": "Γῆ γεννᾷ Γίγαντας ἐξ Οὐρανοῦ.",
+      "adaptation": "Transcripción conservada en la tanda 32, fila R023; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-17-100-T32-R024": {
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ἠκόντιζον εἰς οὐρανὸν πέτρας.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f033",
+      "locator": {
+        "pdfPage": 100,
+        "printedPage": 101,
+        "exercise": "5.2"
+      },
+      "originalText": "Ἠκόντιζον εἰς οὐρανὸν πέτρας.",
+      "adaptation": "Transcripción conservada en la tanda 32, fila R024; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-17-115-T32-R027": {
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ὁ Μαίανδρος ποταμὸς ῥεῖ διὰ τῆς Κελαινῶν πόλεως.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f033",
+      "locator": {
+        "pdfPage": 115,
+        "printedPage": 116,
+        "exercise": "6.3"
+      },
+      "originalText": "Ὁ Μαίανδρος ποταμὸς ῥεῖ διὰ τῆς Κελαινῶν πόλεως.",
+      "adaptation": "Transcripción conservada en la tanda 32, fila R027; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-17-115-T32-R028": {
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ταῖς πόλεσι τὰ τείχη τὴν ἀσφάλειαν παρέχει.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f033",
+      "locator": {
+        "pdfPage": 115,
+        "printedPage": 116,
+        "exercise": "6.4"
+      },
+      "originalText": "Ταῖς πόλεσι τὰ τείχη τὴν ἀσφάλειαν παρέχει.",
+      "adaptation": "Transcripción conservada en la tanda 32, fila R028; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-17-131-T32-R030": {
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Σωφρονεστάτη ἦν πασῶν τῶν γυναικῶν ἡ Πηνελόπεια.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f033",
+      "locator": {
+        "pdfPage": 131,
+        "printedPage": 132,
+        "exercise": "6.1"
+      },
+      "originalText": "Σωφρονεστάτη ἦν πασῶν τῶν γυναικῶν ἡ Πηνελόπεια.",
+      "adaptation": "Transcripción conservada en la tanda 32, fila R030; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-17-131-T32-R031": {
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Θερσίτης κάκιστος ἦν τῶν Ἑλλήνων καὶ αἴσχιστος.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f033",
+      "locator": {
+        "pdfPage": 131,
+        "printedPage": 132,
+        "exercise": "6.2"
+      },
+      "originalText": "Θερσίτης κάκιστος ἦν τῶν Ἑλλήνων καὶ αἴσχιστος.",
+      "adaptation": "Transcripción conservada en la tanda 32, fila R031; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-17-131-T32-R032": {
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Τὰ τῶν ἀνέμων πνεύματα θερμότερα ἐστὶ ἐν ἔαρι ἢ ἐν τῷ χειμῶνι.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f033",
+      "locator": {
+        "pdfPage": 131,
+        "printedPage": 132,
+        "exercise": "6.3"
+      },
+      "originalText": "Τὰ τῶν ἀνέμων πνεύματα θερμότερα ἐστὶ ἐν ἔαρι ἢ ἐν τῷ χειμῶνι.",
+      "adaptation": "Transcripción conservada en la tanda 32, fila R032; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-17-131-T32-R034": {
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Τὸ κάλλος τιμιώτερον ἐστὶ ἀργύρου.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f033",
+      "locator": {
+        "pdfPage": 131,
+        "printedPage": 132,
+        "exercise": "6.5"
+      },
+      "originalText": "Τὸ κάλλος τιμιώτερον ἐστὶ ἀργύρου.",
+      "adaptation": "Transcripción conservada en la tanda 32, fila R034; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-17-132-T32-R035": {
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ὁ Σωκράτης ἦν ἐν παντὶ πράγματι καὶ πάντα τρόπον ὠφέλιμος.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f033",
+      "locator": {
+        "pdfPage": 132,
+        "printedPage": 133,
+        "exercise": "7"
+      },
+      "originalText": "Ὁ Σωκράτης ἦν ἐν παντὶ πράγματι καὶ πάντα τρόπον ὠφέλιμος.",
+      "adaptation": "Transcripción conservada en la tanda 32, fila R035; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-17-147-T32-R037": {
+      "course": "greek1",
+      "unit": 12,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Οἱ βάρβαροι αὐτοὶ τῷ μεγάλῳ στόλῳ εἰς τὴν πατρίδα ἔφυγον.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f033",
+      "locator": {
+        "pdfPage": 147,
+        "printedPage": 148,
+        "exercise": "6.2"
+      },
+      "originalText": "Οἱ βάρβαροι αὐτοὶ τῷ μεγάλῳ στόλῳ εἰς τὴν πατρίδα ἔφυγον.",
+      "adaptation": "Transcripción conservada en la tanda 32, fila R037; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-17-147-T32-R038": {
+      "course": "greek1",
+      "unit": 12,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Καπνὸς πολὺς τὸν ἥλιον ἔκρυψε.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f033",
+      "locator": {
+        "pdfPage": 147,
+        "printedPage": 148,
+        "exercise": "6.3"
+      },
+      "originalText": "Καπνὸς πολὺς τὸν ἥλιον ἔκρυψε.",
+      "adaptation": "Transcripción conservada en la tanda 32, fila R038; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-17-147-T32-R039": {
+      "course": "greek1",
+      "unit": 12,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ὁ Μιλτιάδης ἔσωσε τὴν Ἑλλάδα πᾶσαν ἐν Μαραθῶνι.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f033",
+      "locator": {
+        "pdfPage": 147,
+        "printedPage": 148,
+        "exercise": "6.4"
+      },
+      "originalText": "Ὁ Μιλτιάδης ἔσωσε τὴν Ἑλλάδα πᾶσαν ἐν Μαραθῶνι.",
+      "adaptation": "Transcripción conservada en la tanda 32, fila R039; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-17-163-T32-R042": {
+      "course": "greek1",
+      "unit": 14,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Πολλὰ δεδαπάνηκα εἰς τὴν σὴν παιδείαν.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f033",
+      "locator": {
+        "pdfPage": 163,
+        "printedPage": 164,
+        "exercise": "5.2"
+      },
+      "originalText": "Πολλὰ δεδαπάνηκα εἰς τὴν σὴν παιδείαν.",
+      "adaptation": "Transcripción conservada en la tanda 32, fila R042; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-17-163-T32-R043": {
+      "course": "greek1",
+      "unit": 14,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Πόλεις πολλὰς δεδουλώκασι οἱ τῶν Περσῶν βασιλεῖς.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f033",
+      "locator": {
+        "pdfPage": 163,
+        "printedPage": 164,
+        "exercise": "5.3"
+      },
+      "originalText": "Πόλεις πολλὰς δεδουλώκασι οἱ τῶν Περσῶν βασιλεῖς.",
+      "adaptation": "Transcripción conservada en la tanda 32, fila R043; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-17-163-T32-R044": {
+      "course": "greek1",
+      "unit": 14,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Οἱ ἀγαθοὶ ῥήτορες ἠσκήκασι τὴν τῶν λόγων τέχνην.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f033",
+      "locator": {
+        "pdfPage": 163,
+        "printedPage": 164,
+        "exercise": "5.4"
+      },
+      "originalText": "Οἱ ἀγαθοὶ ῥήτορες ἠσκήκασι τὴν τῶν λόγων τέχνην.",
+      "adaptation": "Transcripción conservada en la tanda 32, fila R044; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-17-195-T32-R054": {
+      "course": "greek1",
+      "unit": 12,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ἤρξαντο τὰ μακρὰ τείχη οἱ Ἀθηναῖοι οἰκοδομεῖν.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f033",
+      "locator": {
+        "pdfPage": 195,
+        "printedPage": 196,
+        "exercise": "5.3"
+      },
+      "originalText": "Ἤρξαντο τὰ μακρὰ τείχη οἱ Ἀθηναῖοι οἰκοδομεῖν.",
+      "adaptation": "Transcripción conservada en la tanda 32, fila R054; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-17-195-T32-R056": {
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Οὐκ ἀνάγκη ἐστὶν ἐργάζεσθαι ἡμέρας καὶ νυκτός.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f033",
+      "locator": {
+        "pdfPage": 195,
+        "printedPage": 196,
+        "exercise": "5.5"
+      },
+      "originalText": "Οὐκ ἀνάγκη ἐστὶν ἐργάζεσθαι ἡμέρας καὶ νυκτός.",
+      "adaptation": "Transcripción conservada en la tanda 32, fila R056; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-17-211-T32-R063": {
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Πλείστοις ἀνθρώποις ὁ Σωκράτης διελέγετο, φιλάνθρωπος γὰρ ἦν.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f033",
+      "locator": {
+        "pdfPage": 211,
+        "printedPage": 212,
+        "exercise": "4.5"
+      },
+      "originalText": "Πλείστοις ἀνθρώποις ὁ Σωκράτης διελέγετο, φιλάνθρωπος γὰρ ἦν.",
+      "adaptation": "Transcripción conservada en la tanda 32, fila R063; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-17-227-T32-R065": {
+      "course": "greek1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Πολλοὶ νομίζουσι τοὺς κύκνους ὑπὸ λύπης ᾄδειν.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f033",
+      "locator": {
+        "pdfPage": 227,
+        "printedPage": 228,
+        "exercise": "5.2"
+      },
+      "originalText": "Πολλοὶ νομίζουσι τοὺς κύκνους ὑπὸ λύπης ᾄδειν.",
+      "adaptation": "Transcripción conservada en la tanda 32, fila R065; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-17-243-T32-R069": {
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ἐπίστευον μὲν Κύρῳ αἱ πόλεις, ἐπίστευον δ’ οἱ ἄνδρες.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f033",
+      "locator": {
+        "pdfPage": 243,
+        "printedPage": 244,
+        "exercise": "5.1"
+      },
+      "originalText": "Ἐπίστευον μὲν Κύρῳ αἱ πόλεις, ἐπίστευον δ’ οἱ ἄνδρες.",
+      "adaptation": "Transcripción conservada en la tanda 32, fila R069; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r37-24-104-N001": {
+      "course": "greek1",
+      "unit": 7,
+      "difficulty": "A",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Δαρεῖος δὲ νύκτωρ μὲν σὺν ὀλίγοις τοῖς ἀμφ’ αὐτὸν φεύγει, τῇ δὲ ἡμέρᾳ ἀναλαμβάνει τοὺς Πέρσας τοὺς λοιποὺς ἐκ τῆς μάχης καὶ ἐπὶ Θάψακον καὶ τὸν Εὐφράτην ποταμὸν σπουδῇ ἐλαύνει.",
+      "origin": "fuente_aportada",
+      "transformation": "extracto_de_oracion_autonoma",
+      "fileId": "f025",
+      "locator": {
+        "pdfPage": 104,
+        "printedPage": 105,
+        "exercise": "Actividades a partir de un texto: Arriano, Anabasis de Alejandro II, 13, 1"
+      },
+      "originalText": "Δαρεῖος δὲ νύκτωρ μὲν σὺν ὀλίγοις τοῖς ἀμφ’ αὐτὸν φεύγει, τῇ δὲ ἡμέρᾳ ἀναλαμβάνει τοὺς Πέρσας τοὺς λοιποὺς ἐκ τῆς μάχης καὶ ἐπὶ Θάψακον καὶ τὸν Εὐφράτην ποταμὸν σπουδῇ ἐλαύνει.",
+      "adaptation": "Transcripción visual de la versión impresa, sin adaptación léxica.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
     }
   },
   "teacherSourceCrossReferences": {

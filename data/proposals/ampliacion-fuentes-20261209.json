@@ -46,7 +46,8 @@
     "Tanda 34: 46 enunciados de cuatro páginas de Anaya, diez nuevas candidatas de repaso sin aprobar; una coincidencia exacta con una candidata de examen se reasigna a repaso sin reatribuir autoría. 112 páginas de teoría, léxico, paradigmas, imágenes y ejemplos resueltos se retiran por ámbito, no como cotejo exhaustivo. Se preservan páginas literarias y de ejercicios no cotejadas. No activar.",
     "Tanda 35: 109 enunciados de ocho páginas de Oxford y Pragma completo; cinco nuevas candidatas de repaso sin aprobar, dos coincidencias exactas con candidatas de examen reasignadas a repaso sin reatribuir autoría. Siete páginas cotejadas cerradas y siete sin material objetivo retiradas por ámbito. La página 8 de Pragma completo permanece pendiente de extracción de posibles fragmentos autónomos. No activar.",
     "Tanda 36: criterio docente revisado: léxico no obligatorio no excluyente, glosas de consulta sin alta automática; para examen, preferencia por proporción razonable de vocabulario estudiado, sin umbral rígido; progresión morfosintáctica y separación examen/repaso intactas. 27 recuperaciones de transcripciones históricas y 5 nuevas oraciones de fuente, todas repaso y sin aprobar. 12 páginas retiradas de cola (8 sin material objetivo y 4 cotejadas). No activar.",
-    "T36, revisión de metadatos: unidades de cada etiqueta morfosintáctica individualizadas; πόλεμος UD4 conforme al maestro, ταχύς UD9 y locución ὡς τάχιστα como apoyo contextual. Sin cambios en textos, IDs, ámbito o procedencia."
+    "T36, revisión de metadatos: unidades de cada etiqueta morfosintáctica individualizadas; πόλεμος UD4 conforme al maestro, ταχύς UD9 y locución ὡς τάχιστα como apoyo contextual. Sin cambios en textos, IDs, ámbito o procedencia.",
+    "Tanda 37: 57 recuperaciones históricas de T25, T28-T32 y 1 nueva oración de fuente, tras cotejo con índices locales y registro remoto; todas repaso y sin aprobar. 0 reservas por coincidencia exacta o próxima. Glosas provisionales, incluyendo indicación de primera UD de exigencia cuando es posterior. Siete páginas sin material objetivo y Anaya PDF 104 cotejada; 202 pendientes. No activar."
   ],
   "bankAudit": {
     "files": [
@@ -4823,6 +4824,48 @@
       "semanticCertification": false,
       "lexicalPolicy": "non-mandatory vocabulary allowed with provisional glosses; no rigid ratio; grammar unchanged",
       "note": "Solo páginas nuevas con selección incrementan la métrica histórica. Transcripciones anteriores recuperadas sin reabrir originales cerrados; no se certifica extracción exhaustiva de textos narrativos continuos."
+    },
+    "round37": {
+      "status": "draft-not-active",
+      "sourceQueue": "control/cola_activa_T36.tsv",
+      "historicalLexicalReviewRounds": [
+        25,
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "reviewedCandidates": 58,
+      "localIndexChecked": true,
+      "remoteRegistryRecords": 4492,
+      "selected": 58,
+      "recovered": 57,
+      "newSourceCandidates": 1,
+      "selectedByCourse": {
+        "latin4": 0,
+        "latin1": 3,
+        "greek1": 55
+      },
+      "selectedByScope": {
+        "review": 58,
+        "exam": 0
+      },
+      "remoteHeld": [],
+      "closedPages": 8,
+      "scopeTriagePages": 7,
+      "activeQueueRemaining": 202,
+      "selectedPages": [
+        [
+          24,
+          104
+        ]
+      ],
+      "comparablePages": 1314,
+      "preliminaryIncludingOCRPages": 1390,
+      "pdfComparablePages": 3591,
+      "semanticCertification": false,
+      "note": "No contar recuperaciones retrospectivas como páginas cotejadas nuevas. No certificar toda la revisión histórica de esas tandas ni glosas exhaustivas. Anaya 105 continúa pendiente. No activar."
     }
   },
   "summary": {
@@ -4871,15 +4914,15 @@
     },
     "latin1": {
       "exam": 200,
-      "review": 452,
+      "review": 455,
       "units": {
         "1": {
           "exam": 9,
-          "review": 17
+          "review": 18
         },
         "2": {
           "exam": 17,
-          "review": 44
+          "review": 45
         },
         "3": {
           "exam": 10,
@@ -4887,7 +4930,7 @@
         },
         "4": {
           "exam": 14,
-          "review": 39
+          "review": 40
         },
         "5": {
           "exam": 22,
@@ -4915,14 +4958,14 @@
         }
       },
       "difficulty": {
-        "B": 137,
-        "M": 460,
+        "B": 139,
+        "M": 461,
         "A": 55
       }
     },
     "greek1": {
       "exam": 244,
-      "review": 610,
+      "review": 665,
       "units": {
         "1": {
           "exam": 3,
@@ -4934,57 +4977,57 @@
         },
         "3": {
           "exam": 13,
-          "review": 19
+          "review": 20
         },
         "4": {
           "exam": 12,
-          "review": 26
+          "review": 27
         },
         "5": {
           "exam": 51,
-          "review": 94
+          "review": 98
         },
         "6": {
           "exam": 14,
-          "review": 27
+          "review": 32
         },
         "7": {
           "exam": 16,
-          "review": 26
+          "review": 27
         },
         "8": {
           "exam": 46,
-          "review": 125
+          "review": 130
         },
         "9": {
           "exam": 15,
-          "review": 84
+          "review": 97
         },
         "10": {
           "exam": 8,
-          "review": 40
+          "review": 41
         },
         "11": {
           "exam": 33,
-          "review": 58
+          "review": 70
         },
         "12": {
           "exam": 10,
-          "review": 30
+          "review": 37
         },
         "13": {
           "exam": 4,
-          "review": 26
+          "review": 27
         },
         "14": {
           "exam": 8,
-          "review": 38
+          "review": 42
         }
       },
       "difficulty": {
-        "B": 256,
-        "M": 546,
-        "A": 52
+        "B": 270,
+        "M": 586,
+        "A": 53
       }
     }
   },
@@ -97262,6 +97305,4114 @@
           }
         ],
         "note": "Nuevo criterio docente T36: el léxico no obligatorio puede glosarse; unidad fijada por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-10-009-T25-T25-077",
+      "course": "latin1",
+      "unit": 4,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Dederam Petri librum Marco.",
+      "tags": [
+        "Pluscuamperfecto activo",
+        "Dativo",
+        "Genitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/Cuadernillogriego I MUY BUENO.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 9,
+        "printedPage": 9,
+        "exercise": "Ejemplo flexión verbal",
+        "originalText": "Dederam Petri librum Marco.",
+        "transcribedFromScan": false,
+        "adaptation": "Ejemplo latino literal de manual griego, conservado en la tanda 25; revaloración léxica. No modifica la fuente.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "do",
+            "unit": 1
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Pluscuamperfecto activo",
+            "unit": 4
+          },
+          {
+            "lemma": "Dativo",
+            "unit": 1
+          },
+          {
+            "lemma": "Genitivo",
+            "unit": 1
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "Petrus",
+            "gloss": "Pedro",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "liber",
+            "gloss": "libro",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "Marcus",
+            "gloss": "Marco",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-10-009-T25-T25-078",
+      "course": "latin1",
+      "unit": 2,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Marcus est altus.",
+      "tags": [
+        "Predicado nominal",
+        "Adjetivo de primera clase"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/Cuadernillogriego I MUY BUENO.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 9,
+        "printedPage": 9,
+        "exercise": "Ejemplo nominativo",
+        "originalText": "Marcus est altus.",
+        "transcribedFromScan": false,
+        "adaptation": "Ejemplo latino literal de manual griego, conservado en la tanda 25; revaloración léxica. No modifica la fuente.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "sum",
+            "unit": 1
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Predicado nominal",
+            "unit": 1
+          },
+          {
+            "lemma": "Adjetivo de primera clase",
+            "unit": 2
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "Marcus",
+            "gloss": "Marco",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "altus",
+            "gloss": "alto",
+            "status": "provisional-lexico-posterior",
+            "requiredFromUnit": 9
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-10-009-T25-T25-080",
+      "course": "latin1",
+      "unit": 1,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Do librum Marco.",
+      "tags": [
+        "Presente activo",
+        "Dativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "frases griego.zip",
+        "file": "frases griego/libros y cuadernillos/Cuadernillogriego I MUY BUENO.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 9,
+        "printedPage": 9,
+        "exercise": "Ejemplo dativo",
+        "originalText": "Do librum Marco.",
+        "transcribedFromScan": false,
+        "adaptation": "Ejemplo latino literal de manual griego, conservado en la tanda 25; revaloración léxica. No modifica la fuente.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "do",
+            "unit": 1
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Presente activo",
+            "unit": 1
+          },
+          {
+            "lemma": "Dativo",
+            "unit": 1
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "liber",
+            "gloss": "libro",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "Marcus",
+            "gloss": "Marco",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-27-031-T28-R003",
+      "course": "greek1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ὁ τύραννος οὐ βούλεται τοὺς πολίτας ἐλευθέρους γίγνεσθαι καὶ αὐτονόμους.",
+      "tags": [
+        "Infinitivo no concertado",
+        "Voz media",
+        "Predicado nominal",
+        "Adjetivos"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/ejercicios pragma.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 31,
+        "printedPage": 31,
+        "exercise": "1.3.3",
+        "originalText": "Ὁ τύραννος οὐ βούλεται τοὺς πολίτας ἐλευθέρους γίγνεσθαι καὶ αὐτονόμους.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción conservada en la tanda 28, fila R003; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "τύραννος",
+            "unit": 1
+          },
+          {
+            "lemma": "βούλομαι",
+            "unit": 6
+          },
+          {
+            "lemma": "πολίτης",
+            "unit": 3
+          },
+          {
+            "lemma": "γίγνομαι",
+            "unit": 6
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Infinitivo no concertado",
+            "unit": 6
+          },
+          {
+            "lemma": "Voz media",
+            "unit": 6
+          },
+          {
+            "lemma": "Predicado nominal",
+            "unit": 1
+          },
+          {
+            "lemma": "Adjetivos",
+            "unit": 5
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "ἐλεύθερος",
+            "gloss": "libre",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "αὐτόνομος",
+            "gloss": "autónomo",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-26-061-T28-R054",
+      "course": "greek1",
+      "unit": 6,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Ὑπὸ τῶν ἀραχνῶν ἐσθίονται αἱ μυῖαι.",
+      "tags": [
+        "Voz pasiva",
+        "Complemento agente"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/GR1ElenaGallardo.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 61,
+        "printedPage": 62,
+        "exercise": "5.2",
+        "originalText": "Ὑπὸ τῶν ἀραχνῶν ἐσθίονται αἱ μυῖαι.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción conservada en la tanda 28, fila R054; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [],
+        "grammar": [
+          {
+            "lemma": "Voz pasiva",
+            "unit": 6
+          },
+          {
+            "lemma": "Complemento agente",
+            "unit": 6
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "ἀράχνη",
+            "gloss": "araña",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "ἐσθίω",
+            "gloss": "comer",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "μυῖα",
+            "gloss": "mosca",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-13-097-T29-R001",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ἐν τῇ ἀγορᾷ τὰ ἐπιτήδεια ἀγοράσεις καὶ τὸν δοῦλον ταῦτα φέρειν κελεύσεις.",
+      "tags": [
+        "Futuro activo",
+        "Infinitivo no concertado",
+        "Adjetivo sustantivado",
+        "Demostrativos",
+        "Coordinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_02_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/5.- GREC 1 Batx. Castellnou.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 97,
+        "printedPage": 99,
+        "exercise": "14α",
+        "originalText": "Ἐν τῇ ἀγορᾷ τὰ ἐπιτήδεια ἀγοράσεις καὶ τὸν δοῦλον ταῦτα φέρειν κελεύσεις.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción conservada en la tanda 29, fila R001; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "ἀγορά",
+            "unit": 3
+          },
+          {
+            "lemma": "δοῦλος",
+            "unit": 1
+          },
+          {
+            "lemma": "φέρω",
+            "unit": 2
+          },
+          {
+            "lemma": "κελεύω",
+            "unit": 6
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Futuro activo",
+            "unit": 11
+          },
+          {
+            "lemma": "Infinitivo no concertado",
+            "unit": 6
+          },
+          {
+            "lemma": "Adjetivo sustantivado",
+            "unit": 5
+          },
+          {
+            "lemma": "Demostrativos",
+            "unit": 7
+          },
+          {
+            "lemma": "Coordinación",
+            "unit": 5
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "ἐπιτήδειος",
+            "gloss": "necesario (τὰ ἐπιτήδεια: provisiones)",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "ἀγοράζω",
+            "gloss": "comprar",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-13-121-T29-R005",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ὁ πατὴρ τοῦ Κύρου Καμβύσης ἦν, τῶν Περσῶν βασιλεύς, ἡ δὲ μήτηρ Μανδάνη ἦν, θυγάτηρ τοῦ Μήδων βασιλέως.",
+      "tags": [
+        "Imperfecto de εἰμί",
+        "Tercera declinación",
+        "Temas en diptongo",
+        "Aposición",
+        "Coordinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_02_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/5.- GREC 1 Batx. Castellnou.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 121,
+        "printedPage": 123,
+        "exercise": "5γ",
+        "originalText": "Ὁ πατὴρ τοῦ Κύρου Καμβύσης ἦν, τῶν Περσῶν βασιλεύς, ἡ δὲ μήτηρ Μανδάνη ἦν, θυγάτηρ τοῦ Μήδων βασιλέως.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción conservada en la tanda 29, fila R005; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "πατήρ",
+            "unit": 8
+          },
+          {
+            "lemma": "μήτηρ",
+            "unit": 8
+          },
+          {
+            "lemma": "εἰμί",
+            "unit": 1
+          },
+          {
+            "lemma": "βασιλεύς",
+            "unit": 9
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Imperfecto de εἰμί",
+            "unit": 11
+          },
+          {
+            "lemma": "Tercera declinación",
+            "unit": 8
+          },
+          {
+            "lemma": "Temas en diptongo",
+            "unit": 9
+          },
+          {
+            "lemma": "Aposición",
+            "unit": 1
+          },
+          {
+            "lemma": "Coordinación",
+            "unit": 5
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "Κῦρος",
+            "gloss": "Ciro",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "Καμβύσης",
+            "gloss": "Cambises",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "Πέρσης",
+            "gloss": "persa",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "Μανδάνη",
+            "gloss": "Mandane",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "θυγάτηρ",
+            "gloss": "hija",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "Μῆδος",
+            "gloss": "medo",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-13-161-T29-R010",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ὅμηρος ἐστὶν ἐνδοξότατος καὶ ἀρχαιότατος τῶν ἑλληνικῶν ποιητῶν.",
+      "tags": [
+        "Superlativo",
+        "Genitivo partitivo",
+        "Coordinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_02_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/5.- GREC 1 Batx. Castellnou.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 161,
+        "printedPage": 163,
+        "exercise": "6α.3",
+        "originalText": "Ὅμηρος ἐστὶν ἐνδοξότατος καὶ ἀρχαιότατος τῶν ἑλληνικῶν ποιητῶν.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción conservada en la tanda 29, fila R010; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "εἰμί",
+            "unit": 1
+          },
+          {
+            "lemma": "ποιητής",
+            "unit": 3
+          },
+          {
+            "lemma": "ἔνδοξος",
+            "unit": 5
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Superlativo",
+            "unit": 9
+          },
+          {
+            "lemma": "Genitivo partitivo",
+            "unit": 1
+          },
+          {
+            "lemma": "Coordinación",
+            "unit": 5
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "Ὅμηρος",
+            "gloss": "Homero",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "ἀρχαῖος",
+            "gloss": "antiguo",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "ἑλληνικός",
+            "gloss": "griego",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-13-188-T29-R015",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ὁ πατὴρ καὶ ἡ μήτηρ περὶ βαρέων προβλημάτων διελέγοντο.",
+      "tags": [
+        "Imperfecto medio",
+        "Tercera declinación",
+        "Adjetivo de tercera declinación",
+        "Régimen preposicional"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_02_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/5.- GREC 1 Batx. Castellnou.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 188,
+        "printedPage": 190,
+        "exercise": "2β",
+        "originalText": "Ὁ πατὴρ καὶ ἡ μήτηρ περὶ βαρέων προβλημάτων διελέγοντο.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción conservada en la tanda 29, fila R015; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "πατήρ",
+            "unit": 8
+          },
+          {
+            "lemma": "μήτηρ",
+            "unit": 8
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Imperfecto medio",
+            "unit": 11
+          },
+          {
+            "lemma": "Tercera declinación",
+            "unit": 8
+          },
+          {
+            "lemma": "Adjetivo de tercera declinación",
+            "unit": 9
+          },
+          {
+            "lemma": "Régimen preposicional",
+            "unit": 4
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "βαρύς",
+            "gloss": "grave",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "πρόβλημα",
+            "gloss": "problema",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "διαλέγομαι",
+            "gloss": "conversar",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-14-091-T30-R004",
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Πονηρός ἐστι ὁ ἀχάριστος ἄνθρωπος.",
+      "tags": [
+        "Predicado nominal",
+        "Adjetivos"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_03_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/4.- GRIEGO 1 BACH. SANTILLANA.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 91,
+        "printedPage": 91,
+        "exercise": "1.4",
+        "originalText": "Πονηρός ἐστι ὁ ἀχάριστος ἄνθρωπος.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción conservada en la tanda 30, fila R004; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "εἰμί",
+            "unit": 1
+          },
+          {
+            "lemma": "ἄνθρωπος",
+            "unit": 1
+          },
+          {
+            "lemma": "πονηρός",
+            "unit": 5
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Predicado nominal",
+            "unit": 1
+          },
+          {
+            "lemma": "Adjetivos",
+            "unit": 5
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "ἀχάριστος",
+            "gloss": "desagradecido",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-14-125-T30-R034",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ὁ φθόνος χαλεπώτατός ἐστι πασῶν τῶν νόσων.",
+      "tags": [
+        "Superlativo",
+        "Genitivo partitivo",
+        "πᾶς",
+        "Predicado nominal"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_03_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/4.- GRIEGO 1 BACH. SANTILLANA.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 125,
+        "printedPage": 125,
+        "exercise": "1.3",
+        "originalText": "Ὁ φθόνος χαλεπώτατός ἐστι πασῶν τῶν νόσων.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción conservada en la tanda 30, fila R034; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "εἰμί",
+            "unit": 1
+          },
+          {
+            "lemma": "νόσος",
+            "unit": 3
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Superlativo",
+            "unit": 9
+          },
+          {
+            "lemma": "Genitivo partitivo",
+            "unit": 1
+          },
+          {
+            "lemma": "πᾶς",
+            "unit": 8
+          },
+          {
+            "lemma": "Predicado nominal",
+            "unit": 1
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "φθόνος",
+            "gloss": "envidia",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "χαλεπός",
+            "gloss": "difícil, penoso",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-14-125-T30-R035",
+      "course": "greek1",
+      "unit": 10,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ἐνίοτε οἱ νοσοῦντες ταῖς τῶν ἰατρῶν συμβουλίαις οὐ πείθονται.",
+      "tags": [
+        "Participio de presente sustantivado",
+        "Régimen de dativo",
+        "Voz media"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_03_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/4.- GRIEGO 1 BACH. SANTILLANA.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 125,
+        "printedPage": 125,
+        "exercise": "1.4",
+        "originalText": "Ἐνίοτε οἱ νοσοῦντες ταῖς τῶν ἰατρῶν συμβουλίαις οὐ πείθονται.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción conservada en la tanda 30, fila R035; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "ἰατρός",
+            "unit": 1
+          },
+          {
+            "lemma": "πείθω",
+            "unit": 6
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Participio de presente sustantivado",
+            "unit": 10
+          },
+          {
+            "lemma": "Régimen de dativo",
+            "unit": 4
+          },
+          {
+            "lemma": "Voz media",
+            "unit": 6
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "ἐνίοτε",
+            "gloss": "a veces",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "νοσέω",
+            "gloss": "estar enfermo",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "συμβουλία",
+            "gloss": "consejo",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-14-135-T30-R042",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Τὰς πόας ἃς τὰ θηρία οὐ νέμεται, πολλάκις οἱ ἄνθρωποι ἐσθίουσι.",
+      "tags": [
+        "Oración de relativo",
+        "Voz media",
+        "Sujeto neutro plural"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_03_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/4.- GRIEGO 1 BACH. SANTILLANA.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 135,
+        "printedPage": 135,
+        "exercise": "1.1",
+        "originalText": "Τὰς πόας ἃς τὰ θηρία οὐ νέμεται, πολλάκις οἱ ἄνθρωποι ἐσθίουσι.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción conservada en la tanda 30, fila R042; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "ἄνθρωπος",
+            "unit": 1
+          },
+          {
+            "lemma": "πολλάκις",
+            "unit": 5
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Oración de relativo",
+            "unit": 9
+          },
+          {
+            "lemma": "Voz media",
+            "unit": 6
+          },
+          {
+            "lemma": "Sujeto neutro plural",
+            "unit": 2
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "πόα",
+            "gloss": "hierba",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "θηρίον",
+            "gloss": "animal salvaje",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "νέμω",
+            "gloss": "medio: pastar",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "ἐσθίω",
+            "gloss": "comer",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-14-191-T30-R086",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Πολλοὶ νομίζουσιν τὸ ἴδιον κέρδος βέλτιον εἶναι τῆς κοινῆς σωτηρίας.",
+      "tags": [
+        "Infinitivo no concertado",
+        "Comparativo",
+        "Segundo término de la comparación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_03_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/4.- GRIEGO 1 BACH. SANTILLANA.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 191,
+        "printedPage": 191,
+        "exercise": "1.6",
+        "originalText": "Πολλοὶ νομίζουσιν τὸ ἴδιον κέρδος βέλτιον εἶναι τῆς κοινῆς σωτηρίας.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción conservada en la tanda 30, fila R086; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "πολύς",
+            "unit": 5
+          },
+          {
+            "lemma": "νομίζω",
+            "unit": 6
+          },
+          {
+            "lemma": "εἰμί",
+            "unit": 1
+          },
+          {
+            "lemma": "ἀγαθός",
+            "unit": 5
+          },
+          {
+            "lemma": "κοινός",
+            "unit": 5
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Infinitivo no concertado",
+            "unit": 6
+          },
+          {
+            "lemma": "Comparativo",
+            "unit": 9
+          },
+          {
+            "lemma": "Segundo término de la comparación",
+            "unit": 9
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "ἴδιος",
+            "gloss": "propio, privado",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "κέρδος",
+            "gloss": "ganancia",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "σωτηρία",
+            "gloss": "salvación",
+            "status": "provisional-lexico-posterior",
+            "requiredFromUnit": 14
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-14-165-T30-R110",
+      "course": "greek1",
+      "unit": 13,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Κόραξ κρέας ἁρπάσας ἐπί τινος δένδρου ἐκάθισεν.",
+      "tags": [
+        "Participio de aoristo",
+        "Aoristo activo",
+        "Tercera declinación",
+        "Temas en silbante",
+        "Indefinido"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_03_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/4.- GRIEGO 1 BACH. SANTILLANA.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 165,
+        "printedPage": 165,
+        "exercise": "Texto.1",
+        "originalText": "Κόραξ κρέας ἁρπάσας ἐπί τινος δένδρου ἐκάθισεν.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción conservada en la tanda 30, fila R110; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso.",
+        "classicalReference": "Esopo, fábula 165 según edición de Santillana; oración inicial autónoma."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "δένδρον",
+            "unit": 2
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Participio de aoristo",
+            "unit": 13
+          },
+          {
+            "lemma": "Aoristo activo",
+            "unit": 12
+          },
+          {
+            "lemma": "Tercera declinación",
+            "unit": 8
+          },
+          {
+            "lemma": "Temas en silbante",
+            "unit": 9
+          },
+          {
+            "lemma": "Indefinido",
+            "unit": 8
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "κόραξ",
+            "gloss": "cuervo",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "κρέας",
+            "gloss": "carne",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "ἁρπάζω",
+            "gloss": "arrebatar",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "καθίζω",
+            "gloss": "sentarse",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-17-062-T31-R004",
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Τοὺς φίλους στέργουσι καὶ τοὺς τῶν φίλων φίλους οἱ καλοὶ ἄνθρωποι.",
+      "tags": [
+        "Adjetivo sustantivado",
+        "Coordinación",
+        "Genitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 62,
+        "printedPage": 63,
+        "exercise": "8.3",
+        "originalText": "Τοὺς φίλους στέργουσι καὶ τοὺς τῶν φίλων φίλους οἱ καλοὶ ἄνθρωποι.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción conservada en la tanda 31, fila R004; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "φίλος",
+            "unit": 1
+          },
+          {
+            "lemma": "καί",
+            "unit": 1
+          },
+          {
+            "lemma": "καλός",
+            "unit": 5
+          },
+          {
+            "lemma": "ἄνθρωπος",
+            "unit": 1
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Adjetivo sustantivado",
+            "unit": 5
+          },
+          {
+            "lemma": "Coordinación",
+            "unit": 5
+          },
+          {
+            "lemma": "Genitivo",
+            "unit": 1
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "στέργω",
+            "gloss": "amar, querer",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-17-076-T31-R006",
+      "course": "greek1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Οἱ ὁδοιπόροι λούονται τὰ πρόσωπα ἐν τῇ καλῇ πηγῇ.",
+      "tags": [
+        "Voz media",
+        "Preposición con dativo",
+        "Adjetivos"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 76,
+        "printedPage": 77,
+        "exercise": "1.2",
+        "originalText": "Οἱ ὁδοιπόροι λούονται τὰ πρόσωπα ἐν τῇ καλῇ πηγῇ.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción conservada en la tanda 31, fila R006; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "ἐν",
+            "unit": 4
+          },
+          {
+            "lemma": "καλός",
+            "unit": 5
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Voz media",
+            "unit": 6
+          },
+          {
+            "lemma": "Preposición con dativo",
+            "unit": 4
+          },
+          {
+            "lemma": "Adjetivos",
+            "unit": 5
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "ὁδοιπόρος",
+            "gloss": "caminante",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "λούω",
+            "gloss": "lavar (medio: lavarse)",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "πρόσωπον",
+            "gloss": "rostro",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "πηγή",
+            "gloss": "fuente",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-17-076-T31-R007",
+      "course": "greek1",
+      "unit": 6,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Παρασκευάζομαι τὴν ὁδόν.",
+      "tags": [
+        "Voz media",
+        "Complemento directo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 76,
+        "printedPage": 77,
+        "exercise": "1.3",
+        "originalText": "Παρασκευάζομαι τὴν ὁδόν.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción conservada en la tanda 31, fila R007; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "ὁδός",
+            "unit": 3
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Voz media",
+            "unit": 6
+          },
+          {
+            "lemma": "Complemento directo",
+            "unit": 2
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "παρασκευάζω",
+            "gloss": "preparar (medio: prepararse)",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-17-078-T31-R011",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ἐν τῷ λειμῶνι ἀκούω τὴν βοὴν τῶν γιγάντων.",
+      "tags": [
+        "Tercera declinación",
+        "Preposición con dativo",
+        "Genitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 78,
+        "printedPage": 79,
+        "exercise": "8.2",
+        "originalText": "Ἐν τῷ λειμῶνι ἀκούω τὴν βοὴν τῶν γιγάντων.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción conservada en la tanda 31, fila R011; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "ἐν",
+            "unit": 4
+          },
+          {
+            "lemma": "ἀκούω",
+            "unit": 4
+          },
+          {
+            "lemma": "γίγας",
+            "unit": 8
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Tercera declinación",
+            "unit": 8
+          },
+          {
+            "lemma": "Preposición con dativo",
+            "unit": 4
+          },
+          {
+            "lemma": "Genitivo",
+            "unit": 1
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "λειμών",
+            "gloss": "prado",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "βοή",
+            "gloss": "grito",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-17-078-T31-R012",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Αἱ αἶγες νέμονται τὴν πόαν τοῦ λειμῶνος.",
+      "tags": [
+        "Tercera declinación",
+        "Voz media",
+        "Genitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 78,
+        "printedPage": 79,
+        "exercise": "8.3",
+        "originalText": "Αἱ αἶγες νέμονται τὴν πόαν τοῦ λειμῶνος.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción conservada en la tanda 31, fila R012; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "αἴξ",
+            "unit": 8
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Tercera declinación",
+            "unit": 8
+          },
+          {
+            "lemma": "Voz media",
+            "unit": 6
+          },
+          {
+            "lemma": "Genitivo",
+            "unit": 1
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "νέμω",
+            "gloss": "medio: pastar",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "πόα",
+            "gloss": "hierba",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "λειμών",
+            "gloss": "prado",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-17-110-T31-R023",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Οἱ ποιηταί εἰσιν ἑρμηνεῖς τῶν θεῶν.",
+      "tags": [
+        "Tercera declinación en diptongo",
+        "Predicado nominal"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 110,
+        "printedPage": 111,
+        "exercise": "8.1",
+        "originalText": "Οἱ ποιηταί εἰσιν ἑρμηνεῖς τῶν θεῶν.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción conservada en la tanda 31, fila R023; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "ποιητής",
+            "unit": 3
+          },
+          {
+            "lemma": "εἰμί",
+            "unit": 1
+          },
+          {
+            "lemma": "θεός",
+            "unit": 1
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Tercera declinación en diptongo",
+            "unit": 9
+          },
+          {
+            "lemma": "Predicado nominal",
+            "unit": 1
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "ἑρμηνεύς",
+            "gloss": "intérprete",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-17-110-T31-R024",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Ὁ βασιλεὺς τιμᾷ τὸν ἱερέα.",
+      "tags": [
+        "Tercera declinación en diptongo",
+        "Contractos"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 110,
+        "printedPage": 111,
+        "exercise": "8.2",
+        "originalText": "Ὁ βασιλεὺς τιμᾷ τὸν ἱερέα.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción conservada en la tanda 31, fila R024; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "βασιλεύς",
+            "unit": 9
+          },
+          {
+            "lemma": "τιμάω",
+            "unit": 4
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Tercera declinación en diptongo",
+            "unit": 9
+          },
+          {
+            "lemma": "Contractos",
+            "unit": 4
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "ἱερεύς",
+            "gloss": "sacerdote",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-17-140-T31-R029",
+      "course": "greek1",
+      "unit": 12,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Ὁ Ἀλέξανδρος ἐδάκρυσε μετὰ τὴν μάχην.",
+      "tags": [
+        "Aoristo sigmático",
+        "Preposición con acusativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 140,
+        "printedPage": 141,
+        "exercise": "2.1",
+        "originalText": "Ὁ Ἀλέξανδρος ἐδάκρυσε μετὰ τὴν μάχην.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción conservada en la tanda 31, fila R029; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "μετά",
+            "unit": 4
+          },
+          {
+            "lemma": "μάχη",
+            "unit": 3
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Aoristo sigmático",
+            "unit": 12
+          },
+          {
+            "lemma": "Preposición con acusativo",
+            "unit": 4
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "Ἀλέξανδρος",
+            "gloss": "Alejandro",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "δακρύω",
+            "gloss": "llorar",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-17-140-T31-R030",
+      "course": "greek1",
+      "unit": 12,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ὁ Κλέαρχος ἔλυσε τὰς σπονδὰς σὺν τοῖς βαρβάροις.",
+      "tags": [
+        "Aoristo sigmático",
+        "Preposición con dativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 140,
+        "printedPage": 141,
+        "exercise": "2.2",
+        "originalText": "Ὁ Κλέαρχος ἔλυσε τὰς σπονδὰς σὺν τοῖς βαρβάροις.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción conservada en la tanda 31, fila R030; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "λύω",
+            "unit": 2
+          },
+          {
+            "lemma": "σύν",
+            "unit": 4
+          },
+          {
+            "lemma": "βάρβαρος",
+            "unit": 5
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Aoristo sigmático",
+            "unit": 12
+          },
+          {
+            "lemma": "Preposición con dativo",
+            "unit": 4
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "Κλέαρχος",
+            "gloss": "Clearco",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "σπονδή",
+            "gloss": "tregua (plural)",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-17-140-T31-R031",
+      "course": "greek1",
+      "unit": 12,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Ὁ Σόλων ἔπαυσε τὰς διαφορὰς τῶν Ἀθηναίων.",
+      "tags": [
+        "Aoristo sigmático",
+        "Genitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 140,
+        "printedPage": 141,
+        "exercise": "2.3",
+        "originalText": "Ὁ Σόλων ἔπαυσε τὰς διαφορὰς τῶν Ἀθηναίων.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción conservada en la tanda 31, fila R031; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "παύω",
+            "unit": 10
+          },
+          {
+            "lemma": "Ἀθηναῖος",
+            "unit": 1
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Aoristo sigmático",
+            "unit": 12
+          },
+          {
+            "lemma": "Genitivo",
+            "unit": 1
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "Σόλων",
+            "gloss": "Solón",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "διαφορά",
+            "gloss": "disputa, diferencia",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-17-156-T31-R032",
+      "course": "greek1",
+      "unit": 14,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Οἱ πολέμιοι λελύκασι τὰς σπονδάς.",
+      "tags": [
+        "Perfecto activo",
+        "Complemento directo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 156,
+        "printedPage": 157,
+        "exercise": "2.1",
+        "originalText": "Οἱ πολέμιοι λελύκασι τὰς σπονδάς.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción conservada en la tanda 31, fila R032; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "πολέμιος",
+            "unit": 4
+          },
+          {
+            "lemma": "λύω",
+            "unit": 2
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Perfecto activo",
+            "unit": 14
+          },
+          {
+            "lemma": "Complemento directo",
+            "unit": 2
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "σπονδή",
+            "gloss": "tregua (plural)",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-17-171-T31-R038",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Τὰ πράγματα ὧν ἐπιμελοῦμαι ἐστι πλεῖστα.",
+      "tags": [
+        "Oración de relativo",
+        "Superlativo",
+        "Concordancia del sujeto neutro plural",
+        "Régimen de genitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 171,
+        "printedPage": 172,
+        "exercise": "1.4",
+        "originalText": "Τὰ πράγματα ὧν ἐπιμελοῦμαι ἐστι πλεῖστα.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción conservada en la tanda 31, fila R038; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "πρᾶγμα",
+            "unit": 8
+          },
+          {
+            "lemma": "εἰμί",
+            "unit": 1
+          },
+          {
+            "lemma": "πολύς",
+            "unit": 5
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Oración de relativo",
+            "unit": 9
+          },
+          {
+            "lemma": "Superlativo",
+            "unit": 9
+          },
+          {
+            "lemma": "Concordancia del sujeto neutro plural",
+            "unit": 2
+          },
+          {
+            "lemma": "Régimen de genitivo",
+            "unit": 4
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "ἐπιμελέομαι",
+            "gloss": "ocuparse de (+ gen.)",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-17-172-T31-R042",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Τὴν ναῦν, ἣ εἰς Πειραιᾶ καταπλεῖ, θαυμάζω.",
+      "tags": [
+        "Oración de relativo",
+        "Tercera declinación en diptongo",
+        "Preposición con acusativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 172,
+        "printedPage": 173,
+        "exercise": "1.4",
+        "originalText": "Τὴν ναῦν, ἣ εἰς Πειραιᾶ καταπλεῖ, θαυμάζω.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción conservada en la tanda 31, fila R042; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "ναῦς",
+            "unit": 9
+          },
+          {
+            "lemma": "εἰς",
+            "unit": 4
+          },
+          {
+            "lemma": "θαυμάζω",
+            "unit": 6
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Oración de relativo",
+            "unit": 9
+          },
+          {
+            "lemma": "Tercera declinación en diptongo",
+            "unit": 9
+          },
+          {
+            "lemma": "Preposición con acusativo",
+            "unit": 4
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "Πειραιεύς",
+            "gloss": "El Pireo",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "καταπλέω",
+            "gloss": "arribar navegando",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-17-036-T32-R002",
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Ἄνθρωπος μικρὸς κόσμος ἐστι.",
+      "tags": [
+        "Predicado nominal",
+        "Adjetivos"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 36,
+        "printedPage": 37,
+        "exercise": "5.2",
+        "originalText": "Ἄνθρωπος μικρὸς κόσμος ἐστι.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción conservada en la tanda 32, fila R002; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "ἄνθρωπος",
+            "unit": 1
+          },
+          {
+            "lemma": "μικρός",
+            "unit": 5
+          },
+          {
+            "lemma": "εἰμί",
+            "unit": 1
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Predicado nominal",
+            "unit": 1
+          },
+          {
+            "lemma": "Adjetivos",
+            "unit": 5
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "κόσμος",
+            "gloss": "mundo",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-17-067-T32-R007",
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ὁ ποιητὴς καὶ ὁ φιλόσοφος παράδοξα γράφουσιν.",
+      "tags": [
+        "Adjetivo sustantivado",
+        "Coordinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 67,
+        "printedPage": 68,
+        "exercise": "6.1",
+        "originalText": "Ὁ ποιητὴς καὶ ὁ φιλόσοφος παράδοξα γράφουσιν.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción conservada en la tanda 32, fila R007; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "ποιητής",
+            "unit": 3
+          },
+          {
+            "lemma": "καί",
+            "unit": 1
+          },
+          {
+            "lemma": "φιλόσοφος",
+            "unit": 1
+          },
+          {
+            "lemma": "γράφω",
+            "unit": 2
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Adjetivo sustantivado",
+            "unit": 5
+          },
+          {
+            "lemma": "Coordinación",
+            "unit": 5
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "παράδοξος",
+            "gloss": "extraordinario (neutro plural: cosas sorprendentes)",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-17-067-T32-R008",
+      "course": "greek1",
+      "unit": 3,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Οἱ ἰατροὶ τὰ σημεῖα τῶν νόσων γιγνώσκουσι.",
+      "tags": [
+        "Primera declinación",
+        "Genitivo",
+        "Presente activo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 67,
+        "printedPage": 68,
+        "exercise": "6.2",
+        "originalText": "Οἱ ἰατροὶ τὰ σημεῖα τῶν νόσων γιγνώσκουσι.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción conservada en la tanda 32, fila R008; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "ἰατρός",
+            "unit": 1
+          },
+          {
+            "lemma": "νόσος",
+            "unit": 3
+          },
+          {
+            "lemma": "γιγνώσκω",
+            "unit": 2
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Primera declinación",
+            "unit": 3
+          },
+          {
+            "lemma": "Genitivo",
+            "unit": 1
+          },
+          {
+            "lemma": "Presente activo",
+            "unit": 2
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "σημεῖον",
+            "gloss": "signo, síntoma",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-17-067-T32-R009",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Οἱ ὑποκριταὶ ἐν ταῖς σκηναῖς ἔχαιρον καὶ ἔπινον.",
+      "tags": [
+        "Imperfecto activo",
+        "Coordinación",
+        "Preposición con dativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 67,
+        "printedPage": 68,
+        "exercise": "6.3",
+        "originalText": "Οἱ ὑποκριταὶ ἐν ταῖς σκηναῖς ἔχαιρον καὶ ἔπινον.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción conservada en la tanda 32, fila R009; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "ἐν",
+            "unit": 4
+          },
+          {
+            "lemma": "καί",
+            "unit": 1
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Imperfecto activo",
+            "unit": 11
+          },
+          {
+            "lemma": "Coordinación",
+            "unit": 5
+          },
+          {
+            "lemma": "Preposición con dativo",
+            "unit": 4
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "ὑποκριτής",
+            "gloss": "actor",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "σκηνή",
+            "gloss": "escena",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "χαίρω",
+            "gloss": "alegrarse",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "πίνω",
+            "gloss": "beber",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-17-083-T32-R015",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Οἱ Ἕλληνες συνεστρατεύοντο ἐπὶ τοὺς βαρβάρους.",
+      "tags": [
+        "Imperfecto medio",
+        "Tercera declinación",
+        "Preposición con acusativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 83,
+        "printedPage": 84,
+        "exercise": "4.3",
+        "originalText": "Οἱ Ἕλληνες συνεστρατεύοντο ἐπὶ τοὺς βαρβάρους.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción conservada en la tanda 32, fila R015; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "Ἕλλην",
+            "unit": 8
+          },
+          {
+            "lemma": "ἐπί",
+            "unit": 4
+          },
+          {
+            "lemma": "βάρβαρος",
+            "unit": 5
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Imperfecto medio",
+            "unit": 11
+          },
+          {
+            "lemma": "Tercera declinación",
+            "unit": 8
+          },
+          {
+            "lemma": "Preposición con acusativo",
+            "unit": 4
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "συστρατεύομαι",
+            "gloss": "hacer campaña juntos",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-17-083-T32-R016",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Τοῖς στρατιώταις ὠφείλετο μισθὸς μέγας.",
+      "tags": [
+        "Imperfecto pasivo",
+        "Dativo",
+        "Adjetivo irregular"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 83,
+        "printedPage": 84,
+        "exercise": "4.4",
+        "originalText": "Τοῖς στρατιώταις ὠφείλετο μισθὸς μέγας.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción conservada en la tanda 32, fila R016; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "στρατιώτης",
+            "unit": 3
+          },
+          {
+            "lemma": "μέγας",
+            "unit": 5
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Imperfecto pasivo",
+            "unit": 11
+          },
+          {
+            "lemma": "Dativo",
+            "unit": 2
+          },
+          {
+            "lemma": "Adjetivo irregular",
+            "unit": 5
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "ὀφείλω",
+            "gloss": "deber",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "μισθός",
+            "gloss": "salario",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-17-099-T32-R020",
+      "course": "greek1",
+      "unit": 4,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Τοῖς πολίταις ἀπαντῶμεν καὶ ἐρωτῶμεν.",
+      "tags": [
+        "Contractos",
+        "Dativo de régimen",
+        "Presente activo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 99,
+        "printedPage": 100,
+        "exercise": "5.2",
+        "originalText": "Τοῖς πολίταις ἀπαντῶμεν καὶ ἐρωτῶμεν.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción conservada en la tanda 32, fila R020; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "πολίτης",
+            "unit": 3
+          },
+          {
+            "lemma": "καί",
+            "unit": 1
+          },
+          {
+            "lemma": "ἐρωτάω",
+            "unit": 4
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Contractos",
+            "unit": 4
+          },
+          {
+            "lemma": "Dativo de régimen",
+            "unit": 4
+          },
+          {
+            "lemma": "Presente activo",
+            "unit": 2
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "ἀπαντάω",
+            "gloss": "encontrarse con (+ dat.)",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-17-099-T32-R021",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ἅπαντα νικᾷ καὶ μεταστρέφει ἡ τύχη.",
+      "tags": [
+        "πᾶς y compuestos",
+        "Coordinación",
+        "Contractos"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 99,
+        "printedPage": 100,
+        "exercise": "5.3",
+        "originalText": "Ἅπαντα νικᾷ καὶ μεταστρέφει ἡ τύχη.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción conservada en la tanda 32, fila R021; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "νικάω",
+            "unit": 4
+          },
+          {
+            "lemma": "καί",
+            "unit": 1
+          },
+          {
+            "lemma": "τύχη",
+            "unit": 3
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "πᾶς y compuestos",
+            "unit": 8
+          },
+          {
+            "lemma": "Coordinación",
+            "unit": 5
+          },
+          {
+            "lemma": "Contractos",
+            "unit": 4
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "ἅπας",
+            "gloss": "todo",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "μεταστρέφω",
+            "gloss": "cambiar, trastocar",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-17-099-T32-R022",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ἐν τοῖς κακοῖς ἔνιοι μισοῦσι τοὺς εὐεργέτας.",
+      "tags": [
+        "Adjetivo sustantivado",
+        "Contractos",
+        "Primera declinación",
+        "Indefinido"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 99,
+        "printedPage": 100,
+        "exercise": "5.4",
+        "originalText": "Ἐν τοῖς κακοῖς ἔνιοι μισοῦσι τοὺς εὐεργέτας.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción conservada en la tanda 32, fila R022; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "ἐν",
+            "unit": 4
+          },
+          {
+            "lemma": "κακός",
+            "unit": 5
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Adjetivo sustantivado",
+            "unit": 5
+          },
+          {
+            "lemma": "Contractos",
+            "unit": 4
+          },
+          {
+            "lemma": "Primera declinación",
+            "unit": 3
+          },
+          {
+            "lemma": "Indefinido",
+            "unit": 8
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "ἔνιος",
+            "gloss": "alguno",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "μισέω",
+            "gloss": "odiar",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "εὐεργέτης",
+            "gloss": "bienhechor",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-17-100-T32-R023",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Γῆ γεννᾷ Γίγαντας ἐξ Οὐρανοῦ.",
+      "tags": [
+        "Tercera declinación",
+        "Contractos",
+        "Preposición con genitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 100,
+        "printedPage": 101,
+        "exercise": "5.1",
+        "originalText": "Γῆ γεννᾷ Γίγαντας ἐξ Οὐρανοῦ.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción conservada en la tanda 32, fila R023; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "γῆ",
+            "unit": 3
+          },
+          {
+            "lemma": "ἐκ",
+            "unit": 4
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Tercera declinación",
+            "unit": 8
+          },
+          {
+            "lemma": "Contractos",
+            "unit": 4
+          },
+          {
+            "lemma": "Preposición con genitivo",
+            "unit": 4
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "γεννάω",
+            "gloss": "engendrar",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "Γίγας",
+            "gloss": "Gigante",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "Οὐρανός",
+            "gloss": "Urano",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-17-100-T32-R024",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Ἠκόντιζον εἰς οὐρανὸν πέτρας.",
+      "tags": [
+        "Imperfecto activo",
+        "Preposición con acusativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 100,
+        "printedPage": 101,
+        "exercise": "5.2",
+        "originalText": "Ἠκόντιζον εἰς οὐρανὸν πέτρας.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción conservada en la tanda 32, fila R024; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "εἰς",
+            "unit": 4
+          },
+          {
+            "lemma": "οὐρανός",
+            "unit": 7
+          },
+          {
+            "lemma": "πέτρα",
+            "unit": 7
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Imperfecto activo",
+            "unit": 11
+          },
+          {
+            "lemma": "Preposición con acusativo",
+            "unit": 4
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "ἀκοντίζω",
+            "gloss": "lanzar (como una jabalina)",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-17-115-T32-R027",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ὁ Μαίανδρος ποταμὸς ῥεῖ διὰ τῆς Κελαινῶν πόλεως.",
+      "tags": [
+        "Tercera declinación en vocal",
+        "Preposición con genitivo",
+        "Presente activo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 115,
+        "printedPage": 116,
+        "exercise": "6.3",
+        "originalText": "Ὁ Μαίανδρος ποταμὸς ῥεῖ διὰ τῆς Κελαινῶν πόλεως.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción conservada en la tanda 32, fila R027; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "ποταμός",
+            "unit": 1
+          },
+          {
+            "lemma": "διά",
+            "unit": 4
+          },
+          {
+            "lemma": "πόλις",
+            "unit": 9
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Tercera declinación en vocal",
+            "unit": 9
+          },
+          {
+            "lemma": "Preposición con genitivo",
+            "unit": 4
+          },
+          {
+            "lemma": "Presente activo",
+            "unit": 2
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "Μαίανδρος",
+            "gloss": "Meandro",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "ῥέω",
+            "gloss": "fluir",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "Κελαιναί",
+            "gloss": "Celenas",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-17-115-T32-R028",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ταῖς πόλεσι τὰ τείχη τὴν ἀσφάλειαν παρέχει.",
+      "tags": [
+        "Concordancia del sujeto neutro plural",
+        "Tercera declinación en vocal y silbante",
+        "Dativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 115,
+        "printedPage": 116,
+        "exercise": "6.4",
+        "originalText": "Ταῖς πόλεσι τὰ τείχη τὴν ἀσφάλειαν παρέχει.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción conservada en la tanda 32, fila R028; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "πόλις",
+            "unit": 9
+          },
+          {
+            "lemma": "τεῖχος",
+            "unit": 9
+          },
+          {
+            "lemma": "παρέχω",
+            "unit": 2
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Concordancia del sujeto neutro plural",
+            "unit": 2
+          },
+          {
+            "lemma": "Tercera declinación en vocal y silbante",
+            "unit": 9
+          },
+          {
+            "lemma": "Dativo",
+            "unit": 2
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "ἀσφάλεια",
+            "gloss": "seguridad",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-17-131-T32-R030",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Σωφρονεστάτη ἦν πασῶν τῶν γυναικῶν ἡ Πηνελόπεια.",
+      "tags": [
+        "Imperfecto de εἰμί",
+        "Superlativo",
+        "Genitivo partitivo",
+        "πᾶς"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 131,
+        "printedPage": 132,
+        "exercise": "6.1",
+        "originalText": "Σωφρονεστάτη ἦν πασῶν τῶν γυναικῶν ἡ Πηνελόπεια.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción conservada en la tanda 32, fila R030; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "εἰμί",
+            "unit": 1
+          },
+          {
+            "lemma": "πᾶς",
+            "unit": 8
+          },
+          {
+            "lemma": "γυνή",
+            "unit": 8
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Imperfecto de εἰμί",
+            "unit": 11
+          },
+          {
+            "lemma": "Superlativo",
+            "unit": 9
+          },
+          {
+            "lemma": "Genitivo partitivo",
+            "unit": 1
+          },
+          {
+            "lemma": "πᾶς",
+            "unit": 8
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "σώφρων",
+            "gloss": "prudente",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "Πηνελόπεια",
+            "gloss": "Penélope",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-17-131-T32-R031",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Θερσίτης κάκιστος ἦν τῶν Ἑλλήνων καὶ αἴσχιστος.",
+      "tags": [
+        "Imperfecto de εἰμί",
+        "Superlativos irregulares",
+        "Genitivo partitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 131,
+        "printedPage": 132,
+        "exercise": "6.2",
+        "originalText": "Θερσίτης κάκιστος ἦν τῶν Ἑλλήνων καὶ αἴσχιστος.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción conservada en la tanda 32, fila R031; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "κακός",
+            "unit": 5
+          },
+          {
+            "lemma": "εἰμί",
+            "unit": 1
+          },
+          {
+            "lemma": "Ἕλλην",
+            "unit": 8
+          },
+          {
+            "lemma": "καί",
+            "unit": 1
+          },
+          {
+            "lemma": "αἰσχρός",
+            "unit": 5
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Imperfecto de εἰμί",
+            "unit": 11
+          },
+          {
+            "lemma": "Superlativos irregulares",
+            "unit": 9
+          },
+          {
+            "lemma": "Genitivo partitivo",
+            "unit": 1
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "Θερσίτης",
+            "gloss": "Tersites",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-17-131-T32-R032",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Τὰ τῶν ἀνέμων πνεύματα θερμότερα ἐστὶ ἐν ἔαρι ἢ ἐν τῷ χειμῶνι.",
+      "tags": [
+        "Comparativo",
+        "Sujeto neutro plural",
+        "Tercera declinación",
+        "Temas en silbante"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 131,
+        "printedPage": 132,
+        "exercise": "6.3",
+        "originalText": "Τὰ τῶν ἀνέμων πνεύματα θερμότερα ἐστὶ ἐν ἔαρι ἢ ἐν τῷ χειμῶνι.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción conservada en la tanda 32, fila R032; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "πνεῦμα",
+            "unit": 8
+          },
+          {
+            "lemma": "εἰμί",
+            "unit": 1
+          },
+          {
+            "lemma": "ἐν",
+            "unit": 4
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Comparativo",
+            "unit": 9
+          },
+          {
+            "lemma": "Sujeto neutro plural",
+            "unit": 2
+          },
+          {
+            "lemma": "Tercera declinación",
+            "unit": 8
+          },
+          {
+            "lemma": "Temas en silbante",
+            "unit": 9
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "ἄνεμος",
+            "gloss": "viento",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "θερμός",
+            "gloss": "caliente",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "ἔαρ",
+            "gloss": "primavera",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "χειμών",
+            "gloss": "invierno",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-17-131-T32-R034",
+      "course": "greek1",
+      "unit": 9,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Τὸ κάλλος τιμιώτερον ἐστὶ ἀργύρου.",
+      "tags": [
+        "Comparativo",
+        "Genitivo de comparación",
+        "Temas en silbante"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 131,
+        "printedPage": 132,
+        "exercise": "6.5",
+        "originalText": "Τὸ κάλλος τιμιώτερον ἐστὶ ἀργύρου.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción conservada en la tanda 32, fila R034; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "εἰμί",
+            "unit": 1
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Comparativo",
+            "unit": 9
+          },
+          {
+            "lemma": "Genitivo de comparación",
+            "unit": 9
+          },
+          {
+            "lemma": "Temas en silbante",
+            "unit": 9
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "κάλλος",
+            "gloss": "belleza",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "τίμιος",
+            "gloss": "valioso",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "ἄργυρος",
+            "gloss": "plata",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-17-132-T32-R035",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ὁ Σωκράτης ἦν ἐν παντὶ πράγματι καὶ πάντα τρόπον ὠφέλιμος.",
+      "tags": [
+        "Imperfecto de εἰμί",
+        "Acusativo de modo",
+        "πᾶς",
+        "Tercera declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 132,
+        "printedPage": 133,
+        "exercise": "7",
+        "originalText": "Ὁ Σωκράτης ἦν ἐν παντὶ πράγματι καὶ πάντα τρόπον ὠφέλιμος.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción conservada en la tanda 32, fila R035; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "εἰμί",
+            "unit": 1
+          },
+          {
+            "lemma": "ἐν",
+            "unit": 4
+          },
+          {
+            "lemma": "πᾶς",
+            "unit": 8
+          },
+          {
+            "lemma": "πρᾶγμα",
+            "unit": 8
+          },
+          {
+            "lemma": "καί",
+            "unit": 1
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Imperfecto de εἰμί",
+            "unit": 11
+          },
+          {
+            "lemma": "Acusativo de modo",
+            "unit": 5
+          },
+          {
+            "lemma": "πᾶς",
+            "unit": 8
+          },
+          {
+            "lemma": "Tercera declinación",
+            "unit": 8
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "Σωκράτης",
+            "gloss": "Sócrates",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "τρόπος",
+            "gloss": "modo",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "ὠφέλιμος",
+            "gloss": "útil",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-17-147-T32-R037",
+      "course": "greek1",
+      "unit": 12,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Οἱ βάρβαροι αὐτοὶ τῷ μεγάλῳ στόλῳ εἰς τὴν πατρίδα ἔφυγον.",
+      "tags": [
+        "Aoristo temático",
+        "αὐτός",
+        "Adjetivo irregular",
+        "Preposición"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 147,
+        "printedPage": 148,
+        "exercise": "6.2",
+        "originalText": "Οἱ βάρβαροι αὐτοὶ τῷ μεγάλῳ στόλῳ εἰς τὴν πατρίδα ἔφυγον.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción conservada en la tanda 32, fila R037; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "βάρβαρος",
+            "unit": 5
+          },
+          {
+            "lemma": "μέγας",
+            "unit": 5
+          },
+          {
+            "lemma": "εἰς",
+            "unit": 4
+          },
+          {
+            "lemma": "πατρίς",
+            "unit": 8
+          },
+          {
+            "lemma": "φεύγω",
+            "unit": 2
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Aoristo temático",
+            "unit": 12
+          },
+          {
+            "lemma": "αὐτός",
+            "unit": 7
+          },
+          {
+            "lemma": "Adjetivo irregular",
+            "unit": 5
+          },
+          {
+            "lemma": "Preposición",
+            "unit": 4
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "στόλος",
+            "gloss": "expedición, flota",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-17-147-T32-R038",
+      "course": "greek1",
+      "unit": 12,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Καπνὸς πολὺς τὸν ἥλιον ἔκρυψε.",
+      "tags": [
+        "Aoristo sigmático",
+        "Adjetivo irregular"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 147,
+        "printedPage": 148,
+        "exercise": "6.3",
+        "originalText": "Καπνὸς πολὺς τὸν ἥλιον ἔκρυψε.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción conservada en la tanda 32, fila R038; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "πολύς",
+            "unit": 5
+          },
+          {
+            "lemma": "ἥλιος",
+            "unit": 7
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Aoristo sigmático",
+            "unit": 12
+          },
+          {
+            "lemma": "Adjetivo irregular",
+            "unit": 5
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "καπνός",
+            "gloss": "humo",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "κρύπτω",
+            "gloss": "ocultar",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-17-147-T32-R039",
+      "course": "greek1",
+      "unit": 12,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ὁ Μιλτιάδης ἔσωσε τὴν Ἑλλάδα πᾶσαν ἐν Μαραθῶνι.",
+      "tags": [
+        "Aoristo sigmático",
+        "Tercera declinación",
+        "πᾶς"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 147,
+        "printedPage": 148,
+        "exercise": "6.4",
+        "originalText": "Ὁ Μιλτιάδης ἔσωσε τὴν Ἑλλάδα πᾶσαν ἐν Μαραθῶνι.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción conservada en la tanda 32, fila R039; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "σῴζω",
+            "unit": 6
+          },
+          {
+            "lemma": "Ἑλλάς",
+            "unit": 8
+          },
+          {
+            "lemma": "πᾶς",
+            "unit": 8
+          },
+          {
+            "lemma": "ἐν",
+            "unit": 4
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Aoristo sigmático",
+            "unit": 12
+          },
+          {
+            "lemma": "Tercera declinación",
+            "unit": 8
+          },
+          {
+            "lemma": "πᾶς",
+            "unit": 8
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "Μιλτιάδης",
+            "gloss": "Milcíades",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "Μαραθών",
+            "gloss": "Maratón",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-17-163-T32-R042",
+      "course": "greek1",
+      "unit": 14,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Πολλὰ δεδαπάνηκα εἰς τὴν σὴν παιδείαν.",
+      "tags": [
+        "Perfecto activo",
+        "Posesivo",
+        "Adjetivo sustantivado"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 163,
+        "printedPage": 164,
+        "exercise": "5.2",
+        "originalText": "Πολλὰ δεδαπάνηκα εἰς τὴν σὴν παιδείαν.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción conservada en la tanda 32, fila R042; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "πολύς",
+            "unit": 5
+          },
+          {
+            "lemma": "εἰς",
+            "unit": 4
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Perfecto activo",
+            "unit": 14
+          },
+          {
+            "lemma": "Posesivo",
+            "unit": 7
+          },
+          {
+            "lemma": "Adjetivo sustantivado",
+            "unit": 5
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "δαπανάω",
+            "gloss": "gastar",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "παιδεία",
+            "gloss": "educación",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-17-163-T32-R043",
+      "course": "greek1",
+      "unit": 14,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Πόλεις πολλὰς δεδουλώκασι οἱ τῶν Περσῶν βασιλεῖς.",
+      "tags": [
+        "Perfecto activo",
+        "Tercera declinación en vocal y diptongo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 163,
+        "printedPage": 164,
+        "exercise": "5.3",
+        "originalText": "Πόλεις πολλὰς δεδουλώκασι οἱ τῶν Περσῶν βασιλεῖς.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción conservada en la tanda 32, fila R043; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "πόλις",
+            "unit": 9
+          },
+          {
+            "lemma": "πολύς",
+            "unit": 5
+          },
+          {
+            "lemma": "βασιλεύς",
+            "unit": 9
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Perfecto activo",
+            "unit": 14
+          },
+          {
+            "lemma": "Tercera declinación en vocal y diptongo",
+            "unit": 9
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "δουλόω",
+            "gloss": "esclavizar",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "Πέρσης",
+            "gloss": "persa",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-17-163-T32-R044",
+      "course": "greek1",
+      "unit": 14,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Οἱ ἀγαθοὶ ῥήτορες ἠσκήκασι τὴν τῶν λόγων τέχνην.",
+      "tags": [
+        "Perfecto activo",
+        "Tercera declinación",
+        "Genitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 163,
+        "printedPage": 164,
+        "exercise": "5.4",
+        "originalText": "Οἱ ἀγαθοὶ ῥήτορες ἠσκήκασι τὴν τῶν λόγων τέχνην.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción conservada en la tanda 32, fila R044; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "ἀγαθός",
+            "unit": 5
+          },
+          {
+            "lemma": "ῥήτωρ",
+            "unit": 8
+          },
+          {
+            "lemma": "λόγος",
+            "unit": 1
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Perfecto activo",
+            "unit": 14
+          },
+          {
+            "lemma": "Tercera declinación",
+            "unit": 8
+          },
+          {
+            "lemma": "Genitivo",
+            "unit": 1
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "ἀσκέω",
+            "gloss": "practicar, ejercitar",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "τέχνη",
+            "gloss": "arte",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-17-195-T32-R054",
+      "course": "greek1",
+      "unit": 12,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ἤρξαντο τὰ μακρὰ τείχη οἱ Ἀθηναῖοι οἰκοδομεῖν.",
+      "tags": [
+        "Aoristo medio",
+        "Infinitivo concertado",
+        "Temas en silbante"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 195,
+        "printedPage": 196,
+        "exercise": "5.3",
+        "originalText": "Ἤρξαντο τὰ μακρὰ τείχη οἱ Ἀθηναῖοι οἰκοδομεῖν.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción conservada en la tanda 32, fila R054; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "ἄρχω",
+            "unit": 4
+          },
+          {
+            "lemma": "τεῖχος",
+            "unit": 9
+          },
+          {
+            "lemma": "Ἀθηναῖος",
+            "unit": 1
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Aoristo medio",
+            "unit": 12
+          },
+          {
+            "lemma": "Infinitivo concertado",
+            "unit": 6
+          },
+          {
+            "lemma": "Temas en silbante",
+            "unit": 9
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "μακρός",
+            "gloss": "largo",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "οἰκοδομέω",
+            "gloss": "construir",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-17-195-T32-R056",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Οὐκ ἀνάγκη ἐστὶν ἐργάζεσθαι ἡμέρας καὶ νυκτός.",
+      "tags": [
+        "Infinitivo de sujeto",
+        "Genitivo de tiempo",
+        "Tercera declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 195,
+        "printedPage": 196,
+        "exercise": "5.5",
+        "originalText": "Οὐκ ἀνάγκη ἐστὶν ἐργάζεσθαι ἡμέρας καὶ νυκτός.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción conservada en la tanda 32, fila R056; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "εἰμί",
+            "unit": 1
+          },
+          {
+            "lemma": "ἡμέρα",
+            "unit": 3
+          },
+          {
+            "lemma": "καί",
+            "unit": 1
+          },
+          {
+            "lemma": "νύξ",
+            "unit": 8
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Infinitivo de sujeto",
+            "unit": 6
+          },
+          {
+            "lemma": "Genitivo de tiempo",
+            "unit": 8
+          },
+          {
+            "lemma": "Tercera declinación",
+            "unit": 8
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "ἀνάγκη",
+            "gloss": "necesidad",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "ἐργάζομαι",
+            "gloss": "trabajar",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-17-211-T32-R063",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Πλείστοις ἀνθρώποις ὁ Σωκράτης διελέγετο, φιλάνθρωπος γὰρ ἦν.",
+      "tags": [
+        "Imperfecto medio",
+        "Imperfecto de εἰμί",
+        "Superlativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 211,
+        "printedPage": 212,
+        "exercise": "4.5",
+        "originalText": "Πλείστοις ἀνθρώποις ὁ Σωκράτης διελέγετο, φιλάνθρωπος γὰρ ἦν.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción conservada en la tanda 32, fila R063; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "πολύς",
+            "unit": 5
+          },
+          {
+            "lemma": "ἄνθρωπος",
+            "unit": 1
+          },
+          {
+            "lemma": "εἰμί",
+            "unit": 1
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Imperfecto medio",
+            "unit": 11
+          },
+          {
+            "lemma": "Imperfecto de εἰμί",
+            "unit": 11
+          },
+          {
+            "lemma": "Superlativo",
+            "unit": 9
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "Σωκράτης",
+            "gloss": "Sócrates",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "διαλέγομαι",
+            "gloss": "conversar",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "φιλάνθρωπος",
+            "gloss": "humanitario",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-17-227-T32-R065",
+      "course": "greek1",
+      "unit": 6,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Πολλοὶ νομίζουσι τοὺς κύκνους ὑπὸ λύπης ᾄδειν.",
+      "tags": [
+        "Infinitivo no concertado",
+        "Adjetivo irregular",
+        "Preposición con genitivo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 227,
+        "printedPage": 228,
+        "exercise": "5.2",
+        "originalText": "Πολλοὶ νομίζουσι τοὺς κύκνους ὑπὸ λύπης ᾄδειν.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción conservada en la tanda 32, fila R065; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "πολύς",
+            "unit": 5
+          },
+          {
+            "lemma": "νομίζω",
+            "unit": 6
+          },
+          {
+            "lemma": "ὑπό",
+            "unit": 4
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Infinitivo no concertado",
+            "unit": 6
+          },
+          {
+            "lemma": "Adjetivo irregular",
+            "unit": 5
+          },
+          {
+            "lemma": "Preposición con genitivo",
+            "unit": 4
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "κύκνος",
+            "gloss": "cisne",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "λύπη",
+            "gloss": "pena",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "ᾄδω",
+            "gloss": "cantar",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-17-243-T32-R069",
+      "course": "greek1",
+      "unit": 11,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ἐπίστευον μὲν Κύρῳ αἱ πόλεις, ἐπίστευον δ’ οἱ ἄνδρες.",
+      "tags": [
+        "Imperfecto activo",
+        "Tercera declinación en vocal",
+        "Coordinación",
+        "Régimen de dativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_04_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/6.-  GRIEGO 1 BAch. SM.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 243,
+        "printedPage": 244,
+        "exercise": "5.1",
+        "originalText": "Ἐπίστευον μὲν Κύρῳ αἱ πόλεις, ἐπίστευον δ’ οἱ ἄνδρες.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción conservada en la tanda 32, fila R069; revalorada por cambio del criterio léxico, sin modificar la oración ni reabrir el PDF.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "πιστεύω",
+            "unit": 6
+          },
+          {
+            "lemma": "πόλις",
+            "unit": 9
+          },
+          {
+            "lemma": "ἀνήρ",
+            "unit": 8
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Imperfecto activo",
+            "unit": 11
+          },
+          {
+            "lemma": "Tercera declinación en vocal",
+            "unit": 9
+          },
+          {
+            "lemma": "Coordinación",
+            "unit": 5
+          },
+          {
+            "lemma": "Régimen de dativo",
+            "unit": 4
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "Κῦρος",
+            "gloss": "Ciro",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
+      }
+    },
+    {
+      "id": "source-20261209-r37-24-104-N001",
+      "course": "greek1",
+      "unit": 7,
+      "difficulty": "A",
+      "scope": "review",
+      "text": "Δαρεῖος δὲ νύκτωρ μὲν σὺν ὀλίγοις τοῖς ἀμφ’ αὐτὸν φεύγει, τῇ δὲ ἡμέρᾳ ἀναλαμβάνει τοὺς Πέρσας τοὺς λοιποὺς ἐκ τῆς μάχης καὶ ἐπὶ Θάψακον καὶ τὸν Εὐφράτην ποταμὸν σπουδῇ ἐλαύνει.",
+      "tags": [
+        "Presente histórico",
+        "Preposiciones",
+        "Coordinación",
+        "Adjetivo sustantivado y grupo con artículo",
+        "αὐτός"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/3.- GRIEGO 1 BACH. ANAYA.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 104,
+        "printedPage": 105,
+        "exercise": "Actividades a partir de un texto: Arriano, Anabasis de Alejandro II, 13, 1",
+        "originalText": "Δαρεῖος δὲ νύκτωρ μὲν σὺν ὀλίγοις τοῖς ἀμφ’ αὐτὸν φεύγει, τῇ δὲ ἡμέρᾳ ἀναλαμβάνει τοὺς Πέρσας τοὺς λοιποὺς ἐκ τῆς μάχης καὶ ἐπὶ Θάψακον καὶ τὸν Εὐφράτην ποταμὸν σπουδῇ ἐλαύνει.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la versión impresa, sin adaptación léxica.",
+        "scopeEvidence": "Ejercicio, ejemplo explicativo o lectura de práctica del material aportado; solo repaso.",
+        "classicalReference": "Arriano, Anábasis de Alejandro II, 13, 1; según la versión impresa de Anaya, sin cotejo con edición crítica."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "ὀλίγος",
+            "unit": 5
+          },
+          {
+            "lemma": "φεύγω",
+            "unit": 2
+          },
+          {
+            "lemma": "ἡμέρα",
+            "unit": 3
+          },
+          {
+            "lemma": "μάχη",
+            "unit": 3
+          },
+          {
+            "lemma": "ποταμός",
+            "unit": 1
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "Presente histórico",
+            "unit": 2
+          },
+          {
+            "lemma": "Preposiciones",
+            "unit": 4
+          },
+          {
+            "lemma": "Coordinación",
+            "unit": 5
+          },
+          {
+            "lemma": "Adjetivo sustantivado y grupo con artículo",
+            "unit": 5
+          },
+          {
+            "lemma": "αὐτός",
+            "unit": 7
+          }
+        ],
+        "supportGlosses": [
+          {
+            "lemma": "Δαρεῖος",
+            "gloss": "Darío",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "νύκτωρ",
+            "gloss": "de noche",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "ἀμφί",
+            "gloss": "alrededor de (οἱ ἀμφ’ αὐτόν: sus acompañantes)",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "ἀναλαμβάνω",
+            "gloss": "recoger, reunir",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "Πέρσης",
+            "gloss": "persa",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "λοιπός",
+            "gloss": "restante",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "Θάψακος",
+            "gloss": "Tápsaco",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "Εὐφράτης",
+            "gloss": "Éufrates",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "σπουδή",
+            "gloss": "prisa (σπουδῇ: apresuradamente)",
+            "status": "provisional-no-obligatorio"
+          },
+          {
+            "lemma": "ἐλαύνω",
+            "gloss": "marchar",
+            "status": "provisional-no-obligatorio"
+          }
+        ],
+        "note": "Nuevo criterio docente: léxico no obligatorio o de unidad posterior glosable; unidad por progresión morfosintáctica. Glosas orientativas y lista léxica no exhaustiva, pendientes de validación docente. No incorpora lemas al repertorio obligatorio."
       }
     }
   ],
