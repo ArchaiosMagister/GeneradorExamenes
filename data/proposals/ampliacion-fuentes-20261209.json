@@ -43,7 +43,8 @@
     "Tanda 31: revisión visual de las 179 páginas activas de SM; 114 páginas sin oraciones objetivo retiradas y 42 enunciados transcritos de 12 páginas físicas, cotejados con índices locales y registro remoto. Una candidata nueva de repaso sin aprobar, cuatro reclasificaciones a repaso por exposición acreditada (tres literales, una con ν móvil). Se señala discrepancia curricular previa de θύω (UD11 vs UD2), sin corregir silenciosamente la unidad. No activar.",
     "Tanda 32: cotejo visual y documental de 73 enunciados de 23 páginas de SM, tres nuevas candidatas de repaso sin aprobar, una coincidencia literal ya en repaso y una variante retenida. 12 páginas sin material objetivo; 35 retiradas de la cola. No activar.",
     "Tanda 33: 112 enunciados de 28 páginas de SM, Santillana, Hélade y Gallardo; cinco candidatas nuevas de repaso sin aprobar, tres de las ocho preselecciones descartadas por coincidencia con propuesta, registros previos o cuaderno. Una variante adicional detectada en el cotejo remoto. Cierre físico de 50 páginas (28 cotejadas, 22 sin material objetivo por criba de ámbito, no contabilizadas en métrica histórica); SM cerrado. Se mantienen pendientes dos páginas de Santillana con posibles fragmentos autónomos. No activar.",
-    "Tanda 34: 46 enunciados de cuatro páginas de Anaya, diez nuevas candidatas de repaso sin aprobar; una coincidencia exacta con una candidata de examen se reasigna a repaso sin reatribuir autoría. 112 páginas de teoría, léxico, paradigmas, imágenes y ejemplos resueltos se retiran por ámbito, no como cotejo exhaustivo. Se preservan páginas literarias y de ejercicios no cotejadas. No activar."
+    "Tanda 34: 46 enunciados de cuatro páginas de Anaya, diez nuevas candidatas de repaso sin aprobar; una coincidencia exacta con una candidata de examen se reasigna a repaso sin reatribuir autoría. 112 páginas de teoría, léxico, paradigmas, imágenes y ejemplos resueltos se retiran por ámbito, no como cotejo exhaustivo. Se preservan páginas literarias y de ejercicios no cotejadas. No activar.",
+    "Tanda 35: 109 enunciados de ocho páginas de Oxford y Pragma completo; cinco nuevas candidatas de repaso sin aprobar, dos coincidencias exactas con candidatas de examen reasignadas a repaso sin reatribuir autoría. Siete páginas cotejadas cerradas y siete sin material objetivo retiradas por ámbito. La página 8 de Pragma completo permanece pendiente de extracción de posibles fragmentos autónomos. No activar."
   ],
   "bankAudit": {
     "files": [
@@ -4699,6 +4700,90 @@
       "closedSources": [],
       "newOCR": false,
       "note": "No se contabilizan exclusiones ni se certifica exhaustividad de fragmentos literarios continuos; OCR histórico conservado."
+    },
+    "round35": {
+      "status": "draft-not-active",
+      "sourceQueue": "control/cola_activa_T34.tsv",
+      "manualRows": 109,
+      "pagesWithTextCompared": 8,
+      "localGreekEntries": 5988,
+      "remoteRegistryRecords": 4455,
+      "remoteGreekRecordsCompared": 1727,
+      "selected": 5,
+      "selectedByCourse": {
+        "greek1": 5
+      },
+      "selectedByScope": {
+        "review": 5,
+        "exam": 0
+      },
+      "notSelected": 104,
+      "selectedPages": [
+        [
+          21,
+          59
+        ],
+        [
+          21,
+          66
+        ],
+        [
+          25,
+          9
+        ]
+      ],
+      "newComparablePages": 3,
+      "comparablePages": 1309,
+      "ocrPagePromotions": 0,
+      "preliminaryIncludingOCRPages": 1385,
+      "ocrOnlyPendingVisualPages": 76,
+      "pdfComparablePages": 3591,
+      "remainingTo50Comparable": 487,
+      "scopeReclassifications": [
+        {
+          "row": "R043",
+          "id": "source-20261209-r10-23-009-006",
+          "sourceIndex": 25,
+          "fileId": "f034",
+          "pdfPage": 9,
+          "printedPage": 64,
+          "exercise": "15.B.1",
+          "previousScope": "exam",
+          "newScope": "review",
+          "resolution": "exact-in-practice-material",
+          "note": "Identidad con ejercicio de práctica de Pragma completo; repaso prioritario. Mantener ID, texto, fuente y origen previos."
+        },
+        {
+          "row": "R044",
+          "id": "source-20261209-r10-23-009-007",
+          "sourceIndex": 25,
+          "fileId": "f034",
+          "pdfPage": 9,
+          "printedPage": 64,
+          "exercise": "15.B.2",
+          "previousScope": "exam",
+          "newScope": "review",
+          "resolution": "exact-in-practice-material",
+          "note": "Identidad con ejercicio de práctica de Pragma completo; repaso prioritario. Mantener ID, texto, fuente y origen previos."
+        }
+      ],
+      "semanticCertification": false,
+      "activeQueueRemaining": 222,
+      "closedPages": 14,
+      "scopeTriagePages": 7,
+      "closedSources": [],
+      "newOCR": false,
+      "ocrReuse": [
+        [
+          25,
+          8
+        ],
+        [
+          25,
+          10
+        ]
+      ],
+      "note": "No se contabilizan exclusiones ni se certifica exhaustividad de fragmentos literarios continuos; OCR histórico conservado. Pragma completo PDF p.8 sigue activa."
     }
   },
   "summary": {
@@ -4797,8 +4882,8 @@
       }
     },
     "greek1": {
-      "exam": 246,
-      "review": 571,
+      "exam": 244,
+      "review": 578,
       "units": {
         "1": {
           "exam": 3,
@@ -4813,12 +4898,12 @@
           "review": 19
         },
         "4": {
-          "exam": 13,
-          "review": 24
+          "exam": 12,
+          "review": 25
         },
         "5": {
           "exam": 51,
-          "review": 91
+          "review": 92
         },
         "6": {
           "exam": 14,
@@ -4830,7 +4915,7 @@
         },
         "8": {
           "exam": 46,
-          "review": 111
+          "review": 115
         },
         "9": {
           "exam": 15,
@@ -4853,13 +4938,13 @@
           "review": 25
         },
         "14": {
-          "exam": 9,
-          "review": 35
+          "exam": 8,
+          "review": 36
         }
       },
       "difficulty": {
-        "B": 247,
-        "M": 519,
+        "B": 250,
+        "M": 521,
         "A": 51
       }
     }
@@ -33974,7 +34059,7 @@
       "course": "greek1",
       "unit": 14,
       "difficulty": "M",
-      "scope": "exam",
+      "scope": "review",
       "text": "Ὁ Προμηθεὺς ἐκ γῆς καὶ ὕδατος τοὺς ἀνθρώπους ποιεῖ.",
       "tags": [
         "Verbo contracto",
@@ -34007,7 +34092,7 @@
       "course": "greek1",
       "unit": 4,
       "difficulty": "M",
-      "scope": "exam",
+      "scope": "review",
       "text": "Ὁ Ἀρχέλαος ἀπὸ τῆς Ἰωνίας χώρας εἰς τὰς Ἀθήνας τὴν φιλοσοφίαν φέρει.",
       "tags": [
         "Preposiciones",
@@ -94680,6 +94765,334 @@
         ],
         "supportGlosses": [],
         "note": "Repertorio maestro y programación 2027–2028; οὐδείς en singular documentado en el apéndice y glosario UD8 cuando procede. Candidata no aprobada."
+      }
+    },
+    {
+      "id": "source-20261209-r35-21-059-R012",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Ὁ ἀνὴρ μῦθόν τινα τῷ παιδὶ λέγει.",
+      "tags": [
+        "Tercera declinación",
+        "Adjetivo indefinido",
+        "Dativo de destinatario"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/8.1.- Griego oxford.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 59,
+        "printedPage": 115,
+        "exercise": "1b",
+        "originalText": "Ὁ ἀνὴρ μῦθόν τινα τῷ παιδὶ λέγει.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa; normalización Unicode, mayúscula inicial y puntuación, sin adaptación léxica.",
+        "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "ἀνήρ",
+            "unit": 8
+          },
+          {
+            "lemma": "μῦθος",
+            "unit": 2
+          },
+          {
+            "lemma": "παῖς",
+            "unit": 8
+          },
+          {
+            "lemma": "λέγω",
+            "unit": 2
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "τις",
+            "unit": 8
+          },
+          {
+            "lemma": "tercera declinación",
+            "unit": 8
+          },
+          {
+            "lemma": "dativo de destinatario",
+            "unit": 2
+          }
+        ],
+        "supportGlosses": [],
+        "note": "Repertorio maestro y programación 2027–2028; candidata no aprobada. Cotejo editorial, no certificación semántica final."
+      }
+    },
+    {
+      "id": "source-20261209-r35-21-059-R014",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Ὁ παῖς οὐ βούλεται ἡγεῖσθαί μοι πρὸς τὴν θάλατταν.",
+      "tags": [
+        "Infinitivo de presente medio",
+        "Pronombre personal",
+        "Tercera declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/8.1.- Griego oxford.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 59,
+        "printedPage": 115,
+        "exercise": "1d",
+        "originalText": "Ὁ παῖς οὐ βούλεται ἡγεῖσθαί μοι πρὸς τὴν θάλατταν.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa; normalización Unicode, mayúscula inicial y puntuación, sin adaptación léxica.",
+        "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "παῖς",
+            "unit": 8
+          },
+          {
+            "lemma": "βούλομαι",
+            "unit": 6
+          },
+          {
+            "lemma": "ἡγέομαι",
+            "unit": 6
+          },
+          {
+            "lemma": "πρός",
+            "unit": 4
+          },
+          {
+            "lemma": "θάλαττα",
+            "unit": 3
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "ἐγώ",
+            "unit": 7
+          },
+          {
+            "lemma": "infinitivo de presente",
+            "unit": 6
+          },
+          {
+            "lemma": "voz media",
+            "unit": 6
+          },
+          {
+            "lemma": "tercera declinación",
+            "unit": 8
+          }
+        ],
+        "supportGlosses": [],
+        "note": "Repertorio maestro y programación 2027–2028; candidata no aprobada. Cotejo editorial, no certificación semántica final."
+      }
+    },
+    {
+      "id": "source-20261209-r35-21-059-R016",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "text": "Οἱ πατέρες τοὺς παῖδας κελεύουσι τιμᾶν τοὺς θεούς.",
+      "tags": [
+        "Infinitivo no concertado",
+        "Verbo contracto",
+        "Tercera declinación"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/8.1.- Griego oxford.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 59,
+        "printedPage": 115,
+        "exercise": "2b",
+        "originalText": "Οἱ πατέρες τοὺς παῖδας κελεύουσι τιμᾶν τοὺς θεούς.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa; normalización Unicode, mayúscula inicial y puntuación, sin adaptación léxica.",
+        "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "πατήρ",
+            "unit": 8
+          },
+          {
+            "lemma": "παῖς",
+            "unit": 8
+          },
+          {
+            "lemma": "κελεύω",
+            "unit": 6
+          },
+          {
+            "lemma": "τιμάω",
+            "unit": 4
+          },
+          {
+            "lemma": "θεός",
+            "unit": 1
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "infinitivo no concertado",
+            "unit": 6
+          },
+          {
+            "lemma": "tercera declinación",
+            "unit": 8
+          }
+        ],
+        "supportGlosses": [],
+        "note": "Repertorio maestro y programación 2027–2028; candidata no aprobada. Cotejo editorial, no certificación semántica final."
+      }
+    },
+    {
+      "id": "source-20261209-r35-21-066-R029",
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Ὁ πατὴρ τήν τε μητέρα καὶ τοὺς παῖδας καλεῖ.",
+      "tags": [
+        "Tercera declinación",
+        "Coordinación copulativa",
+        "Verbo contracto"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_05_de_06.zip",
+        "file": "frases griego/libros y cuadernillos/8.1.- Griego oxford.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 66,
+        "printedPage": 129,
+        "exercise": "1d",
+        "originalText": "Ὁ πατὴρ τήν τε μητέρα καὶ τοὺς παῖδας καλεῖ.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa; normalización Unicode, mayúscula inicial y puntuación, sin adaptación léxica.",
+        "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "πατήρ",
+            "unit": 8
+          },
+          {
+            "lemma": "μήτηρ",
+            "unit": 8
+          },
+          {
+            "lemma": "παῖς",
+            "unit": 8
+          },
+          {
+            "lemma": "καλέω",
+            "unit": 4
+          },
+          {
+            "lemma": "καί",
+            "unit": 1
+          },
+          {
+            "lemma": "τε",
+            "unit": 5
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "coordinación τε…καί",
+            "unit": 5
+          },
+          {
+            "lemma": "tercera declinación",
+            "unit": 8
+          }
+        ],
+        "supportGlosses": [],
+        "note": "Repertorio maestro y programación 2027–2028; candidata no aprobada. Cotejo editorial, no certificación semántica final."
+      }
+    },
+    {
+      "id": "source-20261209-r35-25-009-R047",
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "B",
+      "scope": "review",
+      "text": "Πολλοὶ οἱ ποιηταὶ ἐν ταῖς Ἀθήναις.",
+      "tags": [
+        "Elipsis de la cópula",
+        "Predicado nominal",
+        "Adjetivo irregular",
+        "Preposición con dativo"
+      ],
+      "approved": false,
+      "source": {
+        "archive": "GeneradorExamenes_continuidad_06_de_06.zip",
+        "file": "frases griego/pragma completo.pdf",
+        "sourceFolder": "02_Fuentes_griego",
+        "pdfPage": 9,
+        "printedPage": 64,
+        "exercise": "15.B.5",
+        "originalText": "Πολλοὶ οἱ ποιηταὶ ἐν ταῖς Ἀθήναις.",
+        "transcribedFromScan": true,
+        "adaptation": "Transcripción visual de la edición impresa; normalización Unicode, mayúscula inicial y puntuación, sin adaptación léxica.",
+        "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+      },
+      "lexicalReview": {
+        "status": "prechecked-ratified-lexical-review",
+        "lemmas": [
+          {
+            "lemma": "πολύς",
+            "unit": 5
+          },
+          {
+            "lemma": "ποιητής",
+            "unit": 3
+          },
+          {
+            "lemma": "ἐν",
+            "unit": 4
+          },
+          {
+            "lemma": "Ἀθῆναι",
+            "unit": 3
+          }
+        ],
+        "grammar": [
+          {
+            "lemma": "predicado nominal",
+            "unit": 1
+          },
+          {
+            "lemma": "adjetivo irregular",
+            "unit": 5
+          },
+          {
+            "lemma": "preposición con dativo",
+            "unit": 4
+          }
+        ],
+        "supportGlosses": [],
+        "note": "Repertorio maestro y programación 2027–2028; candidata no aprobada. Cotejo editorial, no certificación semántica final."
       }
     }
   ],

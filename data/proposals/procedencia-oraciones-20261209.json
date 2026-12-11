@@ -7,12 +7,12 @@
     "fuente_aportada": "Extraída de un material aportado, con localizador y texto original registrados; no se presenta como elaboración propia, aunque se normalice o corrija.",
     "origen_no_acreditado": "No se atribuye autoría por ausencia de evidencia.",
     "transformation": "Distingue identidad literal, normalización, corrección ortográfica, corrección ratificada, adaptación textual y extracto autónomo.",
-    "coverage": "2580 oraciones históricas distintas y 1875 candidatas documentales. Se conserva la evidencia histórica y los localizadores de cada candidata, incluida la tanda 34.",
+    "coverage": "2580 oraciones históricas distintas y 1880 candidatas documentales. Se conserva la evidencia histórica y los localizadores de cada candidata, incluida la tanda 35.",
     "elaboracion_usuario": "Materiales docentes aportados y declarados propios por el usuario: procedencia docente, no certificación de autoría literaria exclusiva. No se reatribuye una cita externa identificada ni se cambia el origen previamente acreditado de otro registro."
   },
   "snapshot": {
     "proposalPath": "data/proposals/ampliacion-fuentes-20261209.json",
-    "proposalBlob": "03a8a0e1c9c5e437fa77e4f6992254ac41a254ff",
+    "proposalBlob": "c411db8e10f5677d5c296c49794ab386ff792967",
     "banks": [
       {
         "path": "data/latin4-sentences.json",
@@ -1782,15 +1782,15 @@
     }
   },
   "summary": {
-    "total": 4455,
+    "total": 4460,
     "byOrigin": {
       "elaboracion_propia": 2580,
-      "fuente_aportada": 1296,
+      "fuente_aportada": 1301,
       "elaboracion_usuario": 579
     },
     "byState": {
       "bank": 2580,
-      "proposal": 1875
+      "proposal": 1880
     },
     "byCourse": {
       "latin4": {
@@ -1829,18 +1829,18 @@
         }
       },
       "greek1": {
-        "total": 1727,
+        "total": 1732,
         "origins": {
           "elaboracion_propia": 910,
-          "fuente_aportada": 668,
+          "fuente_aportada": 673,
           "elaboracion_usuario": 149
         },
         "scopes": {
-          "exam": 596,
-          "review": 1131
+          "exam": 594,
+          "review": 1138
         },
         "sourceTransformations": {
-          "transcripcion_o_normalizacion": 569,
+          "transcripcion_o_normalizacion": 574,
           "literal": 124,
           "adaptacion_textual": 1,
           "correccion_ratificada": 3,
@@ -1849,7 +1849,7 @@
       }
     },
     "sourceTransformations": {
-      "transcripcion_o_normalizacion": 1339,
+      "transcripcion_o_normalizacion": 1344,
       "literal": 380,
       "correccion_ortografica": 150,
       "adaptacion_textual": 1,
@@ -45185,7 +45185,7 @@
       "course": "greek1",
       "unit": 14,
       "difficulty": "M",
-      "scope": "exam",
+      "scope": "review",
       "state": "proposal",
       "path": "data/proposals/ampliacion-fuentes-20261209.json",
       "text": "Ὁ Προμηθεὺς ἐκ γῆς καὶ ὕδατος τοὺς ἀνθρώπους ποιεῖ.",
@@ -45206,7 +45206,7 @@
       "course": "greek1",
       "unit": 4,
       "difficulty": "M",
-      "scope": "exam",
+      "scope": "review",
       "state": "proposal",
       "path": "data/proposals/ampliacion-fuentes-20261209.json",
       "text": "Ὁ Ἀρχέλαος ἀπὸ τῆς Ἰωνίας χώρας εἰς τὰς Ἀθήνας τὴν φιλοσοφίαν φέρει.",
@@ -74576,6 +74576,111 @@
       "adaptation": "Transcripción visual de la edición impresa, sin adaptación léxica; normalización Unicode y del signo de elisión.",
       "referenceStatus": "procedencia_registrada_en_borrador",
       "scopeEvidence": "Ejercicio de traducción y análisis del material aportado; solo repaso."
+    },
+    "source-20261209-r35-21-059-R012": {
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ὁ ἀνὴρ μῦθόν τινα τῷ παιδὶ λέγει.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f036",
+      "locator": {
+        "pdfPage": 59,
+        "printedPage": 115,
+        "exercise": "1b"
+      },
+      "originalText": "Ὁ ἀνὴρ μῦθόν τινα τῷ παιδὶ λέγει.",
+      "adaptation": "Transcripción visual de la edición impresa; normalización Unicode, mayúscula inicial y puntuación, sin adaptación léxica.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r35-21-059-R014": {
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ὁ παῖς οὐ βούλεται ἡγεῖσθαί μοι πρὸς τὴν θάλατταν.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f036",
+      "locator": {
+        "pdfPage": 59,
+        "printedPage": 115,
+        "exercise": "1d"
+      },
+      "originalText": "Ὁ παῖς οὐ βούλεται ἡγεῖσθαί μοι πρὸς τὴν θάλατταν.",
+      "adaptation": "Transcripción visual de la edición impresa; normalización Unicode, mayúscula inicial y puntuación, sin adaptación léxica.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r35-21-059-R016": {
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "M",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Οἱ πατέρες τοὺς παῖδας κελεύουσι τιμᾶν τοὺς θεούς.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f036",
+      "locator": {
+        "pdfPage": 59,
+        "printedPage": 115,
+        "exercise": "2b"
+      },
+      "originalText": "Οἱ πατέρες τοὺς παῖδας κελεύουσι τιμᾶν τοὺς θεούς.",
+      "adaptation": "Transcripción visual de la edición impresa; normalización Unicode, mayúscula inicial y puntuación, sin adaptación léxica.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r35-21-066-R029": {
+      "course": "greek1",
+      "unit": 8,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Ὁ πατὴρ τήν τε μητέρα καὶ τοὺς παῖδας καλεῖ.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f036",
+      "locator": {
+        "pdfPage": 66,
+        "printedPage": 129,
+        "exercise": "1d"
+      },
+      "originalText": "Ὁ πατὴρ τήν τε μητέρα καὶ τοὺς παῖδας καλεῖ.",
+      "adaptation": "Transcripción visual de la edición impresa; normalización Unicode, mayúscula inicial y puntuación, sin adaptación léxica.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
+    },
+    "source-20261209-r35-25-009-R047": {
+      "course": "greek1",
+      "unit": 5,
+      "difficulty": "B",
+      "scope": "review",
+      "state": "proposal",
+      "path": "data/proposals/ampliacion-fuentes-20261209.json",
+      "text": "Πολλοὶ οἱ ποιηταὶ ἐν ταῖς Ἀθήναις.",
+      "origin": "fuente_aportada",
+      "transformation": "transcripcion_o_normalizacion",
+      "fileId": "f034",
+      "locator": {
+        "pdfPage": 9,
+        "printedPage": 64,
+        "exercise": "15.B.5"
+      },
+      "originalText": "Πολλοὶ οἱ ποιηταὶ ἐν ταῖς Ἀθήναις.",
+      "adaptation": "Transcripción visual de la edición impresa; normalización Unicode, mayúscula inicial y puntuación, sin adaptación léxica.",
+      "referenceStatus": "procedencia_registrada_en_borrador",
+      "scopeEvidence": "Ejercicio de práctica del material aportado; solo repaso."
     }
   },
   "teacherSourceCrossReferences": {
@@ -75491,6 +75596,34 @@
         "newScope": "review",
         "resolution": "exact-in-practice-material",
         "note": "Identidad con ejercicio de traducción y análisis de Anaya; repaso prioritario. Mantener ID, texto, fuente y origen previos."
+      }
+    ],
+    "tanda35": [
+      {
+        "row": "R043",
+        "id": "source-20261209-r10-23-009-006",
+        "sourceIndex": 25,
+        "fileId": "f034",
+        "pdfPage": 9,
+        "printedPage": 64,
+        "exercise": "15.B.1",
+        "previousScope": "exam",
+        "newScope": "review",
+        "resolution": "exact-in-practice-material",
+        "note": "Identidad con ejercicio de práctica de Pragma completo; repaso prioritario. Mantener ID, texto, fuente y origen previos."
+      },
+      {
+        "row": "R044",
+        "id": "source-20261209-r10-23-009-007",
+        "sourceIndex": 25,
+        "fileId": "f034",
+        "pdfPage": 9,
+        "printedPage": 64,
+        "exercise": "15.B.2",
+        "previousScope": "exam",
+        "newScope": "review",
+        "resolution": "exact-in-practice-material",
+        "note": "Identidad con ejercicio de práctica de Pragma completo; repaso prioritario. Mantener ID, texto, fuente y origen previos."
       }
     ]
   },
