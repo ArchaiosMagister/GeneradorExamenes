@@ -351,5 +351,34 @@ function mountSources(form,{language,word,spanish,full,note,t,field}){
  showOriginal();
  return {sense:()=>chosen,change(){showOriginal();if(details.open)void lookup();else invalidate();}};
 }
-root.ExaminaLexicon={enrich,identity,documentIdentity,canonicalIdentity,isDocumentIdentity,validIdentity,prepare,apply,save,reset,has,loadPortable,mountSources};
+/* Adaptador transitorio del selector de vocabulario: ambas distribuciones
+ * comparten esta entrada, incluso cuando el HTML autónomo sólo dispone del
+ * adaptador de diccionarios por sesión. Lexicon 1.0.1 debe ofrecerla en core.
+ */
+async function searchPicker(query,language){
+ if(!['la','grc'].includes(language)||typeof query!=='string'||!query.trim()||query.length>120)
+  throw TypeError('Consulta léxica no válida');
+ const greek=language==='grc',reader=greek?'Eulexis':'Collatinus',dictionary=greek?'Bailly':'Gaffiot';
+ const problems=[],result={reader,dictionary,readings:[],hits:[],problems};
+ const isWord=greek?/^\p{Script=Greek}[\p{Script=Greek}\p{M}]{0,63}[’']?$/u:/^\p{Script=Latin}[\p{Script=Latin}\p{M}]{0,63}$/u;
+ await Promise.all([
+  (async()=>{if(!isWord.test(query))return;
+   try{result.readings=await root.ExaminaMorphologyReaders.query(reader,query);}
+   catch(error){problems.push(reader+': '+error.message);}
+  })(),
+  (async()=>{try{
+   const lexicon=await loadPortable(),state=await lexicon.core.dictionaryStatus(language);
+   if(!state.installed){problems.push(dictionary+' no instalado');return;}
+   if(state.available===false||state.error){problems.push(dictionary+' no disponible');return;}
+   const found=await lexicon.core.lookup(query,{language});
+   result.hits=(found.hits||[]).slice(0,25);
+   if(!result.hits.length&&typeof lexicon.suggest==='function'){
+    const suggested=await lexicon.suggest([query],{language,limit:12});
+    result.hits=suggested.hits||[];
+   }
+  }catch(error){problems.push(dictionary+': '+error.message);}})()
+ ]);
+ return result;
+}
+root.ExaminaLexicon={enrich,identity,documentIdentity,canonicalIdentity,isDocumentIdentity,validIdentity,prepare,apply,save,reset,has,loadPortable,mountSources,searchPicker};
 })(globalThis);

@@ -1736,8 +1736,7 @@ function localizedGloss(item){
  return window.ExaminaVocabulary?.localizedVocabularyGloss(item,course,lang)||
   window.ExaminaValencianGloss.forEntry(item,lang);
 }
-function glossType(entry){
- const course=currentCourse();
+function glossType(entry,course=currentCourse()){
  const classifier=window.ExaminaVocabulary?.classifyVocabularyEntry;
  if(classifier)return classifier(entry,({latin1:'lat1',latin4:'lat4',greek1:'gr1'})[course]);
  const e=String(entry);
@@ -2331,7 +2330,7 @@ function teacherRowsForReading(reading,course,bank){
  const head=key(greek?greekReaderLemma(reading):reading.lemme);
  const matches=bank.filter(row=>{
   if(key(row.entry)!==head)return false;
-  const type=glossType(row.entry);
+  const type=glossType(row.entry,course);
   if(typeof reading.verbal==='boolean'&&(type==='verbs')!==reading.verbal)return false;
   return category==='third'||category==='noun'?type==='nouns':
    category==='genders'?type==='adjectives'||type==='pronouns':true;
@@ -6346,29 +6345,20 @@ async function searchRequiredLexicon(){
   append({...effective,lemma:greek?greekReaderLemma(reading):reading.lemme,reading,
    source:teacher?'Docente · '+reader:reader,complete:externalCitationComplete(effective.entry,reading.school,false)});
  };
- const morphTask=(async()=>{
-  if(!isExamReaderWord(query,reader))return;
-  try{
-   const readings=await queryExamReader(reader,query);
-   for(const reading of readings){
-    const candidates=teacherRowsForReading(reading,course,examMorphologyBank(course));
-    if(candidates.length)for(const teacher of candidates)makeRow(reading,teacher);
-    else makeRow(reading,null);
-   }
-  }catch(error){problems.push(reader+': '+error.message);}
- })();
- const dictTask=(async()=>{
-  try{
-   const lexicon=await window.ExaminaLexicon.loadPortable(),state=await lexicon.core.dictionaryStatus(language);
-   if(!state.installed){problems.push((greek?'Bailly':'Gaffiot')+' no instalado');return;}
-   const found=await lexicon.core.lookup(query,{language});
-   for(const hit of (found.hits||[]).slice(0,25)){
-    const lemma=String(hit.head||'').trim();if(!lemma)continue;
-    append({entry:lemma,lemma,meaning:'',source:greek?'Bailly':'Gaffiot',dictionaryId:String(hit.ordinal),complete:false});
-   }
-  }catch(error){problems.push((greek?'Bailly':'Gaffiot')+': '+error.message);}
- })();
- await Promise.all([morphTask,dictTask]);
+ let result;
+ try{result=await window.ExaminaLexicon.searchPicker(query,language);}
+ catch(error){if(live())$v('vmLookupStatus').textContent=error.message;return;}
+ if(!live())return;
+ problems.push(...result.problems);
+ for(const reading of result.readings){
+  const candidates=teacherRowsForReading(reading,course,examMorphologyBank(course));
+  if(candidates.length)for(const teacher of candidates)makeRow(reading,teacher);
+  else makeRow(reading,null);
+ }
+ for(const hit of result.hits){
+  const lemma=String(hit.head||'').trim();if(!lemma)continue;
+  append({entry:lemma,lemma,meaning:'',source:result.dictionary,dictionaryId:String(hit.ordinal),complete:false});
+ }
  if(!live())return;
  // Respaldo docente local aunque falte algún recurso. No se asigna
  // automáticamente ningún lema ni se restringe la búsqueda a la unidad.
@@ -6380,7 +6370,7 @@ async function searchRequiredLexicon(){
  lookupRows=rows;
  const choice=$v('vmLookupChoice');
  if(!rows.length){
-  $v('vmNewEntry').value=query;
+  if(!$v('vmNewEntry').value&&!$v('vmNewMeaning').value)$v('vmNewEntry').value=query;
   $v('vmLookupStatus').textContent='Sin resultados. Puedes instalar o consultar el diccionario local y completar el enunciado manualmente.'+(problems.length?' '+problems.join(' · '):'');
   lookupSources?.change();return;
  }
@@ -6388,7 +6378,7 @@ async function searchRequiredLexicon(){
  choice.replaceChildren(new Option('Selecciona una entrada…',''),...rows.map((row,i)=>new Option(
   [row.entry,row.meaning,row.source,row.complete===false?'revisar enunciado':''].filter(Boolean).join(' · '),String(i))));
  $v('vmLookupStatus').textContent=rows.length+' resultados. Elige la lectura.'+(problems.length?' '+problems.join(' · '):'');
- if(rows.length===1){choice.value='0';applyLookup();}
+ if(rows.length===1&&!$v('vmNewEntry').value&&!$v('vmNewMeaning').value){choice.value='0';applyLookup();}
 }
 $v('vmLexiconForm').onsubmit=event=>{event.preventDefault();void searchRequiredLexicon()};
 $v('vmLookupChoice').onchange=applyLookup;
@@ -6411,7 +6401,9 @@ $v('vmSearch').oninput=render;
 $v('vmAdd').onclick=()=>{
  let entry=$v('vmNewEntry').value.trim(),meaning=$v('vmNewMeaning').value.trim(),course=$v('vmCourse').value;
  if(!entry)return feedback('Introduce el enunciado.');
- if(lookupChosen?.reading&&!externalCitationComplete(entry,lookupChosen.reading.school,false))return feedback('Completa el enunciado antes de añadir la palabra.');
+ const short=course==='latin4'&&requiredUnitStart(course,$v('vmUnit').value)<6;
+ if(lookupChosen?.reading&&!externalCitationComplete(entry,lookupChosen.reading.school,short))return feedback('Completa el enunciado antes de añadir la palabra.');
+ if(lookupChosen?.complete===false&&!lookupChosen.reading&&entry===lookupChosen.entry&&!confirm('El diccionario no ha aportado un enunciado escolar completo. ¿Has revisado esta ficha?'))return;
  if(!meaning&&!confirm('Esta ficha no tiene traducción. ¿Añadirla para completarla después?'))return;
  const metadata=lookupChosen&&entry===requiredSource.wordEntry(lookupChosen.entry,course)?lookupChosen:null;
  if(add($v('vmUnit').value,entry,meaning,metadata)){saveRequired();resetLookup();render();feedback('Palabra añadida.')}else feedback('Entrada duplicada o no válida.');

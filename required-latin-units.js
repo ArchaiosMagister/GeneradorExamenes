@@ -3048,7 +3048,14 @@ window.ExaminaRequiredLatinUnits={
   // Sólo omitir la marca de género cuando el genitivo abreviado identifica
   // inequívocamente una declinación distinta de la tercera.
   const gen=value.split(',')[1]?.replace(/\([^)]*\)/g,'').trim().normalize('NFD').replace(/\p{M}/gu,'');
-  if(gen&&/^[-–−—]\s*(?:ae|æ|i|orum|arum|us|uum|ei|erum)$/iu.test(gen)||/^res,\s*rei\b/i.test(value))
+  const bare=s=>s.normalize('NFD').replace(/\p{M}/gu,'').replace(/æ/giu,'ae').replace(/œ/giu,'oe').toLowerCase();
+  const nom=bare(value.split(',')[0].trim()),fullGen=bare(gen||'');
+  const fullNonThird=(!/^[-–−—]/u.test(fullGen))&&(
+   /a$/u.test(nom)&&/ae$/u.test(fullGen)||
+   /(?:us|um|er|ir)$/u.test(nom)&&/i$/u.test(fullGen)||
+   /(?:us|u)$/u.test(nom)&&/us$/u.test(fullGen)||
+   /es$/u.test(nom)&&/ei$/u.test(fullGen));
+  if((gen&&/^[-–−—]\s*(?:ae|æ|i|orum|arum|us|uum|ei|erum)$/iu.test(gen))||fullNonThird)
    value=value.replace(/\s*\(\s*[mfn]\.(?:\s+(?:y|o)\s+[mfn]\.)*\s*\)$/iu,'');
   return value;
  }
