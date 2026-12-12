@@ -86,7 +86,9 @@ function unchangedExcept(before,after,kind){
    assert.equal(await verbPicker.inputValue(),'','Hay un verbo preseleccionado');
    assert(await addVerb.isDisabled(),'El botón de añadir se activa sin elegir un verbo');
    const firstVerb=verbPicker.locator('option').nth(1);
-   assert.match(await firstVerb.textContent(),lang==='va'?/d’indicatiu/:/de indicativo/);
+   assert(await firstVerb.evaluate(option=>option.textContent===
+    headLex(greekChoicePool('conjugation').find(item=>item.id===option.value).lemmas[0])),
+   'Antes de los tiempos nuevos el selector debe mostrar solo el lema');
    await verbPicker.evaluate((select,id)=>{
     select.value=id;select.dispatchEvent(new Event('change',{bubbles:true}));
    },await firstVerb.getAttribute('value'));
@@ -155,6 +157,45 @@ function unchangedExcept(before,after,kind){
    assert(variety.regenerated,'No se pudo regenerar la retroversión');
    assert.equal(new Set([...variety.before,...variety.after]).size,8,'Se repiten sustantivos entre dos sorteos consecutivos');
    assert(variety.one&&!variety.after.includes(variety.one),'La sustitución individual repite un sustantivo');
+   await configure(page,10,lang);
+   const early=await page.evaluate(()=>{
+    greekAddChoice('conjugation','ev-βουλομαι');
+    const table=document.querySelector('#paper th[data-corpus-id="ev-βουλομαι"]');
+    return table?.textContent.trim();
+   });
+   assert.equal(early.normalize('NFC'),'βούλομαι','El presente y la voz del deponente se sobreentienden');
+   await configure(page,14,lang);
+   const annotations=await page.evaluate(()=>{
+    for(const id of ['v-ειμι','ev-βουλομαι','ev-ηγεομαι-future','ev-λυω-imperfect',
+     'ev-λυω-aorist','ev-ερχομαι','ev-λυω-pluperfect'])greekAddChoice('conjugation',id);
+    const labels=root=>Object.fromEntries([...root.querySelectorAll('th[data-corpus-id] [data-greek-verb-indicator]')]
+     .map(node=>[node.closest('th').dataset.corpusId,node.textContent]));
+    const tables=[...$('paper').querySelectorAll('table.exam-verbs')];
+    return {preview:labels($('paper')),pdf:labels(ExaminaPdfExport.prepareDocument()),
+     word:tables.map(table=>wordExamTable(table)).join(''),
+     voices:['medio','pasivo','medio (deponente)','activo'].map(verbVoice=>[
+      greekVerbAnnotation({verbVoice},6),greekVerbAnnotation({verbVoice},14)
+     ])};
+   });
+   for(const [id,label] of Object.entries({
+    'v-ειμι':'pres.','ev-βουλομαι':'pres.','ev-ηγεομαι-future':'fut.',
+    'ev-λυω-imperfect':'imperf.','ev-λυω-aorist':'aor. sigm.','ev-ερχομαι':'aor. tem.',
+    'ev-λυω-pluperfect':lang==='va'?'plusq.':'plusc.'
+   })){
+    assert.equal(annotations.preview[id],'('+label+')',id);
+    assert.equal(annotations.pdf[id],'('+label+')',id+' PDF');
+    assert(annotations.word.includes('('+label+')'),id+' Word');
+   }
+   const media=lang==='va'?'mitjana':'media',passive=lang==='va'?'passiva':'pasiva';
+   assert.deepEqual(annotations.voices,[[media,'pres., '+media],[passive,'pres., '+passive],
+    ['', 'pres.'],['', 'pres.']]);
+   assert(!/deponent/.test(annotations.word),'La pregunta de Word etiqueta a los deponentes');
+   await page.evaluate(()=>{
+    $('lang').value=$('lang').value==='va'?'es':'va';
+    $('lang').dispatchEvent(new Event('change',{bubbles:true}));
+   });
+   assert.equal(await page.locator('#paper th[data-corpus-id="ev-λυω-pluperfect"] [data-greek-verb-indicator]').textContent(),
+    lang==='va'?'(plusc.)':'(plusq.)','La abreviatura del verbo conservado debe cambiar con el idioma');
    console.log('GREEK_SEMANTIC_ISOLATION '+JSON.stringify({file,lang,verbPool:pools.verbs,verbCount:added.after,
     retro:pools.retro.length,numberGloss:glossary.added.length}));
    await page.close();
