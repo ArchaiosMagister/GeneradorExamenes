@@ -23,3 +23,8 @@ La integración definitiva debe retirar la adscripción por unidad de los repert
 Se parte de los dos primeros commits de la rectificación, sin trasladar el buscador Lexicon ni la exportación Word experimental. Se preserva la lista previa íntegra en almacenamiento local y se ofrece descargarla desde el gestor. No se reactivan automáticamente altas antiguas: no existe procedencia inequívoca que permita distinguir una alta docente del banco general erróneo. Las tres rutas de copia (JSON del gestor, copia de datos, copia unificada) distinguen la revisión curricular; las listas anteriores se archivan para revisión sin alterar el exigible activo. Las nuevas copias llevan requiredRevision. La recuperación de listados archivados exige revisión individual.
 
 Pruebas actualizadas: 117/127/172 registros, bos y dux en Latín I UD4, civis desde UD6, bloques latinos y griegos, conservación de una retirada tras recarga, importación de copias antiguas y altas posteriores. No se modifica la programación de ejercicios, los bancos, los motores ni los perfiles privados de 2027–2028. Pendiente reconstrucción reproducible de offline.html y CI completa antes de publicar.
+
+
+### Reconstrucción autónoma (14/12/2026)
+
+Se regeneró `offline.html` con Node 22 y `scripts/build-offline.mjs` en GitHub Actions, fuera de main. Commit derivado `768fa34477f69a0c2a5f8bdcae6afbca4693045f`, único archivo modificado `offline.html` (blob `e921d348532749c0464543ea582b6ad9706d4cce`). La comprobación de reproducibilidad y la batería obligatoria siguen intactas.
