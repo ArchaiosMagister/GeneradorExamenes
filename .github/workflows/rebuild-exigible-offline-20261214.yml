@@ -16,12 +16,10 @@ jobs:
         with:
           node-version: '22'
       - name: Reconstruir y guardar solamente el artefacto derivado
-        env:
-          GIT_ALLOW_PROTOCOL: file
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "d78d9658a6a6ba8f7d96fb98f6d5924e61ca6c33"
-          node scripts/build-offline.mjs
+          GIT_ALLOW_PROTOCOL=file node scripts/build-offline.mjs
           git add -- offline.html
           test "$(git diff --cached --name-only)" = "offline.html"
           git config user.name "github-actions[bot]"
