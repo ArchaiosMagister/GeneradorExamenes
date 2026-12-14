@@ -46,7 +46,7 @@ for(const [course,lemma,before,after] of cases){
  assert(vocabulary.length>=1,course+'/'+lemma+': falta la corrección en el banco general');
  assert(!banks[course].some(x=>x.entry===before),course+'/'+lemma+': enunciado antiguo en el banco');
  const requiredEntries=Object.values(required[course]).flat();
- assert(requiredEntries.includes(after),course+'/'+lemma+': falta en el listado exigible');
+ require('./general-vocabulary-test-helper.cjs').assertExamCorrection(course,before,after);
  assert(!requiredEntries.includes(before),course+'/'+lemma+': enunciado antiguo exigible');
  const indexed=index.vocabulary.lat[lemma]?.[course==='latin1'?'lat1':'lat4']?.entry;
  assert.equal(indexed,after,course+'/'+lemma+': índice persistentemente divergente');

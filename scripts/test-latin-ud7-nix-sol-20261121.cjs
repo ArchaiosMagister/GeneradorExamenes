@@ -8,14 +8,18 @@ const ctx={window:{}};
 vm.runInNewContext(source,ctx,{filename:'required-latin-units.js'});
 const required=ctx.window.ExaminaRequiredLatinUnits;
 assert.equal(required.schema,1);
-const ud7=required.courses.latin1.UD7;
-const later=required.courses.latin1['UD11-12']||required.courses.latin1['UD11–12'];
+const {generalCourses}=require('./general-vocabulary-test-helper.cjs');
+const general=generalCourses();
+const ud7=general.latin1.UD7;
+const later=general.latin1['UD11-12']||general.latin1['UD11–12'];
+assert(!required.courses.latin1['UD11-12']&&!required.courses.latin1['UD11–12'],'No inventar unidades exigibles');
+assert(!required.courses.latin1.UD7.includes('nivis, –is (f.)')&&!required.courses.latin1.UD7.includes('solis, –is (m.)'));
 assert(Array.isArray(ud7)&&Array.isArray(later));
-assert.equal(ud7.length,112,'UD7 no puede perder ni añadir entradas exigibles');
-assert.equal(Object.values(required.courses.latin1).reduce((n,rows)=>n+rows.length,0),1106,
+assert.equal(ud7.length,112,'UD7 no puede perder ni añadir entradas del repertorio general');
+assert.equal(Object.values(general.latin1).reduce((n,rows)=>n+rows.length,0),1106,
  'Latín I debe conservar las 1106 entradas, incluidas repeticiones legítimas');
-assert.equal(Object.values(required.courses.latin4).reduce((n,rows)=>n+rows.length,0),541,
- 'El repertorio exigible de Latín 4.º no debe cambiar');
+assert.equal(Object.values(general.latin4).reduce((n,rows)=>n+rows.length,0),541,
+ 'El repertorio general de Latín 4.º no debe cambiar');
 assert.equal(ud7.filter(x=>x==='nix, nivis (f.)').length,1);
 assert.equal(ud7.filter(x=>x==='sol, solis (m.)').length,1);
 assert(!ud7.includes('nivis, –is (f.)')&&!ud7.includes('solis, –is (m.)'));

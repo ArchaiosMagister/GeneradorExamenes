@@ -4,12 +4,13 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const read=p=>fs.readFileSync(p,'utf8');
-const required=JSON.parse(read('required-latin-units.js').split('window.ExaminaRequiredLatinUnits=')[1].replace(/;\s*$/,''));
+const {generalCourses,assertExamCorrection}=require('./general-vocabulary-test-helper.cjs');
+const general={courses:generalCourses()};
 const html=read('index.html');
 const index=JSON.parse(read('data/lemmas/teacher-forms.json'));
 const overrides=JSON.parse(read('data/lemmas/verified-overrides.json'));
-assert.equal(Object.values(required.courses.latin1).flat().length,1106);
-assert.equal(Object.values(required.courses.latin4).flat().length,541);
+assert.equal(Object.values(general.courses.latin1).flat().length,1106);
+assert.equal(Object.values(general.courses.latin4).flat().length,541);
 const variants=[
  ['UD5','hōstĭs, –is (m.)','hŏstĭs, –is (m.)'],
  ['UD7','hōstĭs, –is','hŏstĭs, –is'],
@@ -27,9 +28,10 @@ const start=html.indexOf('vocab.push(...'),end=html.indexOf(');\n',start);
 assert(start>0&&end>start,'No se ha encontrado el banco latino de 4.º');
 const bank=JSON.parse(html.slice(start+'vocab.push(...'.length,end));
 for(const [ud,before,after] of variants){
- const expected=required.courses.latin4[ud];
- assert.equal(expected.filter(s=>s===after).length,1,'Exigible '+ud+' '+after);
- assert(!expected.includes(before),'Exigible antiguo '+before);
+ assertExamCorrection('latin4',before,after);
+ const expected=general.courses.latin4[ud];
+ assert.equal(expected.filter(s=>s===after).length,1,'Banco histórico '+ud+' '+after);
+ assert(!expected.includes(before),'Banco histórico antiguo '+before);
  const inBank=bank.filter(x=>x.course==='latin4'&&x.unit===ud);
  assert.equal(inBank.filter(x=>x.entry===after).length,1,'Banco '+ud+' '+after);
  assert(!inBank.some(x=>x.entry===before),'Banco antiguo '+ud+' '+before);
@@ -83,4 +85,4 @@ assert.deepEqual(embedded.rows.lat,index.rows.lat,'Los análisis morfológicos o
 for(const [ud,before,after] of variants)
  assert(offline.includes('"entry": "'+after+'"')||offline.includes('"entry":"'+after+'"'),
   'No aparece en el HTML autónomo '+ud+' '+after);
-console.log('LAT4: 11/11 fichas, 4 overrides, 541 exigibles, migración local idempotente y paridad web/offline.');
+console.log('LAT4: 11/11 fichas, 4 overrides, 541 entradas generales, migración local idempotente y paridad web/offline.');

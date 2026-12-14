@@ -16,7 +16,7 @@ const required=read('required-latin-units.js');
 const source=read('index.html'),offline=read('offline.html');
 assert.equal(index.vocabulary.lat.ver.lat1.entry,'ver, veris (n.)');
 assert(!required.includes('ver, veris (f.)'),'Vocabulario exigible conserva ver femenino');
-assert(required.includes('ver, veris (n.)'),'No figura el neutro en el vocabulario exigible');
+assert(!required.includes('ver, veris (n.)'),'Ver no debe pasar del repertorio general al exigible');
 assert(overrides.entryCorrections.some(x=>x.lang==='lat'&&x.lemma==='ver'&&
  x.course==='lat1'&&x.to==='ver, veris (n.)'),'Falta la corrección reproducible de ver');
 for(const [name,text] of [['web',source],['autónoma',offline]]){

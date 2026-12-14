@@ -32,7 +32,7 @@ for(const x of cases){
  assert.equal(entry(x.lemma),x.after,x.lemma+' índice docente');
  assert(vocab.some(y=>y.unit===x.unit&&y.entry===x.after),x.lemma+' banco web');
  assert(!vocab.some(y=>y.entry===x.before),x.lemma+' queda enunciado anterior');
- assert(required.latin1[x.unit]?.includes(x.after),x.lemma+' lista exigible');
+ assert(!Object.values(required.latin1).flat().includes(x.after),x.lemma+' no consta en el documento de examen');
  assert(!Object.values(required.latin1).flat().includes(x.before),x.lemma+' lista antigua');
  assert(vocabUnits(x.lemma).includes('UD '+x.unit.replace('UD','').trim()),
   x.lemma+' unidad del índice');
@@ -148,7 +148,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
       visible:!!document.getElementById('paper')
      };
     },lang);
-    assert(result.texts.every(Boolean),file+'/'+lang+' exigibles');
+    assert(result.texts.every(value=>value===false),file+'/'+lang+' los dos deponentes siguen en el banco general pero no son exigibles');
     assert(result.currentVocab.every(Boolean),file+'/'+lang+' banco');
     assert(result.noAnalogy&&result.allowedAtSeven&&result.notPromoted&&result.accredited&&result.tooEarly&&
      result.ambiguous&&result.visible,file+'/'+lang+' currículo, presencia y sincretismo');

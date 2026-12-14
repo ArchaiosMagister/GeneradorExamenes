@@ -45,7 +45,8 @@ for(const [course,unit,lemma,before,after] of fixes){
  assert(!banks[course].some(x=>x.unit===unit&&x.entry===before),
   'Queda grafía antigua en banco general: '+before);
  const list=required[course][unit]||[];
- assert(list.includes(after),'Corrección ausente del exigible '+course+' '+unit+' '+lemma);
+ // La presencia en una unidad del banco general no acredita exigibilidad.
+ require('./general-vocabulary-test-helper.cjs').assertExamCorrection(course,before,after);
  assert(!list.includes(before),'Enunciado antiguo exigible: '+before);
  const indexEntry=corpus.vocabulary.lat[lemma]?.[course==='latin1'?'lat1':'lat4']?.entry;
  assert(indexEntry,'No existe índice para '+lemma+' '+course);

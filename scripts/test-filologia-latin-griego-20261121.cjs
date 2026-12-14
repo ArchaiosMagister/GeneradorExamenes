@@ -27,8 +27,9 @@ for(const term of ['"aún, todavía": "encara"','"estilo, punzón para escribir"
  assert(valenciano.includes(term),'Falta traducción valenciana '+term);
 for(const wrong of ['πολλοὶ ἂνθρωποι','ἀκούειν των Ἀθηναίων','ὁ τὴς πόλεως νόμος','τοῦς δούλους','τῇ θέᾳ','ὁ φιλόσοφὸς'])
  assert(!examples.units.some(x=>x.text.includes(wrong)),'Oración antigua: '+wrong);
-for(const entry of ['Carthago, −inis (f.)','pūgnō (1ª)','Myro, –ōnis (m.)','stĭlus, –ī'])assert(lat.includes(entry));
+for(const entry of ['Carthago, −inis (f.)','pūgnō (1ª)','Myro, –ōnis (m.)','stĭlus, –ī'])assert(html.includes(entry));
 assert(!/[\u0400-\u04FF]/u.test(lat));
+assert(require('./general-vocabulary-test-helper.cjs').examCourses().latin4.UD2.includes('pūgnō (1ª)'),'No perder la corrección de pugno en el exigible vigente');
 assert(!Object.keys(teacher.vocabulary.lat).some(k=>/[\u0400-\u04FF]/u.test(k)));
 assert(!teacher.rows.lat.some(x=>/[\u0400-\u04FF]/u.test(x[0])||/[\u0400-\u04FF]/u.test(x[1])));
 assert(!teacher.rows.lat.some(x=>['myro','stilus'].includes(x[0])&&x[3]===5),'Se ha promovido un paradigma no autorizado');

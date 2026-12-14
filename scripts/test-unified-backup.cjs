@@ -220,7 +220,7 @@ console.log('Fase IV: respaldo, conflictos, autorizaciones, recuperación, rollb
  const result=state.api.applyImport(copy);
  assert.equal(result.archived,1);
  assert.deepEqual(JSON.parse(state.storage.getItem(key)),current);
- assert.deepEqual(state.api.readArchive()[0].value,old);
+ assert.deepEqual(JSON.parse(JSON.stringify(state.api.readArchive()[0].value)),old);
  assert.throws(()=>state.api.restoreFromArchive(0),/revisa sus entradas/);
  assert.equal(state.api.makeBackup().requiredRevision,'2026-12-11');
  assert.equal(state.api.applyImport(copy).archived,0);
