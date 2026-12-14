@@ -42,6 +42,17 @@ for(const [course,units] of Object.entries(expectedUnits)){
   assert(rows.every(row=>row.meaning.trim()));
  }
 }
+const fixture=JSON.parse(read('scripts/fixtures/exigible-docente-20261211-identidades.json'));
+assert.equal(source.revision,fixture.revision);
+assert.deepEqual(source.rows.map(row=>[row.course,row.unit,keyOf(row.entry).replace(/ς/g,'σ')]),fixture.identities,
+ 'Conservar exactamente las identidades y unidades del documento de examen; no inferir lemas del banco');
+const official=JSON.parse(read('data/lemmas/verified-overrides.json'));
+const canonical=s=>String(s).normalize('NFC').replace(/[–−—-]/g,'–');
+for(const row of source.rows){
+ const course={latin1:'lat1',latin4:'lat4',greek1:'gr1'}[row.course];
+ for(const c of official.entryCorrections.filter(c=>c.course===course&&canonical(c.from)!==canonical(c.to)))
+  assert(canonical(row.entry)!==canonical(c.from),'Regresión filológica en exigible: '+row.course+' '+row.unit+' '+row.entry);
+}
 const listed=(course,lemma,limit)=>source.rows.some(row=>row.course===course&&keyOf(row.entry).replace(/ς/gu,'σ')===lemma.replace(/ς/gu,'σ')&&
  (row.unit==='Básicas'?0:row.unit==='Preposiciones'?4:Math.max(...row.unit.match(/\d+/g).map(Number)))<=limit);
 for(const lemma of ['bos','probus','rex','civis','corpus','silva','peto','porta'])assert(!listed('latin1',lemma,4),lemma);

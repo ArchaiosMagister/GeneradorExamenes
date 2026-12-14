@@ -28,3 +28,7 @@ Pruebas actualizadas: 117/127/172 registros, bos y dux en Latín I UD4, civis de
 ### Reconstrucción autónoma (14/12/2026)
 
 Se regeneró `offline.html` con Node 22 y `scripts/build-offline.mjs` en GitHub Actions, fuera de main. Commit derivado `768fa34477f69a0c2a5f8bdcae6afbca4693045f`, único archivo modificado `offline.html` (blob `e921d348532749c0464543ea582b6ad9706d4cce`). La comprobación de reproducibilidad y la batería obligatoria siguen intactas.
+
+### Conciliación de las pruebas históricas
+
+La CI del primer HTML autónomo superó reproducibilidad, WebKit y dos grupos Chromium, pero detectó 13 pruebas incompatibles con la nueva fuente curricular, incluida una comparación de objetos de distintos contextos VM. El exigible dispone ahora de una matriz independiente con sus 416 identidades y unidades exactas. Se corrigen 33 enunciados del documento que conservaban grafías anteriores a decisiones filológicas ya incorporadas, sin modificar lemas, unidades ni glosas. Las comprobaciones de las ubicaciones históricas se mantienen sobre el banco general efectivo, no sobre un listado exigible inferido de este. No se suprime ninguna prueba ni se modifica la CI.
