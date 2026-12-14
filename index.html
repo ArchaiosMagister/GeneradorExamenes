@@ -761,7 +761,7 @@ updateExamDataNotice();
 <div id="vmUnitButtons" role="group" aria-label="Unidad del vocabulario exigible"></div>
 <p id="vmCount" class="vm-help" role="status"></p><div class="vm-grid"><div><label for="vmNewEntry">Enunciado completo</label><input id="vmNewEntry" placeholder="puella, -ae (f.)"></div><div><label for="vmNewMeaning">Traducción (opcional)</label><input id="vmNewMeaning" placeholder="muchacha"></div><div><label>&nbsp;</label><button type="button" id="vmAdd">Añadir palabra a la unidad</button></div></div>
 <div class="vm-scroll"><table class="vm-table"><thead><tr><th>Unidad</th><th>Enunciado editable</th><th>Traducción editable</th><th>Acción</th></tr></thead><tbody id="vmRows"></tbody></table></div>
-<section class="vm-review" aria-label="Revisión del vocabulario acumulado"><h3>Revisión del vocabulario acumulado</h3><p class="vm-help">Consulta qué palabras debe conocer el alumnado hasta una unidad concreta. Este informe es independiente del vocabulario general y no asigna palabras automáticamente.</p><label class="check"><input type="checkbox" id="vmCumulative" checked> Incluir todas las unidades anteriores</label><div><button type="button" id="vmReview">Actualizar revisión</button><button type="button" id="vmDownloadReview">Descargar listado imprimible (.html)</button></div><p class="vm-help" id="vmReviewSummary" aria-live="polite"></p><div class="vm-scroll"><table class="vm-table"><thead><tr><th>Primera unidad</th><th>Enunciado</th><th>Traducción registrada</th></tr></thead><tbody id="vmReviewRows"></tbody></table></div><p class="vm-warning" id="vmReviewWarnings"></p></section><h3>Importación y copia de seguridad</h3><p class="vm-help">Importa líneas con formato <code>UD1;enunciado;traducción</code>. También puedes importar el formato anterior <code>UD1;enunciado</code>. Las entradas ya existentes no se duplican.</p><textarea id="vmBulk" rows="4" placeholder="UD1;puella, -ae (f.);muchacha"></textarea><div><button id="vmImport" type="button">Importar líneas</button><button id="vmExport" type="button">Exportar listado JSON de todos los cursos</button><button id="vmExportCsv" type="button">Exportar CSV de la asignatura</button><label for="vmRestore" style="display:inline-block;cursor:pointer;border:1px solid #9ab0ca;padding:8px;border-radius:6px">Restaurar JSON <input id="vmRestore" type="file" accept=".json,application/json" style="display:none"></label></div><p id="vmFeedback" class="vm-warning" role="status"></p>
+<section class="vm-review" aria-label="Revisión del vocabulario acumulado"><h3>Revisión del vocabulario acumulado</h3><p class="vm-help">Consulta qué palabras debe conocer el alumnado hasta una unidad concreta. Este informe es independiente del vocabulario general y no asigna palabras automáticamente.</p><label class="check"><input type="checkbox" id="vmCumulative" checked> Incluir todas las unidades anteriores</label><div><button type="button" id="vmReview">Actualizar revisión</button><button type="button" id="vmDownloadReview">Descargar listado imprimible (.html)</button></div><p class="vm-help" id="vmReviewSummary" aria-live="polite"></p><div class="vm-scroll"><table class="vm-table"><thead><tr><th>Primera unidad</th><th>Enunciado</th><th>Traducción registrada</th></tr></thead><tbody id="vmReviewRows"></tbody></table></div><p class="vm-warning" id="vmReviewWarnings"></p></section><h3>Importación y copia de seguridad</h3><p class="vm-help">Importa líneas con formato <code>UD1;enunciado;traducción</code>. También puedes importar el formato anterior <code>UD1;enunciado</code>. Las entradas ya existentes no se duplican.</p><textarea id="vmBulk" rows="4" placeholder="UD1;puella, -ae (f.);muchacha"></textarea><div><button id="vmImport" type="button">Importar líneas</button><button id="vmExport" type="button">Exportar listado JSON de todos los cursos</button><button id="vmExportCsv" type="button">Exportar CSV de la asignatura</button><button id="vmLegacyBackup" type="button" class="secondary" hidden>Descargar listado anterior a la rectificación</button><label for="vmRestore" style="display:inline-block;cursor:pointer;border:1px solid #9ab0ca;padding:8px;border-radius:6px">Restaurar JSON <input id="vmRestore" type="file" accept=".json,application/json" style="display:none"></label></div><p id="vmFeedback" class="vm-warning" role="status"></p>
 </section><main class="layout" id="examLayout"><div id="examMobileTabs" class="no-print" role="tablist" aria-label="Edición del examen">
 <button type="button" role="tab" id="examSettingsTab" data-exam-tab="settings" aria-controls="examEditorPanel" aria-selected="true">Configuración</button>
 <button type="button" role="tab" id="examQuestionsTab" data-exam-tab="questions" aria-controls="examEditorPanel" aria-selected="false" tabindex="-1">Preguntas</button>
@@ -1644,6 +1644,13 @@ function updateRequiredStatus(){let c=currentCourse();$('examVocabStatus').textC
  * La copia anterior se conserva y no se vuelve a sembrar tras editar o vaciar.
  */
 const requiredSource=window.ExaminaRequiredLatinUnits;
+function currentRequiredRevision(){
+ try{return localStorage.getItem(requiredSource?.revisionKey)===requiredSource?.revision?requiredSource.revision:null}catch{return null}
+}
+function archiveLegacyRequired(entries){
+ if(!window.ExaminaUnifiedBackup?.applyImport)throw Error('No se puede archivar el listado antiguo. Conserva el JSON original.');
+ return window.ExaminaUnifiedBackup.applyImport({schema:'examina-unified-backup/v1',version:1,entries:{examina_required_v9:entries},liveDraft:null,archive:[]});
+}
 if(requiredSource?.revision==='2026-12-11'&&requiredSource.initialize){
  let storage=null;
  try{storage=localStorage}catch{}
@@ -5580,7 +5587,7 @@ function downloadBlob(name,blob){
  setTimeout(()=>{link.remove();URL.revokeObjectURL(url)},120000);
 }
 $('exportData').onclick=()=>downloadBlob('examina_copia_datos.json',
- new Blob([JSON.stringify({version:9,examRequired,...localTeacherData()},null,2)],{type:'application/json'}));
+ new Blob([JSON.stringify({version:9,requiredRevision:currentRequiredRevision(),examRequired,...localTeacherData()},null,2)],{type:'application/json'}));
 $('importData').onclick=()=>$('restoreFile').click();
 $('restoreFile').onchange=async()=>{
  const input=$('restoreFile'),file=input.files[0];
@@ -5601,10 +5608,12 @@ $('restoreFile').onchange=async()=>{
   if(required!==null&&(!Array.isArray(required)||
     !required.every(item=>validCourse(item)&&[item.course,item.unit,item.key,item.entry].every(filled))))
    throw Error('El vocabulario exigible de la copia no es válido.');
+  const legacyRequired=required!==null&&requiredSource?.revision&&data.requiredRevision!==requiredSource.revision;
   const previous=localStorage.getItem('examina_extra');
   localStorage.setItem('examina_extra',JSON.stringify(restored));
   try{
-   if(required)localStorage.setItem('examina_required_v9',JSON.stringify(required));
+   if(legacyRequired)archiveLegacyRequired(required);
+   else if(required)localStorage.setItem('examina_required_v9',JSON.stringify(required));
   }catch(error){
    try{
     if(previous===null)localStorage.removeItem('examina_extra');
@@ -5615,10 +5624,10 @@ $('restoreFile').onchange=async()=>{
   vocab=initialVocab.concat(restored.vocab);
   sentences=initialSentences.concat(restored.sentences);
   culture=initialCulture.concat(restored.culture);
-  if(required){examRequired=required;updateRequiredStatus()}
+  if(required&&!legacyRequired){examRequired=required;updateRequiredStatus()}
   examSelectionCache.clear();greekExamState=null;
   updateUnits();generate();
-  $('dataStatus').textContent='Datos restaurados en este navegador.';
+  $('dataStatus').textContent=legacyRequired?'Datos restaurados. El vocabulario exigible antiguo se ha archivado para revisión; la lista de examen vigente no cambia.':'Datos restaurados en este navegador.';
  }catch(e){$('dataStatus').textContent='No se pudo importar: '+e.message}
  finally{input.value=''}
 };
@@ -6284,9 +6293,30 @@ $v('vmCourse').onchange=refreshUnits;$v('vmUnit').onchange=()=>{paintUnitButtons
 // No convertir el léxico general de una unidad en exigible por lotes.
 $v('vmAdd').onclick=()=>{let entry=$v('vmNewEntry').value.trim();if(!entry)return feedback('Introduce el enunciado.');if(add($v('vmUnit').value,entry,$v('vmNewMeaning').value.trim())){saveRequired();$v('vmNewEntry').value='';$v('vmNewMeaning').value='';render();feedback('Palabra añadida.')}else feedback('Entrada duplicada o no válida.')};
 $v('vmImport').onclick=()=>{let n=0,invalid=0;for(const line of $v('vmBulk').value.split(/\r?\n/)){if(!line.trim())continue;let [unit,entry,...rest]=line.split(';');if(!unit||!entry){invalid++;continue}if(add(unit.trim(),entry.trim(),rest.join(';').trim()))n++;else invalid++}saveRequired();refreshUnits();feedback(`${n} entradas añadidas; ${invalid} duplicadas o inválidas.`)};
-$v('vmExport').onclick=()=>download('vocabulario_exigible_todos_cursos.json',JSON.stringify({format:'examina-required-v1',entries:examRequired},null,2),'application/json');
+$v('vmExport').onclick=()=>download('vocabulario_exigible_todos_cursos.json',JSON.stringify({format:'examina-required-v1',requiredRevision:currentRequiredRevision(),entries:examRequired},null,2),'application/json');
 $v('vmExportCsv').onclick=()=>{let escCsv=x=>'"'+String(x??'').replace(/"/g,'""')+'"';let rows=[['curso','unidad','enunciado','traduccion'],...examRequired.filter(x=>x.course===$v('vmCourse').value).map(x=>[x.course,x.unit,x.entry,x.meaning||''])];download('vocabulario_exigible_'+$v('vmCourse').value+'.csv','\ufeff'+rows.map(r=>r.map(escCsv).join(';')).join('\r\n'),'text/csv;charset=utf-8')};
-$v('vmRestore').onchange=async()=>{let file=$v('vmRestore').files[0];if(!file)return;try{let raw=JSON.parse(await file.text()),entries=Array.isArray(raw)?raw:raw.entries;if(!Array.isArray(entries)||!entries.every(x=>['latin1','latin4','greek1'].includes(x.course)&&typeof x.unit==='string'&&typeof x.entry==='string'))throw Error('Formato incorrecto');if(!confirm('Restaurar reemplazará TODOS los listados exigibles actuales. ¿Continuar?'))return;examRequired=entries.map(x=>({course:x.course,unit:x.unit,entry:x.entry,key:examKey(x.entry),meaning:String(x.meaning||'')})).filter(x=>x.key);saveRequired();refreshUnits();feedback('Copia restaurada correctamente.')}catch(e){feedback('No se pudo restaurar: '+e.message)}finally{$v('vmRestore').value=''}};
+try{$v('vmLegacyBackup').hidden=localStorage.getItem(requiredSource.backupKey)===null}catch{}
+$v('vmLegacyBackup').onclick=()=>{
+ try{const raw=localStorage.getItem(requiredSource.backupKey);if(raw===null)throw Error('No hay copia anterior.');
+ download('examina_exigible_anterior_revision_20261211.json',raw,'application/json');
+ feedback('Copia anterior descargada. Revisa las altas personales antes de incorporarlas individualmente.');}
+ catch(error){feedback(error.message)}
+};
+$v('vmRestore').onchange=async()=>{
+ const input=$v('vmRestore'),file=input.files[0];if(!file)return;
+ try{
+  const raw=JSON.parse(await file.text()),entries=Array.isArray(raw)?raw:raw.entries;
+  if(!Array.isArray(entries)||!entries.every(x=>x&&['latin1','latin4','greek1'].includes(x.course)&&typeof x.unit==='string'&&typeof x.entry==='string'))throw Error('Formato incorrecto');
+  if(requiredSource?.revision&&raw.requiredRevision!==requiredSource.revision){
+   archiveLegacyRequired(entries);
+   feedback('Listado antiguo archivado para revisión. No se ha modificado el vocabulario exigible vigente.');
+   return;
+  }
+  if(!confirm('Restaurar reemplazará TODOS los listados exigibles actuales. ¿Continuar?'))return;
+  const rows=entries.map(x=>({...x,course:x.course,unit:x.unit,entry:x.entry,key:examKey(x.entry),meaning:String(x.meaning||'')})).filter(x=>x.key);
+  localStorage.setItem('examina_required_v9',JSON.stringify(rows));examRequired=rows;updateRequiredStatus();refreshUnits();feedback('Copia restaurada correctamente.');
+ }catch(e){feedback('No se pudo restaurar: '+e.message)}finally{input.value=''}
+};
 // Informe acumulativo independiente: deduplicación por clave de lema y primera aparición.
 function reviewData(){
  const course=$v('vmCourse').value,unit=$v('vmUnit').value;

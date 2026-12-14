@@ -7,7 +7,7 @@ const validDraft=(html='<div>Examen editado</div>')=>({
  schema:'examina-exam-draft',version:1,course:'latin1',model:'morf',html,created:'2026-11-13T00:00:00.000Z'
 });
 const schema='examina-unified-backup/v1';
-function create(initial={}){
+function create(initial={},withRequiredRevision=false){
  const values=new Map(Object.entries(initial).map(([k,v])=>[k,typeof v==='string'?v:JSON.stringify(v)]));
  let failAt=null;
  const localStorage={
@@ -19,6 +19,7 @@ function create(initial={}){
   document:{readyState:'loading',addEventListener(){}}
  };
  const context=vm.createContext({window:win,document:win.document,Blob,URL,setTimeout,Date,console});
+ if(withRequiredRevision)win.ExaminaRequiredLatinUnits={revision:'2026-12-11',revisionKey:'examina_required_docente_20261211'};
  for(const filename of ['culture-lat4.js','offline-lemmas.js','vocabulary-generator.js','unified-backup.js']){
   vm.runInContext(fs.readFileSync(path.join(__dirname,'..',filename),'utf8'),context,{filename});
  }
@@ -208,3 +209,22 @@ const bundle=(entries,extra={})=>({schema,version:1,created:'2026-11-13T00:00:00
  assert.ok(sw.includes("'./unified-backup.js'"));
 }
 console.log('Fase IV: respaldo, conflictos, autorizaciones, recuperación, rollback e idempotencia correctos.');
+
+{
+ // Una copia antigua no puede reactivar el vocabulario general como exigible.
+ const key='examina_required_v9',marker='examina_required_docente_20261211';
+ const current=[{course:'latin1',unit:'UD4',entry:'dux, ducis (m.)',key:'dux'}];
+ const old=[{course:'latin1',unit:'UD4',entry:'bos, bovis (m.)',key:'bos'}];
+ const state=create({[key]:current,[marker]:'2026-12-11'},true);
+ const copy=bundle({[key]:old});
+ const result=state.api.applyImport(copy);
+ assert.equal(result.archived,1);
+ assert.deepEqual(JSON.parse(state.storage.getItem(key)),current);
+ assert.deepEqual(state.api.readArchive()[0].value,old);
+ assert.throws(()=>state.api.restoreFromArchive(0),/revisa sus entradas/);
+ assert.equal(state.api.makeBackup().requiredRevision,'2026-12-11');
+ assert.equal(state.api.applyImport(copy).archived,0);
+ const reviewed=bundle({[key]:old},{requiredRevision:'2026-12-11'});
+ assert.equal(state.api.applyImport(reviewed).newItems,1,'Las altas posteriores a la revisión sí son portables');
+ assert.equal(JSON.parse(state.storage.getItem(key)).length,2);
+}

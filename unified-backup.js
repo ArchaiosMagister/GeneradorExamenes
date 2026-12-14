@@ -92,7 +92,9 @@
   if(liveDraft&&!validateDraft(liveDraft))throw Error('La vista previa actual no es un borrador válido');
   // No ofrecer como copia de seguridad un archivo que después no se pueda importar.
   // La validación incluye el historial, los límites de tamaño y los borradores.
-  return validateBackup({schema:SCHEMA,version:1,created:new Date().toISOString(),
+  const source=root.ExaminaRequiredLatinUnits;
+  const requiredRevision=source?.revision&&storage().getItem(source.revisionKey)===source.revision?source.revision:null;
+  return validateBackup({schema:SCHEMA,version:1,created:new Date().toISOString(),requiredRevision,
    entries,liveDraft,archive:readArchive(true)});
  }
  function validateBackup(data){
@@ -145,6 +147,11 @@
   const stats={newKeys:0,newItems:0,identical:0,conflicts:0,archived:0,awaitingEvidence:0};
   for(const [key,incoming] of Object.entries(data.entries)){
    if(key===AUTO_SCORES)continue;
+   // Las copias anteriores a la rectificación curricular pueden contener el banco general.
+   const requiredSource=root.ExaminaRequiredLatinUnits;
+   if(GROUPS[key]==='required'&&requiredSource?.revision&&data.requiredRevision!==requiredSource.revision){
+    addArchive.push({key,value:incoming});stats.conflicts++;continue;
+   }
    // Las autorizaciones importadas requieren contraste con el banco vigente.
    if(GROUPS[key]==='evidence'){
     addArchive.push({key,value:incoming});stats.awaitingEvidence+=Object.keys(incoming).length;
@@ -229,6 +236,8 @@
   const item=readArchive()[index];
   if(!item||item.key==='liveDraft'||!own(GROUPS,item.key))throw Error('Elige una entrada recuperable');
   if(GROUPS[item.key]==='evidence')throw Error('Usa la validación individual de autorizaciones');
+  if(GROUPS[item.key]==='required'&&root.ExaminaRequiredLatinUnits?.revision)
+   throw Error('Descarga el listado archivado y revisa sus entradas antes de incorporarlas individualmente al exigible vigente.');
   validateItem(item.key,item.value);
   const data={schema:SCHEMA,version:1,entries:{[item.key]:item.value},archive:[],liveDraft:null};
   return applyImport(data);

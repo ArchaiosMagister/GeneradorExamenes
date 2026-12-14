@@ -523,7 +523,7 @@ console.log('Vocabulario: prioridad docente, deduplicación por UD, ambigüedad,
  assert.match(importChecks.cultureStatus,/Línea 1: La clave/);
  const legacyCopy=await page.evaluate(()=>({
   vocab:[{course:'latin1',unit:'UD1',entry:'testrestore, –i',meaning:'Glosa de prueba'}],
-  sentences:[],culture:[],examRequired
+  sentences:[],culture:[],examRequired,requiredRevision:window.ExaminaRequiredLatinUnits.revision
  }));
  const extraBefore=await page.evaluate(()=>localStorage.getItem('examina_extra'));
  const restoreSetter=await page.evaluateHandle(()=>{
