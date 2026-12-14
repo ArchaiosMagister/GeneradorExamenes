@@ -1,91 +1,28 @@
-name: Publicación puntual de la rectificación curricular
+name: Reconstrucción puntual de HTML autónomo
 on:
   push:
     branches: [build/exigible-offline-20261214]
 permissions:
   contents: write
-  pull-requests: write
-  actions: write
-concurrency:
-  group: release-exigible-20261214
-  cancel-in-progress: false
 jobs:
-  release:
+  rebuild:
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
-    env:
-      GH_TOKEN: ${{ github.token }}
-      GH_REPO: ArchaiosMagister/GeneradorExamenes
-      EXPECTED_HEAD: e41333cb637a6fef322b46eeee204ae94e3a17d2
-      EXPECTED_BASE: 63ccd6c37f4fe23f327bd3a5b6d3965e0fca43b0
-      PR_CI: '49329919754'
+    timeout-minutes: 10
     steps:
-      - name: Exigir CI oficial y fusionar exclusivamente la rectificación autorizada
-        id: merge
-        shell: bash
+      - uses: actions/checkout@v4
+        with:
+          ref: fix/exigible-publicacion-20261214
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reconstruir y guardar solamente el artefacto derivado
         run: |
           set -euo pipefail
-          verify_pr() {
-            gh api "repos/$GH_REPO/pulls/261" | jq -e --arg head "$EXPECTED_HEAD" --arg base "$EXPECTED_BASE" '
-              .state == "open" and .head.sha == $head and .base.sha == $base
-              and .head.ref == "fix/exigible-publicacion-20261214" and .base.ref == "main"'
-            test "$(gh api "repos/$GH_REPO/git/ref/heads/main" --jq .object.sha)" = "$EXPECTED_BASE"
-          }
-          verify_pr
-          gh api "repos/$GH_REPO/actions/runs/$PR_CI" | jq -e --arg head "$EXPECTED_HEAD" '
-            .head_sha == $head and .event == "pull_request" and .path == ".github/workflows/offline-check.yml"'
-          gh run watch "$PR_CI" --interval 15 --exit-status
-          gh api "repos/$GH_REPO/actions/runs/$PR_CI" | jq -e '
-            .status == "completed" and .conclusion == "success"'
-          verify_pr
-          if [ "$(gh api "repos/$GH_REPO/pulls/261" --jq .draft)" = "true" ]; then
-            gh pr ready 261
-          fi
-          verify_pr
-          result=$(gh api -X PUT "repos/$GH_REPO/pulls/261/merge" -f sha="$EXPECTED_HEAD" -f merge_method=merge)
-          sha=$(jq -er 'select(.merged == true) | .sha' <<< "$result")
-          gh api "repos/$GH_REPO/commits/$sha" | jq -e --arg base "$EXPECTED_BASE" --arg head "$EXPECTED_HEAD" '
-            [.parents[].sha] == [$base,$head]'
-          test "$(gh api "repos/$GH_REPO/git/ref/heads/main" --jq .object.sha)" = "$sha"
-          echo "commit=$sha" >> "$GITHUB_OUTPUT"
-      - name: Validar el SHA exacto de main con CI obligatoria
-        id: ci
-        shell: bash
-        env:
-          COMMIT: ${{ steps.merge.outputs.commit }}
-        run: |
-          set -euo pipefail
-          test "$(gh api "repos/$GH_REPO/git/ref/heads/main" --jq .object.sha)" = "$COMMIT"
-          gh workflow run offline-check.yml --ref main
-          run_id=""
-          for i in $(seq 1 40); do
-            run_id=$(gh api "repos/$GH_REPO/actions/workflows/offline-check.yml/runs?branch=main&event=workflow_dispatch&head_sha=$COMMIT&per_page=20" --jq '.workflow_runs | map(select(.head_sha == "'"$COMMIT"'")) | first | .id // empty')
-            if [ -n "$run_id" ]; then break; fi
-            sleep 15
-          done
-          test -n "$run_id"
-          gh run watch "$run_id" --interval 15 --exit-status
-          gh api "repos/$GH_REPO/actions/runs/$run_id" | jq -e --arg sha "$COMMIT" '
-            .head_sha == $sha and .head_branch == "main" and .status == "completed" and .conclusion == "success"
-            and .path == ".github/workflows/offline-check.yml"'
-          echo "run=$run_id" >> "$GITHUB_OUTPUT"
-      - name: Publicar mediante el procedimiento habitual
-        shell: bash
-        env:
-          COMMIT: ${{ steps.merge.outputs.commit }}
-          CI_RUN: ${{ steps.ci.outputs.run }}
-        run: |
-          set -euo pipefail
-          test "$(gh api "repos/$GH_REPO/git/ref/heads/main" --jq .object.sha)" = "$COMMIT"
-          gh workflow run publish-online.yml --ref main -f commit="$COMMIT" -f ci_run="$CI_RUN"
-          echo "Publicación oficial solicitada para $COMMIT, CI $CI_RUN."
-          run_id=""
-          for i in $(seq 1 40); do
-            run_id=$(gh api "repos/$GH_REPO/actions/workflows/publish-online.yml/runs?branch=main&event=workflow_dispatch&head_sha=$COMMIT&per_page=20" --jq '.workflow_runs | map(select(.head_sha == "'"$COMMIT"'")) | first | .id // empty')
-            if [ -n "$run_id" ]; then break; fi
-            sleep 15
-          done
-          test -n "$run_id"
-          gh run watch "$run_id" --interval 15 --exit-status
-          gh api "repos/$GH_REPO/actions/runs/$run_id" | jq -e --arg sha "$COMMIT" '
-            .head_sha == $sha and .status == "completed" and .conclusion == "success"'
+          test "$(git rev-parse HEAD)" = "222f6c971b0a73392e5f5ee98dc2b8e7894005ec"
+          GIT_ALLOW_PROTOCOL=file node scripts/build-offline.mjs
+          git add -- offline.html
+          test "$(git diff --cached --name-only)" = "offline.html"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Reconstruir HTML autónomo con grafías filológicas conciliadas"
+          git push origin HEAD:refs/heads/fix/exigible-publicacion-20261214
