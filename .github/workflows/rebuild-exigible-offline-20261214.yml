@@ -1,0 +1,30 @@
+name: Reconstrucción puntual de HTML autónomo
+on:
+  push:
+    branches: [build/exigible-offline-20261214]
+permissions:
+  contents: write
+jobs:
+  rebuild:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fix/exigible-publicacion-20261214
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reconstruir y guardar solamente el artefacto derivado
+        env:
+          GIT_ALLOW_PROTOCOL: file
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "d78d9658a6a6ba8f7d96fb98f6d5924e61ca6c33"
+          node scripts/build-offline.mjs
+          git add -- offline.html
+          test "$(git diff --cached --name-only)" = "offline.html"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Reconstruir HTML autónomo con exigible docente rectificado"
+          git push origin HEAD:refs/heads/fix/exigible-publicacion-20261214
