@@ -1,12 +1,13 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs');
 const read=p=>fs.readFileSync(p,'utf8');
-const required=JSON.parse(read('required-latin-units.js').split('window.ExaminaRequiredLatinUnits=')[1].replace(/;\s*$/,''));
+const {generalCourses,assertExamCorrection}=require('./general-vocabulary-test-helper.cjs');
+const general={courses:generalCourses()};
 const html=read('index.html'),offline=read('offline.html');
 const index=JSON.parse(read('data/lemmas/teacher-forms.json'));
 const overrides=JSON.parse(read('data/lemmas/verified-overrides.json'));
-assert.equal(Object.values(required.courses.latin1).flat().length,1106);
-assert.equal(Object.values(required.courses.latin4).flat().length,541);
+assert.equal(Object.values(general.courses.latin1).flat().length,1106);
+assert.equal(Object.values(general.courses.latin4).flat().length,541);
 const start=html.indexOf('vocab.push(...'),end=html.indexOf(');\n',start);
 assert(start>0&&end>start);
 const bank=JSON.parse(html.slice(start+'vocab.push(...'.length,end));
@@ -18,8 +19,9 @@ const expected=[
  ['UD8','ōppĭdŭm, –ī','ŏppĭdŭm, –ī']
 ];
 for(const [unit,old,newForm] of expected){
- assert.equal(required.courses.latin4[unit].filter(x=>x===newForm).length,1,unit+': exigible '+newForm);
- assert(!required.courses.latin4[unit].includes(old));
+ assertExamCorrection('latin4',old,newForm);
+ assert.equal(general.courses.latin4[unit].filter(x=>x===newForm).length,1,unit+': exigible '+newForm);
+ assert(!general.courses.latin4[unit].includes(old));
  const rows=bank.filter(x=>x.course==='latin4'&&x.unit===unit);
  assert.equal(rows.filter(x=>x.entry===newForm).length,1,unit+': banco '+newForm);
  assert(!rows.some(x=>x.entry===old));

@@ -1,7 +1,8 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs');
 const read=p=>fs.readFileSync(p,'utf8');
-const required=JSON.parse(read('required-latin-units.js').split('window.ExaminaRequiredLatinUnits=')[1].replace(/;\s*$/,''));
+const {generalCourses,assertExamCorrection}=require('./general-vocabulary-test-helper.cjs');
+const general={courses:generalCourses()};
 const audit=JSON.parse(read('data/vocabulary/latin4-final-o-quantity-audit-20261122.json'));
 const teacher=JSON.parse(read('data/lemmas/teacher-forms.json'));
 const html=read('index.html');
@@ -13,22 +14,23 @@ assert.equal(audit.total,7);assert.equal(audit.items.length,7);
 assert.equal(audit.distinctLemmas,4);
 assert.equal(audit.automaticGradingEnabled,false);
 assert.equal(audit.morphologyPromotion,false);
-assert.equal(Object.values(required.courses.latin1).flat().length,1106);
-assert.equal(Object.values(required.courses.latin4).flat().length,541);
+assert.equal(Object.values(general.courses.latin1).flat().length,1106);
+assert.equal(Object.values(general.courses.latin4).flat().length,541);
 const pairs=new Set();
 for(const x of audit.items){
+ assertExamCorrection('latin4',x.from,x.to);
  const key=x.lemma+'/'+x.unit;
  assert(!pairs.has(key),'Repetido '+key);pairs.add(key);
  assert(/^https:\/\//.test(x.reference));
  assert(x.from.includes('ō̆')&&x.to.includes('ō'),'No es la cantidad debatida');
  assert.equal(x.from.replace('ō̆','ō'),x.to);
- assert.equal(required.courses.latin4[x.unit].filter(v=>v===x.to).length,1,'Exigible '+key);
- assert(!required.courses.latin4[x.unit].includes(x.from),'Exigible antiguo '+key);
+ assert.equal(general.courses.latin4[x.unit].filter(v=>v===x.to).length,1,'Banco histórico '+key);
+ assert(!general.courses.latin4[x.unit].includes(x.from),'Banco histórico antiguo '+key);
  const rows=bank.filter(v=>v.course==='latin4'&&v.unit===x.unit);
  assert.equal(rows.filter(v=>v.entry===x.to).length,1,'Banco '+key);
  assert(!rows.some(v=>v.entry===x.from),'Banco antiguo '+key);
 }
-for(const [ud,entries] of Object.entries(required.courses.latin4))
+for(const [ud,entries] of Object.entries(general.courses.latin4))
  for(const e of entries)assert(!/[āēīōūȳăĕĭŏŭ][̆̄]/u.test(e),'Doble cantidad '+ud+' '+e);
 const overrides=JSON.parse(read('data/lemmas/verified-overrides.json'));
 const records=overrides.entryCorrections.filter(x=>x.lang==='lat'&&x.course==='lat4'&&x.lemma==='cicero');
@@ -71,4 +73,4 @@ if(process.argv.includes('--offline')){
  assert(offline.includes('hŏmō, hominis (m.)'));
  assert(offline.includes('Cĭcĕrō, –onis (m.)'));
 }
-console.log('PASS: siete lecturas LAT4 en -ō, banco, 1647 entradas, migración sin tocar manuales y paridad web/offline');
+console.log('PASS: siete lecturas LAT4 en -ō, banco, 1647 entradas generales, migración sin tocar manuales y paridad web/offline');

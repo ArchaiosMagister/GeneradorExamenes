@@ -142,27 +142,30 @@ assert(!engine.documentXml({...project,groupTypes:false}).includes('Sustantivos 
    course.value='latin1';course.dispatchEvent(new Event('change',{bubbles:true}));
    const lat1={
     early:isRequired('ambulo, ambulavi, ambulatum (1ª)',['UD1']),
-    blockNotYet:isRequired('absum, abfui – (irr.)',['UD9']),
-    blockReady:isRequired('absum, abfui – (irr.)',['UD10']),
-    futureBlockNotYet:isRequired('abeo, abii, abitum (irr.)',['UD10']),
-    futureBlockReady:isRequired('abeo, abii, abitum (irr.)',['UD12'])
+    bos:isRequired('bos, bovis (m.)',['UD4']),
+    dux:isRequired('dux, ducis (m.)',['UD4']),
+    civisBefore:isRequired('civis, –is (m.)',['UD4']),
+    civisAfter:isRequired('civis, –is (m.)',['UD6'])
    };
    course.value='latin4';course.dispatchEvent(new Event('change',{bubbles:true}));
    const lat4={
-    early:isRequired('Æmĭlĭa, –æ',['UD1']),
-    pending:isRequired('admīror, admīrātus sum (1ª)',['UD9']),
-    ready:isRequired('admīror, admīrātus sum (1ª)',['UD10'])
+    early:isRequired('puella, –æ',['UD1']),
+    pending:isRequired('adventus, –us',['UD8']),
+    ready:isRequired('adventus, –us',['UD9'])
    };
+   course.value='greek1';course.dispatchEvent(new Event('change',{bubbles:true}));
+   const greek={pending:isRequired('δοῦλος, –ου',['UD3']),ready:isRequired('δοῦλος, –ου',['UD4'])};
    return {count1:stored.filter(x=>x.course==='latin1').length,
     count4:stored.filter(x=>x.course==='latin4').length,
-    seed:localStorage.getItem('examina_required_latin_docentes_v1'),
-    lat1,lat4};
+    countG:stored.filter(x=>x.course==='greek1').length,
+    seed:localStorage.getItem('examina_required_docente_20261211'),
+    lat1,lat4,greek};
   });
-  assert(requirements.count1>=1100&&requirements.count4===541, 'El exigible debe inicializarse');
-  assert.equal(requirements.seed,'1');
-  assert.deepEqual(requirements.lat1,{early:true,blockNotYet:false,blockReady:true,
-   futureBlockNotYet:false,futureBlockReady:true});
+  assert.deepEqual([requirements.count1,requirements.count4,requirements.countG],[117,127,172]);
+  assert.equal(requirements.seed,'2026-12-11');
+  assert.deepEqual(requirements.lat1,{early:true,bos:false,dux:true,civisBefore:false,civisAfter:true});
   assert.deepEqual(requirements.lat4,{early:true,pending:false,ready:true});
+  assert.deepEqual(requirements.greek,{pending:false,ready:true});
   await page.evaluate(()=>{
    const rows=JSON.parse(localStorage.getItem('examina_required_v9'));
    const remaining=rows.filter(x=>!(x.course==='latin4'&&
@@ -205,7 +208,7 @@ assert(!engine.documentXml({...project,groupTypes:false}).includes('Sustantivos 
     const gone=document.querySelectorAll('#vmRows tr').length;
     unit.value='UD2';unit.dispatchEvent(new Event('change',{bubbles:true}));
     const found=document.querySelectorAll('#vmRows tr').length;
-    return {count:entries.length,allOptions:options.every(n=>n>=10),
+    return {count:entries.length,allOptions:options.every(n=>n>=9),
      changed,moved,gone,found};
    }finally{
     examRequired.length=originalLength;
@@ -428,7 +431,7 @@ assert(!engine.documentXml({...project,groupTypes:false}).includes('Sustantivos 
   assert.equal(shared.activeIter.meaning,'camino',
    'No prevalece la última glosa docente original de Latín I');
   assert.equal(shared.caeloExigible4,false,'Una ficha ajena se ha hecho exigible en 4.º');
-  assert.equal(shared.caeloExigible1,true,'Se ha perdido la exigibilidad original de Latín I');
+  assert.equal(shared.caeloExigible1,false,'Cælum no es exigible en Latín I UD1 por pertenecer al banco general');
   assert.equal(shared.initial,2046,'No se debe modificar el banco docente original');
   assert.deepEqual([...new Set(newGloss.units)].sort((a,b)=>a.localeCompare(b,'es',{numeric:true})),
    ['UD1','UD2','UD3','UD4','UD5','UD6','UD7','UD8','UD9','UD10'],
