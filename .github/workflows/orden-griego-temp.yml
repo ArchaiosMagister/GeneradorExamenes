@@ -1,0 +1,18 @@
+name: Regenerar offline para orden de Griego I
+on:
+  push:
+    branches: [fix/orden-griego-i-20261217]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          node scripts/build-offline.mjs
+          git config user.name github-actions[bot]
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add offline.html
+          git commit -m "Actualizar HTML autónomo de Griego I"
+          git push origin HEAD:fix/orden-griego-i-20261217
