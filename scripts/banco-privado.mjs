@@ -47,6 +47,18 @@ function change(a,b){
 }
 html=html.slice(0,i)+'__BANK_ASSETS__'+html.slice(j);
 function applyChanges(){
+// Griego completo ya ofrece los pronombres como formas pf-/apf- en análisis.
+// No crear el antiguo editor sin pregunta que quedaba debajo de los acordeones.
+change('for(const [kind,pair] of Object.entries(labels)){',`for(const [kind,pair] of Object.entries(labels)){
+  if(kind==='pronouns'&&!examQuestionAvailable('pronouns'))continue;`);
+change('for(const item of alternatives){\n    const verbLabel=',`const pronounOptions=kind==='forms'?document.createElement('optgroup'):null;
+   if(pronounOptions)pronounOptions.label=examUiText('Pronombres','Pronoms');
+   for(const item of alternatives){
+    const verbLabel=`);
+change('select.append(new Option(description,item.id));\n   }',`const target=pronounOptions&&/^(pf|apf)-/.test(item.id)?pronounOptions:select;
+    target.append(new Option(description,item.id));
+   }
+   if(pronounOptions?.childElementCount)select.append(pronounOptions);`);
 change('const priority=rotating?', 'const curricularPriority=rotating?');
 change('const age=rotating?',`// La procedencia se aplica después de dificultad, bloqueos y compatibilidad.
    const priority=curricularPriority+(row.origin==='ia'?0:32);
