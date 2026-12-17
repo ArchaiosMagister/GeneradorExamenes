@@ -20,6 +20,25 @@ for(const [,attrs,code] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/
  try{new vm.Script(code)}catch(e){console.error(attrs.slice(0,120),e.message);process.exit(1)}
 }
 const part=(a,b)=>{const i=html.indexOf(a),j=html.indexOf(b,i);assert(i>=0&&j>i);return html.slice(i,j)};
+// Guardar una selección y volver a abrir el banco debe funcionar con cada ID.
+function verifyHistory(code){
+ const runtime=vm.createContext({});
+ vm.runInContext(code,runtime);
+ let saved=null;
+ const storage={getItem:()=>saved,setItem:(_,value)=>{saved=value}};
+ const open=()=>runtime.ExaminaSentenceBank.create(storage,()=>bank);
+ for(const course of ['greek1','latin1','latin4'])for(const scope of ['exam','review']){
+  const group=bank.filter(row=>row.course===course&&row.scope===scope);
+  for(let i=0;i<group.length;i+=40){
+  const ids=group.slice(i,i+40).map(row=>row.id);
+  open().remember(course,scope,ids);
+  assert.equal(open().rows().length,bank.length);
+  assert.deepEqual([...open().recent(course,scope).slice(0,ids.length)],ids.reverse());
+  }
+ }
+}
+verifyHistory(part('/* Personalizaciones docentes','})(globalThis);')+'})(globalThis);');
+if(process.argv[4])verifyHistory(fs.readFileSync(join(process.argv[4],'sentence-bank.js'),'utf8'));
 const ctx=vm.createContext({});
 vm.runInContext(part('const sentenceKey=text','function sentenceSelection(){')+';this.pick=selectApprovedSentences;',ctx);
 for(const [course,max] of Object.entries({latin4:8,latin1:10,greek1:14}))for(const scope of ['exam','review']){

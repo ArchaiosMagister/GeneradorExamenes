@@ -22,6 +22,6 @@ touch "$site/.nojekyll"
 bank_tmp=$(mktemp)
 trap 'rm -f "$bank_tmp"' EXIT
 node scripts/preparar-banco.mjs "$bank_tmp" "$site/offline.html" "$site"
-node scripts/test-banco-privado.mjs "$site/offline.html" "$bank_tmp"
+node scripts/test-banco-privado.mjs "$site/offline.html" "$bank_tmp" "$site"
 # Los borradores de auditoría no se distribuyen con las actividades.
 rm -f -- "$site"/data/greek1-{sentences,lexical-audit,glossary-coverage}-draft.json

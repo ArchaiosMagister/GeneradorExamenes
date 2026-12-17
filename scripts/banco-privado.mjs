@@ -15,6 +15,21 @@ for(const r of rows){
  assert(['ia','propia','docente','externa','libro'].includes(r.origin)&&['B','M','A'].includes(r.difficulty)&&r.tags.length);
  ids.add(r.id);texts.add(key);
 }
+// El banco distribuido incluye referencias con § y tildes. Conservar sus
+// identificadores exactos al leer historiales, ediciones y copias anteriores.
+const specialIds=rows.map(r=>r.id).filter(id=>!/^[a-z0-9][a-z0-9._-]{0,119}$/i.test(id));
+for(const id of specialIds)assert(/^source-[a-z0-9][a-z0-9._§áéíóúüñ-]{0,112}$/i.test(id),id);
+function adaptIds(script){
+ const marker="function validId(id){return ";
+ assert.equal(script.split(marker).length,2);
+ return script.replace(marker,()=>`const publishedSourceIds=new Set(${JSON.stringify(specialIds)});
+ function validId(id){return publishedSourceIds.has(id)||`);
+}
+html=adaptIds(html);
+if(site){
+ const modulePath=join(site,'sentence-bank.js');
+ fs.writeFileSync(modulePath,adaptIds(fs.readFileSync(modulePath,'utf8')));
+}
 const start=html.indexOf('id="examina-offline-assets" type="application/json">');
 const i=html.indexOf('>',start)+1,j=html.indexOf('</script>',i);
 assert(start>=0&&j>i);
