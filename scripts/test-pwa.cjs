@@ -387,7 +387,7 @@ const server=http.createServer(async(req,res)=>{
    const type=document.getElementById('sheetType');
    type.value='review';type.dispatchEvent(new Event('change',{bubbles:true}));
   });
-  await page.waitForFunction(()=>approvedReviewSentenceBank.length===1280);
+  await page.waitForFunction(()=>approvedReviewSentenceBank.length===1975&&approvedSentenceBank.length===1266);
   const review=await page.evaluate(()=>{
    $('course').value='latin1';$('course').dispatchEvent(new Event('change',{bubbles:true}));
    document.querySelectorAll('#unitChoices .unit-choice').forEach(box=>box.checked=units[Number(box.value)]==='UD7');
