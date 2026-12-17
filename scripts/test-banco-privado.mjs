@@ -1,7 +1,16 @@
 import fs from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
-const [file,source]=process.argv.slice(2);
+import {execFileSync} from 'node:child_process';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+let [file,source]=process.argv.slice(2);
+if(!file){
+ const tmp=fs.mkdtempSync(join(tmpdir(),'examina-'));
+ process.on('exit',()=>fs.rmSync(tmp,{recursive:true,force:true}));
+ source=join(tmp,'bank.json');file=join(tmp,'offline.html');
+ execFileSync(process.execPath,['scripts/preparar-banco.mjs',source,file]);
+}
 const html=fs.readFileSync(file,'utf8');
 const bank=JSON.parse(fs.readFileSync(source,'utf8'));
 const assets=JSON.parse(html.split('id="examina-offline-assets" type="application/json">')[1].split('</script>')[0]);

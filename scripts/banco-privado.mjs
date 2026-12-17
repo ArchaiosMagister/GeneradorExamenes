@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-const [year,input,bank,output]=process.argv.slice(2);
+import {join} from 'node:path';
+const [year,input,bank,output,site]=process.argv.slice(2);
 assert(['2026-2027','2027-2028'].includes(year));
 assert(output && output!==input);
 let html=fs.readFileSync(input,'utf8');
@@ -23,12 +24,14 @@ for(const c of ['latin4','latin1','greek1'])for(const scope of ['exam','review']
  assert(Array.isArray(data[path]));
  data[path]=rows.filter(r=>r.course===c&&r.scope===scope);
  assert(data[path].length);
+ if(site)fs.writeFileSync(join(site,path),JSON.stringify(data[path]));
 }
 function change(a,b){
  assert.equal(html.split(a).length,2,a);
  html=html.replace(a,()=>b);
 }
 html=html.slice(0,i)+'__BANK_ASSETS__'+html.slice(j);
+function applyChanges(){
 change('const priority=rotating?', 'const curricularPriority=rotating?');
 change('const age=rotating?',`// La procedencia se aplica después de dificultad, bloqueos y compatibilidad.
    const priority=curricularPriority+(row.origin==='ia'?0:32);
@@ -59,7 +62,20 @@ change('function buildFinalLexicon(chosen,sentences){',`function buildFinalLexic
 }
 function baseGlossary(chosen,sentences){`);
 change('latin1-\\d+\\.\\d+|teacher-', 'latin1-\\d+\\.\\d+|source-[a-zA-Z0-9._-]+|teacher-20261210-[a-zA-Z0-9._-]+|teacher-');
-for(const key of ['examina_teacher_sentence_bank_v1','examina_latin1_exam_sentence_rotation_v1','examina_sentence_selection_v1'])html=html.replaceAll(key,key+'_'+year.replace('-','_'));
-html=html.replace(/<h1>(Generador de exámenes|Vocabulario 2027–2028 · Borrador)<\/h1>/,'<h1>Generador · '+year+' · Privado</h1>').replace('Solo cambia el vocabulario exigible. Gramática y banco de la versión de origen.','Banco y vocabulario actualizados. Los demás ejercicios conservan la programación de origen.');
+}
+applyChanges();
+if(!site)for(const key of ['examina_teacher_sentence_bank_v1','examina_latin1_exam_sentence_rotation_v1','examina_sentence_selection_v1'])html=html.replaceAll(key,key+'_'+year.replace('-','_'));
+if(!site)html=html.replace(/<h1>(Generador de exámenes|Vocabulario 2027–2028 · Borrador)<\/h1>/,'<h1>Generador · '+year+' · Privado</h1>').replace('Solo cambia el vocabulario exigible. Gramática y banco de la versión de origen.','Banco y vocabulario actualizados. Los demás ejercicios conservan la programación de origen.');
 change('__BANK_ASSETS__',JSON.stringify(data).replaceAll('<','\\u003c'));
 fs.writeFileSync(output,html);
+
+if(site){
+ const index=join(site,'index.html'),ui=join(site,'sentence-bank-ui.js');
+ const marker='<!--@@SPLIT_BANK@@-->';
+ html=fs.readFileSync(index,'utf8')+marker+fs.readFileSync(ui,'utf8');
+ applyChanges();
+ const parts=html.split(marker);
+ assert.equal(parts.length,2);
+ fs.writeFileSync(index,parts[0]);
+ fs.writeFileSync(ui,parts[1]);
+}

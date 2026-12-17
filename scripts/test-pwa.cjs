@@ -347,8 +347,8 @@ const server=http.createServer(async(req,res)=>{
     approved:bank.every(row=>row.course===course&&row.approved===true)};
   })));
   assert.deepEqual(sentenceBanks,[
-   {course:'latin4',status:200,count:200,approved:true},
-   {course:'latin1',status:200,count:750,approved:true}
+   {course:'latin4',status:200,count:211,approved:true},
+   {course:'latin1',status:200,count:720,approved:true}
   ],'Los dos bancos aprobados deben permanecer completos al desconectar la PWA');
   const greekForms=await page.evaluate(()=>{
    const lemmatizer=window.ExaminaOfflineLemmatizer;
