@@ -18,3 +18,10 @@ mkdir "$site/docs"
 cp docs/lematizacion-{lectores,offline}.md docs/custodia-fuente-vocabula.md docs/lexicon-glosario.md "$site/docs/"
 sed "s/__PWA_BUILD_VERSION__/$revision/g" sw.js > "$site/sw.js"
 touch "$site/.nojekyll"
+
+bank_tmp=$(mktemp)
+trap 'rm -f "$bank_tmp"' EXIT
+node scripts/preparar-banco.mjs "$bank_tmp" "$site/offline.html" "$site"
+node scripts/test-banco-privado.mjs "$site/offline.html" "$bank_tmp"
+# Los borradores de auditoría no se distribuyen con las actividades.
+rm -f -- "$site"/data/greek1-{sentences,lexical-audit,glossary-coverage}-draft.json

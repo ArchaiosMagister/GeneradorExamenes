@@ -347,8 +347,8 @@ const server=http.createServer(async(req,res)=>{
     approved:bank.every(row=>row.course===course&&row.approved===true)};
   })));
   assert.deepEqual(sentenceBanks,[
-   {course:'latin4',status:200,count:200,approved:true},
-   {course:'latin1',status:200,count:750,approved:true}
+   {course:'latin4',status:200,count:211,approved:true},
+   {course:'latin1',status:200,count:720,approved:true}
   ],'Los dos bancos aprobados deben permanecer completos al desconectar la PWA');
   const greekForms=await page.evaluate(()=>{
    const lemmatizer=window.ExaminaOfflineLemmatizer;
@@ -387,7 +387,7 @@ const server=http.createServer(async(req,res)=>{
    const type=document.getElementById('sheetType');
    type.value='review';type.dispatchEvent(new Event('change',{bubbles:true}));
   });
-  await page.waitForFunction(()=>approvedReviewSentenceBank.length===1280);
+  await page.waitForFunction(()=>approvedReviewSentenceBank.length===1975&&approvedSentenceBank.length===1266);
   const review=await page.evaluate(()=>{
    $('course').value='latin1';$('course').dispatchEvent(new Event('change',{bubbles:true}));
    document.querySelectorAll('#unitChoices .unit-choice').forEach(box=>box.checked=units[Number(box.value)]==='UD7');
