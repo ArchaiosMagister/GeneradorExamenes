@@ -31,6 +31,9 @@ const query=page=>page.evaluate(()=>({
 async function run(page,file){
  for(const model of ['complete']){
   await select(page,'greek1',model,'UD1');
+  const groups=await page.locator('#examQuestionPicker fieldset').evaluateAll(nodes=>
+   nodes.map(node=>Array.from(node.querySelectorAll('[data-question-choice]'),el=>el.dataset.questionChoice)));
+  assert.deepEqual(groups,[['decl','forms','change-number','retroversion','verb'],['etymology','roots'],['sent']]);
   let x=await query(page);
   const exhausted=await page.evaluate(()=>{
    const row=[...document.querySelectorAll('.greek-question-options')]

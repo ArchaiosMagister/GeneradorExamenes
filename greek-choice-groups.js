@@ -456,13 +456,11 @@
   const caption=document.createElement('span');caption.textContent=name.textContent;
   check.setAttribute('role','switch');option.append(check,caption);
   const picker=$('examQuestionPicker');
-  let group=picker.querySelector('[data-greek-choices]');
-  if(!group){
-   group=document.createElement('fieldset');group.dataset.greekChoices='';
-   const legend=document.createElement('legend');legend.textContent=t('Alternativas de Griego I','Alternatives de Grec I');
-   group.append(legend);picker.append(group);
-  }
-  group.append(option);summary.append(name);detail.append(summary);
+  const anchor=picker.querySelector(config.key==='roots'
+   ? '[data-question-choice="etymology"]' : '[data-question-choice="verb"]');
+  if(config.key==='roots')anchor.after(option);
+  else anchor.before(option);
+  summary.append(name);detail.append(summary);
   detail.dataset.included=String(check.checked);detail.hidden=!check.checked;
   check.onchange=()=>{
     window.ExaminaSavePreviousExam?.();
@@ -577,6 +575,11 @@
     const caption=option?.querySelector('span');
     if(caption&&caption.textContent!==name)caption.textContent=name;
    }
+   const picker=$('examQuestionPicker');
+   const verb=picker.querySelector('[data-question-choice="verb"]');
+   const forms=picker.querySelector('[data-question-choice="forms"]');
+   if(verb&&forms&&(verb.compareDocumentPosition(forms)&Node.DOCUMENT_POSITION_FOLLOWING))
+    verb.before(forms);
    for(const config of extras)
     if(!host.querySelector('[data-greek-custom="'+config.key+'"]'))host.append(menuBox(config));
    for(const config of extras){
