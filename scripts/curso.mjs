@@ -86,6 +86,23 @@ for(const file of ['index.html','offline.html','required-latin-units.js','senten
  if(page){
   change("requiredSource?.revision==='2026-12-11'","['2026-12-11','2027-2028-20261217'].includes(requiredSource?.revision)");
   change('return examinaEmbeddedAsset(path)||','return window.schoolProfile?.banks[path]||examinaEmbeddedAsset(path)||');
+  // Course-specific unit controls, contents and reviewed Greek paradigms.
+  change('units=[...new Set((currentCourse()',`units=window.schoolProfile?Object.keys(schoolProfile.titles[currentCourse()]).filter(u=>u!=='UD0').sort((a,b)=>examUnitNumber(a)-examUnitNumber(b)):[...new Set((currentCourse()`);
+  change("data=course==='latin1'?LATIN_I_TOPICS",`data=window.schoolProfile?Object.entries(schoolProfile.titles[course])
+   .filter(([u])=>u!=='UD0').map(([u,title])=>({unit:examUnitNumber(u),topics:[title.replace(/\\.$/,'')]}))
+   .sort((a,b)=>a.unit-b.unit):course==='latin1'?LATIN_I_TOPICS`);
+  change('function greekCorpus(){',`if(window.schoolProfile){
+   for(const [key,r] of Object.entries(greekExplicitVerbEvidence)){
+    if(r.unit===13&&/^(pluscuam)?perfecto$/.test(r.tense))r.unit=14;
+    if(key==='ηγεομαι')r.unit=6;
+    if(key==='ηγεομαι-future')r.unit=11;
+   }
+  }
+  function greekCorpus(){`);
+  change('4:[/preposiciones/,/regimen verbal/]',"4:[/preposiciones/,/regimen verbal/,...(globalThis.schoolProfile?[/contract/]:[])]");
+  change('10:[/participio/,/genitivo absoluto/]',"10:globalThis.schoolProfile?[/participio de presente/]:[/participio/,/genitivo absoluto/]");
+  change('13:[/perfecto/,/pluscuamperfecto/]',"13:globalThis.schoolProfile?[/participio de aoristo/,/genitivo absoluto/]:[/perfecto/,/pluscuamperfecto/]");
+  change('14:[/verbos contractos/,/temas en silbante/]',"14:globalThis.schoolProfile?[/perfecto/,/pluscuamperfecto/]:[/verbos contractos/,/temas en silbante/]");
   change('if(migrateSeededLatinVerbEntries(examRequired))','if(!window.schoolProfile&&migrateSeededLatinVerbEntries(examRequired))');
   change('function requiredEntryKey(course,entry,key){',`function requiredEntryKey(course,entry,key){
  if(window.schoolProfile){
@@ -112,6 +129,9 @@ for(const next of [false,true,false]){
  vm.runInContext(html.split('</title><script>')[1].split('</script>')[0]+get('required-latin-units.js')+get('sentence-bank.js')+pick,ctx);
  const source=ctx.ExaminaRequiredLatinUnits;
  const store=ctx.yearStore;
+ for(const [,attrs,code] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)){
+  if(!attrs.includes('application/json'))new vm.Script(code);
+ }
  const current=JSON.parse(store.getItem('examina_required_v9')||'[]');
  const result=source.initialize(current,store,x=>x);
  assert.equal(result.rows.length,next?635:source.rows.length);
