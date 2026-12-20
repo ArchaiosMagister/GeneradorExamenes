@@ -8590,7 +8590,8 @@ async function completeSentenceGlossInBackground(){
    const row=examGlossCandidates.get(identity);
    const result=examContextReadings.get(reader+JSON.stringify(job));
    let choice=row&&automaticExamGlossChoice(row,result,course,bank);
-   if(row){
+   // Una consulta interrumpida debe reintentarse antes de completar la ficha.
+   if(row&&result){
     try{choice=await lexiconBackupChoice(row,job,choice,course,backupCache)}catch{}
     if(!active()||!acceptsAutomaticGloss(identity)||automaticGlossManualReview.has(identity)||
        !currentExamGlossTargets(true).has(identity))continue;

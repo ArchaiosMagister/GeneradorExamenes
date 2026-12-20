@@ -146,7 +146,10 @@ async function sentenceGlosses(page){
    .some(node=>node.textContent.toLowerCase().normalize('NFC').includes(value)),citation);
   if(citation==='dissimulo'){
    const entry=await page.locator('#examSentenceGlossary .gloss-item').filter({hasText:'dissimulo'}).textContent();
-   assert.match(entry,unit==='UD3'?/^dissimulo\s+\(1ª\)$/u:/dissimulo, dissimulavi, dissimulatum/u);
+   // El respaldo puede aportar una traducción sin cambiar la conjugación exigible.
+   const [head,...gloss]=entry.split(':');
+   if(gloss.length)assert.match(gloss.join(':'),/disimular/u);
+   assert.match(head,unit==='UD3'?/^dissimulo\s+\(1ª\)$/u:/dissimulo, dissimulavi, dissimulatum/u);
   }
   assert.equal(await page.locator('#newSentences').inputValue(),text);
  }
