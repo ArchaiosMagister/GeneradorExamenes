@@ -102,6 +102,7 @@ async function main(){
    // Contrato de nombres: selección explícita, sin expandir por "acumulativo".
    const cases=[
     {course:'latin1',type:'exam',lang:'es',units:['UD1'],word:'ex ud1 lat1.docx',pdf:'ex ud1 lat1.pdf'},
+    {course:'latin1',type:'exam',lang:'es',units:['UD5'],word:'ex ud5 lat1.docx',pdf:'ex ud5 lat1.pdf'},
     {course:'latin4',type:'review',lang:'va',units:['UD2','UD4'],word:'ficha repaso ud2-ud4 lat4 val.docx',pdf:'ficha repaso ud2-ud4 lat4 val.pdf'},
     {course:'greek1',type:'exam',lang:'va',units:['UD3','UD10'],word:'ex ud3-ud10 gr1 val.docx',pdf:'ex ud3-ud10 gr1 val.pdf'},
     {course:'latin1',type:'review',lang:'es',units:['UD7'],word:'ficha repaso ud7 lat1.docx',pdf:'ficha repaso ud7 lat1.pdf'},
@@ -122,9 +123,10 @@ async function main(){
      });
      return {
       selected:found,word:window.ExaminaExportFilename('docx'),
-      pdf:window.ExaminaExportFilename('pdf')
+      pdf:window.ExaminaExportFilename('pdf'),draft:window.ExaminaExportFilename('json')
      };
     },c);
+    assert.equal(found.draft,c.word.replace(/\.docx$/,'.json'));
     assert.deepEqual(found.selected,c.units,filename+': unidades marcadas '+c.course);
     for(const field of ['word','pdf'])
      assert.equal(found[field],c[field],filename+': nombre '+field+' para '+c.course+' '+c.lang);
@@ -142,6 +144,16 @@ async function main(){
     generate();
     window.ExaminaScoring?.sync?.();
    });
+   const draft=await page.evaluate(async()=>{
+    const original=downloadBlob;
+    let file;
+    try{
+     downloadBlob=(name,blob)=>{file={name,blob}};
+     document.getElementById('downloadDraft').click();
+    }finally{downloadBlob=original}
+    return {name:file.name,valid:!!JSON.parse(await file.blob.text())};
+   });
+   assert.deepEqual(draft,{name:'ficha repaso ud1 lat1 val.json',valid:true});
    const wordFiles=await page.evaluate(()=>{
     const records=[],original=downloadBlob;
     const review=window.ExaminaTeacherReview,oldReview=review?.evidenceMayExport;
