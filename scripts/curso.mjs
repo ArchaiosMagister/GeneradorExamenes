@@ -1,3 +1,4 @@
+import {applyMorphology} from './morfologia-2027.mjs';
 import fs from 'node:fs';
 import {join} from 'node:path';
 import assert from 'node:assert/strict';
@@ -60,7 +61,7 @@ function start(data){
   }
  });
 }
-const boot='('+start.toString()+')('+JSON.stringify({...profile,banks}).replaceAll('<','\\u003c')+');';
+const boot='('+start.toString()+')('+JSON.stringify({...profile,banks,morph:read('morfologia')}).replaceAll('<','\\u003c')+');';
 new vm.Script(boot);
 const picker=`<label class="no-print" style="display:inline-flex;align-items:center;gap:6px;margin:0;font:500 14px system-ui"><span id="yearLabel">Curso</span><select id="schoolYear" style="width:auto;min-width:0;margin:0;padding:6px 26px 6px 10px;font:inherit"><option value="2026-2027">2026/27</option><option value="2027-2028">2027/28</option></select></label>`;
 for(const file of ['index.html','offline.html','required-latin-units.js','sentence-bank.js','suite.js','unified-backup.js']){
@@ -113,6 +114,7 @@ for(const file of ['index.html','offline.html','required-latin-units.js','senten
  }`);
   change('</h1></header>','</h1>'+picker+'</header>');
   change('<header class="top">','<header class="top" style="display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 20px">');
+  applyMorphology(change);
   change('</title>','</title><script>'+boot+'if(window.schoolProfile)schoolProfile.ids=new Set(Object.values(schoolProfile.banks).flat().map(x=>x.id));</script>');
  }
  fs.writeFileSync(path,s);
