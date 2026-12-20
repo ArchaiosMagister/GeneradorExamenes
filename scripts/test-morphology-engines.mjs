@@ -98,3 +98,27 @@ const answers=await latin.query([
 ]);
 assert.deepEqual(answers.map(result=>result.winner?.lemme||null),['sum','edo',null]);
 console.log(count+' positivos bilingües con motores reales, más homógrafos, concordancias y falsos positivos.');
+
+// Los tres infinitivos de César tienen también lecturas pasivas válidas.
+{
+ const words='Caesar primis diebus castra magnis operibus munire et ex finitimis municipiis frumentum comportare reliquasque copias exspectare instituit'.split(' ');
+ const query=words.flatMap((w,index)=>['munire','comportare','exspectare'].includes(w)?[{words,index,plainClause:true}]:[]);
+ const results=await latin.query(query);
+ assert.deepEqual(results.map(r=>r.winner?.lemme),['munio','comporto','exspecto']);
+ for(const {winner} of results){
+  assert.equal(winner.indMorph,'infinitivo de presente activo');
+  assert(winner.formes.some(f=>f.morpho.includes('pasivo')));
+ }
+ const [alone]=await latin.query([{words:['comportare'],index:0,plainClause:true}]);
+ assert(!alone.winner.infinitiveEvidence,'Una consulta aislada no hereda la decisión contextual');
+}
+{
+ const [post]=await latin.query([{words:['Caesar','constituit','frumentum','comportare'],index:3,plainClause:true}]);
+ assert.equal(post.winner.indMorph,'infinitivo de presente activo');
+ const [afterArticle,afterPrep]=await greek.query([
+   {words:['τῆς','Ἀθηνᾶς'],index:1,adjacent:true},
+   {words:['ἐν','ἀρχῇ'],index:1,adjacent:true}]);
+ assert.match(afterArticle.winner.indMorph,/genitivo femenino singular/);
+ assert.match(afterPrep.winner.indMorph,/dativo femenino singular/);
+ assert.equal(afterPrep.winner.caseEvidence.governor,'ἐν');
+}

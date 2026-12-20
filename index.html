@@ -2594,6 +2594,7 @@ function examReaderJob(row,greek){
   greek&&match[0].replace(/[’']$/u,'')===row.form));
  if(index<0||matches.length>60||matches.some(match=>match[0].length>64))return null;
  return {words:matches.map(match=>match[0]),index,
+  ...(greek&&index>0&&/^\s+$/u.test(row.context.slice(matches[index-1].index+matches[index-1][0].length,row.offset))?{adjacent:true}:{}),
   plainClause:!greek&&/^[\p{Script=Latin}\p{M}\s]+$/u.test(row.context)};
 }
 function preferredExamReading(row,result,greek){
@@ -2688,8 +2689,8 @@ let lastAutomaticSentenceGloss='',automaticGlossRetry={signature:'',count:0,at:0
 const automaticGlossManualReview=new Set();
 function acceptsAutomaticGloss(identity){
  const saved=examGlossDecisions[identity];
- return !saved||saved.source==='collatinus'&&saved.automatic&&!saved.teacherEdited&&
-  !saved.meaning&&!window.ExaminaLexicon.has(saved.lexicalIdentity);
+ return !saved||['collatinus','eulexis'].includes(saved.source)&&saved.automatic&&!saved.teacherEdited&&
+  (!saved.meaning||$('lang').value==='va'&&!saved.meaning_va)&&!window.ExaminaLexicon.has(saved.lexicalIdentity);
 }
 function automaticGlossPending(greek){
  const words=[...currentExamGlossTargets(true)].flatMap(identity=>{
@@ -2699,7 +2700,7 @@ function automaticGlossPending(greek){
  return words.concat([...examCompoundJobs].map(([identity,job])=>({identity,job})));
 }
 function automaticGlossSignature(context,pending){
- return JSON.stringify([context,pending.map(x=>x.identity)]);
+ return JSON.stringify([context,$('lang').value,pending.map(x=>x.identity)]);
 }
 function queueAutomaticSentenceGloss(){
  const panel=$('examSentenceGlossary');
@@ -2782,10 +2783,24 @@ async function completeSentenceGlossInBackground(){
     if(!active()||!acceptsAutomaticGloss(identity)||automaticGlossManualReview.has(identity)||
        !currentExamGlossTargets(true).has(identity))continue;
    }
+   // Completar solo el campo ausente de una ficha ya identificada.
+   const known=reviewGlossRows.get(identity)||documentedGlossRows.get(identity);
+   if(known&&choice){
+    if(known.teacherEdited||window.ExaminaLexicon.has(known.lexicalIdentity)||
+       examKey(known.entry)!==examKey(choice.entry)||glossType(known.entry)!==glossType(choice.entry))continue;
+    choice={...choice,entry:known.entry,lexicalIdentity:known.lexicalIdentity,
+     meaning:known.meaning||choice.meaning,meaning_va:known.meaning_va||choice.meaning_va};
+   }
    const previous=examGlossDecisions[identity];
    const sameReading=!previous||choice?.meaning&&examKey(previous.entry)===examKey(choice.entry)&&
     glossType(previous.entry)===glossType(choice.entry);
-   if(choice&&sameReading){examGlossDecisions[identity]=previous?{...choice,entry:previous.entry}:choice;changed=true}
+   if(choice&&sameReading){
+    const next=previous?{...choice,entry:previous.entry,meaning:previous.meaning||choice.meaning,
+     meaning_va:previous.meaning_va||choice.meaning_va}:choice;
+    if(!previous||next.meaning!==previous.meaning||next.meaning_va!==previous.meaning_va){
+     examGlossDecisions[identity]=next;changed=true;
+    }
+   }
   }
   if(changed)saveExamGlossDecisions();
   if(changed||compoundsReady)refreshSentenceGlossary();
@@ -3102,7 +3117,8 @@ function latinGlossCitation(entry,source=entry,category=glossType(source)){
 function reviewGlossContext(sentences,course){
  const review=sentenceDocumentType()==='review',contexts=new Map();
  const glossary=review?reviewSentenceGlosses[course]:null;
- if(review?!glossary:course!=='latin1')return contexts;
+ const support=globalThis.schoolReadings;
+ if(!support&&(review?!glossary:course!=='latin1'))return contexts;
  // Los apoyos de examen se guardan en la propia entrada aprobada, no en
  // el repaso ni en el índice morfológico. Solo se usan para texto idéntico.
  const bank=new Map((review?approvedReviewSentenceBank:approvedSentenceBank)
@@ -3112,19 +3128,27 @@ function reviewGlossContext(sentences,course){
  for(const {text} of sentences){
   const original=text.trim().normalize('NFC'),record=bank.get(original);
   let words,entries;
-  if(review){words=record&&glossary.bySentence[record.id];entries=glossary.entries}
+  if(review){words=record&&glossary?.bySentence[record.id];entries=glossary?.entries}
   else if(record?.glossary?.length){
    entries=record.glossary.map(([,lemma,entry,es,va])=>[lemma,entry,es,va]);
    words=Object.fromEntries(record.glossary.map(([form],i)=>[form,i]));
   }
+  const corrected=record&&support?.rows[record.id]?.[1];
+  let ordinal=0;
   for(const clause of original.split(/[.!?;·;\n]+/u)){
    const key=clause.trim().replace(/\s+/gu,' ').normalize('NFC');
    if(!key)continue;
+   const extra=new Map();
+   if(corrected)for(const m of key.matchAll(/[\p{L}\p{M}]+/gu)){
+    const match=corrected.find(([slot,form])=>slot===ordinal&&form===m[0]);
+    if(match)extra.set(m.index,{form:m[0],entry:support.entries[match[2]]});
+    ordinal++;
+   }
    // Una cláusula repetida en una oración propia no hereda glosas de otra.
    // Mantener la política de repaso preexistente.
    if(!review&&seenContexts.has(key)){contexts.delete(key);continue}
    seenContexts.add(key);
-   if(words)contexts.set(key,{words,entries,source:review?'review':'exam-bank'});
+   if(words||extra.size)contexts.set(key,{words,entries,extra,source:review?'review':'exam-bank'});
   }
  }
  return contexts;
@@ -3132,7 +3156,14 @@ function reviewGlossContext(sentences,course){
 function applyReviewGloss(row,context,course){
  if(!context)return row;
  const spelling=course==='greek1'?row.form.normalize('NFC'):normLex(row.form).replace(/v/g,'u');
- const gloss=context.entries[context.words[spelling]];
+ const gloss=context.entries?.[context.words?.[spelling]];
+ const extra=context.extra?.get(row.offset);
+ if(!gloss&&extra?.form===row.form&&!row.teacherEdited){
+  const [entry,meaning,meaning_va]=extra.entry;
+  const choice={...row,entry,lemma:examKey(entry),meaning,meaning_va,status:'documented',
+   source:'teacher',origin:'Lectura contextual del banco',warning:''};
+  return choice;
+ }
  if(!gloss)return row;
  const [lemma,entry,meaning,meaning_va]=gloss;
  const type=glossType(entry),source=context.source||'review';
@@ -3222,6 +3253,10 @@ function analyzeExamVocabulary(text,course,bank,phraseChoices=[],reviewContexts=
     saved.source==='teacher'||
     (saved.source==='review'&&sentenceDocumentType()==='review'||
      saved.source==='exam-bank'&&course==='latin1'&&sentenceDocumentType()==='exam'))&&validExternalGloss(saved)){
+   const restored=saved.source==='eulexis'&&saved.automatic&&!saved.teacherEdited&&
+    !window.ExaminaLexicon.has(saved.lexicalIdentity)&&row.status==='documented'&&
+    headLex(row.entry)===headLex(saved.entry)&&(!saved.meaning||!saved.meaning_va)&&row.meaning;
+   if(restored)return sourceGloss(row);
    const original=lexicalGlossBase(saved,course);
    documentedGlossRows.set(examGlossIdentity(course,row.identity||row.form),original);
    const selected=window.ExaminaLexicon.apply(original);
@@ -3515,7 +3550,7 @@ function renderExamGlossReview({bank=[],course=currentCourse(),language=$('lang'
   decision(row,identity)+'</label>').join(''));
  const translations=section('exam-gloss-pending',t('Traducciones pendientes','Traduccions pendents'),
   pending.map(row=>'<div class="exam-reading-row exam-review-line"><span>'+classical(headLex(row.entry))+'</span>'+
-   (!bank.some(item=>examKey(item.entry)===examKey(row.entry))?examReaderButton(course,row):'')+'</div>').join(''));
+   (!row.teacherEdited&&!window.ExaminaLexicon.has(row.lexicalIdentity)?examReaderButton(course,row):'')+'</div>').join(''));
  const unknown=section('exam-gloss-unknown',t('Sin candidatos','Sense candidats'),
   [...unresolved].map(word=>'<div class="exam-reading-row exam-review-line"><span>'+classical(word)+'</span><div class="exam-reading-actions">'+
    unknownRows.filter(row=>row.form===word).map(row=>examReaderButton(course,row)).join('')+'</div></div>').join(''));

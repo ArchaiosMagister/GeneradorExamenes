@@ -890,14 +890,17 @@ function greekReferenceForms(bank){
  });
  const prepLabel=entry=>entry.replace(/\s+\+\s*(genitivo|acusativo|dativo)(?:\s*\|\s*(genitivo|acusativo|dativo))?(?:\s*\|\s*(genitivo|acusativo|dativo))?$/,
   (_,a,b,c)=>' (prep. + '+[a,b,c].filter(Boolean).map(s=>({genitivo:'gen.',acusativo:'ac.',dativo:'dat.'}[s])).join('/')+')');
- const addIrregular=(forms,entry,meaning)=>{
+ const addIrregular=(forms,entry,meaning,meaningVa='')=>{
   const saved=bankByHead(head(entry));
   const sourceEntry=saved?.entry||supplementaryEntries[entry]||entry;
   const outputEntry=saved?.entry||prepLabel(sourceEntry);
   const record={lemma:key(head(saved?.entry||entry)),entry:outputEntry,
-   meaning:saved?saved.meaning||'':meaning,meaning_va:saved?.meaning_va||'',attested:true,origin:'paradigma gramatical explícito'};
+   meaning:saved?saved.meaning||'':meaning,meaning_va:saved?saved.meaning_va||'':meaningVa,attested:true,origin:'paradigma gramatical explícito'};
   for(const form of forms)add(form,record);
  };
+ // Eulexis 11367 y LSJ. El espíritu áspero es la variante ática.
+ addIrregular('ἅμαξα ἅμαξαν ἁμάξης ἁμάξῃ ἅμαξαι ἁμαξῶν ἁμάξαις ἁμάξας ἄμαξα ἄμαξαν ἀμάξης ἀμάξῃ ἄμαξαι ἀμαξῶν ἀμάξαις ἀμάξας'.split(' '),'ἄμαξα, –ης (ἡ)','carro','carro');
+ addIrregular(['πομπή','πομπὴ','πομπῆς','πομπαί','πομπαὶ'],'πομπή, –ῆς (ἡ)','procesión','processó');
  addIrregular(['ὁ','ἡ','τό','τὸ','τοῦ','τῆς','τῷ','τῇ','τόν','τὸν','τήν','τὴν',
   'οἱ','αἱ','τά','τὰ','τῶν','τοῖς','ταῖς','τούς','τοὺς','τάς','τὰς'],
   'ὁ, ἡ, τό','el, la, lo (artículo)');
@@ -1062,7 +1065,7 @@ function greekReferenceForms(bank){
   ['ἀγγέλλω','anunciar',['ἀγγέλλοντων']],
   ['Αἴγινα','Egina',['Αἰγίνῃ']],
   ['ἀκούω','escuchar',['ἀκούεται','ἀκούσει']],
-  ['ἅμαξα','carro',['ἁμάξης']],
+
   ['ἀνδρεῖος','valiente',['ἀνδρεῖοί']],
   ['ἀνακράζω','gritar',['ἀνέκραγον']],
   ['ἀποθνῄσκω','morir',['ἀπέθανον','ἀπέθνῃσκον','ἀποθνῄσκοντα','ἀποθνῄσκοντος']],
@@ -1653,7 +1656,13 @@ function analyze(data,text,course,bank,{contextual=false,unit='',sentenceGlossar
    enclitic=[...explicit,...indexed].map(x=>({...x,
     origin:'análisis de la base con enclítica -que, sin alterar el original'}));
   }
-  const supplement=greek?.get(normal)||[];
+  let supplement=greek?.get(normal)||[];
+  // La elisión requiere apóstrofo y vocal siguiente. No cambiar el texto,
+  // las posiciones ni las claves de las decisiones del profesor.
+  if(greek&&contextual&&!supplement.length&&/^[᾽’ʼ'᾿]\s*[αεηιουω]/u.test(context.slice(offset+form.length).normalize('NFD').toLowerCase())){
+   const full=new Map([['μετ','μετά'],['μεθ','μετά'],['παρ','παρά'],['οὔτ','οὔτε'],['οὔθ','οὔτε'],['ἀλλ','ἀλλά'],['ἀπ','ἀπό'],['ἀφ','ἀπό'],['ἐπ','ἐπί'],['ἐφ','ἐπί'],['κατ','κατά'],['καθ','κατά'],['δι','διά']]).get(greekSpelling(form));
+   if(full)supplement=(greek.get(key(full))||[]).filter(c=>c.exactForms?.has(full)).map(c=>({...c,exactForms:new Set([greekSpelling(form)])}));
+  }
   // La normalización ayuda a encontrar formas; la grafía exacta con
   // diacríticos decide el lema cuando hay coincidencia documentada.
   const written=lang==='grc'?greekSpelling(form):'';

@@ -304,6 +304,17 @@ const bankStart=originalHTML.indexOf('let vocab=')+10;
 const sourceBank=JSON.parse(originalHTML.slice(bankStart,originalHTML.indexOf(';',bankStart)));
 for(const m of originalHTML.matchAll(/vocab\.push\(\.\.\.(\[.*\])\);/g))sourceBank.push(...JSON.parse(m[1]));
 const GreekBank=sourceBank.filter(x=>x.course==='greek1');
+for(const surface of ['ἅμαξαν','ἄμαξαν','ἁμάξης','ἁμάξῃ','ἅμαξαν'.normalize('NFD')]){
+ const [r]=api.analyze(data,surface,'gr1',GreekBank,{contextual:true,sentenceGlossary:true});
+ assert.equal(r.entry,'ἄμαξα, –ης (ἡ)');
+ assert.equal(r.meaning,'carro');
+ assert.equal(r.meaning_va,'carro');
+}
+for(const [phrase,lemma] of [['μετ᾽ αὐτῶν','μετά'],['παρ’ αὐτῶν','παρά'],["οὔτ' ἀργύρια",'οὔτε']]){
+ const [r]=api.analyze(data,phrase,'gr1',GreekBank,{contextual:true,sentenceGlossary:true});
+ assert.ok(r.entry.normalize('NFC').startsWith(lemma),r.entry);
+}
+
 
 // La cobertura extra de Latín I usa paradigmas escolares pero no modifica
 // registros source=0/1/5 ni resuelve arbitrariamente lemas homógrafos.

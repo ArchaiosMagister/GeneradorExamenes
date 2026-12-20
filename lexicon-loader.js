@@ -6,7 +6,7 @@
 
  async function standalone(packed) {
   const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',packed)),n=>n.toString(16).padStart(2,'0')).join('');
-  if(digest!=='b5419ad22cb77ae04ae6ac3f9cf6b03df615255488da66191c819fb673984b12')throw Error('Lexicon incompleto');
+  if(digest!=='6d0751cc97cf34fd148959284f23440273a7489d5e1215f1fcc5cb2c025aacd0')throw Error('Lexicon incompleto');
   const decoded = new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'));
   const files = await new Response(decoded).json();
   const urls = new Map();

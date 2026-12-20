@@ -1138,6 +1138,25 @@
   "zeus": "Zeus"
 };
  const exact=new Map(Object.entries(translations));
+ // Equivalencias de acepciones completas del banco griego.
+ for(const [es,va] of Object.entries({
+  "el, la, lo (artículo)": "el, la, el (article)",
+  "él mismo; él, ella; mismo": "ell mateix; ell, ella; mateix",
+  "aquel, aquella, aquello": "aquell, aquella, allò",
+  "andar, caminar, ir a pie": "caminar, anar a peu",
+  "camino lateral": "camí lateral",
+  "fuerza física, vigor": "força física, vigor",
+  "asopo": "Asop",
+  "echar abajo, derribar, abatir": "fer caure, enderrocar, abatre",
+  "mala suerte, revés": "mala sort, contratemps",
+  "melisa": "Melisa",
+  "romper, quebrar, destrozar": "trencar, esmicolar, destrossar",
+  "moneda de plata": "moneda de plata",
+  "hidria, cántaro": "hídria, cànter",
+  "hacer tropezar, derribar": "fer entropessar, fer caure",
+  "al lado de, de parte de (+ gen./dat./acc.)": "al costat de, de part de (+ gen./dat./ac.)",
+  "con, después de (+ gen./acc.)": "amb, després de (+ gen./ac.)"
+}))if(!exact.has(es))exact.set(es,va);
  // Preferencias expresas del docente: se aplican también a proyectos existentes de vocabulario.
  const entryOverrides=new Map([["importo, importavi, importatum (1ª)","portar"],["reduco, reduxi, reductum (3ª)","conduir de tornada"],["impono, imposui, impositum (3ª)","imposar, posar damunt"],["καλέω","cridar, anomenar"],["μάλιστα (adv.)","moltíssim, especialment"],["Ἀθηναῖος, –α, –ον","atenenc/atenenca"],["στρατηγός, –ου","estrateg (general)"],["Gērmānus, –a, –um","germànic/germànica"],["Paulus, –i","Paulus"],["Callus, –i","Calo (gentilici)"],["Orgetorix, –igis","Orgétorix"],["Ἱέραξ, –ακος (ὁ)","Hiérax"]].map(([k,v])=>[k.normalize('NFC'),v]));
  const normalized=value=>String(value||'').trim().replace(/[‘’“”'"]/gu,'').replace(/\s+/gu,' ');

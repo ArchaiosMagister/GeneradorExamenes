@@ -26,6 +26,8 @@ for(const [course,max,count] of [['latin4',8,137],['latin1',10,193],['greek1',14
 function start(data){
  const next=new URLSearchParams(location.search).get('curso')==='2027-2028';
  window.schoolProfile=next?data:null;
+ window.schoolReadings={entries:data.reviewed.entries,rows:data.reviewed.years[next?'2027':'2026']};
+ delete data.reviewed;
  const prefix=key=>next&&/^examina_(required|draft|previous|autosaved|exam_sentences|exam_gloss_choices|exam_passive_choices|teacher_sentence|sentence_selection|latin1_exam_sentence|document_library|unified_archive)/.test(key)?'2027_2028_'+key:key;
  window.yearStore={
   getItem:key=>localStorage.getItem(prefix(key)),
@@ -61,7 +63,29 @@ function start(data){
   }
  });
 }
-const boot='('+start.toString()+')('+JSON.stringify({...profile,banks,morph:read('morfologia')}).replaceAll('<','\\u003c')+');';
+// Validate each reviewed occurrence against the exact published edition.
+const reviewed=JSON.parse(fs.readFileSync('scripts/bank-readings.json','utf8'));
+const {createHash}=await import('node:crypto');
+for(const [year,overrides] of Object.entries(reviewed.years)){
+ const pending=new Set(Object.keys(overrides));
+ for(const course of ['latin4','latin1','greek1'])for(const scope of ['exam','review']){
+  const rows=JSON.parse(fs.readFileSync('banco-'+year+'/'+course+'-'+scope+'.json','utf8'));
+  for(const {text,id} of rows){
+   if(!pending.delete(id))continue;
+   const [digest,changes]=overrides[id];
+   assert.equal(createHash('sha256').update(text).digest('hex').slice(0,20),digest,id);
+   const forms=text.normalize('NFC').match(/[\p{L}\p{M}]+/gu);
+   const slots=new Set();
+   for(const [index,form,k] of changes){
+    assert.equal(forms[index],form,id+' '+index);
+    assert(!slots.has(index));slots.add(index);
+    assert(reviewed.entries[k]?.length===3&&reviewed.entries[k].every(s=>s.trim()&&!/^(?:tr|[0-9]+|ac|[-?…]+)$/iu.test(s)));
+   }
+  }
+ }
+ assert.equal(pending.size,0);
+}
+const boot='('+start.toString()+')('+JSON.stringify({...profile,banks,reviewed,morph:read('morfologia')}).replaceAll('<','\\u003c')+');';
 new vm.Script(boot);
 const picker=`<label class="no-print" style="display:inline-flex;align-items:center;gap:6px;margin:0;font:500 14px system-ui"><span id="yearLabel">Curso</span><select id="schoolYear" style="width:auto;min-width:0;margin:0;padding:6px 26px 6px 10px;font:inherit"><option value="2026-2027">2026/27</option><option value="2027-2028">2027/28</option></select></label>`;
 for(const file of ['index.html','offline.html','required-latin-units.js','sentence-bank.js','suite.js','unified-backup.js']){
