@@ -68,6 +68,7 @@ const MORPHOLOGY_FILES=[
   './vendor/morphology/greek/data/'+kind+'/'+i+'.txt.gz'))
 ];
 const CORE_FILES=[
+ './lexicon-loader.js','./lexicon-c27.bin',
  './exam-lexicon.js',...LEXICON_FILES,
  // Una sola copia del documento principal: la navegación a ./ usa index.html.
  './index.html','./offline.html','./offline-lemmas.js','./verification-review.js','./greek-review.js','./eulexis-local.js',

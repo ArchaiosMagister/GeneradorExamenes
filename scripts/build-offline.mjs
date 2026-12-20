@@ -30,13 +30,15 @@ export async function renderOffline(root=projectRoot){
  const noPanel=noHead.slice(0,noHead.indexOf(begin))+noHead.slice(noHead.indexOf(end)+end.length);
  let html=noPanel.replace('<script src="pwa.js" defer></script>','');
  for(const file of ['sentence-bank.js','latin-gloss-quantities.js','data/lemmas/latin-gloss-quantity-data.js',
-  'morphology-readers.js','exam-lexicon.js','sentence-bank-ui.js','suite.js']){
+  'morphology-readers.js','lexicon-loader.js','exam-lexicon.js','sentence-bank-ui.js','suite.js']){
   const loading=['sentence-bank-ui.js','suite.js'].includes(file)?' defer':'';
   const tag='<script src="'+file+'"'+loading+'></script>';
   if(!html.includes(tag))throw new Error('Falta el módulo: '+file);
   const code=await readFile(resolve(root,file),'utf8');
   html=html.replace(tag,()=>'<script>'+code.replace(/<\/script/gi,'<\\/script')+'</script>');
  }
+ const credit=await readFile(resolve(root,'THIRD_PARTY_LICENSES/Lexicon.txt'),'utf8');
+ const lexiconPack=await readFile(resolve(root,'lexicon-c27.bin'));
  for(const file of ['fonts.css','suite.css']){
   const tag='<link rel="stylesheet" href="'+file+'">';
   if(!html.includes(tag))throw new Error('Falta la hoja de estilo: '+file);
@@ -237,7 +239,7 @@ export async function renderOffline(root=projectRoot){
  const gpl=await readFile(resolve(root,'THIRD_PARTY_LICENSES/GPL-3.0.txt'),'utf8');
  const documentEnd=bundled.lastIndexOf('</html>');
  if(documentEnd<0)throw Error('Falta el cierre del documento autónomo');
- bundled=bundled.slice(0,documentEnd)+'\n<!--\n'+notices+collatinusNotice+gpl+'\n-->\n'+embeddedReaders.join('\n')+'\n'+embeddedLexicon+'\n'+offlineLexiconModules+'\n'+bundled.slice(documentEnd);
+ bundled=bundled.slice(0,documentEnd)+'\n<!--\n'+notices+collatinusNotice+gpl+'\n-->\n'+embeddedReaders.join('\n')+'\n'+ '\n<!-- '+credit+' -->\n<template id="lexicon-backup">'+lexiconPack.toString('base64')+'</template>'+embeddedLexicon+'\n'+offlineLexiconModules+'\n'+bundled.slice(documentEnd);
  return {content:bundled,datasetCount:Object.keys(assets).length,latinRows:latin.rows.length,lemmaRows:lemmatizer.rows.lat.length+lemmatizer.rows.grc.length};
 }
 export async function buildOffline(output=resolve(projectRoot,'offline.html')){

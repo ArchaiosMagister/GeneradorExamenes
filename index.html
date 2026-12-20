@@ -2721,6 +2721,33 @@ window.addEventListener('online',()=>{
  automaticGlossRetry={signature:'',count:0,at:0};lastAutomaticSentenceGloss='';
  queueAutomaticSentenceGloss();
 });
+// Solo propuestas para vacíos. La posición y la grafía deben corresponder al texto analizado.
+async function lexiconBackupChoice(row,job,choice,course,cache){
+ if(row.warning||job.pair||choice?.teacherEdited||choice?.meaning&&choice?.meaning_va)return choice;
+ if(choice?.lexicalIdentity&&window.ExaminaLexicon.has(choice.lexicalIdentity))return choice;
+ const key=job.words.join(' ');
+ if(!cache.has(key))cache.set(key,(async()=>{
+  const api=await window.loadLexiconBackup();
+  const results=await Promise.all(['es','va'].map(lang=>api.query(key,lang)));
+  return results.map(r=>r.tokens);
+ })().catch(()=>null));
+ const data=await cache.get(key);
+ if(!data)return choice;
+ const get=tokens=>{
+  const start=job.words.slice(0,job.index).reduce((n,w)=>n+w.length+1,0);
+  const t=tokens.find(x=>x.s===start&&x.w===job.words[job.index]);
+  return t?.sel&&t.cands.find(c=>c.lid===t.sel.lid);
+ };
+ const a=get(data[0]),b=get(data[1]);
+ if(!a?.trad||!a.head||!a.key||a.language!==(course==='greek1'?'grc':'la'))return choice;
+ const matches=x=>headLex(x).normalize('NFC').toLowerCase()===headLex(a.head).normalize('NFC').toLowerCase()||
+  course!=='greek1'&&examKey(x)===examKey(a.head);
+ if(choice&&!matches(choice.entry)||!choice&&row.candidates?.length&&!row.candidates.some(c=>matches(c.entry)))return choice;
+ const candidate={...(choice||{source:examReader(course).toLowerCase(),automatic:true,entry:a.head,sourceHead:a.lemma}),
+  meaning:choice?.meaning||a.trad,meaning_va:choice?.meaning_va||(b?.key===a.key?b.trad:'')||'',
+  lexiconBackup:true,lexiconHead:a.head};
+ return validExternalGloss(candidate)?candidate:choice;
+}
 async function completeSentenceGlossInBackground(){
  if(automaticSentenceGlossRunning||$('examContextGlossDialog')||$('examExternalGlossDialog')||!$('autoGloss').checked||
     !$('examSentenceGlossary'))return;
@@ -2737,6 +2764,7 @@ async function completeSentenceGlossInBackground(){
  try{
   incomplete=await loadExamGlossReadings(reader,pending,true,active);
   if(!active()||!$('examSentenceGlossary'))return;
+  const backupCache=new Map();
   const current=currentExamGlossTargets(true);
   const bank=examMorphologyBank(course);
   for(const {identity,job} of pending){
@@ -2747,7 +2775,12 @@ async function completeSentenceGlossInBackground(){
    if(!current.has(identity)||!acceptsAutomaticGloss(identity)||automaticGlossManualReview.has(identity))continue;
    const row=examGlossCandidates.get(identity);
    const result=examContextReadings.get(reader+JSON.stringify(job));
-   const choice=row&&automaticExamGlossChoice(row,result,course,bank);
+   let choice=row&&automaticExamGlossChoice(row,result,course,bank);
+   if(row){
+    try{choice=await lexiconBackupChoice(row,job,choice,course,backupCache)}catch{}
+    if(!active()||!acceptsAutomaticGloss(identity)||automaticGlossManualReview.has(identity)||
+       !currentExamGlossTargets(true).has(identity))continue;
+   }
    const previous=examGlossDecisions[identity];
    const sameReading=!previous||choice?.meaning&&examKey(previous.entry)===examKey(choice.entry)&&
     glossType(previous.entry)===glossType(choice.entry);
@@ -3403,7 +3436,10 @@ function buildFinalLexicon(chosen,sentences){
   const entry=x.entry,category=glossType(entry),localized=localizedGloss(x),verified=!missingTranslation(x);
   const gloss=!verified||(isRequired(x.requiredEntry||entry,chosen)&&hideRequired)?'':': '+esc(engine.quoteVocabularyGloss(localized.value,entry,greek?'gr1':'lat1'));
   const citation=x.source==='collatinus'?externalCitationForExam(entry,course,chosen):
-   greek&&x.source==='eulexis'?greekEulexisCitation(entry):latinExamGlossEntry(entry,course,chosen);
+   greek&&x.source==='eulexis'?
+    (x.lexiconBackup&&!x.teacherEdited&&x.lexiconHead?.startsWith(headLex(entry)+',')&&
+     /, –[^ ]+ [(](ὁ|ἡ|τό)[)]$/u.test(x.lexiconHead)?x.lexiconHead:greekEulexisCitation(entry)):
+    latinExamGlossEntry(entry,course,chosen);
   const visible=engine.vocabularyTypeCitation(citation,category);
   const identity=examGlossIdentity(course,x.identity||x.form);
   if(x.status==='documented'&&examGlossCandidates.has(identity)&&!documentedGlossRows.has(identity)){
@@ -3412,7 +3448,8 @@ function buildFinalLexicon(chosen,sentences){
     lexicalIdentity:x.lexicalIdentity||window.ExaminaLexicon.documentIdentity(suggested,course)});
   }
   const editable=validExternalGloss(editableExamGlossChoice(identity));
-  const editLabel=language==='va'?'Edita el vocabulari':'Editar vocabulario';
+  const editLabel=(language==='va'?'Edita el vocabulari':'Editar vocabulario')+
+   (x.lexiconBackup&&!x.teacherEdited?(language==='va'?' · Proposta de Lexicon':' · Propuesta de Lexicon'):'');
   const attrs=editable?' contenteditable="false" role="button" tabindex="0" data-exam-gloss-edit="'+
    esc(identity)+'" title="'+esc(editLabel)+'" aria-label="'+esc(editLabel+': '+visible)+'"':'';
   return '<div class="gloss-item" data-gloss-category="'+category+'"'+attrs+'>'+(greek?esc(visible):latinGlossCitation(visible,entry,category))+gloss+'</div>';
@@ -11106,7 +11143,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  labels();
  sync();
 })();
-</script><script src="morphology-readers.js"></script>
+</script><script src="morphology-readers.js"></script><script src="lexicon-loader.js"></script>
 <script src="exam-lexicon.js"></script>
 <script src="offline-lemmas.js" defer></script>
 <script src="verification-review.js" defer></script><script src="eulexis-local.js" defer></script><script src="greek-review.js" defer></script><script src="vocabulary-quality.js" defer></script>
