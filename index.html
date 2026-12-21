@@ -322,7 +322,7 @@ html[data-course="greek1"] .paper .exam-sheet *{font-style:normal!important}
 .paper .reference-morph-exam .reference-answer-line{display:block;min-height:10pt}
 .paper .reference-morph-exam .exam-grade{text-align:center;margin:18pt 0}
 @media screen and (max-width:800px){.layout>.paper{order:-1}.layout>.panel{order:0}.paper .reference-morph-exam .exam-item{margin-left:12pt}.paper .reference-morph-exam .reference-morph-table{font-size:9pt}.paper .reference-morph-exam .reference-morph-table th,.paper .reference-morph-exam .reference-morph-table td{padding:2pt}}
-@page{size:A4;margin:25mm 30mm 25mm 25mm;@bottom-center{content:counter(page) " | " counter(pages);font-family:Palatino,"Palatino Linotype",serif;font-size:9pt;color:black;vertical-align:middle}}
+@page{size:A4;margin:25mm 25mm 25mm 30mm;@bottom-center{content:counter(page) " | " counter(pages);font-family:Palatino,"Palatino Linotype",serif;font-size:9pt;color:black;vertical-align:middle}}
 @media print{#examLayout{margin:0!important;padding:0!important}.paper .exam-header{margin:0 0 6pt;padding:2pt 3pt 0}.paper .exam-page-break{break-before:page}.paper .exam-paradigm,.paper .exam-pronouns{break-inside:avoid}.paper .exam-sheet p{color:#000}.paper .exam-sheet .final-gloss{columns:2}.paper .exam-header-line{grid-template-columns:minmax(0,1fr) 25%;line-height:19pt;padding:0}.paper .exam-sheet th,.paper .exam-sheet td{font-size:10.5pt}.paper .exam-item{margin-left:36pt}.paper .exam-etymology{margin-left:36pt}}
 
 
@@ -2265,8 +2265,8 @@ function sentenceList(count,lines,greek=false){
   '<li class="exam-sentence"><'+tag+' data-sentence-slot="'+i+'" lang="'+(greek?'grc':'la')+'" spellcheck="false" autocorrect="off" autocapitalize="none" contenteditable="plaintext-only" role="textbox" aria-label="'+
   label+' '+String.fromCharCode(97+i)+'">'+esc(lines[i]||'')+'</'+tag+'></li>').join('')+'</ol>';
 }
-function sentenceGlossary(chosen){
- const rows=sentenceLines().slice(0,countFor('sent')).map(text=>({text}));
+function sentenceGlossary(chosen,withSentences=true){
+ const rows=withSentences?sentenceLines().slice(0,countFor('sent')).map(text=>({text})):[];
  return '<div id="examSentenceGlossary" contenteditable="false">'+buildFinalLexicon(chosen,rows)+'</div>';
 }
 let sentenceGlossTimer=null;
@@ -3502,16 +3502,29 @@ function buildFinalLexicon(chosen,sentences){
   else if(row.candidates?.length)pendingChoices.set(examGlossIdentity(course,row.identity||row.form),row);
   else{unresolved.add(row.form);if(row.status==='unknown')unknownRows.push(row)}
  }
- // Las categorías seleccionadas también incluyen preposiciones.
- const rows=[...found.values()].filter(x=>glossAccept(x.entry,chosen,x.requiredEntry||x.entry))
-  .sort((a,b)=>headLex(a.entry).localeCompare(headLex(b.entry),'es'));
+ // Los lemas de retroversión deben estar presentes incluso si no hay oraciones.
+ // Una lectura ya elegida por el profesor se conserva y no se repite.
+ const retro=greek&&window.ExaminaGreekChoiceGroups?.hasRetroversion()?
+  window.ExaminaGreekRetroversion.glossary(bank):new Map();
+ const rows=[...found.values()].filter(x=>glossAccept(x.entry,chosen,x.requiredEntry||x.entry));
+ if(retro.size){
+  const known=new Set(rows.map(x=>greekLexKey(x.entry)));
+  for(const [key,row] of retro){
+   if(!known.has(key))rows.push({...row,form:headLex(row.entry),identity:'retro|'+key});
+  }
+ }
+ rows.sort((a,b)=>headLex(a.entry).localeCompare(headLex(b.entry),'es'));
  const hideRequired=$('glossHideRequired').checked;
+ const omitMeaning=x=>{
+  const term=retro.size?retro.get(greekLexKey(x.entry)):null;
+  return (hideRequired||!!term)&&isRequired(term?.entry||x.requiredEntry||x.entry,chosen);
+ };
  const missingTranslation=x=>!localizedGloss(x).ready||/\[TRADUCCI[ÓO]N PENDIENTE/i.test(x.meaning);
- const pending=rows.filter(x=>!(isRequired(x.requiredEntry||x.entry,chosen)&&hideRequired)&&missingTranslation(x));
+ const pending=rows.filter(x=>!omitMeaning(x)&&missingTranslation(x));
  const engine=window.ExaminaVocabulary,language=$('lang').value;
  const glossItem=x=>{
   const entry=x.entry,category=glossType(entry),localized=localizedGloss(x),verified=!missingTranslation(x);
-  const gloss=!verified||(isRequired(x.requiredEntry||entry,chosen)&&hideRequired)?'':': '+esc(engine.quoteVocabularyGloss(localized.value,entry,greek?'gr1':'lat1'));
+  const gloss=!verified||omitMeaning(x)?'':': '+esc(engine.quoteVocabularyGloss(localized.value,entry,greek?'gr1':'lat1'));
   const citation=x.source==='collatinus'?externalCitationForExam(entry,course,chosen):
    greek&&x.source==='eulexis'?
     (x.lexiconBackup&&!x.teacherEdited&&x.lexiconHead?.startsWith(headLex(entry)+',')&&
@@ -8074,7 +8087,9 @@ function generateGreekExamCore(){
  const missing=result.missing.map(u=>'UD'+u),notice=!chosen.length?'Selecciona al menos una unidad.':missing.length?'Sin material verificado para cubrir: '+missing.join(', ')+'. No se han inventado ejercicios.':'Cobertura verificada de todas las unidades seleccionadas.';
  const shortfalls=enabled.filter(k=>k!=='sentences'&&pool.filter(x=>x.kind===k).length<counts[k]).map(k=>greekKindNames[$('lang').value][greekKinds.indexOf(k)]+': '+pool.filter(x=>x.kind===k).length+' de '+counts[k]);
  $('greekCoverage').textContent=notice+' Gramática acumulativa'+(max>=0?' hasta UD'+max:'')+'.'+(chosen.length&&shortfalls.length?' Material disponible inferior al solicitado ('+shortfalls.join('; ')+'). Se utiliza únicamente el disponible.':'');
- const gloss=chosen.length&&enabled.includes('sentences')?sentenceGlossary(chosen):'';
+ const withSentences=enabled.includes('sentences');
+ const gloss=chosen.length&&(withSentences||window.ExaminaGreekChoiceGroups?.hasRetroversion())?
+  sentenceGlossary(chosen,withSentences):'';
  $('paper').innerHTML='<div class="exam-sheet" data-exam-language="'+$('lang').value+'">'+greekExamHeader(chosen,mode)+(chosen.length?sections.join(''):'<p>'+notice+'</p>')+gloss+'<div id="answerkey">'+answers.join('')+'</div></div>';
  $('paper').setAttribute('contenteditable','true');$('paper').setAttribute('spellcheck','false');refreshManualMorphWords();greekExamControls();
  window.ExaminaValencianGloss?.translateDom?.($('paper'),$('lang').value);
@@ -12241,12 +12256,12 @@ html[data-appearance="oled"] body.exam-redesign #exam-ui-shell :is(#exam-ui-core
 #examLayout aside.panel #examVisualSettings select#examIndentPt{width:100%;min-height:42px;max-width:300px}
 
 /* Examen completo de Griego I. Sangrías del Word del profesor:
-   sangría de texto en 0,60 / 1,25 / 1,90 cm; numerales con sangría francesa de 0,65 cm.
+   sangría de texto en 0,60 / 1,25 / 1,90 cm. El primer número empieza dentro de la hoja.
    El control de sangría desplaza los tres niveles; el resto de los exámenes
    conserva su maquetación. */
 .paper[data-format-course="greek1"] .exam-sheet.greek-choice-complete-exam > p.exam-question {
  margin-left:var(--exam-indent-shift,0pt)!important;
- padding-left:.6cm!important;text-indent:-.65cm!important;
+ padding-left:.6cm!important;text-indent:-.6cm!important;
 }
 .paper[data-format-course="greek1"] .exam-sheet.greek-choice-complete-exam > p.exam-question .exam-q-number {
  width:.65cm!important;min-width:.65cm!important;margin-right:0!important;

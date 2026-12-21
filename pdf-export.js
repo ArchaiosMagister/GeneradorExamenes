@@ -5,7 +5,7 @@
 (function(root){
  'use strict';
  const byId=id=>root.document.getElementById(id);
- const PAGE_MARGINS_MM={top:25,right:30,bottom:25,left:25};
+ const PAGE_MARGINS_MM={top:25,right:25,bottom:25,left:30};
  const CONTENT_WIDTH_MM=210-PAGE_MARGINS_MM.left-PAGE_MARGINS_MM.right; // A4
  const FOOTER_DISTANCE_MM=12.5;
  const status=()=>byId('examinaPdfStatus');

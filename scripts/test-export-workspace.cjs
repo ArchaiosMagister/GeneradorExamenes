@@ -175,7 +175,7 @@ async function main(){
     ['ficha repaso ud1 lat1 val.docx'],
     filename+': nombre real de Word del alumnado');
    assert(wordFiles.every(x=>x.bytes>3500),filename+': Word vacío');
-   // El motor PDF recibe 30 mm a la derecha y 25 mm en los demás márgenes.
+   // El motor PDF recibe 30 mm a la izquierda y 25 mm en los demás márgenes.
    // El pie se sitúa a 12,5 mm del borde inferior de la hoja A4.
    const pdfOptions=await page.evaluate(async()=>{
     const old=window.html2pdf,details={footers:[],images:[]};
@@ -207,14 +207,14 @@ async function main(){
     return details;
    });
    assert.equal(pdfOptions.success,true,filename+': fallo al preparar el PDF');
-   assert.deepEqual(pdfOptions.margin,[25,25,25,30],filename+': márgenes del motor html2pdf incorrectos');
+   assert.deepEqual(pdfOptions.margin,[25,30,25,25],filename+': márgenes del motor html2pdf incorrectos');
    assert.equal(pdfOptions.stageWidth,'155mm',filename+': ancho A4 útil incorrecto');
    assert(pdfOptions.footers.length>0,filename+': faltan los pies de página');
    assert.deepEqual(pdfOptions.footers,Array.from({length:pdfOptions.footerPage},(_,index)=>({
-    page:index+1,label:(index+1)+' | '+pdfOptions.footerPage,x:102.5,y:284.5
+    page:index+1,label:(index+1)+' | '+pdfOptions.footerPage,x:107.5,y:284.5
    })),filename+': pies PDF incorrectos');
    assert.deepEqual(pdfOptions.images,Array.from({length:pdfOptions.footers.length-1},()=>({
-    left:25,top:25,width:155
+    left:30,top:25,width:155
    })),filename+': márgenes incorrectos en las páginas adicionales');
    assert.equal(pdfOptions.filename,'ficha repaso ud1 lat1 val.pdf',
     filename+': el PDF no comparte el nombre con Word');
@@ -322,6 +322,17 @@ async function main(){
      generate();
      $('examFinalMode').checked=true;
      const copy=ExaminaPdfExport.prepareDocument();
+     const host=document.createElement('div');
+     host.style.cssText='position:fixed;left:-10000px;top:0;visibility:hidden';
+     host.append(copy);document.body.append(host);
+     try{
+      const paper=copy.getBoundingClientRect();
+      for(const marker of copy.querySelectorAll('.exam-q-number')){
+       const box=marker.getBoundingClientRect();
+       if(!box.width||box.left<paper.left||box.right>paper.right)
+        throw Error('Número fuera del área de impresión: '+marker.textContent);
+      }
+     }finally{host.remove()}
      return {questions:copy.querySelectorAll('.exam-question').length,text:copy.textContent,
       control:!!copy.querySelector('#answerkey,.no-print,[data-exam-subscore]')};
     },{course,model,lang});

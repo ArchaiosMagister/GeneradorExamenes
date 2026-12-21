@@ -27,6 +27,7 @@
   retro:()=>window.ExaminaGreekRetroversion,
   roots:()=>window.ExaminaGreekEtymSentence
  };
+ const hasRetroversion=()=>onlyGreek()&&included('retro')&&greekLimit()>=3;
  const previousAvailability=examQuestionAvailable;
  examQuestionAvailable=function(kind){
   if(onlyGreek()){
@@ -428,6 +429,7 @@
   syncExtraAnswers(oldSheet,kind,index);
   if(kind==='change-number')refreshNumberGlossary(oldSheet);
   $('paper').replaceChildren(oldSheet);
+  if(kind==='retroversion')refreshSentenceGlossary();
   if($('model').value==='complete')greekExamControls();else refreshManualMorphWords();
   window.greekLastPreview=publicExamHtml();refreshCustomRows();
   return true;
@@ -670,12 +672,12 @@
   lastScope=scopeKey();edits.clear();
   const sheet=$('paper').querySelector('.exam-sheet');
   decorateItems(sheet);
-  refreshNumberGlossary(sheet);
+  refreshSentenceGlossary();
   for(const row of $('paper').querySelectorAll('[data-greek-choice-slot]'))
    edits.set(row.dataset.greekChoiceSlot,itemText(row));
   ensureMenu();
  };
- window.ExaminaGreekChoiceGroups={active:onlyGreek,regroup,replaceGenerated,ensureMenu,flags,snapshot:snapshotChoices,restore:restoreChoices,restoreTemplate:restoreTemplateChoices};
+ window.ExaminaGreekChoiceGroups={active:onlyGreek,hasRetroversion,regroup,replaceGenerated,ensureMenu,flags,snapshot:snapshotChoices,restore:restoreChoices,restoreTemplate:restoreTemplateChoices};
  document.addEventListener('DOMContentLoaded',()=>{
   ensureMenu();
   if(onlyGreek())generateGreekExam();
