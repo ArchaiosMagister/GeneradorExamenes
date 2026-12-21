@@ -29,13 +29,14 @@ for(const filename of ['index.html','offline.html']){
  const normalization=html.match(/const normLex=x=>([^;\n]+);/);
  assert(normalization,'Falta normalizador léxico');
  const source=[
+ "const phoneticRules=Array.from({length:21},(_,i)=>({id:'N'+String(i+1).padStart(2,'0')}));",
+ extract(html,'function phoneticProfile(','const PHONETIC_RULES_STORAGE='),
  extract(html,'function parseTeacherPhonetics(','const LATIN_LEX_STORAGE='),
  extract(html,'function latin1PhoneticMaxUnit(','function syncLatin1PhoneticRuleControls('),
  extract(html,'function examLexFilter(','function latinLexPriorities(')
  ].join('\n');
  const normLex=vm.runInNewContext('x=>'+normalization[1]);
  const report=vm.runInNewContext(source+`
- const phoneticRules=Array.from({length:20},(_,i)=>({id:'N'+String(i+1).padStart(2,'0')}));
  const latin4LexCurriculum=p4,latin1PreverbCurriculum=pv;
  const latin1PhoneticCurriculum=parseLatin1PhoneticCurriculum(p1);
  const general=parseTeacherPhonetics(phon);
