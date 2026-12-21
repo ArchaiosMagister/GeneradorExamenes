@@ -168,6 +168,11 @@ async function checkLatinManualEnunciations(page,course,model){
   await page.keyboard.insertText(candidate.form);
   assert.equal(await input.inputValue(),candidate.form);
   assert.equal(await lemma.textContent(),candidate.expected,course+'/'+kind+': enunciado desde vista previa');
+  if(kind==='forms'){
+   await input.fill('illum');
+   await page.evaluate(()=>window.ExaminaFlushManualMorphology());
+   assert.equal(await lemma.textContent(),'',course+'/'+model+': pronombre con enunciado');
+  }
   if(kind==='forms')assert((await target.evaluate(node=>node.parentElement.textContent)).includes(':'),
    course+': edición eliminó los dos puntos');
  }
@@ -236,6 +241,9 @@ async function checkGreekManualEnunciations(page,model){
  const input=page.locator('input[data-exam-editor-link="'+link+'"]');
  await input.evaluate(node=>node.closest('details').open=true);
  const lemma=target.locator('xpath=following-sibling::*[1]');
+ await input.fill('ἐμοῦ');
+ await page.evaluate(()=>window.ExaminaFlushManualMorphology());
+ assert.equal(await lemma.textContent(),'',model+': pronombre griego con enunciado');
  await input.fill('κροκόδειλον');
  await page.waitForFunction(id=>/κροκόδειλος/i.test(document.querySelector('#paper [data-exam-editor-link='+JSON.stringify(id)+']').nextElementSibling.textContent.normalize('NFC')),link);
  assert.equal(await lemma.textContent(),' (κροκόδειλος, –ου)');
@@ -303,7 +311,11 @@ async function checkFile(browser,filename){
  assert(greekFull.totalForms>0&&greekFull.withLemma>0&&greekFull.allReadOnly&&
   greekFull.targets===greekFull.totalForms,
   filename+': enunciados griegos ausentes o forma editable sin destino único: '+JSON.stringify(greekFull));
- const formRow=page.locator('#paper .exam-form:has(.exam-form-enunciation)').first();
+ // Fijar la fila antes de editarla. Tras borrar el lema deja de coincidir con :not(:empty).
+ const index=await page.locator('#paper .exam-form').evaluateAll(rows=>
+  rows.findIndex(row=>row.querySelector('.exam-form-enunciation')?.textContent.trim()));
+ assert(index>=0,'Falta una forma con enunciado para la prueba de edición');
+ const formRow=page.locator('#paper .exam-form').nth(index);
  assert((await formRow.locator('.exam-form-enunciation').textContent()).trim());
  const formSurface=formRow.locator('[data-greek-form-surface]');
  const formLink=await formSurface.getAttribute('data-exam-editor-link');

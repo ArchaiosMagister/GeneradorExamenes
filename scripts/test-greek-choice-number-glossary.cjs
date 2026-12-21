@@ -1,7 +1,7 @@
 'use strict';
 // Regresión docente: glosario común de cambio de número y retroversión griega.
 // Web / offline, ES / VA, UD3 / UD4 / UD5, regeneración, controles y Word / PDF.
-// Los lemas compartidos tienen una sola entrada y no revelan traducciones exigibles.
+// Los lemas compartidos tienen una sola entrada y respetan la opción de traducción.
 const assert=require('node:assert/strict');
 const path=require('node:path');
 const {pathToFileURL}=require('node:url');
@@ -38,7 +38,7 @@ async function audit(page,lang,unit){
   const heading=host?.querySelector('p[data-greek-number-glossary]');
   const pdf=ExaminaPdfExport.prepareDocument();
   const sources=chosen.map(x=>greekVerifiedCorpus.find(noun=>noun.id===x.source)).filter(Boolean);
-  const expectedNouns=[...new Set(sources.map(greekNominalEnunciation))];
+  const expectedNouns=[...new Set(sources.map(row=>ExaminaVocabulary.greekAtticCitation(greekNominalEnunciation(row))))];
   return {
    chosen:chosen.map(x=>({id:x.id,source:x.source,prompt:x.prompt,answer:x.answer,adjective:x.adjective,pronoun:x.pronoun})),
    title:host?.querySelector('.exam-gloss-title')?.textContent.trim(),
@@ -68,12 +68,16 @@ async function checkRetroversion(page,lang){
   const terms=root=>Array.from(root.querySelectorAll('#examSentenceGlossary .gloss-item:not(.gloss-category-heading)'),el=>el.textContent);
   const original=terms(document);
   const pdf=terms(ExaminaPdfExport.prepareDocument());
-  // El mismo lema en dos apartados sigue sin traducirse, incluso con
-  // la opción general de ocultar traducciones exigibles desmarcada.
+  // Se traduce también si el lema aparece en dos apartados.
   $('examExtra').value='ἄνθρωπος, –ου';
   refreshSentenceGlossary();
   const shared=terms(document).filter(term=>term.startsWith('ἄνθρωπος'));
   $('examExtra').value='';
+  $('glossPrepositions').checked=false;refreshSentenceGlossary();
+  const noPrep=terms(document);
+  $('glossPrepositions').checked=true;$('glossHideRequired').checked=true;
+  refreshSentenceGlossary();
+  const hidden=terms(document).filter(s=>isRequired(s.split(':')[0],greekMarkedUnits()));
   const required=original.filter(s=>isRequired(s.split(':')[0],greekMarkedUnits()));
   const rerolled=ExaminaGreekChoiceGroups.replaceGenerated('retroversion',3);
   const after=terms(document);
@@ -85,16 +89,52 @@ async function checkRetroversion(page,lang){
   ExaminaGreekChoiceGroups.flags.complete.retro=true;
   examQuestionChoiceState['greek1/complete/sent']=true;
   generate();
-  return {original,pdf,shared,required,rerolled,after,heads,disabled};
+  return {original,pdf,shared,required,hidden,noPrep,rerolled,after,heads,disabled};
  });
  assert.equal(rows.original.length,8,JSON.stringify(rows.original));
  assert.deepEqual(rows.pdf,rows.original);
- assert.deepEqual(rows.shared,['ἄνθρωπος, –ου']);
+ assert.equal(rows.shared.length,1);
+ assert(rows.shared[0].includes(lang==='va'?'home':'hombre'),JSON.stringify(rows.shared));
+ assert.equal(rows.noPrep.length,5,JSON.stringify(rows.noPrep));
+ assert(!rows.noPrep.some(term=>/prep\.|\+/u.test(term)));
  assert.equal(rows.required.length,6,JSON.stringify(rows.original));
- assert(rows.required.every(x=>!x.includes(':')),JSON.stringify(rows.required));
+ assert(rows.required.every(x=>x.includes(':')),JSON.stringify(rows.required));
+ assert.equal(rows.hidden.length,6);
+ assert(rows.hidden.every(x=>!x.includes(':')),JSON.stringify(rows.hidden));
  assert(rows.original.some(x=>x.startsWith('δῶρον')&&x.includes(lang==='va'?'regal':'regalo')),JSON.stringify(rows.original));
  assert(rows.rerolled&&!rows.heads.includes('δωρον')&&!rows.after.some(x=>x.startsWith('δῶρον')));
  assert.deepEqual(rows.disabled,[]);
+}
+async function checkRetroEdit(page){
+ await configure(page,8,'es');
+ await page.evaluate(()=>{
+  const api=ExaminaGreekRetroversion;
+  const item=api.candidates().find(row=>row.adjective&&greekBankKey(row.adjective)==='δικαιοσ');
+  api.restore({quantity:1,ids:[item.id]});
+  examQuestionChoiceState['greek1/complete/sent']=false;
+  ExaminaGreekChoiceGroups.flags.complete.number=false;
+  $('glossHideRequired').checked=false;
+  generate();
+ });
+ const term=page.locator('#examSentenceGlossary [data-gloss-category="adjectives"]');
+ assert.equal(await page.locator('#paper [data-sentence-slot]').count(),0);
+ assert.match((await term.textContent()).normalize('NFC'),/^δίκαιος.*‘justo/);
+ await term.click();
+ await page.locator('#externalGlossMeaning').fill('justo, equitativo');
+ await page.locator('#examExternalGlossDialog [type=submit]').click();
+ await page.locator('#examExternalGlossDialog').waitFor({state:'detached'});
+ assert.match(await term.textContent(),/‘equitativo’/);
+ await page.evaluate(()=>{
+  const draft=ExaminaUnifiedCurrentExam();
+  examGlossDecisions={};
+  localStorage.removeItem('examina_lexical_corrections_v1');
+  ExaminaUnifiedRestoreDraft(JSON.parse(JSON.stringify(draft)),{exact:true});
+ });
+ assert.match(await term.textContent(),/‘equitativo’/);
+ await page.evaluate(()=>{
+  $('glossHideRequired').checked=true;refreshSentenceGlossary();
+ });
+ assert(!((await term.textContent()).includes(':')));
 }
 (async()=>{
  const browser=await chromium.launch({headless:true});
@@ -170,10 +210,11 @@ async function checkRetroversion(page,lang){
    await configure(page,5,lang,'morphology');
    assert.equal(await page.locator('[data-greek-number-entry]').count(),0,
     'El glosario de cambio de número invade la morfología parcial');
+   if(lang==='es')await checkRetroEdit(page);
    assert.deepEqual(errors,[],file+'/'+lang+': errores JS');
    console.log('NUMBER_GLOSSARY '+JSON.stringify({file,lang,word:true,pdf:true,units:[3,5]}));
    await page.close();
   }
-  console.log('PASS: cambio de número y retroversión con vocabulario exigible sin traducir, ESP/VAL, Word/PDF, web/offline, regeneración y control de glosario.');
+  console.log('PASS: cambio de número y retroversión con filtros y traducción opcional, ESP/VAL, Word/PDF, web/offline, regeneración y control de glosario.');
  }finally{await browser.close()}
 })().catch(error=>{console.error(error);process.exitCode=1});

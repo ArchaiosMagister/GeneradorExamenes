@@ -179,8 +179,8 @@
    sheet.querySelector(':scope > #answerkey')?.before(panel);
   }
   const known=new Set([...panel.querySelectorAll('.gloss-item')].map(
-   x=>normLex(headLex(x.textContent))));
-  const terms=numberGlossaryLemmas().filter(entry=>!known.has(normLex(headLex(entry))));
+   x=>greekLexKey(x.textContent.split(':')[0])));
+  const terms=numberGlossaryLemmas().filter(entry=>!known.has(greekLexKey(entry)));
   if(!terms.length)return;
   if(!panel.querySelector(':scope > .exam-gloss-title')){
    const heading=document.createElement('p');heading.className='exam-gloss-title';
@@ -199,7 +199,7 @@
   for(const entry of terms){
    const item=document.createElement('div');
    item.className='gloss-item';item.dataset.greekNumberEntry='1';
-   item.textContent=entry;
+   item.textContent=window.ExaminaVocabulary.greekAtticCitation(entry);
    final.append(item);
   }
  }
