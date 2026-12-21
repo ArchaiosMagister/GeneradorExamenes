@@ -195,7 +195,7 @@ function readStoredZipEntry(bytes,wanted){
      next:latinLexPool('latin1','preverbs',selectedUnits()).find(x=>!words.includes(latinLexDisplayPrompt('preverbs',x)))?.prompt};
    });
    assert(initial.normsCollapsed,filename+': normas fonéticas deben empezar plegadas');
-   assert.equal(initial.normCount,20,filename+': deben conservarse las veinte casillas');
+   assert.equal(initial.normCount,21,filename+': deben conservarse las veintiuna casillas');
    assert(initial.words.every(Boolean)&&initial.words.every((x,i)=>x===initial.inputs[i]),
     filename+': verbos aleatorios deben constar por escrito en menú y vista previa');
    assert(initial.next,'No hay verbo alternativo en UD9–10');
@@ -286,7 +286,7 @@ function readStoredZipEntry(bytes,wanted){
      preverbStable:examSelectionCache.get(examCacheSignature('lex-preverbs'))===old,
      preverbText:[...document.querySelectorAll('#paper [data-lex-slot^="preverbs:"] i')].map(x=>x.textContent)};
    });
-   assert(rules.open&&rules.changed&&rules.n===20);
+   assert(rules.open&&rules.changed&&rules.n===21);
    assert(rules.preverbStable,filename+': seleccionar una norma no debe regenerar verbos');
    assert.deepEqual(rules.preverbText,regeneration.next);
 
@@ -338,11 +338,13 @@ function readStoredZipEntry(bytes,wanted){
    });
    const lat4=await page.evaluate(()=>({
     text:document.querySelector('#examQuestionMenus [data-question="lex"]')?.textContent||'',
-    norms:document.querySelector('#examQuestionMenus .lex-norms-accordion')
+    norms:document.querySelectorAll('#examQuestionMenus .lex-norms-accordion [data-phonetic-code]').length,
+    levels:[...document.querySelectorAll('#examQuestionMenus [data-phonetic-level]:checked')].map(input=>input.value)
    }));
    assert(!lat4.text.includes('fichas disponibles')&&!lat4.text.includes('Latín 4.º: los ejercicios'),
     filename+': subtítulos descriptivos en Latín 4.º');
-   assert(!lat4.norms,filename+': normas de Latín I en menú de Latín 4.º');
+   assert.equal(lat4.norms,21,filename+': normas en menú de Latín 4.º');
+   assert.deepEqual(lat4.levels,['F','M'],filename+': niveles iniciales de Latín 4.º');
 
    await page.setViewportSize({width:390,height:844});
    await page.getByRole('tab',{name:/Vista pr[eè]via/}).click();

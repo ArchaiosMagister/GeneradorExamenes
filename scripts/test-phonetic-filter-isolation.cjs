@@ -76,7 +76,7 @@ async function run(browser,filename){
    sameContent:paper.innerHTML===snapshot,
    restored:currentCheckbox.checked===oldCode,
    sameRules:selectedPhoneticRules.has(code)===oldCode,
-   warning:($('lex-status-phonetics')?.textContent||'').includes('Filtro no aplicado')
+   warning:($('lex-status-phonetics')?.textContent||'')=== 'Se necesitan cuatro étimos compatibles. Se mantiene la selección anterior.'
   };
   latinLexBanks.latin1.phonetics=data;
   return {code,stable,shortfall};

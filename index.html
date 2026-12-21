@@ -788,20 +788,61 @@ const latinLexTitles={
  preverbs:'Modificación preverbial',phonetics:'Evolución fonética',
  prefixes:'Prefijos',latinisms:'Latinismos'
 };
-const phoneticRules='Abertura|Aféresis|Apócope|Asimilación|Aspiración|Consonantización|Diptongación|Disimilación|Epéntesis|Evolución de grafías griegas|Metátesis|Monoptongación|Palatalización|Prótesis|Simplificación|Síncopa|Sonorización|Vocalización|-min- > -mbr-|-cul- > -j-/-g-'.split('|').map((name,i)=>({id:'N'+String(i+1).padStart(2,'0'),name}));
+const phoneticRules='Abertura|Aféresis|Apócope|Asimilación|Aspiración|Consonantización|Diptongación|Disimilación|Epéntesis|Evolución de grafías griegas|Metátesis|Monoptongación|Palatalización|Prótesis|Simplificación|Síncopa|Sonorización|Vocalización|-min- > -mbr-|-cul- > -j-|-cul- > -g-'.split('|').map((name,i)=>({id:'N'+String(i+1).padStart(2,'0'),name}));
 // Todas las normas impartidas activas por defecto; las posteriores quedan inhabilitadas.
+// Nivel de la voz castellana. Una voz sin clasificar se mantiene en reserva.
+function phoneticProfile(){
+ const levels=new Map();
+ for(const word of ["abeja", "abogado", "abrir", "agosto", "agua", "agudo", "aguja", "ajena", "ajeno", "ajo", "ampolla", "apoyar", "apretar", "araña", "arquitecto", "asa", "asfalto", "atar", "atleta", "año", "ballena", "beber", "bien", "boca", "bondad", "brevedad", "buena", "bueno", "caballo", "cabello", "caber", "cabo", "cabra", "cadena", "caer", "caldo", "caliente", "callo", "cargar", "carta", "carácter", "castellano", "católico", "cebolla", "cegar", "ceja", "cesta", "ciego", "cielo", "ciento", "ciervo", "ciudad", "cocodrilo", "cojo", "col", "colgar", "collar", "comedia", "complejo", "comprar", "conejo", "consejo", "contener", "convencer", "copa", "correr", "cortar", "corto", "cosa", "costura", "creer", "cristo", "cruel", "cruz", "cuatro", "cuchillo", "cuello", "cuento", "cuerda", "cuerno", "cuero", "cuerpo", "cárcel", "césar", "dado", "daño", "decir", "delgado", "derecho", "diablo", "dicho", "diez", "dije", "dijo", "doblar", "domingo", "dudar", "dueña", "dueño", "dureza", "echar", "económico", "ecuación", "edad", "egipto", "ejercer", "emperador", "enemigo", "entero", "entrar", "entre", "entregar", "escala", "escena", "escritorio", "escuchar", "escudo", "escuela", "esfera", "espacio", "espalda", "espejo", "espeso", "espina", "esposa", "esposo", "espuma", "esquema", "estable", "estado", "estar", "estilo", "estrecho", "estrella", "fantasma", "faro", "feo", "fiebre", "fiel", "fiesta", "fijo", "filosofía", "flojo", "fregar", "frío", "fuego", "fuente", "fuerte", "fuerza", "gallina", "gimnasio", "gobernar", "gordo", "gota", "gravedad", "grillo", "gráfico", "habla", "hacer", "hambre", "harina", "hecho", "herir", "hermano", "hiedra", "hielo", "hierba", "hierro", "higo", "hija", "hijo", "hilo", "hoja", "hombre", "hondo", "hongo", "hormiga", "huerto", "humo", "igualdad", "isla", "juego", "jueves", "juez", "jurar", "juventud", "ladrón", "lago", "leche", "lechuga", "leer", "lengua", "lenteja", "letra", "ley", "leña", "limpio", "llama", "llamar", "llano", "llanto", "llave", "llegar", "lluvia", "lobo", "lucha", "luchador", "lágrima", "macho", "madera", "madre", "maestra", "maestro", "manga", "marzo", "mayo", "mayor", "mejilla", "mejor", "menor", "menudo", "mes", "mesa", "miedo", "miel", "miembro", "milagro", "moro", "mosca", "mostrar", "mover", "mucho", "muela", "mujer", "mármol", "navegar", "negro", "noche", "nombrar", "nombre", "novedad", "nuestro", "nueve", "o", "obediente", "obra", "ocho", "ojo", "ojos", "olla", "ombligo", "onda", "ordenar", "oreja", "oro", "otro", "oveja", "oído", "oír", "padre", "palabra", "paloma", "pared", "paso", "paz", "pecado", "pecho", "pegar", "peligro", "pelo", "pena", "pesar", "pescar", "peña", "pie", "piedra", "piel", "pierna", "pisar", "piña", "pobre", "poco", "pollo", "por", "pozo", "precio", "pueblo", "puente", "puerta", "puerto", "puño", "rabo", "rayar", "rayo", "razón", "raíz", "real", "recibir", "regla", "relajar", "rey", "rueda", "sabor", "sagrado", "salud", "seco", "sed", "seguridad", "seguro", "sello", "serpiente", "señor", "siempre", "sierra", "siete", "sobornar", "sobrar", "sobre", "soportar", "sucio", "suegro", "sueldo", "suele", "suerte", "sueño", "tabla", "teatro", "techo", "teja", "tejer", "tema", "temor", "teoría", "tesoro", "tierno", "tierra", "todo", "toro", "torre", "tos", "tragedia", "traidor", "tras", "tristeza", "tronco", "tío", "vaca", "valle", "vaya", "vello", "vengar", "verdad", "verde", "vicio", "vida", "viento", "vientre", "vino", "vivo", "voluntad", "ya", "árbol"])levels.set(word,'F');
+ for(const word of ["abertura", "aguzar", "alimaña", "amargar", "angosto", "arce", "asno", "blasfemia", "bodega", "candado", "carisma", "caña", "cebo", "celíaco", "cercar", "cieno", "cloe", "codorniz", "coetáneo", "cogollo", "comba", "cometer", "comino", "concejo", "condado", "conde", "corromper", "costra", "coto", "coz", "cristalino", "crónico", "cuba", "cíclico", "cíclope", "cínico", "cólera", "degollar", "desierto", "despecho", "despojar", "desposar", "doblegar", "dragón", "dédalo", "edificar", "edipo", "empeño", "epíteto", "ermita", "escama", "escaño", "escolástico", "escudero", "escultor", "esfinge", "esopo", "espiga", "espirar", "establo", "estaño", "estrado", "estrofa", "falange", "faraón", "federar", "fenicia", "fiero", "filología", "fisiología", "frenético", "fuelle", "fármaco", "fétido", "fósforo", "goloso", "grifo", "grueso", "gruñir", "haba", "halcón", "hartura", "hebra", "hechura", "helecho", "hembra", "hender", "heno", "heredad", "hervor", "hidra", "hipnótico", "hipotenusa", "hirviente", "holgar", "honrar", "horca", "horma", "hostigar", "hoya", "hoz", "hurto", "hurón", "junco", "labrar", "ladrar", "leal", "lecho", "legumbre", "levedad", "leño", "liar", "liceo", "lidiar", "liebre", "lira", "llaga", "lodo", "logro", "lujo", "madeja", "maleza", "mendigar", "mesura", "mies", "mijo", "miope", "mosto", "muelle", "negra", "niebla", "noble", "nogal", "obrar", "oca", "olmo", "ortiga", "osar", "otoño", "paño", "pedagogo", "perdiz", "pereza", "pesebre", "peón", "pigmalión", "pira", "podar", "posar", "predecesor", "prefecto", "preludio", "prematuro", "proveer", "prójimo", "puerco", "quimera", "quirúrgico", "rancio", "recobrar", "roble", "roer", "rotura", "sazón", "selva", "sembrar", "semejar", "senado", "senda", "seno", "seso", "seto", "seña", "siega", "sierva", "silbar", "simposio", "sinagoga", "soberbia", "soldar", "soler", "sordo", "sortija", "sínodo", "templar", "tentar", "teseo", "teólogo", "tibio", "tiesto", "tiñe", "torpe", "traslado", "tronar", "trucha", "turbio", "vaina", "vajilla", "vallado", "verruga", "veta", "vid", "villa", "virgen", "virtud", "viuda", "viña", "yacer", "yegua", "yema", "ánade", "émulo", "éter"])levels.set(word,'M');
+ for(const word of ["abad", "aqueronte", "artejo", "asfódelo", "añojo", "beocia", "bledo", "botija", "bética", "cabildo", "caldea", "caronte", "catártico", "cenobita", "cesura", "citarista", "clitemnestra", "clámide", "corografía", "creso", "crisólito", "céfiro", "dad", "dispepsia", "ducho", "ecuménico", "egina", "egisto", "ejido", "eolo", "epitalamio", "erario", "escitia", "esculapio", "esparto", "esquilo", "estambre", "estero", "etna", "farsalia", "febo", "fedra", "fedro", "fedón", "frigia", "fuero", "gañido", "gineceo", "gola", "grajo", "hado", "heresiarca", "herrumbre", "hidrópico", "hiel", "hiperbóreo", "hiperión", "hipogeo", "hollejo", "hosco", "huesa", "hueste", "lego", "letrado", "lid", "loar", "loza", "lumbrera", "magro", "mancebo", "menandro", "mesia", "mudable", "ménade", "nublo", "ochavo", "oíd", "pelleja", "piélago", "poyo", "preñar", "quirógrafo", "quirón", "rallo", "rijoso", "saeta", "saña", "seglar", "soto", "síndico", "tapsia", "tea", "teca", "temed", "teogonía", "teócrito", "teúrgo", "tirso", "tracia", "trasíbulo", "trébede", "tálamo", "tíaso", "vedar", "vejar", "venablo", "verija", "vivid"])levels.set(word,'D');
+
+ function classify(row){
+  const word=String(row.castellano||'').trim().normalize('NFC').toLowerCase();
+  let rules=row.normas;
+  // N20 y N21 incluyen sus fases internas (anexo II, p. 4).
+  if(['peligro','milagro'].includes(word))rules=['N01','N21'];
+  else if(rules.includes('N20')){
+   rules=rules.filter(n=>n!=='N16');
+   if(word==='lenteja'&&!rules.includes('N01'))rules=['N01',...rules];
+  }
+  return {...row,normas:rules,dificultad:levels.get(word)||'D'};
+ }
+ return classify;
+}
+const classifyPhonetic=phoneticProfile();
+const levelChoices=['F','M','D'];
+function readPhoneticSet(key,defaults,valid){
+ try{
+  const a=JSON.parse(localStorage.getItem(key));
+  if(Array.isArray(a)&&a.every(v=>valid.includes(v)))return new Set(a);
+ }catch{}
+ return new Set(defaults);
+}
+const levelsByCourse=Object.fromEntries(['latin1','latin4'].map(c=>[c,readPhoneticSet('examina_levels_'+c,['F','M'],levelChoices)]));
+const rules4=readPhoneticSet('examina_rules4',phoneticRules.map(r=>r.id),phoneticRules.map(r=>r.id));
+function activeRules(course=currentCourse()){return course==='latin4'?rules4:selectedPhoneticRules}
+function allowedPhonetics(course,chosen){
+ if(course==='latin4')return new Set([...(latin4LexCurriculum?.baselineNormCodes||[]),...latin4TaughtPhoneticLessons(chosen).map(x=>x.code)]);
+ return latin1PhoneticAllowed(chosen);
+}
 const PHONETIC_RULES_STORAGE='examina_latin1_phonetic_rules_v1';
 const selectedPhoneticRules=(()=>{
  const defaults=phoneticRules.map(rule=>rule.id);
  try{
   const stored=JSON.parse(localStorage.getItem(PHONETIC_RULES_STORAGE)||'null');
   if(Array.isArray(stored)&&stored.every(code=>typeof code==='string'&&defaults.includes(code)))
-   return new Set(stored);
+   return new Set(stored.includes('N20')&&!localStorage.getItem('examina_rules21')?[...stored,'N21']:stored);
  }catch(_){}
  return new Set(defaults);
 })();
 function persistPhoneticRules(){
- try{localStorage.setItem(PHONETIC_RULES_STORAGE,JSON.stringify([...selectedPhoneticRules].sort()))}
+ try{
+  const course=currentCourse();
+  localStorage.setItem('examina_levels_'+course,JSON.stringify([...levelsByCourse[course]]));
+  localStorage.setItem(course==='latin4'?'examina_rules4':PHONETIC_RULES_STORAGE,JSON.stringify([...activeRules()].sort()));
+  if(course==='latin1')localStorage.setItem('examina_rules21','1');
+ }
  catch(_){}
 }
 function parseTeacherPhonetics(raw){
@@ -817,7 +858,7 @@ function parseTeacherPhonetics(raw){
    etiquetaAcepcion:typeof item.etiquetaAcepcion==='string'?item.etiquetaAcepcion:null,
    source:'Banco docente de evolución fonética · '+id});
  }
- return rows;
+ return rows.map(classifyPhonetic);
 }
 /* Programa docente de Latín I, independiente de la selección abierta de Latín 4.º.
    Mantiene también los étimos pendientes de revisión, sin sortearlos. */
@@ -828,7 +869,7 @@ function parseLatin1PhoneticCurriculum(raw){
   if(unit.unit!==index||!Array.isArray(unit.nuevas)||!Array.isArray(unit.palabras)||
    unit.palabras.length!==(index===0?3:7))return null;
   for(const code of unit.nuevas){if(!known.has(code)||taught.has(code))return null;taught.add(code)}
-  units.push({unit:index,nuevas:unit.nuevas});
+  units.push({unit:index,nuevas:unit.nuevas.includes('N20')?[...new Set([...unit.nuevas,'N21'])]:unit.nuevas});
   for(const item of unit.palabras){
    if(!/^LAT1-FON-\d{3}$/.test(item.id||'')||seen.has(item.id)||
     typeof item.latin!=='string'||!item.latin||typeof item.castellano!=='string'||!item.castellano||
@@ -840,7 +881,7 @@ function parseLatin1PhoneticCurriculum(raw){
     source:'Programación de evolución fonética de Latín I · UD'+index});
   }
  }
- return seen.size===73&&taught.size===20?{units,rows}:null;
+ return seen.size===73&&(taught.size===20||taught.size===21)?{units,rows:rows.map(classifyPhonetic)}:null;
 }
 const LATIN_LEX_STORAGE='examina_lexical_banks_v1';
 const latinLexPartEnabled=Object.create(null);
@@ -6503,7 +6544,7 @@ function snapshotExamSelectionFilters(){
   ...(morph?{categories:['n','adj','pro'].map(kind=>$('morphCategory-'+kind)?.checked!==false)}:{}),
   ...(currentCourse()!=='greek1'?{lex:Object.fromEntries(examLexDraftFields
    .filter(id=>$(id)).map(id=>[id,$(id).value]))}:{}),
-  ...(currentCourse()==='latin1'?{phoneticRules:[...selectedPhoneticRules]}:{})
+  ...(levelsByCourse[currentCourse()]?{phoneticRules:[...activeRules()],phoneticLevels:[...levelsByCourse[currentCourse()]],phoneticVersion:21}:{})
  };
 }
 function restoreExamSelectionFilters(data){
@@ -6529,10 +6570,14 @@ function restoreExamSelectionFilters(data){
   const valid=input.options?[...input.options].some(option=>option.value===value):/^(?:[1-9]\d{0,8})?$/.test(value);
   if(valid)input.value=value;
  }
- if(currentCourse()==='latin1'&&Array.isArray(data.phoneticRules)){
-  const saved=new Set(data.phoneticRules);
-  selectedPhoneticRules.clear();
-  for(const rule of phoneticRules)if(saved.has(rule.id))selectedPhoneticRules.add(rule.id);
+ if(levelsByCourse[currentCourse()]){
+  const levels=levelsByCourse[currentCourse()];
+  levels.clear();
+  for(const code of Array.isArray(data.phoneticLevels)?data.phoneticLevels:['F','M'])if(levelChoices.includes(code))levels.add(code);
+  const saved=new Set(Array.isArray(data.phoneticRules)?data.phoneticRules:phoneticRules.map(r=>r.id));
+  if(!data.phoneticVersion&&saved.has('N20'))saved.add('N21');
+  activeRules().clear();
+  for(const rule of phoneticRules)if(saved.has(rule.id))activeRules().add(rule.id);
   syncLatin1PhoneticRuleControls();
  }
 }
@@ -8759,7 +8804,7 @@ function examCacheSignature(kind){
    kind==='lex-prefixes'?$('lex-prefix')?.value:null,
    kind==='lex-phonetics'?$('lex-phenomenon')?.value:null,
    kind==='lex-latinisms'?[$('lex-parity')?.value,$('lex-from')?.value,$('lex-to')?.value].join(':'):null,
-   kind==='lex-phonetics'?[...selectedPhoneticRules].sort().join(','):null
+   kind==='lex-phonetics'?[...activeRules()].sort().join(',')+'|'+[...(levelsByCourse[currentCourse()]||[])].sort().join(''):null
   ].join('|'):null]);
 }
 function stickyExamRows(kind,factory){
@@ -9457,14 +9502,16 @@ function latin1PhoneticAllowed(chosen){
 function syncLatin1PhoneticRuleControls(){
  const field=document.querySelector('[data-lat1-phonetic-norms]');
  if(!field)return;
- const allowed=latin1PhoneticAllowed(selectedUnits());
+ if(!levelsByCourse[currentCourse()])return;
+ const allowed=allowedPhonetics(currentCourse(),selectedUnits());
+ for(const input of document.querySelectorAll('[data-phonetic-level]'))input.checked=levelsByCourse[currentCourse()]?.has(input.dataset.phoneticLevel);
  for(const input of field.querySelectorAll('input[data-phonetic-code]')){
   input.disabled=!allowed.has(input.dataset.phoneticCode);
-  input.checked=allowed.has(input.dataset.phoneticCode)&&selectedPhoneticRules.has(input.dataset.phoneticCode);
+  input.checked=allowed.has(input.dataset.phoneticCode)&&activeRules().has(input.dataset.phoneticCode);
  }
  const note=field.querySelector('[data-phonetic-progress]');
- if(note)note.textContent='Hasta UD'+latin1PhoneticMaxUnit(selectedUnits())+
-  ': '+allowed.size+' de 20 normas disponibles (acumulativas).';
+ if(note)note.textContent='Hasta UD'+(currentCourse()==='latin4'?latin4SelectedMaxUnit(selectedUnits()):latin1PhoneticMaxUnit(selectedUnits()))+
+  ': '+allowed.size+' de 21 normas disponibles (acumulativas).';
 }
 function examLexFilter(row,course,kind,chosen){
  if(row.unit&&kind!=='phonetics'){
@@ -9477,10 +9524,9 @@ function examLexFilter(row,course,kind,chosen){
  if(kind==='prefixes'&&prefix!=='all'&&row.prefix!==prefix)return false;
  if(kind==='phonetics'){
   if(row.estado!=='APTO_PROPUESTO'||!Array.isArray(row.normas)||!row.normas.length)return false;
-  if(course==='latin1'){
-   const allowed=latin1PhoneticAllowed(chosen);
-   if(!allowed.size||row.normas.some(code=>!allowed.has(code)||!selectedPhoneticRules.has(code)))return false;
-  }
+  if(!levelsByCourse[course]?.has(row.dificultad))return false;
+  const allowed=allowedPhonetics(course,chosen);
+  if(row.normas.some(code=>!allowed.has(code)||!activeRules(course).has(code)))return false;
   if(phenomenon!=='all'&&!(Array.isArray(row.phenomena)?row.phenomena:[row.phenomenon]).includes(phenomenon))return false;
  }
  if(kind==='latinisms'){
@@ -9883,7 +9929,7 @@ function legacyExamActivationScope(){
  return JSON.stringify([currentCourse(),$('model').value,$('lang').value,selectedUnits(false),
   $('cumulative').checked,fields.map(id=>$(id)?.value??null),examMorphQuotaValues(),
   ['n','adj','pro'].map(kind=>$('morphCategory-'+kind)?.checked!==false),
-  [...selectedPhoneticRules].sort(),currentCourse()==='latin1'&&$('model').value==='morf'?
+  [...activeRules()].sort(),[...(levelsByCourse[currentCourse()]||[])].sort(),currentCourse()==='latin1'&&$('model').value==='morf'?
    [latinThirdDeclensionSettings.count,latinThirdDeclensionSettings.adjectives]:null]);
 }
 // Una cantidad o filtro ajenos no invalidan los apartados omitidos.
@@ -10381,28 +10427,32 @@ function updateExamActivation(render=generate,{preserveHeader=true,changedKind=n
   };
   const prefixes=[...new Set((data.prefixes||[]).map(x=>x.prefix).filter(Boolean))].sort();
   select('lex-prefix',examUiText('Prefijo','Prefix'),[['all',examUiText('Todos','Tots')],...prefixes.map(x=>[x,x])],'prefixes');
-  if(course==='latin1'&&(data.phonetics||[]).some(x=>x.id?.startsWith('LAT1-FON-'))){
+  if(levelsByCourse[course]){
    const accordion=document.createElement('details');accordion.className='lex-norms-accordion';
    const summary=document.createElement('summary');summary.textContent=examUiText('Normas exigibles','Normes exigibles');accordion.append(summary);
    const field=document.createElement('fieldset');field.className='lex-norms';
    field.dataset.lat1PhoneticNorms='1';
    const legend=document.createElement('legend');legend.textContent=examUiText('Normas fonéticas','Normes fonètiques');field.append(legend);
-   const allowed=latin1PhoneticAllowed(selectedUnits());
-   for(const rule of phoneticRules){
+   const allowed=allowedPhonetics(course,selectedUnits());
+   const difficulty=document.createElement('fieldset');difficulty.className='lex-norms';
+   const levelTitle=document.createElement('legend');levelTitle.textContent=examUiText('Familiaridad del resultado','Familiaritat del resultat');difficulty.append(levelTitle);
+   const titles=[examUiText('Fácil','Fàcil'),examUiText('Media','Mitjana'),examUiText('Difícil','Difícil')];
+   for(const rule of [...levelChoices.map((id,i)=>({id,name:titles[i],level:true})),...phoneticRules]){
+    const chosenSet=rule.level?levelsByCourse[course]:activeRules(course);
     const input=document.createElement('input');input.type='checkbox';input.value=rule.id;
-    input.dataset.phoneticCode=rule.id;
-    input.checked=allowed.has(rule.id)&&selectedPhoneticRules.has(rule.id);
-    input.disabled=!allowed.has(rule.id);
+    if(rule.level)input.dataset.phoneticLevel=rule.id;else input.dataset.phoneticCode=rule.id;
+    input.disabled=!rule.level&&!allowed.has(rule.id);
+    input.checked=!input.disabled&&chosenSet.has(rule.id);
     input.onchange=()=>{
-     const wasSelected=selectedPhoneticRules.has(rule.id);
+     const wasSelected=chosenSet.has(rule.id);
      if(input.checked===wasSelected)return;
      if(examItemPositions('lex-phonetics').some(index=>examItemLocked('lex-phonetics',index))){
       input.checked=wasSelected;
       latinLexStatus('phonetics',examSelectionCache.get(examCacheSignature('lex-phonetics'))||[],
-       examUiText('Desbloquea las formas antes de cambiar las normas.','Desbloqueja les formes abans de canviar les normes.'));return;
+       examUiText('Desbloquea las formas antes de cambiar los filtros.','Desbloqueja les formes abans de canviar les normes.'));return;
      }
-     if(input.checked)selectedPhoneticRules.add(rule.id);
-     else selectedPhoneticRules.delete(rule.id);
+     if(input.checked)chosenSet.add(rule.id);
+     else chosenSet.delete(rule.id);
      const paper=$('paper').querySelector('.exam-sheet');
      const currentPart=paper?.querySelector('.lex-subquestion[data-lex-kind="phonetics"]');
      if(currentPart){
@@ -10410,24 +10460,25 @@ function updateExamActivation(render=generate,{preserveHeader=true,changedKind=n
       const enough=new Set(eligible.map(latinLexTermKey)).size>=latinLexExpectedCount('phonetics');
       if(!enough||!regenerateLatinLexPart('phonetics')){
        // No dejar fichas ajenas a la selección ni sustituir el examen completo.
-       if(wasSelected)selectedPhoneticRules.add(rule.id);
-       else selectedPhoneticRules.delete(rule.id);
+       if(wasSelected)chosenSet.add(rule.id);
+       else chosenSet.delete(rule.id);
        input.checked=wasSelected;
        const restored=examSelectionCache.get(examCacheSignature('lex-phonetics'));
        latinLexStatus('phonetics',Array.isArray(restored)?restored:[],
-        'Filtro no aplicado: no quedan cuatro étimos compatibles con las normas exigibles.');
+        examUiText('Se necesitan cuatro étimos compatibles. Se mantiene la selección anterior.','Calen quatre ètims compatibles. Es manté la selecció anterior.'));
        return;
       }
      }
      persistPhoneticRules();
     };
+    if(rule.level){difficulty.append(makeLabel(rule.name,input));continue}
     const namesVa=['Obertura','Afèresi','Apòcope','Assimilació','Aspiració','Consonantització','Diftongació','Dissimilació','Epèntesi','Evolució de grafies gregues','Metàtesi','Monoftongació','Palatalització','Pròtesi','Simplificació','Síncope','Sonorització','Vocalització'];
     const ruleName=examUiText(rule.name,namesVa[Number(rule.id.slice(1))-1]||rule.name);
     field.append(makeLabel(rule.id+' · '+ruleName,input));
    }
    const phoneticGroup=box.querySelector('[data-lex-part="phonetics"]');
    accordion.append(field);
-   if(phoneticGroup)filterHost('phonetics').append(accordion);
+   if(phoneticGroup)filterHost('phonetics').append(difficulty,accordion);
    syncLatin1PhoneticRuleControls();
   }
   if(course==='latin1'){
