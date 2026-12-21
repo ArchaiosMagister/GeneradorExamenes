@@ -57,6 +57,31 @@ Object.assign(adjectives,additionalAdjectives);
  const quantities={complete:4};
  const count=()=>quantities[$('model').value]??4;
  const lang=()=>$('lang').value==='va'?'va':'es';
+ const prepositions=[
+  {id:'en',unit:4,caseIndex:4,gr:'ἐν',es:'en ',va:'en '},
+  {id:'eis',unit:4,caseIndex:2,gr:'εἰς',es:'hacia ',va:'cap a '},
+  {id:'syn',unit:4,caseIndex:4,gr:'σὺν',es:'con ',va:'amb '}
+ ];
+ // Resolver los lemas originales del sorteo, sin analizar la respuesta flexionada.
+ function glossary(bank){
+  const items=current(),rows=new Map();
+  if(!items.length)return rows;
+  const keys=new Set();
+  for(const item of items){
+   keys.add(item.head);
+   if(item.adjective)keys.add(greekBankKey(item.adjective));
+   const prep=prepositions.find(x=>x.id===item.preposition);
+   if(prep)keys.add(greekBankKey(prep.gr));
+  }
+  for(const row of [...bank,...greekMaterials.required]){
+   if(!keys.delete(greekBankKey(row.entry.split('+')[0])))continue;
+   const entry=lang()==='va'?row.entry.replace('+ dativo','+ datiu').replace('+ acusativo','+ acusatiu'):row.entry;
+   rows.set(greekLexKey(entry),{...row,entry});
+  }
+  const article={entry:'ὁ, ἡ, τό',meaning:'el, la',meaning_va:'el, la'};
+  rows.set(greekLexKey(article.entry),article);
+  return rows;
+ }
  const candidates=()=>{
   const limit=greekLimit(),language=lang();
   if(limit<3)return [];
@@ -70,11 +95,6 @@ Object.assign(adjectives,additionalAdjectives);
    greekSyntagmNounGenders[x.id.slice(2)]&&!(x.lemmas||[]).some(isProperNounLemma));
   const available=limit>=5?greekAvailableSyntagmAdjectives(limit)
    .filter(adj=>studyUnits.has(greekBankKey(adj.lemma))&&adjectives[greekBankKey(adj.lemma)]):[];
-  const prepositions=[
-   {id:'en',unit:4,caseIndex:4,gr:'ἐν',es:'en ',va:'en '},
-   {id:'eis',unit:4,caseIndex:2,gr:'εἰς',es:'hacia ',va:'cap a '},
-   {id:'syn',unit:4,caseIndex:4,gr:'σὺν',es:'con ',va:'amb '}
-  ];
   const rows=[];
   function addPhrases(source,head,info,gender,minUnit,forms,compatible){
    // Desde UD5 todas las retroversiones contienen artículo + adjetivo + nombre.
@@ -204,5 +224,5 @@ Object.assign(adjectives,additionalAdjectives);
    selected=[...new Set(data.ids)];signature=signatureOf();
   }
  }
- window.ExaminaGreekRetroversion={current,candidates,setCount,regenerateOne,regenerateAll,state,restore};
+ window.ExaminaGreekRetroversion={current,candidates,glossary,setCount,regenerateOne,regenerateAll,state,restore};
 })();

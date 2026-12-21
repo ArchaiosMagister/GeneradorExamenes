@@ -1,7 +1,7 @@
 'use strict';
-// Regresión docente: enunciados (sin soluciones) del cambio de número griego.
-// Web / offline, ES / VA, UD3 / UD5, regeneración, controles y Word / PDF.
-// La batería comprueba únicamente enunciados, sin facilitar la solución.
+// Regresión docente: glosario común de cambio de número y retroversión griega.
+// Web / offline, ES / VA, UD3 / UD4 / UD5, regeneración, controles y Word / PDF.
+// Los lemas compartidos tienen una sola entrada y no revelan traducciones exigibles.
 const assert=require('node:assert/strict');
 const path=require('node:path');
 const {pathToFileURL}=require('node:url');
@@ -52,6 +52,50 @@ async function audit(page,lang,unit){
   };
  },{lang,unit});
 }
+async function checkRetroversion(page,lang){
+ await configure(page,4,lang);
+ const rows=await page.evaluate(()=>{
+  // Usar casos concretos, también sin oraciones ni cambio de número.
+  const api=ExaminaGreekRetroversion;
+  const pool=api.candidates();
+  const picks=[['αγορα','eis'],['θαλαττα','en'],['ανθρωποσ','syn'],['δωρον',undefined]]
+   .map(([head,preposition])=>pool.find(row=>row.head===head&&row.preposition===preposition));
+  api.restore({quantity:4,ids:picks.map(row=>row.id)});
+  $('glossHideRequired').checked=false;
+  examQuestionChoiceState['greek1/complete/sent']=false;
+  ExaminaGreekChoiceGroups.flags.complete.number=false;
+  generate();
+  const terms=root=>Array.from(root.querySelectorAll('#examSentenceGlossary .gloss-item:not(.gloss-category-heading)'),el=>el.textContent);
+  const original=terms(document);
+  const pdf=terms(ExaminaPdfExport.prepareDocument());
+  // El mismo lema en dos apartados sigue sin traducirse, incluso con
+  // la opción general de ocultar traducciones exigibles desmarcada.
+  $('examExtra').value='ἄνθρωπος, –ου';
+  refreshSentenceGlossary();
+  const shared=terms(document).filter(term=>term.startsWith('ἄνθρωπος'));
+  $('examExtra').value='';
+  const required=original.filter(s=>isRequired(s.split(':')[0],greekMarkedUnits()));
+  const rerolled=ExaminaGreekChoiceGroups.replaceGenerated('retroversion',3);
+  const after=terms(document);
+  const heads=api.current().map(row=>row.head);
+  ExaminaGreekChoiceGroups.flags.complete.retro=false;
+  generate();
+  const disabled=terms(document);
+  ExaminaGreekChoiceGroups.flags.complete.number=true;
+  ExaminaGreekChoiceGroups.flags.complete.retro=true;
+  examQuestionChoiceState['greek1/complete/sent']=true;
+  generate();
+  return {original,pdf,shared,required,rerolled,after,heads,disabled};
+ });
+ assert.equal(rows.original.length,8,JSON.stringify(rows.original));
+ assert.deepEqual(rows.pdf,rows.original);
+ assert.deepEqual(rows.shared,['ἄνθρωπος, –ου']);
+ assert.equal(rows.required.length,6,JSON.stringify(rows.original));
+ assert(rows.required.every(x=>!x.includes(':')),JSON.stringify(rows.required));
+ assert(rows.original.some(x=>x.startsWith('δῶρον')&&x.includes(lang==='va'?'regal':'regalo')),JSON.stringify(rows.original));
+ assert(rows.rerolled&&!rows.heads.includes('δωρον')&&!rows.after.some(x=>x.startsWith('δῶρον')));
+ assert.deepEqual(rows.disabled,[]);
+}
 (async()=>{
  const browser=await chromium.launch({headless:true});
  try{
@@ -60,18 +104,40 @@ async function audit(page,lang,unit){
    const errors=[];page.on('pageerror',e=>errors.push(String(e)));
    await page.goto(pathToFileURL(path.resolve(file)).href,{waitUntil:'load'});
    const numberTitle=lang==='va'?'Paraules per al canvi de nombre':'Palabras para cambio de número';
+   await checkRetroversion(page,lang);
    for(const unit of [3,5]){
     await configure(page,unit,lang);
+    // Asegurar que queda un lema exclusivo después de regenerar la primera fila.
+    await page.evaluate(()=>{
+     const api=ExaminaGreekNumber;
+     const used=new Set(ExaminaGreekRetroversion.current().map(row=>row.source));
+     const exclusive=api.candidates().find(row=>!used.has(row.source));
+     const other=api.current().filter(row=>row.id!==exclusive.id);
+     api.restore({quantity:4,ids:[...other.slice(0,3),exclusive].map(row=>row.id)});
+     generate();
+    });
     const start=await audit(page,lang,unit);
+    await page.evaluate(()=>{
+     const key=entry=>greekBankKey(entry.split('+')[0]);
+     const items=[...document.querySelectorAll('#examSentenceGlossary .gloss-item')];
+     for(const row of ExaminaGreekRetroversion.current()){
+      for(const lemma of [row.head,row.adjective&&key(row.adjective)].filter(Boolean)){
+       const hits=items.filter(x=>key(x.textContent.split(':')[0])===lemma);
+       if(hits.length!==1)throw Error('Lema ausente o duplicado '+lemma);
+       if(isRequired(hits[0].textContent.split(':')[0],greekMarkedUnits())&&hits[0].textContent.includes(':'))
+        throw Error('Se tradujo un lema exigible '+lemma);
+      }
+     }
+    });
     assert(start.selectedGroup,'No aparece la actividad de cambio de número');
     assert(start.terms.length>0,'Glosario vacío con actividad elegida');
     assert(start.title.includes(lang==='va'?'Vocabulari':'Vocabulario'),'No se unifica en el vocabulario de oraciones');
     assert.equal(start.legacy,false,'Persistió el glosario independiente');
-    assert(start.added.length>0,'No se añadieron los enunciados de cambio de número al glosario central');
+    assert(start.added.length&&start.added.every(entry=>!entry.includes(':')),'Se ha traducido una entrada exclusiva de cambio de número');
     assert.equal(start.numberTitle,numberTitle);
     assert.equal(start.headingBeforeEntries,true);
     assert.equal(start.pdfNumberTitle,numberTitle);
-    for(const entry of start.expectedNouns)assert(start.terms.includes(entry),'Falta enunciado nominal '+entry);
+    for(const entry of start.expectedNouns)assert(start.terms.some(term=>term.split(':')[0]===entry),'Falta enunciado nominal '+entry);
     for(const row of start.chosen){
      assert(!start.terms.includes(row.answer),'El glosario ofrece por error la respuesta '+row.answer);
     }
@@ -82,7 +148,7 @@ async function audit(page,lang,unit){
     const regenerated=await audit(page,lang,unit);
     assert.equal(await page.locator('p[data-greek-number-glossary]').count(),1);
     assert(regenerated.terms.length>0,'Regenerar perdió los lemas');
-    for(const entry of regenerated.expectedNouns)assert(regenerated.terms.includes(entry),'El glosario no actualiza '+entry);
+    for(const entry of regenerated.expectedNouns)assert(regenerated.terms.some(term=>term.split(':')[0]===entry),'El glosario no actualiza '+entry);
     await page.evaluate(()=>{$('autoGloss').checked=false;$('autoGloss').dispatchEvent(new Event('change',{bubbles:true}))});
     assert.equal(await page.locator('[data-greek-number-glossary]').count(),0);
     assert.equal(await page.locator('[data-greek-number-entry]').count(),0,'Desmarcar glosario no oculta los enunciados');
@@ -108,6 +174,6 @@ async function audit(page,lang,unit){
    console.log('NUMBER_GLOSSARY '+JSON.stringify({file,lang,word:true,pdf:true,units:[3,5]}));
    await page.close();
   }
-  console.log('PASS: enunciados solo del cambio de número, sin soluciones, ESP/VAL, Word/PDF, web/offline, regeneración y control de glosario.');
+  console.log('PASS: cambio de número y retroversión con vocabulario exigible sin traducir, ESP/VAL, Word/PDF, web/offline, regeneración y control de glosario.');
  }finally{await browser.close()}
 })().catch(error=>{console.error(error);process.exitCode=1});
