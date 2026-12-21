@@ -1204,28 +1204,50 @@
   if(fixed)return {value:fixed,ready:true,source:'criterio-docente'};
   const result=lookup(item?.meaning);return {...result,source:result.ready?'diccionario-valenciano':'pendiente'};
  }
+ // Como en Examinator, el régimen es una nota, no una acepción.
+ // Aceptar también las glosas antiguas que lo separan con coma o punto y coma.
+ const governedCase=String.raw`(?:g[eé]n(?:itivo?|itiu)?|dat(?:ivo?|iu)?|acc?|acusati(?:vo?|u)|abl(?:ativo?|atiu)?|inf|ind|subj|part)\b\.?`;
+ const regime=String.raw`\+\s*${governedCase}(?:\s*(?:\/|\bo\b|\by\b)\s*\+?\s*${governedCase})*(?:\s+(?:CRV|CI|CD)\b)?`;
+ const finalRegime=new RegExp(String.raw`(?:^|\s)(${regime})$`,'iu');
+ const explainedRegime=new RegExp(String.raw`\s+(\+\s*${governedCase}\s+\([^()]*\)(?:\s+o\s+\+\s*${governedCase}\s+\([^()]*\))*)$`,'iu');
+ const initialRegime=new RegExp(String.raw`^((?:${regime}|${governedCase}))\s*[:=]\s*`,'iu');
  function quoteGloss(raw,source){
-  // Si se conoce la cita latina, el tipo de comillas depende del original.
-  // Las glosas con alternativas se comillan por separado.
-  const cleaned=String(raw||'').trim().replace(/[‘’“”'"]/gu,'');
-  const chunks=[];let depth=0,begin=0;
+  // Conservar los apóstrofos interiores del valenciano.
+  const cleaned=String(raw||'').trim().replace(/[‘“”"]|(?<!\p{L})[’']|[’'](?!\p{L})/gu,'');
+  const chunks=[];let depth=0,begin=0,separator='';
   for(let i=0;i<cleaned.length;i++){
    const ch=cleaned[i];
    if(ch==='(')depth++;
    else if(ch===')')depth=Math.max(0,depth-1);
-   else if(depth===0&&(ch===','||ch===';')){
-    chunks.push([cleaned.slice(begin,i),ch]);begin=i+1;
+   else if(depth===0&&(ch===','||ch===';'||ch==='|'||ch==='·'&&/\s/u.test(cleaned[i-1])&&/\s/u.test(cleaned[i+1]))){
+    chunks.push([cleaned.slice(begin,i),separator]);begin=i+1;
+    separator=ch==='|'||ch==='·'?' '+ch+' ':ch+' ';
    }
   }
-  chunks.push([cleaned.slice(begin),'']);
-  return chunks.map(([fragment,separator])=>{
-   const text=fragment.trim();
-   if(!text)return '';
-   const m=text.match(/^(.*?)(\s+\([^()]*\))$/u);
-   const lemma=(m?m[1]:text).trim(),note=m?m[2]:'';
-   const quote=/\s|…/u.test(source||lemma)?'“':'‘',close=quote==='“'?'”':'’';
-   return quote+lemma+close+note+separator+(separator?' ':'');
-  }).join('').trim();
+  chunks.push([cleaned.slice(begin),separator]);
+  let result='';
+  const note=value=>'('+value.replace(/^\+?\s*/u,'+ ')+')';
+  for(const [fragment,sep] of chunks){
+   let text=fragment.trim();
+   if(!text)continue;
+   const prefix=text.match(initialRegime);
+   if(prefix)text=text.slice(prefix[0].length);
+   let after='';
+   // Separar varias aclaraciones consecutivas, p. ej. «(el hombre) + ac.».
+   while(text){
+    const bare=text.match(finalRegime)||text.match(explainedRegime);
+    const parenthesis=text.match(/(?:^|\s)(\([^()]*\))$/u);
+    const match=bare||parenthesis;
+    if(!match)break;
+    after=' '+(bare?note(bare[1]):parenthesis[1].replace(/^\(\s*\+\s*/u,'(+ '))+after;
+    text=text.slice(0,match.index).trimEnd();
+   }
+   if(!text&&!prefix){result+=after;continue}
+   const phrase=/\s|…/u.test(source||text);
+   result+=(result?sep:'')+(prefix?note(prefix[1])+' ':'')+
+    (text?(phrase?'“'+text+'”':'‘'+text+'’'):'')+after;
+  }
+  return result.trim();
  }
  const UI_TRANSLATIONS={
   "Adjetivos": "Adjectius",

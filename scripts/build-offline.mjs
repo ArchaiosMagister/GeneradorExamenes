@@ -146,7 +146,7 @@ export async function renderOffline(root=projectRoot){
   '<script>'+requiredLatinModule.replace(/<\/script/gi,'<\\/script')+'</script>');
  const valencianExternal='<script src="lexicon-valenciano.js"></script>';
  if(!html.includes(valencianExternal))throw new Error('Falta el léxico valenciano en index.html');
- html=html.replace(valencianExternal,'<script>'+valencianModule.replace(/<\/script/gi,'<\\/script')+'</script>');
+ html=html.replace(valencianExternal,()=>'<script>'+valencianModule.replace(/<\/script/gi,'<\\/script')+'</script>');
  const cultureExternal='<script src="culture-lat4.js"></script>';
  if(!html.includes(cultureExternal))throw new Error('Falta banco de cultura en index.html');
  html=html.replace(cultureExternal,'<script>'+cultureModule.replace(/<\/script/gi,'<\\/script')+'</script>');

@@ -39,8 +39,13 @@ async function audit(page,course,model,quotas){
   const ids=course==='greek1'&&model==='complete'?[...(greekExamState?.ids?.forms||[])]:null;
   const actual=categories();
   const counts=['nouns','adjectives','verbs','pronouns'].map(kind=>actual.filter(x=>x===kind).length);
-  const display=[...document.querySelectorAll(course==='greek1'&&model==='complete'?
-   '#paper .exam-form[data-corpus-id]':'#paper [data-analysis-slot]')].length;
+  const rows=[...document.querySelectorAll(course==='greek1'&&model==='complete'?
+   '#paper .exam-form[data-corpus-id]':'#paper [data-analysis-slot]')];
+  const display=rows.length;
+  rows.forEach((row,i)=>{
+   if(actual[i]==='pronouns'&&row.querySelector('.exam-form-enunciation')?.textContent.trim())
+    throw Error('Se muestra el enunciado del pronombre: '+row.textContent);
+  });
   return {actual,counts,display,ids,quotas};
  },{course,model,quotas});
 }

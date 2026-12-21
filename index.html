@@ -1241,7 +1241,7 @@ function manualMorphChoicesHtml(choices){
 }
 function manualMorphCitation(entry,category,course,chosen){
  if(course==='greek1')return greekAnalysisEnunciation({
-  lemmas:[entry],kind:category==='nouns'?'declension':'forms'
+  lemmas:[entry],category,kind:category==='nouns'?'declension':'forms'
  });
  return latinMorphologyEnunciationHtml({entry:latinExamSurface(entry,entry),category},chosen);
 }
@@ -2367,7 +2367,7 @@ function saveExamGlossDecisions(){
 }
 function teacherRowsForReading(reading,course,bank){
  const greek=course==='greek1',category=reading.school?.category;
- const key=value=>greek?headLex(value).normalize('NFC'):
+ const key=value=>greek?headLex(window.ExaminaVocabulary.greekAtticCitation(value)).normalize('NFC'):
   examKey(value).replace(/v/g,'u').replace(/j/g,'i');
  const head=key(greek?greekReaderLemma(reading):reading.lemme);
  const matches=bank.filter(row=>{
@@ -2655,7 +2655,7 @@ function automaticExamGlossChoice(row,result,course,bank){
  const local=(result?.readings||[]).filter(item=>!greek||item.exact);
  const reading=result?.winner||(local.length===1?local[0]:null);
  if(!reading||row.warning)return null;
- const key=entry=>greek?headLex(entry).split(/\s+\+\s+(?:genitivo|acusativo|dativo)/u)[0]
+ const key=entry=>greek?headLex(window.ExaminaVocabulary.greekAtticCitation(entry)).split(/\s+\+\s+(?:genitivo|acusativo|dativo)/u)[0]
   .toLowerCase().normalize('NFC'):examKey(entry).replace(/v/g,'u');
  // El lector puede omitir un homógrafo docente. Para reducir las
  // alternativas debe distinguirlas y aportar evidencia contextual.
@@ -3480,16 +3480,20 @@ function buildFinalLexicon(chosen,sentences){
   // del mismo lema completada automáticamente.
   if(head&&(!previous||validExternalGloss(row)&&(!previous.teacherEdited||row.teacherEdited)))found.set(identity,row);
  };
+ const addBankEntry=(hit,id)=>{
+  const original=lexicalGlossBase({...hit,form:headLex(hit.entry),identity:id,
+   source:'teacher',meaning:hit.meaning||'',meaning_va:hit.meaning_va||'',status:'documented'},course);
+  const identity=examGlossIdentity(course,id);
+  const saved=examGlossDecisions[identity];
+  const base=validExternalGloss(saved)?{...original,...saved,identity:id}:original;
+  examGlossCandidates.set(identity,original);documentedGlossRows.set(identity,base);
+  add(window.ExaminaLexicon.apply(base));
+ };
  const extraWords=[];
  for(const raw of $('examExtra').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean)){
   const hit=bank.find(x=>examKey(x.entry)===examKey(raw));
-  if(hit){
-   const original=lexicalGlossBase({...hit,form:headLex(hit.entry),identity:'extra|'+hit.entry,
-    source:'teacher',meaning:hit.meaning||'',meaning_va:hit.meaning_va||'',status:'documented'},course);
-   const identity=examGlossIdentity(course,original.identity);
-   examGlossCandidates.set(identity,original);documentedGlossRows.set(identity,original);
-   add(window.ExaminaLexicon.apply(examGlossDecisions[identity]||original));
-  }else if(isExamReaderWord(raw,examReader(course)))extraWords.push(raw);
+  if(hit)addBankEntry(hit,'extra|'+hit.entry);
+  else if(isExamReaderWord(raw,examReader(course)))extraWords.push(raw);
   else unresolved.add(raw);
  }
  const text=sentences.map(x=>x.text).concat(extraWords).join('\n');
@@ -3506,19 +3510,17 @@ function buildFinalLexicon(chosen,sentences){
  // Una lectura ya elegida por el profesor se conserva y no se repite.
  const retro=greek&&window.ExaminaGreekChoiceGroups?.hasRetroversion()?
   window.ExaminaGreekRetroversion.glossary(bank):new Map();
- const rows=[...found.values()].filter(x=>glossAccept(x.entry,chosen,x.requiredEntry||x.entry));
  if(retro.size){
-  const known=new Set(rows.map(x=>greekLexKey(x.entry)));
+  const known=new Set([...found.values()].map(x=>greekLexKey(x.requiredEntry||x.entry)));
   for(const [key,row] of retro){
-   if(!known.has(key))rows.push({...row,form:headLex(row.entry),identity:'retro|'+key});
+   if(!known.has(key))addBankEntry(row,'retro|'+key);
   }
  }
+ // Aplicar los mismos filtros y la misma preferencia de traducción a todas las procedencias.
+ const rows=[...found.values()].filter(x=>glossAccept(x.entry,chosen,x.requiredEntry||x.entry));
  rows.sort((a,b)=>headLex(a.entry).localeCompare(headLex(b.entry),'es'));
  const hideRequired=$('glossHideRequired').checked;
- const omitMeaning=x=>{
-  const term=retro.size?retro.get(greekLexKey(x.entry)):null;
-  return (hideRequired||!!term)&&isRequired(term?.entry||x.requiredEntry||x.entry,chosen);
- };
+ const omitMeaning=x=>hideRequired&&isRequired(x.requiredEntry||x.entry,chosen);
  const missingTranslation=x=>!localizedGloss(x).ready||/\[TRADUCCI[ÓO]N PENDIENTE/i.test(x.meaning);
  const pending=rows.filter(x=>!omitMeaning(x)&&missingTranslation(x));
  const engine=window.ExaminaVocabulary,language=$('lang').value;
@@ -3530,7 +3532,7 @@ function buildFinalLexicon(chosen,sentences){
     (x.lexiconBackup&&!x.teacherEdited&&x.lexiconHead?.startsWith(headLex(entry)+',')&&
      /, –[^ ]+ [(](ὁ|ἡ|τό)[)]$/u.test(x.lexiconHead)?x.lexiconHead:greekEulexisCitation(entry)):
     latinExamGlossEntry(entry,course,chosen);
-  const visible=engine.vocabularyTypeCitation(citation,category);
+  const visible=engine.vocabularyTypeCitation(greek?engine.greekAtticCitation(citation):citation,category);
   const identity=examGlossIdentity(course,x.identity||x.form);
   if(x.status==='documented'&&examGlossCandidates.has(identity)&&!documentedGlossRows.has(identity)){
    const suggested={source:'teacher',entry:visible,meaning:x.meaning||'',meaning_va:window.ExaminaVocabulary.localizedVocabularyGloss(x,greek?'gr1':'lat1','va').value||''};
@@ -6536,6 +6538,12 @@ function validDraft(d){return d&&d.schema==='examina-exam-draft'&&d.version===1&
 function cleanDraftHtml(raw){
  const doc=new DOMParser().parseFromString('<div id="root">'+raw+'</div>','text/html');const root=doc.getElementById('root');
  if(!root)throw Error('Borrador incorrecto');
+ // Los borradores antiguos ya traen impreso el paradigma del pronombre.
+ // Limitar la retirada a los enunciados automáticos de las filas de análisis.
+ for(const node of root.querySelectorAll(':is(.exam-form,[data-analysis-slot]) > .exam-form-enunciation')){
+  const entry=node.textContent.trim().replace(/^\((.*)\)$/u,'$1');
+  if(entry&&glossType(entry)==='pronouns')node.textContent='';
+ }
  root.querySelectorAll('script,iframe,object,embed,form,link,meta,base,svg,math').forEach(e=>e.remove());
  root.querySelectorAll('.exam-gloss-review-workspace').forEach(node=>node.remove());
  root.querySelectorAll('*').forEach(el=>{for(const attr of [...el.attributes]){if(/^on/i.test(attr.name)||['src','srcdoc','href','style'].includes(attr.name))el.removeAttribute(attr.name)}});
@@ -6683,6 +6691,9 @@ function restoreDraftCore(d,{template=false,exact=false}={}){
    locked:restoredSlots.flatMap((node,index)=>node.hasAttribute('data-sentence-locked')?[index]:[])
   };
   restoreSentenceState(savedState,restoredSlots);
+ }else if(d.sentenceState)restoreSentenceState(d.sentenceState,[]);
+ // Una retroversión puede ser el único origen del glosario del borrador.
+ if(restoredSlots.length||d.course==='greek1'&&d.greekChoices){
   if(exact)for(const identity of examGlossCandidates.keys()){
    if(d.glossReadings||validExternalGloss(examGlossDecisions[identity]))delete examGlossDecisions[identity];
   }
@@ -6723,7 +6734,6 @@ function restoreDraftCore(d,{template=false,exact=false}={}){
    try{localStorage.setItem(examPassiveChoiceKey,JSON.stringify(examPassiveChoices))}catch{}
   }
  }
- if(!restoredSlots.length&&d.sentenceState)restoreSentenceState(d.sentenceState,[]);
  $('paper').setAttribute('contenteditable','true');$('paper').setAttribute('spellcheck','false');
  // Los WeakMap de edición no sobreviven a innerHTML: regenerar enlaces
  // de edición, pero no las preguntas ni sus valores.
@@ -7133,7 +7143,10 @@ function migrateGreekLexicalFilology20261121(items){
  return changed;
 }
 if(migrateGreekLexicalFilology20261121(examRequired))saveRequired();
-function greekLexKey(entry){return examKey(String(entry).split('+')[0].trim())}
+function greekLexKey(entry){
+ const base=String(entry).split('+')[0].trim();
+ return examKey(window.ExaminaVocabulary?.greekAtticCitation(base)??base);
+}
 function greekLemma(head){const item=greekSharedBank.lookup(head);return item?{entry:item.entry,meaning:item.meaning||'[Traducción pendiente de revisión]',meaning_va:item.meaning_va||''}:{entry:head,meaning:'[Traducción pendiente de revisión]'}}
 /* Extracto de las formas contrastadas del índice; sin inferencia de tiempos. */
 const greekExplicitVerbEvidence={"βουλομαι":{"forms":["βούλομαι","βούλει","βούλεται","βουλόμεθα","βούλεσθε","βούλονται"],"lemma":"βούλομαι","voice":"medio (deponente)","tense":"presente","sourceCode":5,"unit":6},"ερχομαι":{"forms":["ἦλθον","ἦλθες","ἦλθε","ἤλθομεν","ἤλθετε","ἦλθον"],"lemma":"ἔρχομαι","voice":"activo","tense":"aoristo segundo","sourceCode":5,"unit":12},"ηγεομαι":{"forms":["ἡγοῦμαι","ἡγεῖ","ἡγεῖται","ἡγούμεθα","ἡγεῖσθε","ἡγοῦνται"],"lemma":"ἡγέομαι","voice":"medio (deponente)","tense":"presente","sourceCode":5,"unit":14},"ηγεομαι-future":{"forms":["ἡγήσομαι","ἡγήσει","ἡγήσεται","ἡγησόμεθα","ἡγήσεσθε","ἡγήσονται"],"lemma":"ἡγέομαι","voice":"medio (deponente)","tense":"futuro","sourceCode":5,"unit":14},"μαχομαι":{"forms":["μάχομαι","μάχει","μάχεται","μαχόμεθα","μάχεσθε","μάχονται"],"lemma":"μάχομαι","voice":"medio (deponente)","tense":"presente","sourceCode":5,"unit":6},"λυω-imperfect":{"forms":["ἔλυον","ἔλυες","ἔλυε(ν)","ἐλύομεν","ἐλύετε","ἔλυον"],"lemma":"λύω","voice":"activo","tense":"imperfecto","sourceCode":5,"unit":11,"reference":"https://www.azimonti.com/philology/ancient-greek/resources/paradigms-regular-verbs/"},"λυω-future":{"forms":["λύσω","λύσεις","λύσει","λύσομεν","λύσετε","λύσουσι(ν)"],"lemma":"λύω","voice":"activo","tense":"futuro","sourceCode":5,"unit":11,"reference":"https://www.azimonti.com/philology/ancient-greek/resources/paradigms-regular-verbs/"},"λυω-aorist":{"forms":["ἔλυσα","ἔλυσας","ἔλυσε(ν)","ἐλύσαμεν","ἐλύσατε","ἔλυσαν"],"lemma":"λύω","voice":"activo","tense":"aoristo sigmático","sourceCode":5,"unit":12,"reference":"https://www.azimonti.com/philology/ancient-greek/resources/paradigms-regular-verbs/"},"λυω-perfect":{"forms":["λέλυκα","λέλυκας","λέλυκε(ν)","λελύκαμεν","λελύκατε","λελύκασι(ν)"],"lemma":"λύω","voice":"activo","tense":"perfecto","sourceCode":5,"unit":13,"reference":"https://www.azimonti.com/philology/ancient-greek/resources/paradigms-regular-verbs/"},"λυω-pluperfect":{"forms":["ἐλελύκη","ἐλελύκης","ἐλελύκει(ν)","ἐλελύκεμεν","ἐλελύκετε","ἐλελύκεσαν"],"lemma":"λύω","voice":"activo","tense":"pluscuamperfecto","sourceCode":5,"unit":13,"reference":"https://www.azimonti.com/philology/ancient-greek/resources/paradigms-regular-verbs/"}};
@@ -7213,8 +7226,8 @@ function greekCorpus(){
   else if(i===6)items[items.length-1].category='verbs';
   else if(i!==2)items[items.length-1].category='nouns';
  });
- // Los pronombres carecían de enunciado aunque sus flexiones ya estaban
- // verificadas. Asociar cada forma exclusivamente a su paradigma atestiguado.
+ // El paradigma se conserva para el análisis y el sorteo, aunque se
+ // oculta en el enunciado de la pregunta que recibe el alumno.
  const greekPronounParadigms=[
   'ὅδε, ἥδε, τόδε',
   'ἐκεῖνος, ἐκείνη, ἐκεῖνο',
@@ -7600,6 +7613,7 @@ function greekNominalEnunciation(item){
  return lemma.replace(/(,\s*[–−—-]?\s*(?:ου|ης|ας|ᾶς))\s*\((?:ὁ|ἡ|τό|τὸ)\)\s*$/u,'$1');
 }
 function greekAnalysisEnunciation(item){
+ if(examGreekWordClass(item)==='pronouns')return '';
  const lemma=item.lemma||(item.lemmas||[]).filter(x=>typeof x==='string'&&x.trim())
   .map(x=>greekNominalEnunciation({...item,lemmas:[x]})).join(' / ');
  return lemma?' ('+esc(lemma)+')':'';

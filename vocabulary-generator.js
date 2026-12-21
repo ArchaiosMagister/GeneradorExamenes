@@ -13,6 +13,69 @@ const greekSpelling=value=>value.toLowerCase().normalize('NFD')
 // circunflejo e iota suscrita para distinguir lecturas homógrafas.
 const greekAccentKey=value=>greekSpelling(value).normalize('NFD')
  .replace(/\u0300/g,'\u0301').normalize('NFC');
+// Smyth §78. Solo alternancias acreditadas para el mismo lema por Eulexis.
+// Reproducir la lista con node scripts/test-attic-variants.cjs --list.
+const greekAtticVariants=new Set(`
+Βασσάκης Βῆσσα Θεσσαλία Θεσσαλίη Θεσσαλικός Θεσσαλονίκη Θεσσαλός Θρᾷσσα Κίσση Κίσσιος Μέλισσα
+Μασσαλία Μολοσσία Μολοσσικός Μολοσσός Φερσέφασσα αἰνίσσομαι αἱμάσσω βήσσω βδελύσσομαι βλίσσω βράσσω
+γλωσσηματικός γλωσσοτομέω γλωσσώδης γλῶσσα δίγλωσσος δειδίσσομαι διαίσσω διακηρύσσω διαλλάσσω
+διαμάσσω διαπάσσω διαπασσαλεύω διαπλάσσω διαπλήσσω διαπράσσω διαπτύσσω διασπαράσσω διατάσσω
+διαταράσσω διαφράσσω διαφυλάσσω διαχαράσσω διθάλασσος διορύσσω δισσολογέω δισσολογία δισσός
+δράσσομαι δριμύσσω εἰσπράσσω εἱλίσσω εὐγλωσσία εὔγλωσσος θάλασσα θάσσω θάσσων θαλάσσιος θαλασσοειδής
+θαλασσοκοπέω θαλασσοκρατέω θαλασσοκρατία θαλασσουργέω θαλασσόω θράσσω θῆσσα κάσσυμα κίσσα καθαιμάσσω
+καθυποτάσσω καρδαμύσσω καρδιώσσω κασσίτερος κασσύω καταδράσσομαι καταλλάσσω καταμαλάσσω κατανύσσομαι
+κατανύσσω καταπάσσω καταπέσσω καταπλάσσω καταπλήσσω καταπράσσω καταράσσω καταρράσσω κατασπαράσσω
+κατατάσσω καταταράσσω καταφρίσσω καταχαράσσω κατορύσσω κηρύσσω κισσοειδής κισσοφόρος κισσός κορύσσω
+κρείσσων κυπάρισσος κυπαρίσσινος κυρίσσω λίσσομαι λαπάσσω λαφύσσω λιμνοθάλασσα λιμώσσω λοιμώσσω
+λυσσάω λύσσα μάσσω μέλισσα μαλάσσω μειλίσσω μελίσσω μεταλλάσσω μεταπλάσσω μετατάσσω μεταχαράσσω
+μορμύσσομαι νάσσω νεοσσίς νεοσσεία νεοσσιά νεοσσοποιέω νεοσσός νεόσσιον νύσσω πάσσαλος πάσσω πέσσω
+πήσσω πίσσα πίσσινος πίσσωσις παλάσσω παραθαλάσσιος παραλλάσσω παραπάσσω παρατάσσω παραφυλάσσω
+παραχαράσσω παρεμπλάσσω πατάσσω περίσσευμα περιδράσσομαι περιελίσσω περιμάσσω περιπάσσω περιπέσσω
+περιπαλάσσομαι περιπλάσσω περιρρήσσω περισσεία περισσεύω περισσολογέω περισσολογία περισσοσυλλαβέω
+περισσωματικός περισσός περισσότης περιφράσσω περιφυλάσσω περιχαράσσω πεσσεία πεσσεύω πεσσός πλάσσω
+πλήσσω πολύγλωσσος πράσσω προαινίσσομαι προκηρύσσω προμαλάσσω προσαναπλάσσω προσαράσσω προσεμπάσσω
+προσπάσσω προσπασσαλεύω προσπλάσσω προστάσσω προσυποτάσσω προτάσσω προταράσσω προφυλάσσω πτίσσω
+πτερύσσομαι πυρέσσω σάσσω σαλάσσω σκαρδαμύσσω σπαράσσω συγκατατάσσω συγκατορύσσω συμμαλάσσω συμπέσσω
+συμπήσσω συμπαρατάσσομαι συμπλάσσω συμπράσσω συμφράσσω συμφυλάσσω συναλλάσσω συναράσσω συνδιαφυλάσσω
+συνελίσσω συνεξαλλάσσω συντάσσω συνταράσσω συρράσσω τάσσω τέσσαρες ταράσσω τεσσαράκοντα
+τεσσαρακονταετής τεσσαρακοστός τεσσαρεσκαιδέκατος τινάσσω τρισσός φάσσα φαρμάσσω φοινίσσω φράσσω
+φρίσσω φριμάσσομαι φρυάσσομαι φυλάσσω χαράσσω ψαλάσσω ἀίσσω ἀησσητος ἀλλάσσω ἀλύσσω ἀμβλυώσσω ἀμύσσω
+ἀνάσσω ἀναίσσω ἀναβήσσω ἀναβράσσω ἀνακηρύσσω ἀναμάσσω ἀναμαλάσσω ἀναπλάσσω ἀναπράσσω ἀναπτύσσω
+ἀνατάσσω ἀναταράσσω ἀναφράσσω ἀνελίσσω ἀνορύσσω ἀνταλλάσσω ἀντιδιατάσσομαι ἀντιδράσσομαι
+ἀντικαταλλάσσομαι ἀντιπαρατάσσομαι ἀντιπλήσσω ἀντιπράσσω ἀντιτάσσω ἀντιφράσσω ἀνᾴσσω ἀπαλλάσσω
+ἀπαράσσω ἀποκαταλλάσσω ἀποκηρύσσω ἀπομάσσω ἀπομειλίσσομαι ἀπομύσσω ἀποτάσσω ἀποτινάσσω ἀποφράσσω
+ἀράσσω ἄγλωσσος Ἄσσα ἐγκατατάσσω ἐγχαράσσω ἐκβράσσω ἐκκηρύσσω ἐκμάσσω ἐκμαλάσσω ἐκμειλίσσω ἐκπέσσω
+ἐκπλήσσω ἐκπράσσω ἐκρήσσω ἐκτάσσω ἐκταράσσω ἐκτινάσσω ἐκφράσσω ἐλάσσων ἐλίσσω ἐλασσόω ἐμπάσσω
+ἐμπλάσσω ἐμπλήσσω ἐμφράσσω ἐναλλάσσω ἐναπομάσσω ἐντάσσω ἐξαιμάσσω ἐξαλλάσσω ἐξελίσσω ἐξονειρώσσω
+ἐξορύσσω ἐπαλλάσσω ἐπιδράσσομαι ἐπιθαλάσσιος ἐπιθαλασσίδιος ἐπικηρύσσω ἐπιπάσσω ἐπιπέσσω ἐπιπλάσσω
+ἐπιπλήσσω ἐπιτάσσω ἐπιταράσσω ἐπιφοινίσσω ἐπιφράσσω ἐπιφρίσσω ἐρέσσω ἐσσία ἑλίσσω ἑτερόγλωσσος
+ἡσσάομαι ἡσσητέος ἥσσων ἧσσα ὀνειρώσσω ὀρύσσω ὁμόγλωσσος ὄσσα Ὄσσα ὑπαινίσσομαι ὑπαλλάσσω
+ὑπερεκπλήσσω ὑπνώσσω ὑποβήσσω ὑπομαλάσσω ὑπονύσσω ὑπορύσσω ὑποτάσσω ὑποταράσσω ὑποφρίσσω ὑποχαράσσω
+ῥάσσω ῥήσσω
+`.trim().split(/\s+/u));
+function greekAtticPair(citation){
+ if(!/σσ|ττ/u.test(citation))return null;
+ const parts=citation.split(/\s+o\s+|\s*\/\s*/u);
+ if(parts.length>2||!parts.every(part=>/σσ|ττ/u.test(part)))return null;
+ const sigma=parts[0].replace('ττ','σσ'),attic=sigma.replace('σσ','ττ');
+ if(parts.length===2){
+  // El propio enunciado puede documentar una pareja adicional.
+  const second=parts[0]===sigma?attic:sigma;
+  if(parts[1].normalize('NFC')!==second.normalize('NFC'))return null;
+ }else if(!greekAtticVariants.has(sigma.normalize('NFC')))return null;
+ return {sigma,attic};
+}
+function greekAtticCitation(entry){
+ if(!/σσ|ττ/u.test(entry)||/\([–−-]σσ/u.test(entry))return entry;
+ const citation=head(entry),pair=greekAtticPair(citation);
+ if(!pair)return entry;
+ const suffix=pair.sigma.slice(pair.sigma.indexOf('σσ'));
+ const tail=entry.slice(citation.length);
+ const variant=tail.match(/^\s*\((?:también|també|o)\s+([^()]+)\)/u);
+ const rest=variant&&variant[1].normalize('NFC')===pair.sigma.normalize('NFC')?
+  tail.slice(variant[0].length):tail;
+ return pair.attic+' (–'+suffix+')'+rest;
+}
 const unitRange=value=>{
  const range=/^UD\s*(\d+)(?:\s*[–—-]\s*(?:UD\s*)?(\d+))?(?:$|\s|[:.])/iu.exec(value||'');
  return range?[Number(range[1]),Number(range[2]||range[1])]:null;
@@ -801,7 +864,8 @@ function greekReferenceForms(bank){
  const endings=(stem,list,row)=>{for(const ending of list)add(stem+key(ending),row,false)};
  for(const source of bank){
   if(!source?.entry||!source?.meaning)continue;
-  const entry=source.entry,alternatives=head(entry).split(/\s+o\s+/i).filter(Boolean);
+  const entry=source.entry,base=head(entry),pair=greekAtticPair(base);
+  const alternatives=pair?[pair.attic,pair.sigma]:base.split(/\s+o\s+/i).filter(Boolean);
   for(const citation of alternatives){
   const lemma=key(citation);
   const record={lemma,entry,meaning:source.meaning,attested:true,origin:'banco docente / paradigma regular'};
@@ -1250,7 +1314,7 @@ function greekReferenceForms(bank){
  const lastGreekPass=[
   ['ἤ','o; que (comparación)',['ἤ','ἢ']],
   ['μάχη','batalla',['μάχῃ','μάχῃ']],
-  ['θάλαττα','mar',['θάλατταν','θαλάττῃ','θαλάττης']],
+  ['θάλαττα','mar',['θάλατταν','θαλάττῃ','θαλάττης','θάλασσαν','θαλάσσῃ','θαλάσσης','θάλασσαι','θαλασσῶν','θαλάσσαις','θαλάσσας']],
   ['σοφία','sabiduría',['σοφίαν','σοφίᾳ','σοφίας']],
   ['ψυχή','alma',['ψυχὰς','ψυχῇ','ψυχὴν']],
   ['πενία','pobreza',['πενίαν']],
@@ -1454,6 +1518,7 @@ const sentenceGlossReferenceRows={
   ["gratulor, gratulatus sum (1ª)","felicitar","felicitar","gratulati"]
  ],
  grc: [
+  ["ψεύστης, –ου","mentiroso, embustero (+ gen.)","mentider (+ gen.)","ψεύστης ψεῦσται"],
   ["ποιητής, –οῦ","poeta","poeta","ποιητῇ"],
   ["μέγας, μεγάλη, μέγα","grande","gran","μεγάλην"],
   ["οὗτος, αὕτη, τοῦτο","este, ese","este, eixe","ταύτας"],
@@ -1547,12 +1612,16 @@ function analyze(data,text,course,bank,{contextual=false,unit='',sentenceGlossar
   if(!greekReferenceCache.has(bank))greekReferenceCache.set(bank,greekReferenceForms(bank));
   greek=greekReferenceCache.get(bank);
  }
- const bankIndex=new Map(),latinClasses=new Map();
+ const bankIndex=new Map(),latinClasses=new Map(),atticBank=new Map();
  const normalizeCourse=lang==='lat'?latinKey:key;
  const attach=(id,row)=>{if(!bankIndex.has(id))bankIndex.set(id,[]);bankIndex.get(id).push(row)};
  for(const row of bank){
   attach('E'+normalizeCourse(row.entry),row);
   attach('H'+normalizeCourse(head(row.entry)),row);
+  if(lang==='grc'){
+   const pair=greekAtticPair(head(row.entry));
+   if(pair)atticBank.set(pair.attic.normalize('NFC'),row);
+  }
   if(lang==='lat'){
    const lemma=normalizeCourse(head(row.entry));
    const kind=classifyVocabularyEntry(row.entry,course);
@@ -1819,7 +1888,11 @@ function analyze(data,text,course,bank,{contextual=false,unit='',sentenceGlossar
      classifyVocabularyEntry(row.entry,course)===category)
      .sort((a,b)=>unitPriority(b)-unitPriority(a)||
       Number(b.entry===candidate.entry)-Number(a.entry===candidate.entry))[0]:null;
-    const teacher=unitTeacher||local||exact.find(row=>row.entry===candidate.entry)||matching[0];
+    // Las formas de la referencia suplementaria pueden citar una sola
+    // variante aunque la ficha docente incluya ambas grafías.
+    const pair=atticBank.size&&greekAtticPair(head(candidate.entry));
+    const teacher=unitTeacher||local||exact.find(row=>row.entry===candidate.entry)||matching[0]||
+     (pair&&atticBank.get(pair.attic.normalize('NFC')));
     const lexical=teacher?{...candidate,entry:teacher.entry,meaning:teacher.meaning||'',meaning_va:teacher.meaning_va||''}:candidate;
     const id=JSON.stringify([lexical.lemma,lexical.entry,lexical.meaning]);
     if(!preferred.has(id)||lexical.attested)preferred.set(id,lexical);
@@ -1988,7 +2061,9 @@ function entries(rows){
   form:'-que',lemma:'-que',entry:'–que (conj.)',meaning:'y',meaning_va:'i',
   status:'documented',candidates:[],origin:'conjunción enclítica identificada'}]:rows;
  const seen=new Set();return withEnclitic.filter(r=>{
-  const id=r.status==='manual'||r.status==='documented'?key(r.lemma||head(r.entry))+'|'+r.entry+'|'+r.meaning+'|'+(r.lexicalIdentity||''):'?'+(r.identity||r.form);
+  const pair=greekAtticPair(head(r.entry));
+  const lemma=pair?.attic||r.lemma||head(r.entry);
+  const id=r.status==='manual'||r.status==='documented'?key(lemma)+'|'+r.entry+'|'+r.meaning+'|'+(r.lexicalIdentity||''):'?'+(r.identity||r.form);
   if(seen.has(id))return false;seen.add(id);return true;
  }).sort((a,b)=>key(a.entry).localeCompare(key(b.entry),'el'));
 }
@@ -2040,15 +2115,21 @@ function classifyVocabularyEntry(item,course='lat1'){
  const entry=String(typeof item==='string'?item:item?.entry||'').trim();
  const first=entry.split(',')[0].trim();
  const norm=vocabularyNormalizeType;
- const lemma=norm(first.replace(/\s*\(.*$/u,''));
  const greek=course==='gr1'||course==='greek1';
+ const base=first.replace(/\s*\(.*$/u,'');
+ const lemma=norm(base);
  const explicit=explicitVocabularyType(entry);
  if(explicit)return explicit;
  if(greek&&/^ὁ\s*,\s*ἡ\s*,\s*(?:τό|τὸ)/u.test(entry))return 'articles';
  if(greek&&/^εἷς(?:\s*[, (]|$)/u.test(entry))return 'numerals';
  if(greek&&greekParticleLemmas.has(lemma))return 'particles';
- if(greek&&greekPrepositionLemmas.has(lemma)&&
-  (lemma!=='εισ'||first.normalize('NFC')==='εἰς'))return 'prepositions';
+ if(greek){
+  if(lemma==='και')return 'conjunctions';
+  // El régimen y las variantes ἐκ/ἐξ pertenecen al enunciado, no al lema.
+  const variants=base.split('+')[0].trim().split(/\s*\/\s*/u);
+  if(variants.every(word=>greekPrepositionLemmas.has(norm(word))&&
+   (norm(word)!=='εισ'||greekSpelling(word)==='εἰς')&&greekSpelling(word)!=='ἕν'))return 'prepositions';
+ }
  const pronouns=greek?
   new Set(['εγω','συ','ημεισ','υμεισ','αυτοσ','ουτοσ','οδε','εκεινοσ',
    'οσ','οστισ','τισ','τι','εμαυτου','σεαυτου','αλληλων','εισ','ουδεισ']):
@@ -2058,7 +2139,8 @@ function classifyVocabularyEntry(item,course='lat1'){
    'noster','vester','nostras','vestras']);
  if(/\((?:pron\.?|pronombre|pronom\.?|demostrativo|interrogativo|relativo|anaf[oó]rico|personal|indefinido|f[oó]rico)[^)]*\)/iu.test(entry)||
   pronouns.has(lemma))return 'pronouns';
- if(!greek&&['a','ab','ad','e','ex','de','per'].includes(lemma))return 'prepositions';
+ if(!greek&&(['a','ab','ad','e','ex','de','per'].includes(lemma)||
+  /^(?:a(?:\s*\/\s*ab)?|ab|ad|e(?:\s*\/\s*ex)?|ex|de|per|in|cum|sine|ante|post|inter|apud|pro|contra|sub|trans|propter|circum|prae|super|extra|intra|adversus|praeter)\s*\+\s*(?:acc?|abl)\b/u.test(lemma)))return 'prepositions';
  if(/\((?:[1-4][ªa]|mx\.?|irr\.?|dep\.?|semidep\.?|verbo)[^)]*\)/iu.test(entry))
   return 'verbs';
  if(greek){
@@ -2108,14 +2190,16 @@ function formatVocabularyEntry(row,mode,course,language='es'){
  if(course==='gr1'&&row.eulexisUnverified===true)
   entry=window.ExaminaGreekEulexisCitation?.(entry)||entry;
  if(course==='gr1'){
+  entry=greekAtticCitation(entry);
+  const kind=classifyVocabularyEntry(entry,course);
+  if(kind==='conjunctions'||kind==='prepositions')entry=vocabularyTypeCitation(entry,kind);
   const raw=entry.trim();
   // Etiquetas gramaticales para invariables no etiquetadas en la fuente.
   const types={
-   'καί':'conj.','καί':'conj.','τε':'part.','δέ':'part.',
+   'τε':'part.','δέ':'part.',
    'μέν':'part.','μὲν':'part.','δὲ':'part.',
    'ὅτι':'conj.','ὦ':'interj.','οὐ':'adv.',
-   'οὐκ':'adv.','οὐχ':'adv.','εἰς':'prep.',
-   'ἐν':'prep.','ἐκ':'prep.','ἐξ':'prep.',
+   'οὐκ':'adv.','οὐχ':'adv.',
    'κακῶς':'adv.','καλῶς':'adv.',
    'οὐ μόνον ἀλλὰ καὶ':'loc. conj.'
   };
@@ -2137,7 +2221,9 @@ function localizedVocabularyGloss(row,course,language){
   {value:meaning,ready:!!meaning.trim()};
 }
 function quoteVocabularyGloss(meaning,entry,course){
- const source=course==='gr1'?'':head(entry);
+ // Las comillas dependen de la unidad de origen. El régimen y las
+ // variantes de cita no convierten una palabra en locución.
+ const source=head(entry).split(/\s*\+\s*|\s+o\s+/u)[0].trim();
  const quoted=window.ExaminaValencianGloss?.quoteGloss(meaning,source);
  if(quoted)return quoted;
  const pieces=String(meaning).trim().replace(/^[‘’'"]+|[‘’'"]+$/g,'')
@@ -2293,7 +2379,7 @@ function migrateProject(project){
  }
  return project;
 }
-window.ExaminaVocabulary={validateProject,analyze,passivePhrases,entries,displayEntry,formatVocabularyEntry,localizedVocabularyGloss,quoteVocabularyGloss,documentXml,classifyVocabularyEntry,vocabularyGroups,vocabularyTypeLabels,vocabularyTypeCitation};
+window.ExaminaVocabulary={validateProject,analyze,passivePhrases,entries,displayEntry,formatVocabularyEntry,localizedVocabularyGloss,quoteVocabularyGloss,documentXml,classifyVocabularyEntry,vocabularyGroups,vocabularyTypeLabels,vocabularyTypeCitation,greekAtticCitation};
 function init(){
  const $=id=>document.getElementById(id),storage='examina_vocabulary_project_v1';
  let project={count:1,course:'lat1',lang:'es',units:[]},selected=0;

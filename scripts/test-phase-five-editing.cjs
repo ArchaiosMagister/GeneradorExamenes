@@ -178,7 +178,10 @@ async function checkGloss(page,course,model,unit,form,citation,meaning,changed,t
  await page.evaluate(()=>{
   $('lang').value='va';$('lang').dispatchEvent(new Event('change',{bubbles:true}));
  });
- await glossary.locator('.gloss-item[data-exam-gloss-edit]').first().tap();
+ // La retroversión puede añadir otras fichas editables antes de esta.
+ const sameEntry=glossary.locator('.gloss-item[data-exam-gloss-edit='+JSON.stringify(data.identity)+']');
+ assert.equal(await sameEntry.count(),1,'Se perdió la identidad del lema al cambiar de lengua');
+ await sameEntry.tap();
  assert.equal(await entry.inputValue(),citation);
  await gloss.fill(translationVa);
  await dialog.getByRole('button',{name:'Guarda els canvis',exact:true}).click();
@@ -186,7 +189,10 @@ async function checkGloss(page,course,model,unit,form,citation,meaning,changed,t
  const bilingual=await page.evaluate(()=>window.ExaminaUnifiedCurrentExam());
  assert.equal(bilingual.externalGloss[data.identity].meaning,changed);
  assert.equal(bilingual.externalGloss[data.identity].meaning_va,translationVa);
- await page.evaluate(d=>{delete examGlossDecisions[Object.keys(d.externalGloss)[0]];window.ExaminaUnifiedRestoreDraft(d);refreshSentenceGlossary()},bilingual);
+ await page.evaluate(({draft,identity})=>{
+  delete examGlossDecisions[identity];
+  window.ExaminaUnifiedRestoreDraft(draft);refreshSentenceGlossary();
+ },{draft:bilingual,identity:data.identity});
  assert.equal(await glossary.locator('.gloss-item').filter({hasText:translationVa}).count(),1,'No recuperó la traducción editada');
  const exported=await page.evaluate(()=>{
   const original=$('examSentenceGlossary'),pdf=window.ExaminaPdfExport.prepareDocument();

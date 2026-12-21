@@ -19,7 +19,7 @@ function wordDocumentXml(bytes){
  throw Error('Word sin word/document.xml');
 }
 const ctx={window:{},document:{readyState:'loading',addEventListener(){}}};
-for(const filename of ['offline-lemmas.js','vocabulary-generator.js'])
+for(const filename of ['offline-lemmas.js','lexicon-valenciano.js','vocabulary-generator.js'])
  vm.runInNewContext(read(filename),ctx,{filename});
 const engine=ctx.window.ExaminaVocabulary;
 const data=JSON.parse(read('data/lemmas/teacher-forms.json'));
@@ -31,6 +31,20 @@ for(const found of html.matchAll(/vocab\.push\(\.\.\.(\[.*\])\);/g))
 const latin=bank.filter(x=>(x.course||'latin1')==='latin1');
 const latin4=bank.filter(x=>(x.course||'latin1')==='latin4');
 const greek=bank.filter(x=>x.course==='greek1');
+const greekWords=engine.analyze(data,
+ 'ψεῦσται πολλάκις καὶ φυλάττω φυλάσσω φυλάττοντες ἐφύλασσον θάλασσα θαλάσσης θάλαττα πράττω πράσσω',
+ 'gr1',greek,{contextual:true,sentenceGlossary:true});
+assert(greekWords.every(x=>x.status==='documented'));
+const terms=Array.from(engine.entries(greekWords),row=>engine.formatVocabularyEntry(row,'complete','gr1').normalize('NFC'));
+assert.equal(terms.length,6,JSON.stringify(terms));
+for(const expected of ['ψεύστης, –ου: ‘mentiroso’, ‘embustero’ (+ gen.)','πολλάκις (adv.): ‘muchas veces’',
+ 'καί (conj.): ‘y’','φυλάττω (–σσω): ‘proteger’','πράττω (–σσω): ‘hacer’','θάλαττα (–σσα), –ης: ‘mar’'])
+ assert(terms.includes(expected),JSON.stringify(terms));
+for(const [raw,visible] of [['μέλισσα, –ης','μέλιττα (–σσα), –ης'],['κρείσσων','κρείττων (–σσων)'],
+ ['φυλάττω (también φυλάσσω)','φυλάττω (–σσω)'],['Ἀττική','Ἀττική'],['Ὀδυσσεύς','Ὀδυσσεύς']]){
+ assert.equal(engine.greekAtticCitation(raw),visible);
+ assert.equal(engine.greekAtticCitation(visible),visible);
+}
 const cases=[
  ['lat1',latin,'Galli','gallus','galli'],
  ['lat1',latin,'bona','bonus','bona'],
@@ -96,6 +110,15 @@ for(const [entry,course,kind] of [
  ['ad (prep. + ac.)','lat1','prepositions'],
  ['ad','lat1','prepositions'],
  ['ἐν','gr1','prepositions'],
+ ['ἐκ/ἐξ + genitivo','gr1','prepositions'],
+ ['ἐν + datiu','gr1','prepositions'],
+ ['εἰς + acusativo','gr1','prepositions'],
+ ['εἷς, μία, ἕν','gr1','numerals'],
+ ['καί','gr1','conjunctions'],
+ ['καὶ','gr1','conjunctions'],
+ ['in + abl.','lat4','prepositions'],
+ ['ā/ab + abl.','lat1','prepositions'],
+ ['cum (conj.)','lat1','conjunctions'],
  ['ἐν (prep. + dat.)','gr1','prepositions'],
  ['καί (conj.)','gr1','conjunctions'],
  ['ὁ, ἡ, τό (art.)','gr1','articles'],

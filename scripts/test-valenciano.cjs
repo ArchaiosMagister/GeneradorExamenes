@@ -27,6 +27,22 @@ assert.equal(dictionary.lookup('NombrePropioInexistente').ready,false,
 assert.equal(dictionary.quoteGloss("ser’, ‘estar’, ‘haber"),'‘ser’, ‘estar’, ‘haber’');
 assert.equal(dictionary.quoteGloss('llevar a cabo'),'“llevar a cabo”');
 assert.equal(dictionary.quoteGloss("abundancia’ (sing.), ‘tropas’ (pl.)"),'‘abundancia’ (sing.), ‘tropas’ (pl.)');
+for(const [raw,expected] of [
+ ['mentiroso, embustero, + gen.','‘mentiroso’, ‘embustero’ (+ gen.)'],
+ ['‘mentiroso’, ‘embustero’, “+gen.”','‘mentiroso’, ‘embustero’ (+ gen.)'],
+ ['hacer campaña con, + dat.','‘hacer campaña con’ (+ dat.)'],
+ ['casarse (el hombre) + ac.','‘casarse’ (el hombre) (+ ac.)'],
+ ['cuidar de, ocuparse de (+ gen., + ac.)','‘cuidar de’, ‘ocuparse de’ (+ gen., + ac.)'],
+ ['confiar en’ (+ dat. CRV)','‘confiar en’ (+ dat. CRV)'],
+ ['privar de; + abl.','‘privar de’ (+ abl.)'],
+ ['+ Gen. : hasta','(+ Gen.) ‘hasta’'],
+ ['gen.: por medio de | ac.: por','(+ gen.) ‘por medio de’ | (+ ac.) ‘por’'],
+ ['acostar-se a l’home (+dat.)','‘acostar-se a l’home’ (+ dat.)'],
+ ['en · + ac.: hacia','‘en’ · (+ ac.) ‘hacia’'],
+ ['la Gàl·lia','‘la Gàl·lia’'],
+ ['enojarse + dat. (contra alguien) o + gen. (por algo)','‘enojarse’ (+ dat. (contra alguien) o + gen. (por algo))'],
+ ['muchas veces','‘muchas veces’']
+])assert.equal(dictionary.quoteGloss(raw,'lema'),expected);
 const typoValues=new Set(['trær','cær','mæstro','aporximadamente']);
 assert.ok(initial.every(x=>!typoValues.has(x.meaning)),'Erratas castellanas no corregidas');
 const dux=initial.filter(x=>x.entry==='dux, ducis (m.)');
