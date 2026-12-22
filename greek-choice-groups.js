@@ -139,6 +139,7 @@
  // El cambio de número evalúa la flexión, no la memoria léxica.
  // Mostrar los enunciados de los paradigmas ya seleccionados, nunca la respuesta.
  function numberGlossaryLemmas(){
+  if(!onlyGreek()||!included('number'))return [];
   const rows=APIs.number()?.current()||[];
   const nouns=new Map(greekVerifiedCorpus.filter(x=>x.kind==='declension').map(x=>[x.id,x]));
   const adjectives=greekAvailableSyntagmAdjectives(greekLimit());
@@ -158,50 +159,6 @@
    if(row.pronoun==='αὐτός')result.add('αὐτός, αὐτή, αὐτό');
   }
   return [...result].filter(Boolean);
- }
- function clearNumberGlossary(panel){
-  panel?.querySelectorAll('[data-greek-number-glossary], [data-greek-number-entry]')
-   .forEach(item=>item.remove());
- }
- function refreshNumberGlossary(sheet){
-  if(!sheet||!sheet.classList.contains('greek-choice-complete-exam'))return;
-  // Migrar cualquier glosario heredado: el examen tiene ahora UN único bloque
-  // de vocabulario (el de oraciones), también para el cambio de número.
-  sheet.querySelector(':scope > #greekNumberGlossary')?.remove();
-  let panel=sheet.querySelector(':scope > #examSentenceGlossary');
-  clearNumberGlossary(panel);
-  const allowed=$('autoGloss')?.checked!==false&&included('number')&&
-   !!sheet.querySelector(':scope > .greek-choice-option[data-greek-option="change-number"]');
-  if(!allowed)return;
-  if(!panel){
-   panel=document.createElement('div');panel.id='examSentenceGlossary';
-   panel.contentEditable='false';
-   sheet.querySelector(':scope > #answerkey')?.before(panel);
-  }
-  const known=new Set([...panel.querySelectorAll('.gloss-item')].map(
-   x=>greekLexKey(x.textContent.split(':')[0])));
-  const terms=numberGlossaryLemmas().filter(entry=>!known.has(greekLexKey(entry)));
-  if(!terms.length)return;
-  if(!panel.querySelector(':scope > .exam-gloss-title')){
-   const heading=document.createElement('p');heading.className='exam-gloss-title';
-   const strong=document.createElement('strong');
-   strong.textContent=t('Vocabulario','Vocabulari');heading.append(strong);
-   panel.prepend(heading);
-  }
-  const heading=document.createElement('p');heading.className='exam-gloss-title';
-  heading.dataset.greekNumberGlossary='1';
-  const strong=document.createElement('strong');
-  strong.textContent=t('Palabras para cambio de número','Paraules per al canvi de nombre');
-  heading.append(strong);
-  const final=document.createElement('div');final.className='final-gloss';
-  final.dataset.greekNumberGlossary='1';
-  panel.append(heading,final);
-  for(const entry of terms){
-   const item=document.createElement('div');
-   item.className='gloss-item';item.dataset.greekNumberEntry='1';
-   item.textContent=window.ExaminaVocabulary.greekAtticCitation(entry);
-   final.append(item);
-  }
  }
  function itemText(node){
   const copy=node.cloneNode(true);copy.querySelector(':scope > .exam-letter')?.remove();
@@ -276,7 +233,6 @@
   const anchor=sheet.querySelector(':scope > #examSentenceGlossary')||sheet.querySelector(':scope > #answerkey,:scope > [data-answer-anchor]');
   if(anchor)sheet.insertBefore(frag,anchor);else sheet.append(frag);
   decorateItems(sheet);
-  refreshNumberGlossary(sheet);
   syncExtraAnswers(sheet);
   // El motor aplica ajustes antes del reagrupamiento. Recalcular las reglas
   // sobre los títulos definitivos 1, 2 y 3 evita perder espaciados al cambiar
@@ -311,22 +267,6 @@
    }
   }
  }
- // El glosario de oraciones se recalcula al editar; evitar duplicidades
- // con el bloque de enunciados del cambio de número en esa misma operación.
- const previousSentenceGlossaryRefresh=refreshSentenceGlossary;
- refreshSentenceGlossary=function(...args){
-  if(onlyGreek()){
-   // Evitar reconstruir el glosario ordinario solo porque contenga los lemas
-   // adicionales de cambio de número: sus selectores docentes conservan foco.
-   clearNumberGlossary($('examSentenceGlossary'));
-  }
-  const result=previousSentenceGlossaryRefresh(...args);
-  if(onlyGreek())refreshNumberGlossary($('paper').querySelector('.exam-sheet'));
-  return result;
- };
- // Word y PDF llaman al cierre sincronizado registrado antes de instalar
- // esta extensión: apuntarlo al glosario unificado, no a la versión antigua.
- window.ExaminaFlushSentenceGlossary=refreshSentenceGlossary;
  const previousGenerate=generateGreekExam;
  generateGreekExam=function(){
   return withInternalAnswers(()=>{
@@ -427,9 +367,8 @@
    before.replaceWith(after);
   }
   syncExtraAnswers(oldSheet,kind,index);
-  if(kind==='change-number')refreshNumberGlossary(oldSheet);
   $('paper').replaceChildren(oldSheet);
-  if(kind==='retroversion')refreshSentenceGlossary();
+  if(kind==='retroversion'||kind==='change-number')refreshSentenceGlossary();
   if($('model').value==='complete')greekExamControls();else refreshManualMorphWords();
   window.greekLastPreview=publicExamHtml();refreshCustomRows();
   return true;
@@ -617,8 +556,6 @@
  for(const id of ['course','model','lang'])$(id)?.addEventListener('change',()=>queueMicrotask(ensureMenu));
  document.addEventListener('change',event=>{
   if(event.target?.matches?.('#unitChoices .unit-choice'))queueMicrotask(ensureMenu);
-  if(event.target?.matches?.('#autoGloss'))queueMicrotask(()=>
-   refreshNumberGlossary($('paper').querySelector('.exam-sheet')));
  });
  $('paper')?.addEventListener('input',event=>{
   if(!onlyGreek())return;
@@ -677,7 +614,7 @@
    edits.set(row.dataset.greekChoiceSlot,itemText(row));
   ensureMenu();
  };
- window.ExaminaGreekChoiceGroups={active:onlyGreek,hasRetroversion,regroup,replaceGenerated,ensureMenu,flags,snapshot:snapshotChoices,restore:restoreChoices,restoreTemplate:restoreTemplateChoices};
+ window.ExaminaGreekChoiceGroups={active:onlyGreek,hasRetroversion,numberGlossaryLemmas,regroup,replaceGenerated,ensureMenu,flags,snapshot:snapshotChoices,restore:restoreChoices,restoreTemplate:restoreTemplateChoices};
  document.addEventListener('DOMContentLoaded',()=>{
   ensureMenu();
   if(onlyGreek())generateGreekExam();

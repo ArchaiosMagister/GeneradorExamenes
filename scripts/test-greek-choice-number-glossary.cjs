@@ -34,7 +34,7 @@ async function audit(page,lang,unit){
   const chosen=ExaminaGreekNumber.current();
   const host=document.querySelector('#examSentenceGlossary');
   const terms=[...host?.querySelectorAll('.gloss-item')||[]].map(x=>x.textContent.trim());
-  const added=[...host?.querySelectorAll('[data-greek-number-entry]')||[]].map(x=>x.textContent.trim());
+  const added=[...host?.querySelectorAll('[data-greek-number-entry="1"]')||[]].map(x=>x.textContent.trim());
   const heading=host?.querySelector('p[data-greek-number-glossary]');
   const pdf=ExaminaPdfExport.prepareDocument();
   const sources=chosen.map(x=>greekVerifiedCorpus.find(noun=>noun.id===x.source)).filter(Boolean);
@@ -45,6 +45,7 @@ async function audit(page,lang,unit){
    numberTitle:heading?.querySelector('strong')?.textContent,
    headingBeforeEntries:heading?.nextElementSibling?.firstElementChild?.hasAttribute('data-greek-number-entry'),
    pdfNumberTitle:pdf.querySelector('p[data-greek-number-glossary] strong')?.textContent,
+   section:[...host.querySelectorAll('div[data-greek-number-glossary] .gloss-item')].map(x=>x.textContent.split(':')[0]),
    terms,added,legacy:!!document.querySelector('#greekNumberGlossary'),expectedNouns,selectedGroup:!!document.querySelector('.greek-choice-option[data-greek-option="change-number"]'),
    className:host?.className||'',contenteditable:host?.getAttribute('contenteditable'),
    pdf:!!pdf.querySelector('#examSentenceGlossary .final-gloss .gloss-item'),
@@ -67,6 +68,24 @@ async function checkRetroversion(page,lang){
   generate();
   const terms=root=>Array.from(root.querySelectorAll('#examSentenceGlossary .gloss-item:not(.gloss-category-heading)'),el=>el.textContent);
   const original=terms(document);
+  // Sin oraciones, forzar una coincidencia nominal con retroversión.
+  const number=ExaminaGreekNumber;
+  const overlap=number.candidates().find(row=>picks.some(p=>p.source===row.source));
+  if(!overlap)throw Error('Falta el sustantivo compartido para la prueba');
+  const previous=number.state();
+  number.restore({quantity:1,ids:[overlap.id]});
+  ExaminaGreekChoiceGroups.flags.complete.number=true;
+  generate();
+  const noun=picks.find(p=>p.source===overlap.source);
+  for(const root of [document,ExaminaPdfExport.prepareDocument()]){
+   const hits=[...root.querySelectorAll('#examSentenceGlossary .gloss-item')]
+    .filter(x=>greekBankKey(x.textContent.split(':')[0])===noun.head);
+   if(hits.length!==1||!hits[0].closest('[data-greek-number-glossary]')||!hits[0].textContent.includes(':'))
+    throw Error('El lema compartido debe conservar su traducción solo en cambio de número: '+noun.head);
+  }
+  number.restore(previous);
+  ExaminaGreekChoiceGroups.flags.complete.number=false;
+  generate();
   const pdf=terms(ExaminaPdfExport.prepareDocument());
   // Se traduce también si el lema aparece en dos apartados.
   $('examExtra').value='ἄνθρωπος, –ου';
@@ -177,7 +196,7 @@ async function checkRetroEdit(page){
     assert.equal(start.numberTitle,numberTitle);
     assert.equal(start.headingBeforeEntries,true);
     assert.equal(start.pdfNumberTitle,numberTitle);
-    for(const entry of start.expectedNouns)assert(start.terms.some(term=>term.split(':')[0]===entry),'Falta enunciado nominal '+entry);
+    for(const entry of start.expectedNouns)assert(start.section.includes(entry),'Falta enunciado nominal '+entry);
     for(const row of start.chosen){
      assert(!start.terms.includes(row.answer),'El glosario ofrece por error la respuesta '+row.answer);
     }
@@ -188,7 +207,7 @@ async function checkRetroEdit(page){
     const regenerated=await audit(page,lang,unit);
     assert.equal(await page.locator('p[data-greek-number-glossary]').count(),1);
     assert(regenerated.terms.length>0,'Regenerar perdió los lemas');
-    for(const entry of regenerated.expectedNouns)assert(regenerated.terms.some(term=>term.split(':')[0]===entry),'El glosario no actualiza '+entry);
+    for(const entry of regenerated.expectedNouns)assert(regenerated.section.includes(entry),'El glosario no actualiza '+entry);
     await page.evaluate(()=>{$('autoGloss').checked=false;$('autoGloss').dispatchEvent(new Event('change',{bubbles:true}))});
     assert.equal(await page.locator('[data-greek-number-glossary]').count(),0);
     assert.equal(await page.locator('[data-greek-number-entry]').count(),0,'Desmarcar glosario no oculta los enunciados');
