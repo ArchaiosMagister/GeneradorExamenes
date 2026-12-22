@@ -77,7 +77,7 @@
  const labels={
   declension:['Declina.','Declina.'],
   forms:['Análisis morfológico.','Anàlisi morfològica.'],
-  conjugation:['Conjugación de verbos.','Conjugació de verbs.'],
+  conjugation:['Conjuga en el tiempo indicado.','Conjuga en el temps indicat.'],
   etymology:['Escribe al menos dos derivados etimológicos a partir de los siguientes términos griegos.',
     'Escriu almenys dos derivats etimològics a partir dels termes grecs següents.'],
   'change-number':['Pasa a singular o a plural estos sintagmas.','Passa a singular o a plural estos sintagmes.'],
