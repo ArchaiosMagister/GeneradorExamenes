@@ -68,7 +68,8 @@ export async function renderOffline(root=projectRoot){
  const scoringExternal='<script src="exam-scoring.js" defer></script>';
  if(!html.includes(scoringExternal))throw new Error('Falta el gestor de puntuación por pregunta');
  html=html.replace(scoringExternal,'<script>'+scoringModule.replace(/<\/script/gi,'<\\/script')+'</script>');
- const vocabularyModule=await readFile(resolve(root,'vocabulary-generator.js'),'utf8');
+ const vocabularyModule=(await readFile(resolve(root,'vocabulary-generator.js'),'utf8'))
+  .replace(/^ *\/\/ BEGIN LEXICON WEB\n[\s\S]*?^ *\/\/ END LEXICON WEB\n/gm,'');
  const vocabularyExternal='<script src="vocabulary-generator.js" defer></script>';
  if(!html.includes(vocabularyExternal))throw new Error('Falta el generador de vocabulario independiente');
  html=html.replace(vocabularyExternal,'<script>'+vocabularyModule.replace(/<\/script/gi,'<\\/script')+'</script>');
