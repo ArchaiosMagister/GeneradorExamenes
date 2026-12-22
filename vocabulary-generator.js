@@ -2380,6 +2380,30 @@ function migrateProject(project){
  return project;
 }
 window.ExaminaVocabulary={validateProject,analyze,passivePhrases,entries,displayEntry,formatVocabularyEntry,localizedVocabularyGloss,quoteVocabularyGloss,documentXml,classifyVocabularyEntry,vocabularyGroups,vocabularyTypeLabels,vocabularyTypeCitation,greekAtticCitation};
+// BEGIN LEXICON WEB
+// The installed page can fetch compatible revisions. The standalone file
+// keeps the implementations above and never imports an external module.
+const courseReady=(async()=>{
+ if(!globalThis.location||!/^https?:$/.test(location.protocol)||navigator.onLine===false)return;
+ try{
+  const {withLexiconSchool}=await import('/LexiconClassicum/client-v1.mjs');
+  const course=await withLexiconSchool(null,api=>api.courseVocabulary);
+  const local={analyze,passivePhrases,entries,greekAtticPair,classifyVocabularyEntry,vocabularyGroups};
+  if(!course||!Object.keys(local).every(k=>typeof course[k]==='function'))return;
+  const use=k=>(...args)=>{
+   try{return course[k](...args)}catch{return local[k](...args)}
+  };
+  analyze=use('analyze');
+  passivePhrases=use('passivePhrases');
+  entries=use('entries');
+  greekAtticPair=use('greekAtticPair');
+  classifyVocabularyEntry=use('classifyVocabularyEntry');
+  vocabularyGroups=use('vocabularyGroups');
+  Object.assign(window.ExaminaVocabulary,{analyze,passivePhrases,entries,classifyVocabularyEntry,vocabularyGroups});
+ }catch{/* El banco instalado sigue disponible. */}
+})();
+window.ExaminaVocabulary.courseReady=courseReady;
+// END LEXICON WEB
 function init(){
  const $=id=>document.getElementById(id),storage='examina_vocabulary_project_v1';
  let project={count:1,course:'lat1',lang:'es',units:[]},selected=0;
@@ -2793,6 +2817,9 @@ function init(){
   const controls=['vgCollatinus','vgAnalyzeAll','vgWord','vgClearAll','vgImport','vgRestore','vgCourse','vgText','vgCount'].map($);
   controls.forEach(control=>control.disabled=true);status('Analizando…');
   try{
+   // BEGIN LEXICON WEB
+   await Promise.race([courseReady,new Promise(resolve=>setTimeout(resolve,3000))]);
+   // END LEXICON WEB
    const data=await linguistic().load();
    const course={lat1:'latin1',lat4:'latin4',gr1:'greek1'}[project.course];
    const bank=vocab.filter(x=>courseOf(x)===course);
