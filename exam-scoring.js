@@ -144,7 +144,7 @@
   const base=question.base;
   if(state().course==='greek1'&&['greek-competence','greek-plurilingual'].includes(base))return {optional:true,groups:[]};
   if(base==='lex'){
-   // Latín I: se eligen DOS de varias alternativas, que no se responden juntas.
+   // Latín I: se elige entre varias alternativas, que no se responden juntas.
    // Únicamente el bloque de léxico tiene 2 p.; las alternativas no deben
    // mostrar ni validar un desglose que el alumno nunca completará entero.
    if(state().course==='latin1')return {optional:true,groups:[]};
@@ -557,9 +557,117 @@
  const menuHost=document.getElementById('examQuestionMenus');
  if(menuHost)new MutationObserver(()=>renderQuestionScores()).observe(menuHost,{childList:true});
 
+ // Las preferencias se mantienen al regenerar el mismo modelo durante la sesión.
+ // El borrador lleva los datos en cada título, junto al texto visible.
+ const prompts=document.createElement('details');
+ prompts.id='examPrompts';
+ questions.append(prompts);
+ const overrides=new Map(),counts=new Map();
+ function renderPrompts(){
+  const {language,course}=state(),va=language==='va';
+  const summary=document.createElement('summary');
+  summary.textContent=va?'Enunciats i opcions':'Enunciados y opciones';
+  prompts.replaceChildren(summary);
+  prompts.hidden=!previousQuestions.length;
+  function edit(node,target,key,label,base){
+   if(!target)return;
+   const id=language+'/'+key;
+   const data=node.dataset;
+   const current=target.textContent.trim();
+   // Conservar también cambios hechos directamente en la vista previa.
+   if(data.promptLast!==undefined&&current!==data.promptLast){
+    if(base&&data.scoringCaption===current){
+     data.promptDefault=current;
+     delete data.promptCustom;
+    }else data.promptCustom=current;
+   }
+   const original=data.promptDefault??current;
+   data.promptDefault=original;
+   const row=document.createElement('div'),field=document.createElement('textarea');
+   row.style.margin='10px 0';
+   field.rows=2;
+   field.style.width='100%';
+   field.setAttribute('aria-label',label);
+   row.append(label);
+   let automatic=original;
+   const greek=['greek-competence','greek-plurilingual'].includes(base);
+   const lex=base==='lex'&&course==='latin1';
+   const n=greek?paper.querySelectorAll('[data-greek-choice-group="'+base+'"]').length:
+    lex?paper.querySelectorAll('.exam-sheet .lex-subquestion').length:0;
+   function apply(){
+    const text=overrides.get(id)||automatic;
+    if(target.textContent.trim()!==text)target.textContent=base?' '+text+' ':text+(target.nodeType===3?' ':'');
+    data.promptLast=text;
+    if(base)node.dataset.scoringCaption=text;
+    if(overrides.has(id))data.promptCustom=text;
+    else delete data.promptCustom;
+    field.placeholder=automatic;
+   }
+   if(data.promptCustom)overrides.set(id,data.promptCustom);
+   if(n){
+    const select=document.createElement('select');
+    select.setAttribute('aria-label',(va?'Opcions a respondre · ':'Opciones a responder · ')+label);
+    for(let i=1;i<=n;i++)select.add(new Option(i+' de '+n,String(i)));
+    const initial=Math.min(n,lex?2:base==='greek-competence'?3:1);
+    const wanted=Number(data.promptCount)||counts.get(key)||initial;
+    select.value=String(Math.min(n,wanted));
+    function update(){
+     const k=Number(select.value);
+     data.promptCount=String(k);
+     const word=i=>examLexOptionCountInWords(i,language);
+     automatic=original;
+     if(k!==initial){
+      const prefix=original.split('.')[0]+'. ';
+      if(lex)automatic=va?'Lèxic: tria '+word(k)+' de les '+word(n)+' qüestions següents.':
+       'Léxico: elige '+word(k)+' de las '+word(n)+' cuestiones siguientes.';
+      else automatic=prefix+(k===n?(va?'Respon a totes les preguntes.':'Responde a todas las preguntas.'):
+       va?'Tria '+word(k)+' d’estes '+word(n)+' preguntes.':'Elige '+word(k)+' de estas '+word(n)+' preguntas.');
+     }
+    }
+    update();
+    select.onchange=()=>{
+     counts.set(key,Number(select.value));
+     update();
+     overrides.delete(id);
+     apply();field.value=automatic;
+     paper.dispatchEvent(new Event('input',{bubbles:true}));
+    };
+    const choice=document.createElement('label');
+    choice.textContent=va?'Opcions a respondre':'Opciones a responder';
+    choice.append(select);row.append(choice);
+   }
+   apply();
+   field.value=target.textContent.trim();
+   field.oninput=()=>{
+    const text=field.value.trim();
+    if(text&&text!==automatic)overrides.set(id,text);
+    else overrides.delete(id);
+    apply();
+    paper.dispatchEvent(new Event('input',{bubbles:true}));
+   };
+   field.onblur=()=>{field.value=target.textContent.trim()};
+   row.append(field);
+   prompts.append(row);
+  }
+  previousQuestions.forEach(({el,key,base},i)=>{
+   const label='Pregunta '+(i+1);
+   edit(el,el.querySelector('.exam-question-caption'),key,label,base);
+   if(base==='lex'){
+    paper.querySelectorAll('.exam-sheet .lex-subquestion').forEach(sub=>{
+     const letter=sub.querySelector('.exam-letter');
+     const lead=letter?.nextSibling;
+     if(lead?.nodeType===3)edit(sub,lead,key+'/'+sub.dataset.lexKind,label+letter.textContent);
+    });
+   }
+   if(!base.startsWith('greek-'))return;
+   paper.querySelectorAll('[data-greek-choice-group="'+base+'"] .greek-choice-subquestion').forEach(sub=>{
+    edit(sub,sub.querySelector('strong'),key+'/'+sub.dataset.greekKind,label+sub.querySelector('.exam-letter').textContent);
+   });
+  });
+ }
  function sync(){
   renderPending=false;
-  if(!paper.querySelector('.exam-sheet')){previousQuestions=[];renderRows();renderQuestionScores();return}
+  if(!paper.querySelector('.exam-sheet')){previousQuestions=[];renderPrompts();renderRows();renderQuestionScores();return}
   if(observer)observer.disconnect();
   // Eliminar etiquetas editoriales anteriores antes de releer los enunciados.
   // Nunca deben convertirse en parte de una nueva etiqueta o del texto académico.
@@ -638,6 +746,8 @@
    }
    return {el,key,caption:item.caption,base};
   });
+  renderPrompts();
+  for(const item of previousQuestions)item.caption=item.el.dataset.scoringCaption;
   buildDetails();persist();renderRows();renderQuestionScores();renderDetails();
   if(observer)observer.observe(paper,{subtree:true,childList:true,characterData:true});
  }

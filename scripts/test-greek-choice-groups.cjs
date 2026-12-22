@@ -176,7 +176,19 @@ async function run(page,file){
  assert(!x.options.length,file+': el modelo de morfología cambió');
  assert(await page.locator('#paper .reference-morph-exam').count(),file+': morfología original ausente');
  assert.equal(await page.locator('[data-greek-custom]').count(),0,file+': controles nuevos en morfología');
+ await select(page,'greek1','complete','UD5');
+ await page.evaluate(()=>{
+  document.querySelector('[data-target="examQuestionSettings"]').click();
+  document.querySelector('#examPrompts').open=true;
+ });
+ const count=page.locator('#examPrompts select').first();
+ await count.selectOption('2');
+ assert.match((await query(page)).choose,/Elige dos de estas cinco preguntas/);
+ const field=page.locator('#examPrompts textarea').nth(1);
+ await field.fill('Enunciado personalizado');
+ assert.equal(await page.locator('#paper .greek-choice-subquestion strong').first().textContent(),'Enunciado personalizado');
  await select(page,'latin1','tablas','UD4');
+ assert.match((await query(page)).headings.join(' '),/Conjuga en el tiempo indicado/);
  assert.equal(await page.locator('#paper .greek-choice-option').count(),0,file+': grupos invadieron Latín I');
  await select(page,'latin4','tablas','UD4');
  assert.equal(await page.locator('#paper .greek-choice-option').count(),0,file+': grupos invadieron Latín 4.º');
