@@ -3525,7 +3525,7 @@ function buildFinalLexicon(chosen,sentences){
  const missingTranslation=x=>!localizedGloss(x).ready||/\[TRADUCCI[ÓO]N PENDIENTE/i.test(x.meaning);
  const pending=rows.filter(x=>!omitMeaning(x)&&missingTranslation(x));
  const engine=window.ExaminaVocabulary,language=$('lang').value;
- const glossItem=x=>{
+ const glossItem=(x,numberEntry=false)=>{
   const entry=x.entry,category=glossType(entry),localized=localizedGloss(x),verified=!missingTranslation(x);
   const gloss=!verified||omitMeaning(x)?'':': '+esc(engine.quoteVocabularyGloss(localized.value,entry,greek?'gr1':'lat1'));
   const citation=x.source==='collatinus'?externalCitationForExam(entry,course,chosen):
@@ -3545,15 +3545,33 @@ function buildFinalLexicon(chosen,sentences){
    (x.lexiconBackup&&!x.teacherEdited?(language==='va'?' · Proposta de Lexicon':' · Propuesta de Lexicon'):'');
   const attrs=editable?' contenteditable="false" role="button" tabindex="0" data-exam-gloss-edit="'+
    esc(identity)+'" title="'+esc(editLabel)+'" aria-label="'+esc(editLabel+': '+visible)+'"':'';
-  return '<div class="gloss-item" data-gloss-category="'+category+'"'+attrs+'>'+(greek?esc(visible):latinGlossCitation(visible,entry,category))+gloss+'</div>';
+  const marker=numberEntry?' data-greek-number-entry="shared"':'';
+  return '<div class="gloss-item" data-gloss-category="'+category+'"'+marker+attrs+'>'+(greek?esc(visible):latinGlossCitation(visible,entry,category))+gloss+'</div>';
  };
+ // Reservar primero el apartado de cambio de número. Una coincidencia con
+ // retroversión u oraciones conserva su traducción y sus controles de edición.
+ const terms=greek?window.ExaminaGreekChoiceGroups?.numberGlossaryLemmas()||[]:[];
+ const numberRows=new Map(terms.map(entry=>[greekLexKey(entry),{entry,shared:[]}]));
+ const general=numberRows.size?rows.filter(row=>{
+  const match=numberRows.get(greekLexKey(row.requiredEntry||row.entry));
+  if(!match)return true;
+  match.shared.push(row);
+  return false;
+ }):rows;
  const grouped=$('glossGrouped').checked;
- const content=grouped?engine.vocabularyGroups(rows,greek?'gr1':'lat1',language).map(group=>
+ const content=grouped?engine.vocabularyGroups(general,greek?'gr1':'lat1',language).map(group=>
   '<div class="gloss-item gloss-category-heading"><strong>'+esc(group.label)+'</strong></div>'+
-  group.rows.map(glossItem).join('')).join(''):rows.map(glossItem).join('');
+  group.rows.map(row=>glossItem(row)).join('')).join(''):general.map(row=>glossItem(row)).join('');
+ const numberContent=[...numberRows.values()].map(({entry,shared})=>shared.length?
+  shared.map(row=>glossItem(row,true)).join(''):
+  '<div class="gloss-item" data-greek-number-entry="1">'+esc(engine.greekAtticCitation(entry))+'</div>').join('');
  renderExamGlossReview({bank,course,language,pending,passiveChoices,pendingChoices,selectedChoices,unresolved,unknownRows});
- return rows.length?'<p class="exam-gloss-title"><strong>'+(language==='va'?'Vocabulari':'Vocabulario')+
-  '</strong></p><div class="final-gloss">'+content+'</div>':'';
+ if(!content&&!numberContent)return '';
+ return '<p class="exam-gloss-title"><strong>'+(language==='va'?'Vocabulari':'Vocabulario')+'</strong></p>'+
+  (content?'<div class="final-gloss">'+content+'</div>':'')+
+  (numberContent?'<p class="exam-gloss-title" data-greek-number-glossary="1"><strong>'+
+   (language==='va'?'Paraules per al canvi de nombre':'Palabras para cambio de número')+
+   '</strong></p><div class="final-gloss" data-greek-number-glossary="1">'+numberContent+'</div>':'');
 }
 function focusExamGlossReading(identity){
  if(!glossReviewDialog.open||!identity)return;
@@ -8134,7 +8152,8 @@ function generateGreekExamCore(){
  const shortfalls=enabled.filter(k=>k!=='sentences'&&pool.filter(x=>x.kind===k).length<counts[k]).map(k=>greekKindNames[$('lang').value][greekKinds.indexOf(k)]+': '+pool.filter(x=>x.kind===k).length+' de '+counts[k]);
  $('greekCoverage').textContent=notice+' Gramática acumulativa'+(max>=0?' hasta UD'+max:'')+'.'+(chosen.length&&shortfalls.length?' Material disponible inferior al solicitado ('+shortfalls.join('; ')+'). Se utiliza únicamente el disponible.':'');
  const withSentences=enabled.includes('sentences');
- const gloss=chosen.length&&(withSentences||window.ExaminaGreekChoiceGroups?.hasRetroversion())?
+ const gloss=chosen.length&&(withSentences||window.ExaminaGreekChoiceGroups?.hasRetroversion()||
+  window.ExaminaGreekChoiceGroups?.numberGlossaryLemmas().length)?
   sentenceGlossary(chosen,withSentences):'';
  $('paper').innerHTML='<div class="exam-sheet" data-exam-language="'+$('lang').value+'">'+greekExamHeader(chosen,mode)+(chosen.length?sections.join(''):'<p>'+notice+'</p>')+gloss+'<div id="answerkey">'+answers.join('')+'</div></div>';
  $('paper').setAttribute('contenteditable','true');$('paper').setAttribute('spellcheck','false');refreshManualMorphWords();greekExamControls();
