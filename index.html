@@ -4180,7 +4180,9 @@ function latinDeclensionPriorities(chosen){
  const until=Math.max(0,...chosen.map(examUnitNumber).filter(Number.isInteger));
  // Priorizar la categoría introducida en la unidad, no la procedencia
  // léxica del lema. UD2 en 4.º: segunda; UD4 en I / UD5 en 4.º: tercera.
- return until>0?[item=>latinSyntagmNounUnit(item.p?.kind||item.declension)===until]:[];
+ const priorities=until>0?[item=>latinSyntagmNounUnit(item.p?.kind||item.declension)===until]:[];
+ if(until>=latinThirdModifierUnit())priorities.push(item=>item.compound?.third||item.third);
+ return priorities;
 }
 function latinPronounPriorities(chosen){
  const unit=latinFocusUnit(chosen);
@@ -4446,9 +4448,29 @@ function latinSyntagmSources(){
  return [...latinSharedBank.vocabulary(current),
   ...latinSharedBank.vocabulary(other)];
 }
+// Nominativos masculino, femenino y neutro, y tema de los casos oblicuos.
+// Adjetivos de tema en -i usados con valor adjetival (ablativo singular -i).
+const latinThirdModifiers=new Map([
+ ['fortis',['fortis','fortis','forte','fort','miles vir femina dux civis eques centurio gladiator animus']],
+ ['brevis',['brevis','brevis','breve','brev','epistula iter vita tempus carmen verbum via hora fabula']],
+ ['acer',['acer','acris','acre','acr','pugna proelium dolor ventus contentio eques']],
+ ['felix',['felix','felix','felix','felic','vita familia femina vir populus victoria']],
+ ['prudens',['prudens','prudens','prudens','prudent','consul dux pater mater magister magistra senator consilium']],
+ ['ingens',['ingens','ingens','ingens','ingent','flumen arbor murus aedificium urbs saxum animal silva navis corpus opus incendium turba clamor']]
+]);
+function latinThirdModifierUnit(){
+ return currentCourse()==='latin1'?5:window.schoolProfile?7:6;
+}
+function latinThirdModifierForms(paradigm,gender){
+ const [m,f,n,stem]=paradigm,nom={m,f,n}[gender];
+ const plural=stem+(gender==='n'?'ia':'es');
+ return [[nom,nom,gender==='n'?nom:stem+'em',stem+'is',stem+'i',stem+'i'],
+  [plural,plural,plural,stem+'ium',stem+'ibus',stem+'ibus']];
+}
 function latinCompleteAdjectives(chosen){
  if(!latinCompleteCompoundActive(chosen))return [];
- const eligible=latinSyntagmSources()
+ const sources=latinSyntagmSources();
+ const eligible=sources
   .filter(x=>!isExcludedExamMorphLemma(x.entry,x.meaning))
   .map(x=>({x,p:adjective(x)})).filter(item=>{
    const lemma=mNormalize(headLex(item.x.entry)).toLowerCase();
@@ -4463,6 +4485,14 @@ function latinCompleteAdjectives(chosen){
  for(const item of eligible){
   const lemma=mNormalize(headLex(item.x.entry)).toLowerCase();
   if(!byLemma.has(lemma))byLemma.set(lemma,item);
+ }
+ if(examFocusUnit(chosen)>=latinThirdModifierUnit()){
+  for(const x of sources){
+   const key=mNormalize(headLex(x.entry)).toLowerCase();
+   if(latinThirdModifiers.has(key)&&!byLemma.has(key)&&x.entry.includes(',')&&
+      !isExcludedExamMorphLemma(x.entry,x.meaning))
+    byLemma.set(key,{x,third:latinThirdModifiers.get(key)});
+  }
  }
  return [...byLemma.values()];
 }
@@ -4795,7 +4825,8 @@ function latinSemanticSyntagmChoices(noun,adjectives){
  const allowed=latinSyntagmSemanticPairs[head];
  if(!allowed)return [];
  const keys=new Set(allowed.split(' '));
- return adjectives.filter(({x})=>keys.has(mNormalize(headLex(x.entry)).toLowerCase()));
+ return adjectives.filter(({x,third})=>third?third[4].split(' ').includes(head):
+  keys.has(mNormalize(headLex(x.entry)).toLowerCase()));
 }
 function latinCompleteDeclensionItems(chosen){
  const limit=Math.max(0,...chosen.map(examUnitNumber).filter(Number.isInteger));
@@ -4821,8 +4852,8 @@ function latinCompleteDeclensionItems(chosen){
   const gender=latinCompleteNounGender(item);
   const lemma=mNormalize(headLex(adjectival.x.entry)),stem=lemma.slice(0,-2);
   const key={m:'2m',f:'1',n:'2n'}[gender];
-  if(!key||!lemma.endsWith('us'))return null;
-  const adjectiveForms=[0,1].map(i=>{
+  if(!key||(!adjectival.third&&!lemma.endsWith('us')))return null;
+  const adjectiveForms=adjectival.third?latinThirdModifierForms(adjectival.third,gender):[0,1].map(i=>{
     const numberGender=i===1&&mNormalize(item.p.lemma).toLowerCase()==='locus'
      ?'n':gender;
     return M_END[{m:'2m',f:'1',n:'2n'}[numberGender]][i].map((ending,k)=>{
@@ -4834,7 +4865,7 @@ function latinCompleteDeclensionItems(chosen){
    mNormalize(item.p.lemma).toLowerCase())&&
    mNormalize(headLex(adjectival.x.entry)).toLowerCase()==='bonus';
   return {...item,compound:{
-   adjective:adjectival.x,gender,
+   adjective:adjectival.x,gender,third:!!adjectival.third,
    title:latinDisplayEnunciation(adjectival.x.entry)+' + '+latinDisplayEnunciation(item.x.entry),
    forms:item.p.forms.map((number,i)=>number.map((surface,k)=>
     adjectiveFirst?adjectiveForms[i][k]+' '+surface:surface+' '+adjectiveForms[i][k]))
@@ -4843,7 +4874,7 @@ function latinCompleteDeclensionItems(chosen){
 }
 function latinMorphSyntagmPool(chosen){
  return latinCompleteDeclensionItems(chosen).map(({x,p,compound})=>({
-  title:compound?.title||latinDisplayEnunciation(x.entry),declension:p.kind
+  title:compound?.title||latinDisplayEnunciation(x.entry),declension:p.kind,third:compound?.third
  }));
 }
 function latinExamDeclensionTable(item,solutions=false){

@@ -5,7 +5,7 @@ const assert=require('node:assert/strict');
 const path=require('node:path');
 const {pathToFileURL}=require('node:url');
 const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
-const units=[1,2,3,4,5,8,9];
+const units=[1,2,3,4,5,6,8,9];
 async function check(page,course,lang,unit){
  return page.evaluate(({course,lang,unit})=>{
   const select=(id,value)=>{
@@ -28,6 +28,17 @@ async function check(page,course,lang,unit){
   const nouns=latinSyntagmNouns(selected);
   const tableItems=latinCompleteDeclensionItems(selected);
   const issues=[];
+  const third=course==='latin1'?5:6;
+  if(unit<third&&tableItems.some(x=>x.compound?.third))issues.push('tercera anticipada');
+  if(unit===third){
+   const selectedPair=latinPrioritySample(tableItems,1,latinDeclensionPriorities(selected))[0];
+   if(!selectedPair?.compound?.third)issues.push('falta el adjetivo de tercera de la unidad');
+   const neuter=latinThirdModifierForms(latinThirdModifiers.get('brevis'),'n');
+   if(neuter.flat().join(' ')!=='breve breve breve brevis brevi brevi brevia brevia brevia brevium brevibus brevibus')
+    issues.push('flexión neutra incorrecta');
+   if(latinThirdModifierForms(latinThirdModifiers.get('acer'),'f')[0][0]!=='acris')
+    issues.push('nominativo femenino incorrecto');
+  }
   const normal=x=>mNormalize(headLex(x)).toLowerCase();
   if(active&&adjs.some(a=>a==='unus'||a==='nullus'))issues.push('adjetivo irregular permitido');
   const exists=Object.entries(latinSyntagmSemanticPairs);

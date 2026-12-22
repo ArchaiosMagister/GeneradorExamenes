@@ -592,7 +592,8 @@
    let automatic=original;
    const greek=['greek-competence','greek-plurilingual'].includes(base);
    const lex=base==='lex'&&course==='latin1';
-   const n=greek?paper.querySelectorAll('[data-greek-choice-group="'+base+'"]').length:
+   const decl=node.dataset.morphKind==='decl';
+   const n=decl?paper.querySelectorAll('.exam-sheet [data-syntagm-slot]').length:greek?paper.querySelectorAll('[data-greek-choice-group="'+base+'"]').length:
     lex?paper.querySelectorAll('.exam-sheet .lex-subquestion').length:0;
    function apply(){
     const text=overrides.get(id)||automatic;
@@ -608,7 +609,7 @@
     const select=document.createElement('select');
     select.setAttribute('aria-label',(va?'Opcions a respondre · ':'Opciones a responder · ')+label);
     for(let i=1;i<=n;i++)select.add(new Option(i+' de '+n,String(i)));
-    const initial=Math.min(n,lex?2:base==='greek-competence'?3:1);
+    const initial=Math.min(n,decl?morphConfig().decline:lex?2:base==='greek-competence'?3:1);
     const wanted=Number(data.promptCount)||counts.get(key)||initial;
     select.value=String(Math.min(n,wanted));
     function update(){
@@ -616,7 +617,8 @@
      data.promptCount=String(k);
      const word=i=>examLexOptionCountInWords(i,language);
      automatic=original;
-     if(k!==initial){
+     if(decl)automatic=morphSyntagmHeading({offer:n,decline:k},va);
+     else if(k!==initial){
       const prefix=original.split('.')[0]+'. ';
       if(lex)automatic=va?'Lèxic: tria '+word(k)+' de les '+word(n)+' qüestions següents.':
        'Léxico: elige '+word(k)+' de las '+word(n)+' cuestiones siguientes.';
@@ -626,7 +628,8 @@
     }
     update();
     select.onchange=()=>{
-     counts.set(key,Number(select.value));
+     if(decl)document.getElementById('morphDecline').value=select.value;
+     else counts.set(key,Number(select.value));
      update();
      overrides.delete(id);
      apply();field.value=automatic;
@@ -652,6 +655,12 @@
   previousQuestions.forEach(({el,key,base},i)=>{
    const label='Pregunta '+(i+1);
    edit(el,el.querySelector('.exam-question-caption'),key,label,base);
+   if(base==='culture'){
+    paper.querySelectorAll('.exam-culture-items > li').forEach((sub,j)=>{
+     const lead=[...sub.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());
+     if(lead)edit(sub,lead,key+'/'+(sub.dataset.promptDefault||lead.textContent.trim()),label+String.fromCharCode(97+j));
+    });
+   }
    if(base==='lex'){
     paper.querySelectorAll('.exam-sheet .lex-subquestion').forEach(sub=>{
      const letter=sub.querySelector('.exam-letter');
