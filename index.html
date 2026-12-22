@@ -1309,8 +1309,9 @@ window.ExaminaFlushManualMorphology=function flushManualMorphology(){
  const pending=[...manualMorphRequests].filter(([target])=>target.isConnected);
  return pending.length?Promise.all(pending.map(([,request])=>request.run())).then(flushManualMorphology):null;
 };
-function examFormEnunciationMarkup(html){
- return '<span class="exam-form-enunciation" contenteditable="false">'+html+'</span>';
+function examFormEnunciationMarkup(html,category){
+ const attrs=category==='adjectives'?' data-analysis-adjective="1"':'';
+ return '<span class="exam-form-enunciation" contenteditable="false"'+attrs+'>'+html+'</span>';
 }
 function syncManualMorphEnunciation(target){
  const kind=manualMorphAnalysisKind(target);
@@ -4282,7 +4283,7 @@ function generateLatinMorphologyReference(){
  const last=examQuestionEnabled('forms')?question('forms',++n,t('Analiza morfológicamente las siguientes palabras (1 p.).','Analitza morfològicament les paraules següents (1 p.).'))+
   words.map((x,i)=>'<p class="exam-item reference-analysis-item" data-analysis-slot="'+i+'"><span class="exam-letter">'+String.fromCharCode(97+i)+'.</span> <i'+examAcademicAttrs(x)+'>'+
   esc(latinExamSurface(x.form,x.entry))+'</i>'+
-  examFormEnunciationMarkup(latinMorphologyEnunciationHtml(x,chosen))+
+  examFormEnunciationMarkup(latinMorphologyEnunciationHtml(x,chosen),x.category)+
   ': <span class="reference-answer-line"></span></p>').join(''):'';
  const problems=[];
  if(second&&verbItems.length<cfg.verbs)problems.push('Formas verbales: '+verbItems.length+' de '+cfg.verbs);
@@ -5628,7 +5629,7 @@ function generateCore(){
  const forms=stickyExamRows('forms',()=>examQuotaPick(latinExamFormCandidates(chosen),formsCount,()=>latinExamForms(chosen,formsCount)));
  if(examQuestionEnabled('forms'))add('forms',t('Analiza morfológicamente las siguientes formas.','Analitza morfològicament les formes següents.'),
   forms.length?'<ol class="task" type="a">'+forms.map((x,i)=>'<li data-analysis-slot="'+i+'"><i'+examAcademicAttrs(x)+'>'+esc(x.form)+'</i>'+
-   examFormEnunciationMarkup(latinMorphologyEnunciationHtml(x,chosen))+
+   examFormEnunciationMarkup(latinMorphologyEnunciationHtml(x,chosen),x.category)+
    ': <span class="reference-answer-line"></span></li>').join('')+'</ol>':missing('No hay formas variables verificadas para estas unidades.'),
   '<ol>'+forms.map(x=>'<li>'+esc(x.form)+' — '+esc(x.answer)+'</li>').join('')+'</ol>');
  if(course==='latin1'&&examQuestionEnabled('pronouns')){
@@ -6572,7 +6573,8 @@ function cleanDraftHtml(raw){
  // Limitar la retirada a los enunciados automáticos de las filas de análisis.
  for(const node of root.querySelectorAll(':is(.exam-form,[data-analysis-slot]) > .exam-form-enunciation')){
   const entry=node.textContent.trim().replace(/^\((.*)\)$/u,'$1');
-  if(entry&&glossType(entry)==='pronouns')node.textContent='';
+  // Respetar la lectura adjetival explícita de posesivos como meus.
+  if(!node.dataset.analysisAdjective&&entry&&glossType(entry)==='pronouns')node.textContent='';
  }
  root.querySelectorAll('script,iframe,object,embed,form,link,meta,base,svg,math').forEach(e=>e.remove());
  root.querySelectorAll('.exam-gloss-review-workspace').forEach(node=>node.remove());
@@ -8322,7 +8324,7 @@ function resizeOnlyExamAnalysisCore(){
    latinExamFormCandidates(chosen),count,()=>latinExamForms(chosen,count)));
   const lines=forms.length?'<ol class="task" type="a">'+forms.map((item,i)=>
    '<li data-analysis-slot="'+i+'"><i'+examAcademicAttrs(item)+'>'+esc(item.form)+'</i>'+
-   examFormEnunciationMarkup(latinMorphologyEnunciationHtml(item,chosen))+
+   examFormEnunciationMarkup(latinMorphologyEnunciationHtml(item,chosen),item.category)+
    ': <span class="reference-answer-line"></span></li>').join('')+'</ol>':
    '<p class="small no-print">No hay formas variables verificadas para estas unidades.</p>';
   const stage=document.createElement('template');
