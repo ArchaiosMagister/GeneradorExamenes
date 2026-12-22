@@ -143,6 +143,14 @@ async function check(browser,file,selected,courseId){
   await page.evaluate(()=>{$('restoreDraft').click();window.ExaminaFlushSentenceGlossary?.()});
   assert.deepEqual(await sentenceState(page),rerolled,label+': restauración de textos, bloqueos o modo');
   assert.deepEqual(await outsideSentences(page),baseline,label+': restaurar perdió ediciones, subapartados o puntos');
+  if(courseId==='latin1')assert.deepEqual(await page.evaluate(()=>{
+   const rows=[...document.querySelectorAll('#paper [data-analysis-slot] > .exam-form-enunciation')];
+   for(const [i,category] of ['adjectives',undefined].entries())
+    rows[i].outerHTML=examFormEnunciationMarkup(' (meus, –a, –um)',category);
+   $('saveDraft').click();
+   $('restoreDraft').click();
+   return [...document.querySelectorAll('#paper [data-analysis-slot] > .exam-form-enunciation')].slice(0,2).map(node=>node.textContent.trim());
+  }),['(meus, –a, –um)',''],label+': distinguir el posesivo adjetival de un pronombre antiguo');
   assert.deepEqual(errors,[],label+': errores JavaScript');
   console.log('Oraciones aisladas, decisiones docentes y borrador conservados: '+label);
  }finally{await context.close()}

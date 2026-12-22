@@ -131,9 +131,6 @@ function appendixLatinAnalysis(groups,chosen,permitted,allForms){
  enter('function latin4ConjugationForms(item,[tense]){',`
   if(item.p.appendixTense===tense.toLowerCase())return item.p.forms;
  `);
- change("add('verb',course==='latin4'?t('Conjuga",`add('verb',window.schoolProfile&&course==='latin1'?
-   t('Conjuga en indicativo según se indica en cada columna.','Conjuga en indicatiu segons s’indica en cada columna.'):
-   course==='latin4'?t('Conjuga`);
  enter('function latinConjugationCaption(item,chosen,tense){',`
   if(currentCourse()==='latin1'){
    const va=$('lang').value==='va',t=item.p.appendixTense||'presente',v=item.p.appendixVoice||'activa';
