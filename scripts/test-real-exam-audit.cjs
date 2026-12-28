@@ -98,7 +98,11 @@ async function configure(page,course,model,unit,lang,cumulative=true){
   const total=engine?.total()??null;
   const check=document.getElementById('examFinalMode');
   check.checked=true;check.dispatchEvent(new Event('change',{bubbles:true}));
+  const empty=[...paper.querySelectorAll('[data-sentence-slot]')].filter(el=>!el.textContent.trim());
+  if(empty.length&&engine.preflight().reason!=='oraciones_incompletas')throw Error('No se bloquean oraciones vacías');
+  for(const el of empty)el.textContent='Puella legit.';
   const definitive=engine.preflight();
+  for(const el of empty)el.textContent='';
   check.checked=false;check.dispatchEvent(new Event('change',{bubbles:true}));
   const draft=engine.preflight();
   const cultural=course==='latin4'?
@@ -249,6 +253,8 @@ async function word(page,file,course,model,unit,lang,cumulative=true){
   let blob,name;
   const original=downloadBlob;
   try{
+   for(const slot of document.querySelectorAll('#paper [data-sentence-slot]'))
+    if(!slot.textContent.trim())slot.textContent='Puella legit.';
    // Mantener activa la validación definitiva en el exportador real.
    document.getElementById('examFinalMode').checked=true;
    downloadBlob=(filename,value)=>{name=filename;blob=value};

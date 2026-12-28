@@ -22,6 +22,7 @@ const greekCode=morphologyHelpers+part('function greekWrittenFormVariants(form){
  part('function greekVerbAnalysisCandidates(eligible){','function generateGreekMorphologyFixed(){')+
  part('function generateGreekMorphologyFixed(){','let greekExamState=null;')+
  part('function greekMorphologyCorpus(','function regenerateLatinMorphologyVerb(')+
+ part('function greekFirstUnitVerbLimit(', 'function morphConfig(')+
  part('function greekCompleteCounts(){','function greekSelectionSignature(')+
  part('function generateGreekExamCore(){','const legacyUpdateUnits=').replace('function generateGreekExamCore(', 'function generateGreekExam(');
 

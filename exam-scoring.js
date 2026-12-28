@@ -379,6 +379,11 @@
   if(!finalCheckbox.checked)return {ok:true,mode:'borrador',normalized:false};
   const total=sum();
   if(!previousQuestions.length)return {ok:false,mode:'definitivo',reason:'sin_preguntas',total};
+  const incomplete=[...paper.querySelectorAll('.exam-sheet [data-sentence-slot]')]
+   .some(slot=>!slot.textContent.replace(/[\s\u200b-\u200d\ufeff]/gu,''));
+  if(incomplete)return {ok:false,mode:'definitivo',normalized:false,total,reason:'oraciones_incompletas',
+   message:state().language==='va'?'Exportació bloquejada. Completa les oracions buides o desactiva l’apartat. Pots exportar un esborrany.':
+    'Exportación bloqueada. Completa las oraciones vacías o desactiva el apartado. Puedes exportar un borrador.'};
   // Las subpuntuaciones históricas no condicionan la nota por pregunta.
   // Decisión docente 1.A: la morfología es una prueba parcial de 1 p.
   // por pregunta. Nunca se rellena artificialmente hasta diez puntos.
@@ -394,7 +399,7 @@
   if(result.ok)return true;
   showStatus();
   status.classList.add('exam-scoring-warning');
-  status.textContent=result.reason==='desglose_no_cuadra'?
+  status.textContent=result.message?result.message:result.reason==='desglose_no_cuadra'?
    (state().language==='va'?'Exportació bloquejada: el desglossament de les subpreguntes no quadra amb la seua pregunta.':
     'Exportación bloqueada: el desglose de las subpreguntas no coincide con su pregunta.'):
    result.reason==='parcial_un_punto'?

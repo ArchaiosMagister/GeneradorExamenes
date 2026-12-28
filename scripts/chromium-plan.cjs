@@ -11,6 +11,7 @@ const browserTimings=[
  ['test-approved-sentence-glossary.cjs',8],
  ['test-approved-sentence-isolation.cjs',13],
  ['test-bidirectional-editors.cjs',83],
+ ['test-cierre-ud1.cjs',6],
  ['test-compact-exam-sidebar.cjs',5],
  ['test-correcciones-latin.cjs',2],
  ['test-eulexis-browser.cjs',2],

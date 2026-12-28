@@ -43,7 +43,7 @@
    return false;
   }
   if(root.ExaminaScoring?.canExport?.()===false){
-   announce(lang()?'Exportació bloquejada: revisa la puntuació indicada en la configuració.':'Exportación bloqueada: revisa la puntuación indicada en la configuración.',true);
+   announce(root.ExaminaScoring.preflight().message||(lang()?'Exportació bloquejada: revisa la puntuació indicada en la configuració.':'Exportación bloqueada: revisa la puntuación indicada en la configuración.'),true);
    return false;
   }
   return true;

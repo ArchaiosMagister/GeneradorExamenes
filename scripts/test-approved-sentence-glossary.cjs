@@ -50,6 +50,21 @@ async function run(browser,file,courseId){
   assert.equal(generated.length,3,label+': generación automática');
   assert(generated.every(Boolean),label+': hay oraciones vacías');
 
+  const contextTest=await page.evaluate(()=>{
+   const course=currentCourse(),bank=examMorphologyBank(course);
+   const phrase='Galli a Romanis semper vincebantur.';
+   const row=analyzeExamMorphology(phrase,course,bank)[0];
+   const resolved=analyzeExamVocabulary(phrase,course,bank).find(x=>x.lemma==='galli');
+   const untouched=r=>examGalliCitation(r,course)===r;
+   return {entry:resolved?.entry,ambiguous:untouched({...row,context:'Galli pugnant'}),
+    noEvidence:untouched({...row,candidates:row.candidates.map(c=>({...c,attested:false}))}),
+    duplicate:untouched({...row,candidates:row.candidates.concat(row.candidates)}),
+    manual:untouched({...row,status:'manual'}),edited:untouched({...row,teacherEdited:true})};
+  });
+  assert.match(contextTest.entry,/^Galli,\s*[-–]orum$/u,label+JSON.stringify(contextTest));
+  for(const key of ['ambiguous','noEvidence','duplicate','manual','edited'])
+   assert.equal(contextTest[key],true,label+' Galli '+key);
+
   // Tres ediciones del examen (no del corpus): una elección léxica docente,
   // una frase que se cambiará y otra frase que debe conservar su vocabulario.
   await page.evaluate(()=>{

@@ -41,6 +41,8 @@ async function policySweep(page,filename){
   const result=await page.evaluate(()=>{
    const e=window.ExaminaScoring;
    const initial={total:e.total(),mode:e.finalMode(),rows:e.rows()};
+   for(const slot of document.querySelectorAll('#paper [data-sentence-slot]'))
+    if(!slot.textContent.trim())slot.textContent='Puella legit.';
    const check=document.getElementById('examFinalMode');
    check.checked=true;check.dispatchEvent(new Event('change',{bubbles:true}));
    const definitive=e.preflight();
@@ -110,14 +112,18 @@ async function testPreservation(page,filename){
  assert.equal(await page.evaluate(()=>window.ExaminaScoring.total()),saved.total,
   filename+': puntuación del borrador perdida');
  const vals=await page.evaluate(()=>{
-  const s=window.ExaminaScoring,check=document.getElementById('examFinalMode');
+  for(const slot of document.querySelectorAll('#paper [data-sentence-slot]'))
+    if(!slot.textContent.trim())slot.textContent='Puella legit.';
+   const s=window.ExaminaScoring,check=document.getElementById('examFinalMode');
   check.checked=true;check.dispatchEvent(new Event('change',{bubbles:true}));
   return {preflight:s.preflight(),canExport:s.canExport(),total:s.total()};
  });
  assert.equal(vals.preflight.ok,vals.total===1000,filename+': no se exige el total exacto');
  assert.equal(vals.canExport,vals.preflight.ok,filename+': bloqueo incoherente');
  await page.evaluate(()=>{
-  const s=window.ExaminaScoring,check=document.getElementById('examFinalMode');
+  for(const slot of document.querySelectorAll('#paper [data-sentence-slot]'))
+    if(!slot.textContent.trim())slot.textContent='Puella legit.';
+   const s=window.ExaminaScoring,check=document.getElementById('examFinalMode');
   check.checked=false;check.dispatchEvent(new Event('change',{bubbles:true}));
   if(!s.canExport())throw Error('Se ha bloqueado el borrador');
  });
@@ -132,7 +138,9 @@ async function actualWord(page,filename){
   downloadBlob=(_name,blob)=>window.__phaseSixDownloads.push(blob);
  });
  const first=await page.evaluate(async()=>{
-  document.getElementById('examFinalMode').checked=true;
+  for(const slot of document.querySelectorAll('#paper [data-sentence-slot]'))
+    if(!slot.textContent.trim())slot.textContent='Puella legit.';
+   document.getElementById('examFinalMode').checked=true;
   const score=window.ExaminaScoring;
   const row=[...document.querySelectorAll('#examScoring .exam-scoring-rows input[data-scoring-key]')]
     .find(x=>!x.disabled);

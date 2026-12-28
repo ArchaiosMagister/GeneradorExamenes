@@ -32,6 +32,14 @@ const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
    const checkbox=document.getElementById('examFinalMode');
    checkbox.checked=true;checkbox.dispatchEvent(new Event('change',{bubbles:true}));
   });
+  assert.equal(await page.evaluate(()=>ExaminaScoring.preflight().reason),'oraciones_incompletas');
+  for(const id of ['docx','pdfDownload','print']){
+   await page.locator('#'+id).click();
+   assert.match(await page.locator('#examScoringTotal').innerText(),/oraciones vacías/);
+  }
+  assert.equal(await page.evaluate(()=>window.__exportCalls+window.__printCalls),0);
+  await page.evaluate(()=>{for(const slot of document.querySelectorAll('#paper [data-sentence-slot]'))
+    if(!slot.textContent.trim())slot.textContent='Puella legit.';});
   const scored=await page.evaluate(()=>window.ExaminaScoring.preflight());
   assert.equal(scored.ok,initial.total===1000);
   assert.equal(scored.mode,'definitivo');
