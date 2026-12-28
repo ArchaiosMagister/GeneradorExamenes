@@ -25,8 +25,8 @@ const check=expr=>vm.runInContext(expr,ctx);
 assert.equal(check('selectedPhoneticRules.has("N21")'),true);
 assert.equal(check('phoneticRules.length'),21);
 assert.equal(check('bank.length'),ctx.raw.items.length);
-assert.equal(check('pool("FM",phoneticRules.map(r=>r.id)).length'),550);
-assert.equal(check('pool("D",phoneticRules.map(r=>r.id)).length'),108);
+assert.equal(check('pool("FM",phoneticRules.map(r=>r.id)).length'),564);
+assert.equal(check('pool("D",phoneticRules.map(r=>r.id)).length'),110);
 assert.equal(check('pool("FM",["N01","N21"],1).some(x=>x.castellano==="milagro")'),false);
 for(const [rule,word,other] of [['N20','ojo','milagro'],['N21','milagro','ojo']]){
  const results=check('pool("FM",["N01","'+rule+'"],2).map(x=>x.castellano)');

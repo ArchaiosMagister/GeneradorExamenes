@@ -19,7 +19,7 @@ function phoneticEligible(row,lessons,allowed){
  return true;
 }
 // Cifras posteriores a N01 obligatoria en -um y a las decisiones docentes.
-const expectedAvailable={1:100,2:126,4:201,8:376};
+const expectedAvailable={1:100,2:127,4:202,8:378};
 for(let last=1;last<=8;last++){
  const taught=curriculum.units.filter(x=>x.unit<=last);
  const prefixCodes=new Set(taught.flatMap(x=>x.prefixGroups));
