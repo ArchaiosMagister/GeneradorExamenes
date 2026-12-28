@@ -30,12 +30,19 @@ const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
     }
     const sample=document.createElement('div');
     sample.innerHTML=greekVerbTable(greekVerifiedCorpus.filter(item=>item.id==='ev-βουλομαι'));
-    const verb=sample.querySelector('.exam-paradigm-indicator');
-    const before=verb?.textContent;
-    dict.translateDom(sample,'va');
-    const verbVa=verb?.textContent,verbWord=wordBlock(sample.firstElementChild);
-    dict.translateDom(sample,'es');
-    const indicator={before,verbVa,verbWord,after:verb?.textContent};
+    const early=sample.querySelector('th[data-corpus-id]').textContent.trim().normalize('NFC');
+    const boxes=[...document.querySelectorAll('.unit-choice')];
+    for(const box of boxes)box.checked=units[Number(box.value)]==='UD14';
+    boxes.find(box=>box.checked).dispatchEvent(new Event('change',{bubbles:true}));
+    const render=lang=>{
+     language.value=lang;language.dispatchEvent(new Event('change',{bubbles:true}));
+     sample.innerHTML=greekVerbTable(greekVerifiedCorpus.filter(item=>item.id==='ev-λυω-pluperfect'));
+     dict.translateDom(sample,lang);
+     return {label:sample.querySelector('[data-greek-verb-indicator]')?.textContent,
+      word:wordBlock(sample.firstElementChild)};
+    };
+    const indicator={early,es:render('es'),va:render('va'),again:render('es')};
+    language.value='va';language.dispatchEvent(new Event('change',{bubbles:true}));
     const independent=words.formatVocabularyEntry({entry:'πόλις, –εως',meaning:'ciudad'},
       'complete','gr1','va');
     const project={count:1,course:'lat1',lang:'va',units:[{
@@ -70,10 +77,11 @@ const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
    }
    assert(report.results.greek1.cases.includes('Nominatiu')&&report.results.greek1.cases.includes('Datiu'),
     file+': las tablas de Griego I deben localizar los nombres de los casos');
-   assert.equal(report.indicator.verbVa,'(present d’indicatiu mitjà (deponent))');
-   assert(report.indicator.verbWord.includes(report.indicator.verbVa));
-   assert.equal(report.indicator.before,'(presente de indicativo medio (deponente))');
-   assert.equal(report.indicator.after,report.indicator.before);
+   assert.equal(report.indicator.early,'βούλομαι',file+': presente deponente sin rótulo inicial');
+   for(const [lang,label] of [['es','(plusc.)'],['va','(plusq.)'],['again','(plusc.)']]){
+    assert.equal(report.indicator[lang].label,label,file+' '+lang);
+    assert(report.indicator[lang].word.includes(label),file+' Word '+lang);
+   }
    assert.match(report.independent,/ciutat/,file+': exportación de vocabulario griego sin valenciano');
    assert(report.wordVa&&report.wordEs,file+': la exportación Word no respeta el idioma');
    assert(report.paulusVa&&report.imponoVa&&report.imponoEs,
