@@ -16,12 +16,12 @@ const finM=latin=>claveFonetica(latin).endsWith('m');
 const finUm=latin=>claveFonetica(latin).endsWith('um');
 
 assert.equal(NORMA_M_FINAL,'FIX_M');
-assert.equal(banco.items.length,655);
+assert.equal(banco.items.length,658);
 assert.equal(programa.unidades.reduce((n,u)=>n+u.palabras.length,0),73);
 assert.deepEqual(erroresBancoFonetico(banco),[]);
 assert.deepEqual(erroresProgramacionFonetica(programa),[]);
-assert.equal(banco.items.filter(w=>finM(w.latin)).length,531);
-assert.equal(banco.items.filter(w=>finUm(w.latin)).length,249);
+assert.equal(banco.items.filter(w=>finM(w.latin)).length,534);
+assert.equal(banco.items.filter(w=>finUm(w.latin)).length,252);
 for(const w of banco.items){
  if(finM(w.latin))assert.deepEqual(w.normasFijas,['FIX_M'],w.latin);
  else assert.equal(w.normasFijas,undefined,w.latin);
@@ -87,7 +87,7 @@ assert.equal(selected.ejercicios.length,4);
 assert(selected.ejercicios.every(x=>!('castellano' in x)));
 const corrupted={...banco,items:[{...row('sponsum'),normas:['N14','N16']}]};
 assert.throws(()=>seleccionarEvoluciones(corrupted,{normasSeleccionadas:['N14','N16']}),/no homologado/);
-console.log('Criterios docentes comprobados en 655 fichas y 73 de Latín I. FIX_M, N01, N15 y cuatro decisiones persistentes correctos.');
+console.log('Criterios docentes comprobados en 658 fichas y 73 de Latín I. FIX_M, N01, N15 y cuatro decisiones persistentes correctos.');
 
 const aprobacionesExcel=load('data/fonetica/decisiones-excel-pau-2026.json');
 const conciliacion=load('data/fonetica/imports/excel-pau-2026-pendientes.json');
