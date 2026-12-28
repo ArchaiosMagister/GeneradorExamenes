@@ -2,7 +2,7 @@
   "esquema": "evoluciones-latin-castellano/v1",
   "revision": "2026-11-12",
   "origen": "Banco docente de evoluciones fonéticas y ampliaciones auditadas a partir del Excel final de 1058 formas.",
-  "criterio": "655 fichas APTO_PROPUESTO: se incluyen de forma didáctica las adaptaciones de grafías griegas y monoptongaciones transparentes, diferenciadas de cambios patrimoniales por etiqueta. Las etimologías debatidas siguen en revisión; no equivalen a una certificación lexicográfica de toda la voz.",
+  "criterio": "658 fichas APTO_PROPUESTO: se incluyen de forma didáctica las adaptaciones de grafías griegas y monoptongaciones transparentes, diferenciadas de cambios patrimoniales por etiqueta. Las etimologías debatidas siguen en revisión; no equivalen a una certificación lexicográfica de toda la voz.",
   "idioma_origen": "la",
   "idioma_destino": "es",
   "normas": [
@@ -10934,6 +10934,58 @@
       "revision_docente": "corregir_chloe",
       "tipoTransmision": "ADAPTACION_CULTA",
       "etiqueta": "Adaptación culta"
+    },
+    {
+      "id": "EVF-1203",
+      "latin": "vinum",
+      "castellano": "vino",
+      "normas": [
+        "N01"
+      ],
+      "observacion": "Vinum > vino: correspondencia patrimonial sin cambio diagnóstico de las 20 etiquetas; pérdida regular de -m final y -um > -o.",
+      "fila_origen": 544,
+      "fuente": "ev fon.xlsx · Banco · fila 544",
+      "estado": "APTO_PROPUESTO",
+      "lote": 21,
+      "tipoTransmision": "PATRIMONIAL",
+      "normasFijas": [
+        "FIX_M"
+      ]
+    },
+    {
+      "id": "EVF-1204",
+      "latin": "vivum",
+      "castellano": "vivo",
+      "normas": [
+        "N01"
+      ],
+      "observacion": "Vivum > vivo: se mantiene v y se sustituye -um por -o según la evolución general de la terminación.",
+      "fila_origen": 545,
+      "fuente": "ev fon.xlsx · Banco · fila 545",
+      "estado": "APTO_PROPUESTO",
+      "lote": 21,
+      "tipoTransmision": "PATRIMONIAL",
+      "normasFijas": [
+        "FIX_M"
+      ]
+    },
+    {
+      "id": "EVF-1205",
+      "latin": "acetum",
+      "castellano": "acedo",
+      "normas": [
+        "N01",
+        "N17"
+      ],
+      "observacion": "Acetum > acedo: -t- intervocálica > d. El resultado «aceto» es voz culta o préstamo, no el patrimonial.",
+      "fila_origen": 1009,
+      "fuente": "ev fon.xlsx · Banco · fila 1009",
+      "estado": "APTO_PROPUESTO",
+      "lote": 21,
+      "tipoTransmision": "PATRIMONIAL",
+      "normasFijas": [
+        "FIX_M"
+      ]
     }
   ],
   "ampliacion": {
@@ -11119,6 +11171,10 @@
       "pendientes": 1,
       "regla": "Corregir únicamente las formas y acepciones aprobadas, sin validar automáticamente otras",
       "auditoria": "data/fonetica/auditoria-grafias-griegas-lote-100-20261112.json"
+    },
+    "lote_21": {
+      "cantidad": 3,
+      "origen": "ev fon.xlsx · Banco"
     }
   }
 }

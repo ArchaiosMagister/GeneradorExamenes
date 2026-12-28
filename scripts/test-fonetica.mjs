@@ -9,7 +9,7 @@ const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const banco=JSON.parse(readFileSync(resolve(root,'data/fonetica/banco_examenes.json'),'utf8'));
 assert.deepEqual(erroresBancoFonetico(banco),[], 'La importación de fichas no respeta los criterios docentes');
 const ids=banco.items.map(x=>x.id);
-assert.equal(banco.items.length,655);
+assert.equal(banco.items.length,658);
 assert.equal(new Set(ids).size,banco.items.length,'Identificadores duplicados');
 assert.equal(banco.normas.length,20);
 assert.equal(PALABRAS_POR_EXAMEN,4);
