@@ -9,7 +9,7 @@ const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const banco=JSON.parse(readFileSync(resolve(root,'data/fonetica/banco_examenes.json'),'utf8'));
 assert.deepEqual(erroresBancoFonetico(banco),[], 'La importación de fichas no respeta los criterios docentes');
 const ids=banco.items.map(x=>x.id);
-assert.equal(banco.items.length,658);
+assert.equal(banco.items.length,674);
 assert.equal(new Set(ids).size,banco.items.length,'Identificadores duplicados');
 assert.equal(banco.normas.length,20);
 assert.equal(PALABRAS_POR_EXAMEN,4);
@@ -100,7 +100,10 @@ for(const row of audit.items){
  }else{
   const approvedLater=found?.lote===20&&['gulam','sculptorem'].includes(row.latin)&&
    decisionesLote20Aprobadas.has(normalizeAudit(row.latin));
-  assert(!found||approvedLater,'Se ha activado una ficha no aprobada: '+row.latin);
+  const approved22=found?.lote===22 && found.fila_origen===row.fila_origen+1 && found.castellano===row.castellano &&
+   ((row.latin==='lego'&&found.castellano==='leo') ||
+    (row.latin==='foliatilem'&&found.castellano==='hojaldre'));
+  assert(!found||approvedLater||approved22,'Se ha activado una ficha no aprobada: '+row.latin);
   if(row.estado==='CORREGIDA_PENDIENTE'){
    assert(!banco.items.some(x=>normalizeAudit(x.latin)===normalizeAudit(row.latinCorregido)),
     'La corrección sin validación fonética no puede sortearse: '+row.latinCorregido);
@@ -268,3 +271,13 @@ for(const pendiente of revisionPosterior.items){
   'No proviene de una ficha reservada del Excel: '+pendiente.latin);
 }
 console.log('OK: '+banco.items.length+' fichas, 20 normas, 4 palabras o ninguna.');
+
+const approved=banco.items.filter(x=>x.lote===22);
+assert.equal(approved.length,16);
+for(const row of approved){
+ assert.equal(banco.items.filter(x=>normalizeAudit(x.latin)===normalizeAudit(row.latin)).length,1);
+ assert.equal(banco.items.filter(x=>normalizeAudit(x.castellano)===normalizeAudit(row.castellano)).length,1);
+ assert(row.decisionDocentePAU && row.referencias.length);
+}
+for(const word of ['leo','cruel','fiel','leal','lucio','peón','raer','real','rumiar','turbio'])
+ assert(approved.find(x=>x.castellano===word)?.normas.includes('N16'),word);
