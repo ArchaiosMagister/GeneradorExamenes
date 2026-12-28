@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import assert from 'node:assert/strict';
 const [source,output,site]=process.argv.slice(2);
-const sizes={latin4:[211,539],latin1:[720,668],greek1:[335,768]};
+const sizes={latin4:[269,621],latin1:[843,809],greek1:[335,768]};
 const rows=[];
 for(const [course,counts] of Object.entries(sizes)){
  for(const [i,scope] of ['exam','review'].entries()){
